@@ -1,0 +1,12 @@
+[
+    {
+        "de": {
+            "text": "# Datenschutzerklärung\n\n### Hier sollte die deutsche Datenschutzerklärung stehen"
+        }
+    },
+    {
+        "en": {
+            "text": "# Privacy\n\n### This is where the english privacy text should appear"
+        }
+    }
+]

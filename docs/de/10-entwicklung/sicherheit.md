@@ -1,0 +1,332 @@
+# Rechte und Policies
+
+> **Für:** Entwickler:innen
+>
+> **Zuletzt geprüft:** noch nicht geprüft
+
+Nicht jede Person darf in SMASCH alles. Eine Schülergruppe darf Post-its schreiben, aber keine
+Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das
+einer fremden. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
+Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue
+Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
+[Anmeldung und Session](anmeldung-und-session.md).
+
+## Die Grenze ist das CMS
+
+> Jede Regel, wer was darf, gilt im CMS. Die Prüfungen in der Web-App sind nur für die
+> Oberfläche da.
+
+Die Web-App schickt das Strapi-JWT nie an den Browser (siehe
+[Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie)). Einen direkten Aufruf
+des CMS mit dem eigenen JWT sieht SMASCH nicht vor und unterstützt ihn nicht. Möglich ist er
+trotzdem: Wer an ein gültiges JWT kommt, kann das CMS ohne die Web-App aufrufen. Dazu kommt, dass
+jede Server Action ein eigener Endpunkt ist, den man auch ohne die Oberfläche auslösen kann. Eine
+Regel, die nur in der Web-App gilt, schützt deshalb nichts.
+
+Im CMS entscheiden 2 Ebenen nacheinander:
+
+1. **Permission:** Darf die Rolle diese Aktion überhaupt aufrufen? Das ist ein Haken pro Aktion im
+   Plugin „Users & Permissions".
+2. **Policy oder Controller:** Darf **diese Person** die Aktion auf **diesem Datensatz** ausführen?
+   Schreibende Routen prüfen das in einer Policy, lesende Routen in einem eigenen Controller.
+
+Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**. So verrät die
+Antwort nicht, dass es ihn gibt.
+
+## Wer mit dem CMS spricht
+
+> 3 Arten von Aufrufern erreichen das CMS. Jede bekommt ihre Rechte auf einem anderen Weg.
+
+| Aufrufer                                 | Wie er sich ausweist                                                    | Rechte                                                  |
+| ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
+| Angemeldete Person in der Web-App        | Strapi-JWT aus dem Login                                                | Rolle `authenticated` plus Policies und Controller      |
+| Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Custom**)                  |
+| Admins & Redaktion im Strapi-Admin-Panel | eigenes Konto im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) | Rollen des Strapi-Admin-Panels, getrennt von allem oben |
+
+- **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Lehrkraft,
+  Schülergruppe und Kontotyp Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
+  Konto (siehe [Das Rollenmodell](#das-rollenmodell)).
+- **Die Rolle `public` ist leer.** Alles, was ohne Anmeldung laufen muss (Login, Registrierung,
+  Impressum …), geht über das API-Token. Welche Aktionen das Token braucht, steht in
+  `code/cms/docs/permissions.md` unter „API token".
+- **Das API-Token muss vom Typ Custom sein.** Ein Token mit vollem Zugriff umgeht die Permissions
+  ganz. Die Policies lehnen dann zwar weiter ab, weil sie keine Person sehen — aber jede Aktion
+  ohne Policy steht offen.
+- **Das Strapi-Admin-Panel** geht an den Permissions der Content-API vorbei. Eigene Routen dafür meldet
+  das CMS in `code/cms/src/index.js` mit `type: 'admin'` an.
+
+## Das Rollenmodell
+
+> Eine Rolle in SMASCH ist kein einzelnes Feld. Sie ergibt sich aus 3 Dingen: dem Kontotyp, den
+> Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
+
+**1. Kontotyp** — Feld `accountType` am Konto:
+
+| Wert           | Wer                                                                      | Wie entsteht das Konto                                                  |
+| -------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                            |
+| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraktik           | Eine Lehrkraft legt sie mit der Protopraktik an (`POST /group-account`) |
+| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                      |
+
+Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
+`code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben. Den Kontotyp
+`admin` gibt es also nur über das Strapi-Admin-Panel.
+
+**2. Schulrecht** — Feld `schoolEditRights`, gilt nur für die eigene Schule:
+
+| Wert     | In der Oberfläche  | Darf                                               |
+| -------- | ------------------ | -------------------------------------------------- |
+| `member` | **kann lesen**     | die eigene Schule sehen (Standardwert)             |
+| `editor` | **kann editieren** | zusätzlich das Schulprofil ändern                  |
+| `admin`  | **Admin**          | zusätzlich die Schulrechte der Kolleg:innen ändern |
+
+Achtung: Das Schulrecht `admin` und der Kontotyp `admin` sind 2 verschiedene Dinge. Eine Lehrkraft
+mit Schulrecht `admin` sieht keine fremden Protopraktiken.
+
+**3. Teilnahme an einer Protopraktik** — Listen `base.owners` und `base.members` der
+[Protopraktik](../glossar.md#protopraktik):
+
+- **Inhaber:innen** (`owners`, siehe [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin))
+  verwalten die Protopraktik.
+- **Mitglieder** (`members`) arbeiten in ihr. Auch die Gruppenkonten der Protopraktik sind
+  Mitglieder — ein Gruppenkonto hat keine eigene Relation zu seiner Protopraktik.
+
+## Was welche Rolle darf
+
+> Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht in
+> `code/cms/docs/permissions.md`.
+
+| Aktion                                                                           | Wer darf                                                                                                                                      |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Protopraktik ganz lesen                                                          | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs         |
+| Protopraktik anlegen                                                             | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                    |
+| Protopraktik ändern, löschen, Gruppenkonten verwalten                            | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                           |
+| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraktik. Gruppenkonten nicht in Tabs nur für Lehrkräfte |
+| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                         |
+| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene            |
+| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                            |
+| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                     |
+| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                             |
+| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                              |
+| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                   |
+
+Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion
+im Strapi-Admin-Panel.
+
+## Permissions: was der Start freischaltet
+
+> Beim Start schaltet das CMS für die Rolle `authenticated` genau die Aktionen frei, die geprüft
+> sind. Es schaltet nie etwas ab.
+
+- `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für die
+  Aktionen in `REVIEWED_ACTIONS` (`code/cms/src/features/permissions/reviewedActions.js`).
+- **Es schaltet nie ab.** Ein Haken, den jemand im Strapi-Admin-Panel gesetzt hat, bleibt über jeden
+  Neustart. Dafür schreibt der Start für jede freigeschaltete Aktion außerhalb von
+  `REVIEWED_ACTIONS` eine Warnung ins Log: `UNREVIEWED PERMISSIONS ENABLED ON THE AUTHENTICATED ROLE`.
+- **Die Rolle `public` verwaltet der Start nicht.** Eine frische Datenbank bringt dort die
+  Standard-Haken von Strapi mit (`auth.callback`, `auth.register` …). Entferne sie im Strapi-Admin-Panel.
+- Ein Test (`code/cms/tests/unit/bootstrap/setupPermissions.test.js`) prüft, dass der Start genau
+  `REVIEWED_ACTIONS` freischaltet. Ob jede davon eine Policy hat, prüft er nicht — dafür ist die
+  Tabelle in `code/cms/docs/permissions.md` da.
+
+## Policies: Freischalten heißt nicht absichern
+
+> Strapi legt von sich aus keine Policy an eine Route. Eine freigeschaltete Aktion ohne Policy
+> darf jede angemeldete Person aufrufen — auch auf fremden Daten.
+
+- `createCoreRouter` setzt keine Policies. Custom-Routen mit `policies: []` auch nicht. Jede
+  schreibende Route bekommt deshalb eine Policy, z. B. in
+  `code/cms/src/api/protopractic/routes/protopractic.js`.
+- **Eine Policy lehnt mit `return false` ab.** Das ergibt 403. Ein `throw` in einer Policy kommt als
+  500 heraus.
+- **Die Bausteine für Policies** liegen in `code/cms/src/features/policies/`.
+  `protopractic-checks.js` kennt 2 verschiedene Regeln, und der Unterschied zählt:
+    - **Verwalten** (ändern, löschen, Gruppenkonten): nur `base.owners` (`isProtopracticeOwner`).
+    - **Inhalte schreiben** (Boards): `base.owners` **oder** `base.members`
+      (`isProtopracticeParticipant`). Eine Regel nur für Inhaber:innen würde Schülergruppen von den
+      Boards aussperren.
+- **Kein Sonderrecht für den Kontotyp `admin`.** Er darf lesen, aber in fremden Protopraktiken
+  nichts schreiben — wie in der Web-App (`ProtopracticePOV.GuestSuperAdmin`). Support läuft über
+  das Strapi-Admin-Panel.
+- **Bei Konten zählt auch das Feld.** Es gibt genau 2 Schreibwege für Konten, jeder mit
+  Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
+  `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld.
+- **Die Person kommt aus `ctx.state.user`, nie aus dem Body.** `POST /group-account` setzt z. B. die
+  E-Mail des neuen Kontos auf die der aufrufenden Lehrkraft.
+- **Ein Tab kennt seine Protopraktik nicht.** Die Baustein-Policies suchen sie über
+  `findProtopracticeForTab` (Tabs und Untertabs). Ein Tab einer Vorlage findet keine Protopraktik
+  und ist damit gesperrt.
+
+## Lesen: Scopes in den Controllern
+
+> Lesende Routen haben keine Policy, sondern einen eigenen Controller. Er filtert, was die Person
+> sehen darf, und kürzt, welche Felder sie bekommt.
+
+- Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Protopraktik, Schule, Tab) und für
+  Konten in `code/cms/src/features/policies/user-visibility.js`.
+- **`populate` ist eine Allowlist** oder setzt der Controller selbst. Was nicht auf der Liste steht,
+  fällt still weg. Für Protopraktiken muss deshalb jeder neue Pfad in `fullProtopracticePopulate`
+  (Web-App) auch in `PROTOPRACTICE_POPULATE` (CMS) stehen.
+- **Fremde Konten kommen gekürzt.** Jede Nutzerzeile einer Antwort läuft durch
+  `stripUsersInResponse`: `email` nur mit Kontaktrecht (dazu `canContact`), keine
+  Privatsphäre-Einstellungen.
+- **Fremde Protopraktiken in Listen** kommen als Zusammenfassung mit `isSummary: true`.
+  `mapProtopractice` macht daraus leere Listen für Inhaber:innen, Mitglieder und Tabs.
+- Eine neue Relation von einem Inhaltstyp ohne Scope (z. B. `pp-template`, `language`) zu einem mit
+  Scope braucht `"private": true` am Rückweg oder einen eigenen Controller. Sonst liefert Strapi die
+  Daten über die Relation mit — am Scope vorbei.
+
+## Zusammenspiel Web-App und CMS
+
+> Die Web-App spiegelt die Regeln des CMS, um Knöpfe und Menüs auszublenden. Gilt eine Regel nur in
+> der Web-App, gilt sie nicht.
+
+| Regel in der Web-App                                           | Gegenstück im CMS                                   |
+| -------------------------------------------------------------- | --------------------------------------------------- |
+| `userIsPPAdmin` → `ProtopracticePOV.Admin`                     | `is-pp-owner`, `can-manage-group-account`           |
+| `getUserContainerPermissions` (Admin, Member dürfen schreiben) | `can-edit-block-content`                            |
+| Moderation nur für `Admin`- und `Member`-POV                   | `can-moderate-block-content`                        |
+| `ProtopracticePOV.Preview` bei `isFinished` und Vorlagen       | Baustein-Policies lehnen ab (`authorizeBlockWrite`) |
+| `hasEditRights` und eigene Schule                              | `can-edit-school`                                   |
+| `userCanViewSchool`                                            | `services/readScope.js` der Schule                  |
+
+Regeln für den Code der Web-App:
+
+- **Server Actions prüfen keine Rechte vorab.** Die Session kennt nur die User-ID. Eine Prüfung
+  kostete eine Anfrage an `GET /users/me`, um eine Anfrage zu sparen, die das CMS sowieso ablehnt —
+  und die Regel stünde doppelt da.
+- **Server Actions, die schreiben, brauchen eine Session.** Sie holen das Token mit
+  `requireCurrentUserToken()` (siehe [Tokens im Server-Code holen](anmeldung-und-session.md#tokens-im-server-code-holen)).
+- **Die Identität kommt aus der Session, nie aus dem Formular.** `sendEmail` nimmt z. B. die
+  absendende Person aus der Session und die empfangende als ID. Die E-Mail-Adresse löst das CMS auf.
+- **Rechne mit fehlenden Feldern.** Fremde Konten haben oft keine `email`, Zusammenfassungen keine
+  Personen. Die Domänentypen in `code/web/src/types/` markieren diese Felder als optional.
+- **404 heißt oft „nicht erlaubt".** Die Detailseiten zeigen dann „nicht gefunden". Das ist so
+  gewollt (siehe [Die Grenze ist das CMS](#die-grenze-ist-das-cms)).
+
+## Uploads
+
+> Wer eine Datei löschen oder verschieben darf, hängt am Ordner, in dem sie liegt. Der Name des
+> Unterordners ist die Zuordnung.
+
+Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`
+und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Titel.
+`code/cms/src/features/policies/upload-ownership.js` leitet daraus die Rechte ab. Hochladen prüft
+`global::can-upload-file`, Löschen `global::can-delete-file`, Verschieben `can-move-files`.
+
+## Wo liegt der Code?
+
+| Was                                         | Datei                                                                | Symbol                                                                |
+| ------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Geprüfte Aktionen der Rolle `authenticated` | `code/cms/src/features/permissions/reviewedActions.js`               | `REVIEWED_ACTIONS`                                                    |
+| Freischalten beim Start                     | `code/cms/src/bootstrap/setupPermissions.js`                         | `boostrapPermissions`                                                 |
+| Bausteine für Policies                      | `code/cms/src/features/policies/protopractic-checks.js`              | `isProtopracticeOwner`, `isProtopracticeParticipant`                  |
+| Regel der Baustein-Policies                 | `code/cms/src/features/policies/block-content-access.js`             | `authorizeBlockWrite`                                                 |
+| Schreibwege für Konten                      | `code/cms/src/extensions/users-permissions/strapi-server.js`         | `USER_WRITE_ROUTES`                                                   |
+| Jede Aktion mit ihrer Absicherung           | `code/cms/docs/permissions.md`                                       | –                                                                     |
+| Rollen in der Web-App                       | `code/web/src/utils/protopractices.ts`, `code/web/src/utils/user.ts` | `getProtopracticePOV`, `getUserContainerPermissions`, `hasEditRights` |
+| Kontotyp und Schulrecht (Web-App)           | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
+
+## Rezept: Neuer Endpunkt im CMS
+
+1. Leg die Route an und trag die Policy ein, z. B. `policies: ['api::<typ>.<policy>']` in
+   `code/cms/src/api/<typ>/routes/<typ>.js`.
+2. Schreib die Policy unter `code/cms/src/api/<typ>/policies/`. Nutze die Funktionen aus
+   `protopractic-checks.js`, lehne mit `return false` ab und schreib bei Ablehnung eine Logzeile
+   mit der ID.
+3. Schreib einen Unit-Test für die Policy unter `code/cms/tests/unit/api/<typ>/`. Fall ohne
+   `ctx.state.user` nicht vergessen.
+4. Trag die Aktion in `REVIEWED_ACTIONS` ein.
+5. Schalte sie in `code/cms/src/bootstrap/setupPermissions.js` frei.
+6. Trag sie mit ihrer Policy in die Tabelle in `code/cms/docs/permissions.md` ein.
+7. Trag den Endpunkt in `enum Endpoint` in `code/web/constants.ts` ein.
+8. Schreib die Funktion unter `code/web/src/api/<entity>/`. Hol das Token mit
+   `requireCurrentUserToken()`.
+9. Blende Bedienelemente in der Web-App mit derselben Regel aus, die die Policy prüft.
+10. Prüfen: `npm test` im CMS. Starte das CMS neu — im Log steht keine Warnung zu
+    `UNREVIEWED PERMISSIONS`. Ruf den Endpunkt einmal als Person auf, die ihn darf (2xx), und
+    einmal als Person, die ihn nicht darf (403).
+
+## Fallen
+
+- **Aktion freigeschaltet, aber ohne Policy** — Was passiert: Jede angemeldete Person kann die
+  Aktion aufrufen, auf jedem Datensatz. Kein Test schlägt fehl. Warum: `createCoreRouter` und
+  `policies: []` prüfen nichts. Was tun: Erst die Policy, dann freischalten — siehe
+  [Rezept](#rezept-neuer-endpunkt-im-cms).
+- **`throw` in einer Policy** — Was passiert: Das CMS antwortet mit 500 statt 403. Warum: Strapi
+  wertet nur den Rückgabewert als Ablehnung. Was tun: `return false`.
+- **IDs mit `===` vergleichen** — Was passiert: Die Policy lehnt immer ab. Warum: Die ID aus der
+  Datenbank ist eine Zahl, die aus der URL ein String. Was tun: Beide Seiten vorher in Strings
+  umwandeln.
+- **400 beim Populieren von Personen** — Was passiert: Jede Anfrage, die `owners`, `members` oder
+  Autor:innen populiert oder danach filtert, scheitert mit 400. Warum: Strapi prüft vor dem Populieren einer
+  Relation zu Konten die Permission `user.find`. Was tun: `user.find` freigeschaltet lassen. Die
+  Route `GET /users` selbst antwortet trotzdem mit 403.
+- **Stock-`update` nimmt `populate` aus der Query** — Was passiert: Die Antwort enthält Daten am
+  Scope vorbei. Warum: Der Core-Controller wertet die Query auch beim Schreiben aus. Was tun: Wie in
+  den Controllern von Protopraktik und Schule `ctx.query = {}` setzen, bevor `super.update` läuft.
+- **Filter über `ctx.query` setzen** — Was passiert: Eine Liste mit mehr als 100 Einträgen oder eine
+  leere Liste fällt weg, der Read läuft ohne Scope. Warum: Strapi parst die Query mit
+  `arrayLimit: 100`. Was tun: Scopes über `findWithScope`
+  (`code/cms/src/features/queries/findWithScope.js`) anhängen.
+- **Haken im Strapi-Admin-Panel gesetzt** — Was passiert: Die Aktion bleibt nach jedem Neustart frei,
+  auch wenn sie nicht in `REVIEWED_ACTIONS` steht. Warum: Der Start schaltet nur an, nie ab. Was
+  tun: Auf die Warnung `UNREVIEWED PERMISSIONS ENABLED ON THE AUTHENTICATED ROLE` im Log achten und
+  den Haken entfernen.
+- **Admin-Route unter `src/api/*/routes/`** — Was passiert: Die Route läuft als Content-API, nicht
+  als Admin-Route. Warum: Strapi macht jede Route aus diesen Dateien zur Content-API, egal was dort
+  steht. Was tun: Admin-Routen in `code/cms/src/index.js` mit `type: 'admin'` anmelden.
+
+## KI-Prompts
+
+```text
+Lies zuerst docs/de/10-entwicklung/sicherheit.md und code/cms/docs/permissions.md.
+Lege im CMS den Endpunkt <METHOD> <pfad> für <zweck> an. Erlaubt ist er für <regel, z. B.
+Mitglieder der Protopraktik ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
+Policy mit Test, REVIEWED_ACTIONS, setupPermissions.js, permissions.md, dann Endpoint und
+Server Action in der Web-App.
+```
+
+## Siehe auch
+
+- [Anmeldung und Session](anmeldung-und-session.md) — wie das JWT entsteht, das das CMS hier prüft.
+- [Architektur](architektur.md) — wie Anfragen von der Web-App ins CMS laufen.
+- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — Protopraktik, Schule, Tab und ihre
+  Relationen.
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] „Das Rollenmodell": Seite `05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md` mit
+      Sektionen für Lehrkräfte, Schülergruppen und Admins & Redaktion anlegen. Die Tabelle „Was
+      welche Rolle darf" in Einfacher Sprache dorthin übernehmen und hier verlinken.
+- [ ] „Uploads": nach `06-uploads-und-bilder/` umziehen, sobald es das Kapitel gibt, und hier nur
+      einen Satz mit Link lassen.
+- [ ] `code/cms/docs/permissions.md` und `docs/security.md` nach
+      [Bestehende Dokumente übernehmen](../../write_doc.md#4-bestehende-dokumente-übernehmen)
+      überführen: Inhalt prüfen, an der alten Stelle durch einen Link ersetzen. Die akzeptierten
+      Risiken in `docs/security.md` bleiben intern und kommen nicht in die Doku.
+- [ ] Den Absatz „Neuer Endpunkt / Freischalten allein reicht nicht" in `CLAUDE.md` (Web-App) und
+      die Policy-Tabelle in `CLAUDE.md` (CMS) durch einen Link auf diese Seite ersetzen.
+- [ ] Glossar-Einträge für **Policy**, **Permission**, **Kontotyp** und **Schulrecht** anlegen und
+      beim ersten Vorkommen verlinken.
+- [ ] „Was welche Rolle darf": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
+      existiert (`fullProtopracticePopulate` ↔ `PROTOPRACTICE_POPULATE`).
+
+**Zu prüfen:**
+
+- [ ] „Das Rollenmodell": Der Kontotyp `admin` wird im Strapi-Admin-Panel gesetzt. Gelesen:
+      `register.allowedFields` ohne `accountType`, `WRITABLE_FIELDS` ohne `accountType`; nicht im
+      Strapi-Admin-Panel ausprobiert, und der Weg dorthin (Menüpfad) fehlt noch.
+- [ ] „Das Rollenmodell": Wie bekommt eine Schule ihre erste Person mit Schulrecht `admin`? Nicht im
+      Code gefunden — vermutlich im Strapi-Admin-Panel.
+- [ ] „Was welche Rolle darf", Protopraktik anlegen: Darf auch der Kontotyp `admin` anlegen?
+      `can-create.js` schließt nur Gruppenkonten aus; nicht in der App ausprobiert.
+- [ ] „Was welche Rolle darf": die Tabelle gegen `code/cms/docs/permissions.md` und die Policies
+      abgleichen. Gelesen: `block-content-access.js`, `is-pp-owner.js`, `can-edit-school.js`,
+      `can-set-school-edit-rights.js`, CMS-`CLAUDE.md`; nicht jede Zeile in einem echten Request
+      gesehen.
+- [ ] „Fallen", 400 ohne `user.find`: Wortlaut der Fehlermeldung in einem echten Request
+      abschreiben.
+- [ ] „Rezept: Neuer Endpunkt im CMS", Schritt 10: Befehl für die CMS-Tests prüfen (`npm test`).

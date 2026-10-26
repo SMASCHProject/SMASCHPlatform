@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_bb_components_post_it_sections",
+  "info": {
+    "displayName": "Post It Section",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string"
+    },
+    "post_its": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.post-it"
+    }
+  }
+}

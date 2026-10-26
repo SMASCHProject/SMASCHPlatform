@@ -1,0 +1,110 @@
+# SMASCH
+
+> Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
+> Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
+
+SMASCH („Smarte Schulen") hilft Schulen, sich in einer Kultur der Digitalität
+zurechtzufinden und sie selbst mitzugestalten. Zwei Tandemschulen arbeiten in
+gemeinsamen Räumen an einem Thema, halten ihre Erfahrungen in Beiträgen und auf
+Boards fest und tauschen sich über Kommentare und Reflexionsfragen aus. Eine
+Übersetzungsfunktion erleichtert die Zusammenarbeit über Sprachgrenzen hinweg.
+
+SMASCH ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
+Vorhaben anpassen und weiterentwickeln.
+
+Ausführlich: [Was ist SMASCH?](docs/de/00-ueberblick/was-ist-smasch.md) ·
+Projektseite: [smasch.eu](https://smasch.eu)
+
+## Funktionen
+
+- **Persönliche und gemeinsame Zugänge**: Erwachsene melden sich persönlich an,
+  Schülergruppen teilen sich ein Gruppenkonto.
+- **Schulprofile und Schulseiten**: Schulen stellen sich vor und legen fest, für wen
+  ihre Seite sichtbar ist.
+- **Protopraktik-Räume**: gemeinsamer, in Arbeitsphasen gegliederter Arbeitsbereich
+  zweier Tandemschulen.
+- **Getrennte und gemeinsame Arbeitsbereiche**: dieselbe Aufgabe nebeneinander oder
+  zusammen bearbeiten.
+- **Beiträge, Post-its und Kommentare**: Ergebnisse und Rückmeldungen festhalten.
+- **Reflexionsfragen**: das eigene Vorgehen dokumentieren und auf andere eingehen.
+- **Sichtbarkeitseinstellungen**: jede Schule entscheidet, was sie mit der
+  Tandemschule teilt.
+- **QR-Codes**: einen Arbeitsbereich direkt aufrufen.
+- **Mehrsprachige Oberfläche**: Deutsch, Englisch und Polnisch.
+- **Übersetzung eigener Inhalte**: Beiträge auf Wunsch in eine andere Sprache
+  übersetzen.
+
+<!-- Screenshot: Protopraktik-Raum mit Arbeitsphasen und Boards, images/00-ueberblick/protopraktik-raum.png -->
+
+Alle Funktionen im Detail:
+[Was ist SMASCH?](docs/de/00-ueberblick/was-ist-smasch.md)
+
+## Technischer Überblick
+
+SMASCH besteht aus einer Web-App und einem CMS. Die Web-App ist mit **Next.js 16**
+(App Router), **React 19** und **TypeScript** gebaut, nutzt **MUI 6** für die
+Oberfläche und **next-intl** für die drei Sprachen. Die Inhalte liefert ein
+**Strapi-5-CMS** über eine REST-Schnittstelle; die Anmeldung läuft über **next-auth**
+gegen das CMS. Übersetzungen nutzergenerierter Inhalte erzeugt die **DeepL-API**
+(eigener API-Key nötig).
+
+## Schnellstart (lokal)
+
+> **Voraussetzungen:** Node 24, npm und Podman (für das CMS).
+
+Die Web-App liegt unter `code/web/`, das CMS unter `code/cms/`. Beide starten in einem
+eigenen Terminal, jeweils von der Repo-Wurzel aus.
+
+```bash
+# Web-App
+cd code/web
+cp .env.example .env     # Werte eintragen, u. a. DEEPL_API_KEY
+npm install
+npm run dev              # http://localhost:3001
+
+# CMS (Podman)
+cd code/cms
+./localUp.sh             # Strapi-Admin unter http://localhost:1339
+```
+
+Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
+07 Betreiben; die Entwicklungsumgebung beschreibt
+[10 Entwicklung](docs/de/10-entwicklung/README.md).
+
+## Hier anfangen
+
+| Wer bist du?                                | Hier anfangen                                                    |
+| ------------------------------------------- | ---------------------------------------------------------------- |
+| Du willst wissen, was SMASCH ist            | [00 Überblick](docs/de/00-ueberblick/README.md)                  |
+| **Lehrkräfte und Schulen**                  | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md) |
+| **Betreiber:innen** (Installation, Betrieb) | 07 Betreiben (folgt)                                             |
+| **Entwickler:innen** (Code erweitern)       | [10 Entwicklung](docs/de/10-entwicklung/README.md)               |
+
+Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
+
+## Lizenz
+
+- **Code:** [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
+- **Dokumentation** (alles unter `docs/`):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)
+
+Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden mit der Veröffentlichung
+ergänzt.
+
+## Projekt und Kontakt
+
+- Projektseite: [smasch.eu](https://smasch.eu)
+- Mitwirken: Ein Leitfaden für Beiträge (`CONTRIBUTING.md`) folgt mit der
+  Veröffentlichung.
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] Screenshot für „Funktionen" aufnehmen und einfügen
+      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
+- [ ] `LICENSE` (EUPL-1.2) und `docs/LICENSE` (CC BY 4.0) anlegen und hier verlinken.
+- [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
+- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
+      setzen, sobald Makefile bzw. Kapitel existieren.
+- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen.

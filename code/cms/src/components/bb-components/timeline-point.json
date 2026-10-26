@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_bb_components_timeline_points",
+  "info": {
+    "displayName": "Timeline Point"
+  },
+  "options": {},
+  "attributes": {
+    "textLeft": {
+      "type": "string"
+    },
+    "textRight": {
+      "type": "string"
+    }
+  }
+}

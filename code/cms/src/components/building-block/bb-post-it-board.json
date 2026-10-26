@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_building_block_bb_post_it_boards",
+  "info": {
+    "displayName": "BB PostItBoard",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "blockTitle": {
+      "type": "string"
+    },
+    "postItContainer": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.post-it-container"
+    },
+    "isTogether": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "showQrCode": {
+      "type": "boolean"
+    },
+    "blockDescription": {
+      "type": "richtext"
+    }
+  }
+}

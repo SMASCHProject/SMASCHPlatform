@@ -1,0 +1,34 @@
+# Creating multi-stage build for production
+FROM node:24.20-alpine AS build
+ARG NODE_ENV=production
+ENV NODE_ENV=${NODE_ENV}
+
+WORKDIR /opt/
+COPY package.json package-lock.json ./
+# No build toolchain and no vips-dev in either stage: every dependency ships a prebuild, and
+# sharp carries its own libvips (soname libvips-cpp.so.8 -- the vips-dev of Alpine installs
+# soname 42, which sharp cannot load). --ignore-scripts follows from that: the install check of
+# sharp false-negatives on musl and falls back to a source build. The node -e line replaces that
+# check, or a broken sharp would surface on the first upload in production instead of here.
+RUN npm config set fetch-retry-maxtimeout 600000 -g \
+    && npm ci --omit=dev --ignore-scripts \
+    && node -e "require('sharp')"
+ENV PATH=/opt/node_modules/.bin:$PATH
+WORKDIR /opt/app
+COPY . .
+RUN npm run build
+
+# Creating final production image
+FROM node:24.20-alpine
+ARG NODE_ENV=production
+ENV NODE_ENV=${NODE_ENV}
+WORKDIR /opt/
+COPY --from=build /opt/node_modules ./node_modules
+WORKDIR /opt/app
+COPY --from=build /opt/app ./
+ENV PATH=/opt/node_modules/.bin:$PATH
+
+RUN chown -R node:node /opt/app
+USER node
+EXPOSE 1337
+CMD ["npm", "run", "start"]

@@ -1,0 +1,12 @@
+[
+    {
+        "de": {
+            "text": "# Impressum\n\n### Hier sollte das deutsche Impressum stehen"
+        }
+    },
+    {
+        "en": {
+            "text": "# Imprint\n\n### This is where the english imprint should appear"
+        }
+    }
+]

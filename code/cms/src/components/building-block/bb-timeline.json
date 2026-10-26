@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_building_block_bb_timelines",
+  "info": {
+    "displayName": "BB Timeline"
+  },
+  "options": {},
+  "attributes": {
+    "blockTitle": {
+      "type": "string"
+    },
+    "blockDescription": {
+      "type": "richtext"
+    },
+    "timelinePoint": {
+      "displayName": "Timeline Point",
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.timeline-point"
+    },
+    "showQrCode": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

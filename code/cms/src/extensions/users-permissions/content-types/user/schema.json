@@ -1,0 +1,170 @@
+{
+  "kind": "collectionType",
+  "collectionName": "up_users",
+  "info": {
+    "name": "user",
+    "description": "",
+    "singularName": "user",
+    "pluralName": "users",
+    "displayName": "User"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "username": {
+      "type": "string",
+      "minLength": 3,
+      "unique": true,
+      "configurable": false,
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "minLength": 6,
+      "configurable": false,
+      "required": true
+    },
+    "provider": {
+      "type": "string",
+      "configurable": false
+    },
+    "password": {
+      "type": "password",
+      "minLength": 6,
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "resetPasswordToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "confirmationToken": {
+      "type": "string",
+      "configurable": false,
+      "private": true,
+      "searchable": false
+    },
+    "confirmed": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false,
+      "configurable": false
+    },
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users",
+      "configurable": false
+    },
+    "accountType": {
+      "type": "enumeration",
+      "enum": [
+        "teacher",
+        "pupils_group",
+        "admin"
+      ],
+      "required": true,
+      "default": "teacher"
+    },
+    "firstname": {
+      "type": "string"
+    },
+    "lastname": {
+      "type": "string"
+    },
+    "pronouns": {
+      "type": "enumeration",
+      "enum": [
+        "pronouns_she",
+        "pronouns_he",
+        "pronouns_they",
+        "pronouns_none",
+        "pronouns_other"
+      ],
+      "default": "pronouns_none"
+    },
+    "profileVisibility": {
+      "type": "enumeration",
+      "enum": [
+        "nobody",
+        "school",
+        "school_and_tandem",
+        "everybody"
+      ],
+      "default": "school_and_tandem"
+    },
+    "allowedToContact": {
+      "type": "enumeration",
+      "enum": [
+        "nobody",
+        "school",
+        "school_and_tandem",
+        "everybody"
+      ],
+      "default": "school"
+    },
+    "spokenLanguages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::language.language"
+    },
+    "subjects": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::subject.subject"
+    },
+    "school": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::school.school",
+      "inversedBy": "members"
+    },
+    "profilePicture": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "schoolEditRights": {
+      "type": "enumeration",
+      "enum": [
+        "member",
+        "editor",
+        "admin"
+      ],
+      "default": "member",
+      "required": true
+    },
+    "hasSeenWelcome": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    },
+    "job": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "additionalRole": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "interests": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    }
+  }
+}

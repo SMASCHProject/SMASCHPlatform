@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Builds
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Tests / audits
+coverage/
+a11y-report/
+playwright-report/
+test-results/
+blob-report/
+.playwright/
+junit.xml
+
+# Env
+.env
+.env*.local
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Internal release tooling — not part of the public snapshot.
+# Pulls from the private work repos; must not be published.
+tools/
+
+# Internal working docs — kept here for convenience, never published.
+docs/internal/
+docs/plans/
+docs/redaktion/

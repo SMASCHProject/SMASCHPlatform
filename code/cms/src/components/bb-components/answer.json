@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_bb_components_answers",
+  "info": {
+    "displayName": "Answer",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "author": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "date": {
+      "type": "date"
+    },
+    "answerText": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    }
+  }
+}

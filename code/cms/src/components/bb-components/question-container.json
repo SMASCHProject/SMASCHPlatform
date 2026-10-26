@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_bb_components_question_containers",
+  "info": {
+    "displayName": "Meeting Container",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "containerTitle": {
+      "type": "string"
+    },
+    "containerDescription": {
+      "type": "text"
+    },
+    "meetings": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.meeting"
+    }
+  }
+}

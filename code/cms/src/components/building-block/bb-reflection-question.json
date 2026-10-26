@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_building_block_bb_reflection_questions",
+  "info": {
+    "displayName": "BB Reflection Question",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "blockTitle": {
+      "type": "string"
+    },
+    "isTogether": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "questionsContainer": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.reflection-question",
+      "max": 2,
+      "min": 1
+    },
+    "showQrCode": {
+      "type": "boolean"
+    },
+    "blockDescription": {
+      "type": "richtext"
+    }
+  }
+}

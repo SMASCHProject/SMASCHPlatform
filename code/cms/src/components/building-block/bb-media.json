@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_building_block_bb_medias",
+  "info": {
+    "displayName": "BB Media",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "blockTitle": {
+      "type": "string"
+    },
+    "media": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "files",
+        "videos",
+        "audios"
+      ]
+    },
+    "showQrCode": {
+      "type": "boolean",
+      "default": false
+    },
+    "blockDescription": {
+      "type": "richtext"
+    },
+    "subtitle": {
+      "type": "richtext"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pp_templates",
+  "info": {
+    "singularName": "pp-template",
+    "pluralName": "pp-templates",
+    "displayName": "-> PP Template",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "tabs": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::tab.tab"
+    },
+    "identifier": {
+      "type": "string",
+      "unique": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "name": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "protopractics": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::protopractic.protopractic",
+      "mappedBy": "template",
+      "private": true
+    }
+  }
+}

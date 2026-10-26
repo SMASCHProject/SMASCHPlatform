@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_building_block_bb_meetings",
+  "info": {
+    "displayName": "BB MeetingBoard",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "blockTitle": {
+      "type": "string"
+    },
+    "isTogether": {
+      "type": "boolean",
+      "required": false,
+      "default": false
+    },
+    "meetingContainer": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.question-container",
+      "max": 2,
+      "min": 1,
+      "required": true
+    },
+    "showQrCode": {
+      "type": "boolean"
+    },
+    "blockDescription": {
+      "type": "richtext"
+    }
+  }
+}

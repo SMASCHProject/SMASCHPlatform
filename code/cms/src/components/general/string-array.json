@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_general_string_arrays",
+  "info": {
+    "displayName": "String Array"
+  },
+  "options": {},
+  "attributes": {
+    "string": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_bb_components_post_its",
+  "info": {
+    "displayName": "Post It",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "author": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "isApproved": {
+      "type": "boolean",
+      "default": false
+    },
+    "postItText": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "imageUrl": {
+      "type": "string"
+    }
+  }
+}

@@ -1,0 +1,409 @@
+# Testen
+
+> **Für:** Entwickler:innen
+>
+> **Zuletzt geprüft:** noch nicht geprüft
+
+SMASCH hat zwei Arten automatischer Tests. Unit-Tests laufen mit Jest 30 über `next/jest` und sichern
+die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit Playwright und axe, ob die
+öffentlichen Seiten im echten Browser barrierefrei sind. Diese Seite zeigt, wie wir hier testen,
+welche Bausteine es dafür gibt und welche Fallen auf dich warten. Wie du eine Komponente gegen die
+[WCAG](../glossar.md#wcag)-Regeln baust, steht auf der Seite
+[Barrierefreiheit](barrierefreiheit.md).
+
+## Teststrategie: erst Regressionen, dann Abdeckung
+
+> Tests sollen Regressionen in Logik verhindern, die glaubhaft brechen kann. Sie sind ein
+> Sicherheitsnetz, kein Abdeckungsziel.
+
+Wertvoll sind Tests für CMS-Mapper, Formular-zu-Payload-Mapper, Parsing und verzweigende Helfer.
+Triviale Durchreichungen und dünne Library-Wrapper lässt du weg. Lieber ein paar klare Fälle als
+jede Permutation, und prüfe **Verhalten**, was ein:e Nutzer:in oder ein:e Aufrufer:in beobachtet,
+damit ein Test ein Refactoring übersteht. Im Zweifel die Frage: „Wenn das bräche, würde es jemand
+merken, und ist die Logik fein genug, um still zu brechen?"
+
+Der Großteil der Suite ist so entstanden, um einen **echten Bug, der schon ausgeliefert war**. Der
+Kommentarblock über `requestToCMS.test.ts`, `deletePostit.test.ts`, `mapBBPostBoard.test.ts`,
+`Dropdown.test.tsx`, `TabBar.test.tsx` und `PrivacySection.test.tsx` nennt jeweils die Regression,
+die der Test festnagelt. Das ist die Vorlage: Ein neuer Test sagt, _was bräche_, wenn man ihn
+löschte.
+
+**Ein grüner Lauf sagt über einen beliebigen Teil des Repos wenig aus.** Abgedeckt sind die Hooks
+(`useUser`, `useTranslate`), die Schlüssel-Parität der drei Wörterbücher, die CMS-Mapping-Schicht,
+`requestToCMS` und jede Fetch-Funktion auf `fetchFromCMS`, einige Server Actions (`deletePostit`,
+`approvePostit`, die Uploads), der Login-Pfad und die a11y-Zusagen einzelner Komponenten (siehe die
+[Exemplare](#exemplare-kopiere-das-nächste)). Der große Rest ist ungetestet, in `code/web/src/api`
+vor allem die schreibenden Server Actions.
+
+## Konventionen
+
+> Fünf Regeln tragen fast jeden Test. Halte dich an sie, dann passt ein neuer Test zum Rest der
+> Suite.
+
+- **Lege den Test neben seine Quelle** als `Name.test.ts(x)`.
+- **Baue CMS-Eingaben mit den Buildern aus `fixtures/`, nicht mit Inline-Literalen.** Jeder Builder
+  gibt ein gültiges, voll gefülltes `R…`-Objekt zurück und nimmt ein `Partial` mit Overrides:
+
+    ```ts
+    import { rSchool } from '../../../tests/fixtures';
+
+    mapSchool(rSchool({ profileVisibility: undefined })); // den Pfad für ein fehlendes Feld prüfen
+    ```
+
+    Gibt es für deine Entität noch keinen Builder, [leg einen an](#fixtures-für-eine-neue-entität).
+
+- **Mock keinen reinen Code.** Mapper-Tests laufen durch die echten Sub-Mapper. Die echten Grenzen
+  sind global in `jest.setup.js` gemockt: die `useUser`-Hook-Familie (Tests rendern **standardmäßig
+  angemeldet**), `next/navigation`, die Auth-Session, `logout` und der Pino-Logger (prüf ihn über
+  `mockLogger()`). Alles andere, das ein Test isoliert braucht (das Netzwerk, ein CMS-Helfer), mockt
+  er pro Datei. Die [Rückgabeformen](#globale-mocks-in-jestsetupjs) musst du kennen, bevor du
+  darauf prüfst.
+- **Jeder Komponenten-Test endet mit einer axe-Prüfung**, das Projekt zielt auf WCAG 2.2.
+- **Prüfe, was beobachtbar ist** (Rollen, zugängliche Namen, Callback-Payloads, die CMS-Query, die
+  ein Mock bekam), nicht CSS-Klassen oder DOM-Struktur.
+
+## Das Test-Kit (`code/web/src/tests/`)
+
+> Alles, was ein Test braucht, kommt aus einem Barrel. So reicht eine Import-Zeile.
+
+```ts
+import { renderWithProviders, screen, userEvent, expectNoViolations } from '../../tests';
+```
+
+- **`renderWithProviders(ui, options?)`** rendert in den Laufzeit-Providern der App: dem **echten
+  `de`-Wörterbuch** (next-intl, `locale='de'`) und dem MUI-plus-Emotion-Theme. Ein Test prüft damit
+  gegen die deutschen Texte, die ein:e Nutzer:in sieht, nicht gegen Message-Keys, und Komponenten
+  lesen `theme.colors` wie in der App. Das Barrel re-exportiert die Testing-Library-Oberfläche
+  (`screen`, `waitFor`, `fireEvent`, `within`, `act`, …) und `userEvent`, **nicht** das nackte
+  `render`/`renderHook`, damit ein Test die Provider nicht aus Versehen überspringt.
+- **`renderHookWithProviders(callback, options?)`**, dieselben Provider, für Hooks, die Kontext
+  lesen (`useTranslations`, `useLocale`, Theme). Reine State-Hooks nehmen `renderHook` aus
+  `@testing-library/react` direkt.
+- **`expectNoViolations(container)`** lässt jest-axe laufen und scheitert mit axes eigenem Report.
+  Übergib immer den **`container`** der Ausgabe, nie `document.body`. Bei einer Komponente, die in
+  ein **Portal** rendert (MUI `Menu`/`Dialog`), übergibst du das Portal-Element:
+  `expectNoViolations(screen.getByRole('dialog'))`.
+- **`mockLogger()`** gibt die Spies hinter dem global gemockten Pino-Logger zurück (`error`, `warn`,
+  `info`, `debug`). `getLogger()` liefert unter jedem Namen dasselbe Spy-Objekt, auch für einen
+  Logger, der beim Modul-Laden entsteht. Die Aufruf-Historie setzt `clearMocks` pro Test zurück.
+- **`fixtures/`**, siehe [Konventionen](#konventionen).
+
+Das Kit baut die Provider aus den Theme-Teilen direkt zusammen. Es nutzt bewusst **nicht**
+`ThemeRegistry` (das mountet zusätzlich `NextAppDirEmotionCacheProvider` und `CssBaseline`, die in
+einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` (die
+`useUser`-Familie ist stattdessen global gemockt). Die jest-dom-Matcher (`toBeInTheDocument`,
+`toHaveAttribute`) sind global über `src/tests/jest-dom.d.ts` typisiert; Tests importieren
+`@testing-library/jest-dom` nicht selbst.
+
+## Globale Mocks in `jest.setup.js`
+
+> Hier sind die echten Grenzen gemockt. Kenne die Rückgabeformen, bevor du pro Datei mockst oder auf
+> sie prüfst.
+
+- **Die `useUser`-Hook-Familie** (`code/web/src/hooks/useUser`) ist komplett durch einen **festen,
+  angemeldeten Nutzer** ersetzt: `useUser()` → `{ user }`, `useCurrentUser()` →
+  `{ user, status: 'authenticated' }`, `useUserId()` → die id, `useIsSessionExpired()` → eine
+  **Checker-Funktion**, die `false` liefert (passend zur `() => boolean`-Form des echten Hooks).
+  Komponenten-Tests rendern deshalb standardmäßig als angemeldet. Für einen abgemeldeten oder
+  abgelaufenen Zustand überschreibst du pro Test
+  (`(useUser as jest.Mock).mockReturnValue({ user: undefined })`), oder du testest den **echten**
+  Hook mit `jest.unmock('./useUser')` oben in der Datei (siehe `useUser.test.ts`).
+- **Auth** (`code/web/src/auth/authSession`): `getCurrentUserToken` und `requireCurrentUserToken` →
+  `'token'`, `getCurrentUserId` → die id als String, `getSessionOrApiToken` → `'token'`, dazu die
+  Klasse `NotAuthenticatedError`. `logout` ist ein Spy. Eine Server Action, die das Token liest,
+  bekommt so eines ohne echte Session.
+- **`next/navigation`**: `usePathname()` → `'/'`, `useSearchParams()` → ein **echtes leeres**
+  `URLSearchParams` (next-intls `Link` ruft es beim Rendern auf, ein nacktes `jest.fn()` würfe).
+  `useRouter()`, `useParams()` und `useServerInsertedHTML()` sind nackte `jest.fn()`s, die
+  `undefined` zurückgeben, ein Test, der Router oder Params braucht, setzt den Rückgabewert selbst.
+- **`next-auth/react`** (`useSession` → abgemeldet) und **`heic-to/next`** (`isHeic` → `false`) sind
+  als ESM- bzw. WASM-Grenzen gemockt, damit kein Test die echten Pakete lädt. `useUser.test.ts` und
+  `heic.test.ts` überschreiben sie pro Datei.
+- **`next-intl/middleware`** und **`withAuthorization`** sind Spies, die Proxy-/Middleware-Schicht
+  wird im Unit-Test nicht durchlaufen.
+- **`IntersectionObserver` / `ResizeObserver`** sind stummgestellt (inert), damit sich selbst
+  vermessende Komponenten unter jsdom rendern. Sie **feuern nie**, was von einer gemessenen Größe
+  abhängt, decken diese Tests ohnehin nicht ab.
+- **Der Pino-Logger** (`code/web/src/logger/logger`) ist durch ein geteiltes Spy-Set ersetzt; erreiche
+  es über `mockLogger()`.
+
+**Es gibt kein globales `.env`.** Ein Test, der eine CMS-URL baut, nimmt einen festen Fake-Host inline
+(`http://cms.test`, siehe `requestToCMS.test.ts`), statt `process.env` zu lesen. Das
+`server-only`-Marker-Modul ist auf einen leeren Stub gemappt
+(`moduleNameMapper` in `code/web/jest.config.js`), weil sein Import außerhalb eines React-Server-Kontexts würfe.
+
+## Fehlerpfad eines Mappers testen
+
+> Die Mapping-Schicht folgt einer Regel: **`throw` für das Aggregat**, um das eine Seite geht
+> (Schule, [Protopraktik](../glossar.md#protopraktik), [Tab](../glossar.md#tab)), **stilles
+> Auslassen, mit Log, für ein kaputtes Element einer Sammlung** (ein
+> [Baustein](../glossar.md#baustein), ein Mitglied). Beide Fälle haben ihr eigenes Testmuster.
+
+- **Aggregat-`throw`**, prüf direkt und prüf, dass der Fehler den Datensatz **nennt**, damit die
+  Logzeile verwertbar ist:
+
+    ```ts
+    // Eine Schule ohne Sichtbarkeit würde rendern, als wäre sie öffentlich.
+    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow('Gesamtschule Kiel');
+    ```
+
+- **Sammlungs-Auslassen**, der Mapper lässt das kaputte Element weg und loggt über
+  `getLogger('mapping')` mit der **id** des Datensatzes. Prüf **beides** im selben Test: das
+  Auslassen (Länge/Inhalt der Ausgabe) und die Logzeile mit ihrer id über `mockLogger().error`, die
+  id macht die Zeile in Produktion verwertbar, und nichts sonst prüft sie (siehe
+  `mapBBTimeline.test.ts`):
+
+    ```ts
+    expect(mockLogger().error).toHaveBeenCalledWith(
+        expect.objectContaining({ blockId: 9 }),
+        expect.any(String)
+    );
+    ```
+
+    `mapBBPostBoard.test.ts` zeigt die defensive Variante: Eine Relation, die der handgeschriebene
+    `R…`-Typ als Pflicht markiert, die das CMS aber nicht populaten muss, wird weggecastet, und der
+    Mapper fällt auf `[]` zurück, statt zu werfen.
+
+- **Listen-Mapper**, das Auslassen lebt im Listen-Mapper (`mapSchools`, `mapProtopractices`,
+  `mapBuildingBlocks`). Prüf es dort, und bei einer verschachtelten Sammlung am Elternteil: Eine
+  kaputte Tandemschule fällt aus `mapSchool` heraus, statt die Schule mitzureißen
+  (`mapSchool.test.ts`).
+- **Noch einmal an der Fetch-Schicht**, der Fetch-Test schickt einen kaputten Datensatz neben einem
+  guten durch das gemockte `fetchFromCMS` und prüft, was die Seite bekommt: beim Einzelabruf `error`
+  (nie `notFound`), bei einer Liste das gute Element und **kein** `error` (Tabs ausgenommen).
+
+`mapBuildingBlocks.test.ts` ist das Router-Exemplar: Die Sub-Mapper sind zu Stubs gemockt, damit der
+Test prüft, **welcher** Mapper jedes Dynamiczone-Element bekommt (und dass ein unbekannter Typ
+wegfällt), nicht, was die Sub-Mapper erzeugen.
+
+## Fixtures für eine neue Entität
+
+> Leg einen Builder pro Entität an, während du ihren ersten Test schreibst, unter
+> `code/web/src/tests/fixtures/`, re-exportiert aus dem Barrel. Jeder gibt ein gültiges, voll
+> gefülltes Objekt zurück und nimmt ein `Partial` von Overrides (flach gemerged).
+
+Es gibt zwei Familien:
+
+- **Remote-`r…`-Builder** (`rSchool`, `rTab`, `rProtopractice`, …, das Barrel listet sie), die
+  `R…`-CMS-Form, die ein Mapper konsumiert.
+- **Domänen-Builder** (`teacher`/`pupil`/`admin`, `school`), die gemappte Form, die ein Hook, eine
+  Komponente oder ein Rechte-Helfer konsumiert. Leg einen erst an, wenn ein Test ihn wirklich
+  braucht.
+
+**Gründe CMS-Fixtures auf echten Formen aus `code/cms`.** Es gibt **keinen Seed-Loader** und keinen
+geteilten Typvertrag. Die Quelle der Wahrheit ist das Component-/Schema-JSON unter `code/cms`
+(nur lesen), Feldnamen, Enum-Werte, Komponenten-Diskriminatoren, welche Relationen populatet sind,
+plus eine echte API-Antwort. Notier die Herkunft in einem Kopfkommentar, wie `fixtures/index.ts`.
+Erfinde **keinen** Builder, den noch kein Test nutzt.
+
+Reihenfolge beim Hochziehen eines Pro-Datei-Builders ins geteilte Modul: zuerst die Form, die über
+mehrere Tests geteilt wird (`rFile` war viermal definiert), dann Entitäten, die in Tests anderer
+Entitäten eingebettet sind, dann Einzel-Builder, wenn ihre Datei das nächste Mal angefasst wird.
+
+## Exemplare: kopiere das nächste
+
+> Für jedes Muster gibt es ein echtes smasch-Exemplar. Kopier das nächste, statt bei null
+> anzufangen. Die Pfade stehen relativ zur Monorepo-Wurzel (`code/web/…`).
+
+| Kategorie                    | Exemplar                                                             | Zeigt                                                                                                     |
+| ---------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Mapper, Aggregat-`throw`     | `src/types/School/mapping/mapSchool.test.ts`                         | `throw` (mit Namen) bei fehlender Sichtbarkeit; fehlende Felder → `undefined`, fehlende Relationen → `[]` |
+| Mapper, defensiv gegen CMS   | `src/types/BuildingBlock/mapping/mapBBPostBoard.test.ts`             | Pflicht-Relation, die das CMS nicht populaten muss → nicht werfen, auf `[]` zurückfallen                  |
+| Mapper, Dynamiczone-Router   | `src/types/BuildingBlock/mapping/mapBuildingBlocks.test.ts`          | Jedes Enum-Element routet zu seinem Sub-Mapper, ein unbekannter Typ fällt weg (Sub-Mapper gestubbt)       |
+| Formular → Payload           | `src/types/Protopractice/mapping/mapCreateProtopracticeForm.test.ts` | Das Formular-Objekt zum CMS-Body                                                                          |
+| API, Einzelabruf-Vertrag     | `src/api/schools/fetchSchools.test.ts`                               | notFound-vs-error-Split: nur 404/`data: null` ist „nicht gefunden", jeder andere Fehler wird `error`      |
+| API, Listen-Vertrag          | `src/api/protopractices/fetchProtopractices.test.ts`                 | Fehler → leere Liste **plus** `error`; kaputtes Element fällt weg und wird geloggt                        |
+| API, Fetch-Wrapper           | `src/api/requestToCMS.test.ts`                                       | Fehlerpfad des Wrappers, durch den jeder CMS-Aufruf läuft (inkl. Netzwerkfehler)                          |
+| API, Server Action           | `src/api/building-blocks/postit/deletePostit.test.ts`                | `'use server'`-Action (unter Jest inert); Nachbar-Helfer/Auth gemockt, geprüft, was die CMS-Query trägt   |
+| Hook                         | `src/hooks/useUser.test.ts`                                          | `jest.unmock` für den **echten** Hook, Fake-Timer für den Session-Ablauf-Checker                          |
+| Komponente, a11y-Vertrag     | `src/components/dropdown/Dropdown.test.tsx`                          | Der Name landet auf der `combobox`, nicht auf dem Wrapper                                                 |
+| Komponente, Portal-Dialog    | `src/components/modal-dialog/ModalDialog.test.tsx`                   | `role='dialog'` + `aria-modal`, Titel als h2 via `aria-labelledby`, axe auf das Dialog-Element gescopt    |
+| Komponente, klickbare Karte  | `src/components/school-card/SchoolCard.test.tsx`                     | `LinkOverlay` in der Überschrift → ein Tabstopp; `headingLevel` als Pflicht-Prop                          |
+| Benannte Gruppen (axe-blind) | `src/screens/profile/edit-modal/sections/PrivacySection.test.tsx`    | Radiogruppe über `aria-labelledby` benannt, axe meldet eine namenlose Gruppe nicht, die Assertion schon   |
+| Wörterbuch-Parität           | `src/dictionaries/dictionary.test.ts`                                | Laufzeit-Parität der drei Locales, über dem `Dictionary = typeof de`-Typcheck                             |
+
+## Barrierefreiheit: zwei Ebenen
+
+> Wir prüfen auf zwei Ebenen. Die Komponenten-Ebene findet Fehler im HTML, die Seiten-Ebene
+> zusätzlich Fehler in Darstellung und Struktur.
+
+**Komponenten-Ebene (jest-axe):** `expectNoViolations(container)`, läuft in `npm test`. jsdom hat
+kein Layout, prüft also weder Farbkontrast noch Seitenstruktur, ein grüner Lauf heißt, die
+DOM-/ARIA-Regeln halten, mehr nicht. Manche echten Lücken sind **für axe unsichtbar** (eine namenlose
+`radiogroup` bricht keine Regel) und brauchen eine ausdrückliche Assertion; siehe `PrivacySection`.
+
+**Seiten-Ebene (`@axe-core/playwright`):** `e2e/a11y.spec.ts` prüft ganze Seiten in einem echten
+Browser und deckt Kontrast und die vollständige Landmark-/Überschriften-Struktur ab.
+
+```bash
+npm run test:a11y          # baut + startet die App (Port 3001) und prüft die öffentlichen Routen
+npm run test:a11y:report   # öffnet den HTML-Report des letzten Laufs
+```
+
+Nur **kritische/schwere** Verstöße lassen den Lauf scheitern; moderate/leichte werden als Warnung
+geloggt. Die Reports landen in `a11y-report/`.
+
+**Umfang und seine Grenze.** Geprüft werden **nur öffentliche Routen** (`e2e/routes.ts`): Login,
+Registrierung, Bestätigung, Passwort-Reset, Datenschutz, Impressum, dazu die Zustände, die die
+Auth-Seiten über URL-Parameter oder Interaktion erreichen (Login-Schritte, ungültige Eingabe, ein
+fehlgeschlagener Login, Passwort-vergessen, E-Mail-Code-Bestätigung und ihr Fehler, ein schwaches
+neues Passwort). Jeder Zustand ist ein eigener Eintrag, weil axe nur sieht, was im Moment des Laufs
+gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast ganz SMASCH
+liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet jede nicht-öffentliche
+Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
+Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Schul-, Protopraktik-, Tab- oder
+Profilseiten. Die bräuchten einen Ersatz fürs CMS: Ihre Daten holt der Server, außer Reichweite von
+Playwrights Request-Interception.
+
+**Jeder Eintrag nennt einen `ready`-Locator**, und das Audit wartet darauf statt auf ein Load-Ereignis:
+Seiten streamen, und bei `domcontentloaded` kann `main` noch leer sein. Eine Route, die
+stattdessen die Fehlerseite rendert, scheitert, außer den dreien mit `needsCms` (Registrierung,
+Datenschutz, Impressum): Ohne CMS, immer der Fall in der CI, prüfen sie die Fehlerseite, und der Lauf
+sagt das (`rendered: "error-page"` in `summary.json`). `summary.json` und die Log-Zusammenfassung
+kommen aus `e2e/a11y-summary-reporter.ts`, nicht aus dem Spec: Playwright ersetzt nach jedem
+fehlgeschlagenen Test den Worker, was im Spec gehaltenen Zustand zurücksetzen würde.
+
+Wie du eine Komponente barrierefrei baust und wie `expectNoViolations` im Detail arbeitet, steht auf
+der Seite [Barrierefreiheit](barrierefreiheit.md).
+
+## Was nicht Unit-getestet wird
+
+> Manches lässt sich unter Next und jsdom nicht als Unit testen. Es braucht E2E oder lebt nur als
+> CMS-seitiger Vertrag.
+
+- **Async Server Components**, Next empfiehlt dafür offiziell E2E (gilt für Jest und Vitest).
+- **Die Fetch-Schicht zum CMS**, `fetchFromCMS` und die Server Actions, die selbst `fetch` /
+  `getCurrentUserToken()` / `next/headers` aufrufen. Abgedeckt ist die Schicht direkt darüber: das
+  notFound/error-Mapping einer Fetch-Funktion mit gemocktem `fetchFromCMS` (Exemplar
+  `fetchSchools.test.ts`) und der Request-Aufbau einer Server Action mit gemocktem CMS-Helfer
+  (`deletePostit.test.ts`).
+- **`code/web/src/proxy.ts`**, die zusammengesetzte Middleware (Locale-Routing plus Autorisierung)
+  läuft über echte next-intl-Middleware; prüf sie über das Seiten-Audit. Die Autorisierungs-**Logik**
+  ist für sich unit-testbar: `withAuthorization.test.ts` nutzt den Docblock
+  `@jest-environment node` (next/server braucht die fetch-Globals, die jsdom fehlen),
+  `jest.unmock` des global gemockten Moduls und gemockte `auth()`.
+- **Die Strapi-Kopplung selbst**, es gibt keinen Codegen und keinen geteilten Typvertrag mit dem CMS.
+  Dass das CMS ein Element schickt, das `BuildingBlockType` kennt, prüft kein FE-Test (das
+  **Routing** prüft `mapBuildingBlocks.test.ts`). Die `populate`-Pfade der Tabs leben nur in der
+  CMS-Registry; hier pinnt `fetchTabs.test.ts` nur, dass keiner gesendet wird, und ein CMS-seitiger
+  Test sichert die Registry gegen die Component-Schemas ab. Wie die Rechte-Seite davon geprüft wird,
+  steht in [Rechte und Policies](sicherheit.md).
+
+## CI
+
+> Die CI läuft heute auf GitLab (`.gitlab-ci.yml`). Zwei Jobs tragen die Tests.
+
+- **`test-app`** (Stage `test`) läuft `npm run test:ci` (Jest mit dem `jest-junit`-Reporter) bei
+  Merge Requests und auf `develop`/`main` und lädt `junit.xml` hoch. In der CI ist `maxWorkers` auf 2
+  gedeckelt, der Container meldet die Kernzahl des Hosts, Jests Standard würde Dutzende jsdom-Worker
+  starten, die sich gegenseitig aushungern.
+- **`a11y-audit`** (Stage `a11y`) ist die Seiten-Ebene mit Playwright, auf dem gepinnten Image
+  `mcr.microsoft.com/playwright:v<version>-noble` (muss zur installierten `@playwright/test`-Version
+  passen). Der Job ist selbstständig: ein Dummy-`.env` (u. a. `SECRET`, `AUTH_TRUST_HOST=true` und
+  ein CMS-Host auf der reservierten TLD `.invalid`, damit Fetches schnell scheitern), dann
+  `npm run test:a11y`. **Standardmäßig im Warn-Modus** (`allow_failure: true`); die CI/CD-Variable
+  `A11Y_ENFORCE = "true"` macht den Job zum harten Gate.
+
+Der Doku-Lint (`npm run lint:docs`) läuft über denselben `lint-app`-Job wie der Code-Lint
+(`npm run lint`).
+
+## Wo liegt der Code?
+
+| Was                        | Datei                                                 | Symbol                                                    |
+| -------------------------- | ----------------------------------------------------- | --------------------------------------------------------- |
+| Jest-Konfiguration         | `code/web/jest.config.js`                             | `esmPackages`, `clearMocks`, `transformIgnorePatterns`    |
+| Globale Mocks              | `code/web/jest.setup.js`                              | –                                                         |
+| Test-Kit (Barrel)          | `code/web/src/tests/index.ts`                         | `renderWithProviders`, `expectNoViolations`, `mockLogger` |
+| Fixtures                   | `code/web/src/tests/fixtures/`                        | `rSchool`, `teacher`, … (Barrel)                          |
+| axe-Helfer                 | `code/web/src/tests/axe.ts`                           | `expectNoViolations`                                      |
+| Seiten-Audit (Playwright)  | `code/web/e2e/a11y.spec.ts`, `code/web/e2e/routes.ts` | `AUDIT_ROUTES`                                            |
+| Playwright-Konfiguration   | `code/web/playwright.config.ts`                       | `webServer`                                               |
+| Report-Reporter des Audits | `code/web/e2e/a11y-summary-reporter.ts`               | `SummaryEntry`                                            |
+
+## Rezept: Den ersten Test in einem neuen Bereich schreiben
+
+1. Finde in der [Exemplar-Tabelle](#exemplare-kopiere-das-nächste) das nächste Muster und öffne die
+   Datei.
+2. Leg deinen Test neben die Quelle als `Name.test.ts(x)`.
+3. Baue CMS-Eingaben über einen `r…`-Builder aus `code/web/src/tests/fixtures/`. Fehlt der Builder,
+   leg ihn an und gründe ihn auf echten Formen aus `code/cms`
+   ([Fixtures](#fixtures-für-eine-neue-entität)).
+4. Importiere alles aus dem Barrel `../tests`.
+5. Prüf Verhalten (Rollen, zugängliche Namen, Payloads, die CMS-Query), nicht DOM-Struktur.
+6. Bei einer Komponente: schließ mit `expectNoViolations(container)` ab (bei Portalen das
+   Portal-Element).
+7. Prüfen: `npm test` läuft grün. Betrifft die Änderung öffentliche Seiten, zusätzlich
+   `npm run test:a11y`.
+
+## Fallen
+
+- **jest-axe auf `document.body`**, Was passiert: axe meldet den Fehler `region`. Warum: Eine
+  einzeln gerenderte Komponente steht in keinem Landmark; in der App liefert das Layout sie. Was tun:
+  Immer den `container` übergeben, bei Menüs und Dialogen das Portal-Element.
+- **Grüner jest-axe-Lauf**, Was passiert: Kontrastfehler bleiben unentdeckt. Warum: jsdom hat kein
+  Layout, axe prüft dort keine Farben, still, nicht einmal als `incomplete`. Was tun: Kontrast über
+  `npm run test:a11y` prüfen.
+- **Radiogruppe ohne Namen**, Was passiert: Kein Test schlägt fehl, obwohl die Gruppe namenlos ist.
+  Warum: axe hat dafür keine Regel. Was tun: Den Namen im Test ausdrücklich prüfen
+  (`getByRole('radiogroup', { name })`), wie in `PrivacySection.test.tsx`.
+- **`aria-label` an einer gestylten MUI-Komponente**, Was passiert: Der Name landet auf dem äußeren
+  `div`, das eigentliche Control (`combobox`) bleibt namenlos. Warum: Bei zusammengesetzten
+  MUI-Komponenten ist die Wurzel nicht das Control. Was tun: Den Namen über die Slot-Prop setzen und
+  prüfen, dass er auf dem Control sitzt (`getByRole('combobox', { name })`), siehe die
+  `Dropdown`-Regression.
+- **Breakpoint-versteckte Ansicht**, Was passiert: Ein nur ab einem Breakpoint sichtbares Element
+  fehlt im Accessibility-Baum und im Test. Warum: jsdom wendet die Basis-Regel eines
+  `display: none` + Media-Query-Paars an, nie die Query. Was tun: Mit
+  `getByRole(role, { name, hidden: true })` abfragen; axe überspringt es ebenfalls.
+- **jsdom ohne `scrollIntoView`**, Was passiert: Die Komponente wirft beim Rendern. Warum: jsdom
+  kennt die Methode nicht. Was tun: In der betroffenen Datei stubben:
+  `beforeAll(() => { Element.prototype.scrollIntoView = jest.fn(); })`.
+- **`authSession` über `jest.requireActual` spreaden**, Was passiert: Die ganze Suite lädt nicht.
+  Warum: Das echte Modul importiert `next-auth/jwt`, ESM-only und nicht auf der Allowlist. Was tun:
+  `code/web/src/auth/authSession` mit nackten `jest.fn()`s mocken.
+- **`Unexpected token 'export'` nach einem Upgrade**, Was passiert: Ein Test scheitert und **nennt**
+  ein untransformiertes Paket. Warum: `next/jest` transformiert nichts in `node_modules`; nur die
+  ESM-Familien aus `esmPackages` sind ausgenommen. Was tun: Genau dieses Paket in die
+  `esmPackages`-Allowlist in `code/web/jest.config.js` aufnehmen.
+- **Rückgabewert nach `clearMocks` erwartet**, Was passiert: Ein Mock liefert `undefined`, obwohl
+  ein Test zuvor einen Rückgabewert gesetzt hat. Warum: `clearMocks` setzt die Aufruf-Historie
+  zurück, **nicht** Implementierungen oder Rückgabewerte, die setzt jeder Test selbst, bei Bedarf in
+  `beforeEach`. Was tun: `jest.clearAllMocks()` nicht von Hand ergänzen; einen gebrauchten
+  Rückgabewert pro Test setzen.
+- **`playwright-core` passt nicht zum Image**, Was passiert: Die Browser im CI-Image passen nicht zu
+  `@axe-core/playwright`. Warum: `@axe-core/playwright` fordert nur `playwright-core >= 1.0.0`, npm
+  könnte eine zweite, neuere Version auflösen. Was tun: `overrides.playwright-core` in
+  `package.json`, `@playwright/test` und das CI-Image gemeinsam anheben.
+
+## KI-Prompts
+
+```text
+Lies zuerst docs/de/10-entwicklung/testen.md (besonders „Konventionen", „Das Test-Kit" und
+„Exemplare: kopiere das nächste"). Schreib einen Test für <datei/symbol>. Kopiere das nächste
+Exemplar aus der Tabelle, baue CMS-Eingaben über die fixtures/-Builder und importiere alles aus
+dem tests-Barrel. Prüfe Verhalten, nicht DOM-Struktur; beende Komponenten-Tests mit
+expectNoViolations(container).
+```
+
+## Siehe auch
+
+- [Barrierefreiheit](barrierefreiheit.md), die WCAG-Regeln und Bausteine hinter den a11y-Tests.
+- [Rechte und Policies](sicherheit.md), die CMS-seitigen Tests, die die Strapi-Kopplung absichern.
+- [Architektur](architektur.md), wie Web-App und CMS zusammenspielen.
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] Den großen Test-Block und seine Fallen in der `CLAUDE.md` der Web-App durch einen Link auf
+      diese Seite ersetzen.
+- [ ] „Fixtures für eine neue Entität": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die
+      Seite existiert, dort stehen die paarweise gepflegten CMS-Listen.
+
+**Zu prüfen:**
+
+- [ ] „Barrierefreiheit: zwei Ebenen": `npm run test:a11y` und `npm run test:a11y:report` einmal
+      ausführen. Gelesen: `package.json`, `playwright.config.ts`, `e2e/a11y.spec.ts`; nicht laufen
+      gesehen.
+- [ ] „CI": die Jobs `test-app` und `a11y-audit` in einer echten Pipeline beobachten. Gelesen:
+      `.gitlab-ci.yml`; nicht in einem Lauf gesehen.

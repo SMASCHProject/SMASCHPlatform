@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_bb_components_post_it_containers",
+  "info": {
+    "displayName": "Post It Container",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "containerTitle": {
+      "type": "string"
+    },
+    "containerDescription": {
+      "type": "text"
+    },
+    "settings": {
+      "type": "component",
+      "repeatable": false,
+      "component": "bb-components.settings"
+    },
+    "postItSections": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.post-it-section"
+    }
+  }
+}

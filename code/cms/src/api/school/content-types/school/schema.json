@@ -1,0 +1,154 @@
+{
+  "kind": "collectionType",
+  "collectionName": "schools",
+  "info": {
+    "singularName": "school",
+    "pluralName": "schools",
+    "displayName": "School",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "pluginOptions": {}
+    },
+    "city": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {}
+    },
+    "country": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {}
+    },
+    "pupilCount": {
+      "type": "enumeration",
+      "enum": [
+        "p_1-50",
+        "p_50-100",
+        "p_100-200",
+        "p_200-300",
+        "p_300-400",
+        "p_400-500",
+        "p_500-800",
+        "p_800-1000",
+        "p_1000-1500",
+        "p_1500-2000",
+        "p_2000-2500",
+        "p_2500-3000",
+        "p_3000-3500",
+        "p_3500-5000",
+        "p_5000+"
+      ],
+      "pluginOptions": {}
+    },
+    "pupilMinAge": {
+      "type": "integer",
+      "min": 3,
+      "max": 31,
+      "pluginOptions": {}
+    },
+    "website": {
+      "type": "string",
+      "pluginOptions": {}
+    },
+    "spokenLanguages": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::language.language",
+      "mappedBy": "school"
+    },
+    "profileVisibility": {
+      "type": "enumeration",
+      "enum": [
+        "school",
+        "school_and_tandem",
+        "everybody"
+      ],
+      "required": true,
+      "default": "school_and_tandem",
+      "pluginOptions": {}
+    },
+    "galleryImages": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "pluginOptions": {}
+    },
+    "interestsMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ],
+      "pluginOptions": {}
+    },
+    "visionMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ],
+      "pluginOptions": {}
+    },
+    "motivationMedia": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ],
+      "pluginOptions": {}
+    },
+    "members": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "plugin::users-permissions.user",
+      "mappedBy": "school"
+    },
+    "pupilMaxAge": {
+      "type": "integer",
+      "min": 10,
+      "max": 31,
+      "pluginOptions": {}
+    },
+    "tandemSchools": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::school.school"
+    },
+    "interests": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content",
+      "pluginOptions": {}
+    },
+    "vision": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content",
+      "pluginOptions": {}
+    },
+    "motivation": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content",
+      "pluginOptions": {}
+    }
+  }
+}

@@ -1,0 +1,103 @@
+# SMASCH-Dokumentation
+
+Dies ist das Inhaltsverzeichnis der SMASCH-Doku. Jedes Kapitel beantwortet eine
+Frage; eine Seite gehört zu der Frage, mit der jemand sie sucht.
+
+**Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhängen. Fehlt eine
+Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und wie
+wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
+[So ist eine Seite aufgebaut](write_page.md).
+
+## Kapitel
+
+### 00 Überblick
+
+Was ist SMASCH, und wie hängt alles zusammen? · **Für:** alle
+
+- [Übersicht](de/00-ueberblick/README.md)
+- [Was ist SMASCH?](de/00-ueberblick/was-ist-smasch.md)
+- [Domänenmodell](de/00-ueberblick/domaenenmodell.md)
+
+### 01 Schnellstart
+
+Wie fange ich an: erste Anmeldung, erste Demo? · **Für:** alle
+
+_Folgt._
+
+### 02 Erste Protopraktik
+
+Wie führe ich eine Protopraktik von Anfang bis Ende durch? · **Für:** Lehrkräfte,
+Schülergruppen
+
+- [Übersicht](de/02-erste-protopraktik/README.md)
+- [Vorschau auf Protopraktiken](de/02-erste-protopraktik/protopraktik-vorschau.md)
+- [Eine Protopraktik starten](de/02-erste-protopraktik/protopraktik-starten.md)
+- [In der Protopraktik arbeiten](de/02-erste-protopraktik/in-der-protopraktik-arbeiten.md)
+- [Teilnehmende und Gruppenkonten](de/02-erste-protopraktik/teilnehmende-verwalten.md)
+- [Eine Protopraktik abschließen und löschen](de/02-erste-protopraktik/protopraktik-abschliessen.md)
+
+### 03 Bausteine
+
+Was kann jeder Baustein, und wie benutze ich ihn? · **Für:** Lehrkräfte, Admins &
+Redaktion
+
+_Folgt._
+
+### 04 Vorlagen und Inhalte
+
+Wie baue, übersetze und veröffentliche ich Vorlagen? · **Für:** Admins & Redaktion
+
+_Folgt._
+
+### 05 Nutzer, Rollen, Berechtigungen
+
+Wer darf was sehen und ändern, und wie entstehen Konten? · **Für:** alle
+
+_Folgt._
+
+### 06 Uploads und Bilder
+
+Welche Dateien darf ich hochladen, und wer darf sie löschen? · **Für:** alle
+
+_Folgt._
+
+### 07 Betreiben
+
+Wie installiere, aktualisiere und sichere ich SMASCH? · **Für:** Betreiber:innen
+
+_Folgt._
+
+### 08 Fehlerbehebung
+
+Etwas klappt nicht: was nun? · **Für:** alle
+
+_Folgt._
+
+### 09 Datenschutz
+
+Welche Daten speichert SMASCH, wer sieht sie, wie lösche ich sie? · **Für:** alle
+
+_Folgt._
+
+### 10 Entwicklung
+
+Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
+
+- [Übersicht](de/10-entwicklung/README.md) · [Overview (en)](en/10-entwicklung/README.md)
+- [Architektur](de/10-entwicklung/architektur.md)
+- [Anmeldung und Session](de/10-entwicklung/anmeldung-und-session.md)
+- [Rechte und Policies](de/10-entwicklung/sicherheit.md)
+- [Barrierefreiheit](de/10-entwicklung/barrierefreiheit.md) · [Accessibility (en)](en/10-entwicklung/barrierefreiheit.md)
+- [Testen](de/10-entwicklung/testen.md)
+
+## Glossar
+
+- [Glossar](de/glossar.md) · [Glossary (en)](en/glossar.md)
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
+- [ ] Die Kapitel 01, 03–09 eintragen, sobald ihre `README.md` angelegt ist.
+- [ ] `docs/LICENSE` (CC BY 4.0) anlegen und im Kopf verlinken.

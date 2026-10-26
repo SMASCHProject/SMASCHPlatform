@@ -1,0 +1,312 @@
+[
+    {
+        "de": {
+            "name": "Landessprache",
+            "category": "languages"
+        },
+        "en": {
+            "name": "National Language",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Deutsch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "German (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Englisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "English (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Dänisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Danish (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Französisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "French (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Italienisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Italian (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Latein (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Latin (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Griechisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Greek (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Spanisch (Fremdspr.)",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Spanish (Foreign Language)",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Mathematik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Mathematics",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Biologie",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Biology",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Physik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Physics",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Chemie",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Chemistry",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Natur und Technik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Nature and Technology",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Geographie / Erdkunde",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Geography",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Informatik / Digitale Bildung / Medienkunde",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Computer Science / Digital Education / Media Studies",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Geschichte",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "History",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Sozialkunde / Politische Bildung",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Social Studies / Political Education",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Wirtschaft",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Economics",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Ethik",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Ethics",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Philosophie",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Philosophy",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Religion",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Religion",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Lebenskunde / Berufsorientierung",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Life Skills / Career Orientation",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Kunst / Werken / Handarbeit",
+            "category": "art"
+        },
+        "en": {
+            "name": "Art / Crafts / Needlework",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Musik",
+            "category": "art"
+        },
+        "en": {
+            "name": "Music",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Schauspiel",
+            "category": "art"
+        },
+        "en": {
+            "name": "Drama",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Sport / Turnen",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Sports / Gymnastics",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "Ernährung und Hauswirtschaft",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Nutrition and Home Economics",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "Gesundheit und Soziales",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Health and Social Care",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "NMG (Natur Mensch Gesellschaft)",
+            "category": "combined"
+        },
+        "en": {
+            "name": "Science – Nature, Humans, Society",
+            "category": "combined"
+        }
+    },
+    {
+        "de": {
+            "name": "Heimat- /Sachunterricht",
+            "category": "combined"
+        },
+        "en": {
+            "name": "Local / General Studies",
+            "category": "combined"
+        }
+    }
+]
