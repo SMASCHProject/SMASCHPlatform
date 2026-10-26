@@ -1,12 +1,12 @@
-# 00 Überblick
+# Überblick
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
 SMASCH ist eine Plattform, auf der Schulen gemeinsam an Projekten arbeiten. Dieses Kapitel zeigt,
 was SMASCH ist und wie die Teile zusammenhängen. Hier steht auch, für wen diese Doku gedacht ist
-und was sie dir bieten soll. Lies es zuerst, bevor du in ein anderes Kapitel gehst.
+und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel gehst.
 
 ## Seiten in diesem Kapitel
 
@@ -23,7 +23,7 @@ und was sie dir bieten soll. Lies es zuerst, bevor du in ein anderes Kapitel geh
 | Wer?                                                                                                                             | Was suchst du hier?                                            | Hier anfangen                                               |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
 | **Lehrkräfte und Schulleitungen**, die gemeinsame, digitale Bildungsprojekte gestalten                                           | Wie läuft eine Protopraktik ab, und was brauche ich dafür?     | [02 Erste Protopraktik](../02-erste-protopraktik/README.md) |
-| **Menschen, die SMASCH nutzen oder vorstellen** — als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt   | Was kann SMASCH, und wie hängt alles zusammen?                 | [Was ist SMASCH?](was-ist-smasch.md)                        |
+| **Menschen, die SMASCH nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann SMASCH, und wie hängt alles zusammen?                 | [Was ist SMASCH?](was-ist-smasch.md)                        |
 | **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt SMASCH zu unserer Art der Zusammenarbeit?                | [Was ist SMASCH?](was-ist-smasch.md)                        |
 | **IT-Verantwortliche und technische Dienstleister:innen**, die SMASCH für eine Einrichtung installieren und betreiben            | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
 | **Entwickler:innen**, die den Code für eigene Vorhaben anpassen und weiterentwickeln                                             | Wie ist der Code aufgebaut, und wo fange ich an?               | [10 Entwicklung](../10-entwicklung/README.md)               |
@@ -33,7 +33,7 @@ und was sie dir bieten soll. Lies es zuerst, bevor du in ein anderes Kapitel geh
 
 **Was diese Doku dir bieten soll:**
 
-- Sie zeigt, wie du SMASCH im Unterricht und in Projekten einsetzen kannst.
+- Sie zeigt, wie du SMASCH im Unterricht und für Projektarbeiten einsetzen kannst.
 - Sie hilft dir einzuschätzen, was du für SMASCH brauchst, was du anpassen kannst und wie der
   technische Betrieb aussieht.
 - Sie hilft dir, den Aufwand abzuschätzen und SMASCH sicher in Betrieb zu nehmen.
@@ -47,4 +47,3 @@ und was sie dir bieten soll. Lies es zuerst, bevor du in ein anderes Kapitel geh
       `07-betreiben/README.md` existiert.
 - [ ] „An wen richtet sich diese Doku?": Prüfen, ob die Zeilen für Menschen, die SMASCH vorstellen, und für
       NGOs auf eine bessere Einstiegsseite zeigen können, sobald es eine Seite „Was ist SMASCH?" gibt.
-- [ ] „Worum geht's?": Mit der HSU abstimmen, ob die Kurzbeschreibung von SMASCH so passt.
