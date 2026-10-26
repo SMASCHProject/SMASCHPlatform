@@ -2,18 +2,18 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
 In SMASCH gehören einige Dinge zusammen: Schulen, Lehrkräfte, Protopraktiken und ihre Inhalte.
 Diese Seite zeigt, wie sie verbunden sind. Um SMASCH zu benutzen, brauchst du die Seite nicht. Sie
-hilft dir aber zu verstehen, warum etwas so funktioniert. Ein Beispiel: Du änderst eine Vorlage.
+hilft dir aber zu verstehen, warum etwas so funktioniert. Ein Beispiel: Du änderst die Vorlage einer Protopraktik.
 Eine Protopraktik, die schon läuft, zeigt die Änderung trotzdem nicht.
 
 ## Für Nutzer:innen
 
 ### Das große Ganze
 
-> Eine Schule hat Lehrkräfte. 2 Schulen arbeiten in einer Protopraktik zusammen. Eine Protopraktik
+> Eine Schule hat Lehrkräfte. Zwei Schulen arbeiten in einer Protopraktik zusammen. Eine Protopraktik
 > besteht aus Tabs, und die Tabs bestehen aus Bausteinen.
 
 ```mermaid
@@ -53,21 +53,19 @@ oder mehrere Lehrkräfte. Und jede Lehrkraft gehört zu genau 1 Schule.
 
 _Für: Lehrkräfte, Schülergruppen_
 
-> Jede Protopraktik hat genau 2 Schulen: deine Schule und ihre
-> [Tandemschule](../glossar.md#tandemschule).
+> Jede Protopraktik hat genau zwei Schulen: deine Schule und eine [Tandemschule](../glossar.md#tandemschule).
 
-- **Lehrkräfte** von beiden Schulen nehmen teil. Mindestens 1 von ihnen ist
+- **Lehrkräfte** von beiden Schulen nehmen teil. Mindestens eine von ihnen ist
   [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin). Diese Person kann die
   Protopraktik ändern, abschließen und löschen.
 - **Gruppenkonten** entstehen zusammen mit der Protopraktik. Ein
-  [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu 1 Schule und zu 1 Protopraktik. Löscht jemand
-  die Protopraktik, löscht SMASCH auch ihre Gruppenkonten.
+  [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu einer Schule und zu einer Protopraktik. Löscht jemand
+  die Protopraktik, werden ihre Gruppenkonten mit gelöscht.
 - Eine Lehrkraft kann an vielen Protopraktiken gleichzeitig teilnehmen.
 
 ### Woher kommt der Inhalt einer Protopraktik?
 
-> Startet eine Lehrkraft eine Protopraktik, kopiert SMASCH alle Tabs der gewählten
-> [Vorlage](../glossar.md#vorlage). Ab dann hat die Protopraktik ihre eigenen Tabs.
+> Startet eine Lehrkraft eine Protopraktik, kopiert SMASCH alle Tabs der gewählten [Vorlage](../glossar.md#vorlage). Ab dann kann in der Protopraktik gearbeitet werden.
 
 - Eine **Vorlage** ist das Muster. Admins & Redaktion bauen sie im
   [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel).
@@ -83,8 +81,7 @@ danach starten. Protopraktiken, die schon laufen, behalten ihre alten Tabs.
 ## Für Entwickler:innen
 
 > Die Domäne liegt im CMS (Strapi 5). Die Web-App hat keine eigene Datenbank. Sie liest und schreibt
-> alles über die REST-API des CMS und mappt die Antworten auf ihre Domänentypen. Es gibt keinen
-> geteilten Typvertrag — beide Seiten sind von Hand geschrieben.
+> alles über die REST-API des CMS und mappt die Antworten auf ihre Domänentypen.
 
 Das Diagramm unten zeigt dasselbe Modell mit den Namen aus dem Code. Die Beschriftungen an den
 Linien sind die Relationsfelder. Eine Beschriftung mit `/` nennt beide Seiten einer Relation, die in
@@ -143,20 +140,16 @@ Inhaltstypen ohne Relationen. `language` und `subject` dienen nur den Profil- un
   Tandemschule führt. Warum:
   `tandemSchools` ist eine einseitige Relation ohne Gegenfeld. Was tun: Die Verbindung an beiden
   Schulen eintragen.
-- **Ein Gruppenkonto hat keine Relation zu seiner Protopraktik** — Was passiert: Vom Gruppenkonto
-  aus findest du die Protopraktik nicht. Warum: Die einzige Verbindung ist `base.members` an der
-  Protopraktik. Was tun: Die Protopraktiken suchen, deren `base.members` das Konto enthält — so wie
-  `findProtopracticesForMember`.
 - **Änderungen an der Vorlage erreichen laufende Protopraktiken nicht** — Was passiert: Ein
   korrigierter Tippfehler in einer Vorlage bleibt in bestehenden Protopraktiken stehen. Warum:
   `createProtopractice` kopiert die Tabs einmal, wenn die Protopraktik startet. Was tun: Die Tabs
-  der laufenden Protopraktiken selbst ändern.
+  der laufenden, instanziierten Protopraktiken selbst ändern.
 
 ## Siehe auch
 
-- [Eine Protopraktik starten](../02-erste-protopraktik/protopraktik-starten.md) — was Schritt für
+- [Eine Protopraktik starten](../02-erste-protopraktik/protopraktik-starten.md): Was Schritt für
   Schritt passiert, wenn aus einer Vorlage eine Protopraktik wird.
-- [Teilnehmende und Gruppenkonten](../02-erste-protopraktik/teilnehmende-verwalten.md) — wie du in
+- [Teilnehmende und Gruppenkonten](../02-erste-protopraktik/teilnehmende-verwalten.md): Wie du in
   der Oberfläche Protopraktik-Inhaber:innen, Teilnehmende und Gruppenkonten verwaltest.
 
 ## TODO
@@ -165,12 +158,3 @@ Inhaltstypen ohne Relationen. `language` und `subject` dienen nur den Profil- un
 
 - [ ] „Für Entwickler:innen": auf `10-entwicklung/inhaltsmodell.md` verlinken, sobald die Seite
       existiert. Sie geht tiefer auf das technische Modell ein.
-
-**Zu prüfen:**
-
-- [ ] „Das große Ganze": beide Diagramme auf GitLab anzeigen und prüfen, ob sie lesbar sind.
-- [ ] „Wer nimmt an einer Protopraktik teil?": Ein Gruppenkonto gehört zu genau 1 Protopraktik.
-      Gelesen in `can-create.js` und `deleteGroupAccounts.js`; ältere Daten können Konten enthalten,
-      die sich mehrere Protopraktiken teilen.
-- [ ] „Woher kommt der Inhalt einer Protopraktik?": eine Vorlage ändern und danach eine Protopraktik
-      öffnen, die vor der Änderung gestartet ist. Die Änderung darf dort nicht erscheinen.
