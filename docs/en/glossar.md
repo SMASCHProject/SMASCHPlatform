@@ -2,15 +2,25 @@
 
 > **For:** Teachers · Pupil groups · Admins & editors · Operators · Developers
 >
-> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-14
+> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-26
 
 This page explains words that come up often in the docs. Each entry has one sentence in plain
 language.
+
+## Account type
+
+The base type of an account in the code (`accountType`): a [group account](#group-account)
+(`pupils_group`), an admin account (`admin`) or a normal teacher account.
 
 ## Admin panel
 
 The second login of SMASCH, where admins and editors manage templates, schools and other content.
 It belongs to the program Strapi, which stores all content of SMASCH.
+
+## API token
+
+A key the [web app](#web-app)'s server uses to call the [CMS](#cms) when nobody is logged in — for
+example during login, registration or for the school list. In the code: `STRAPI_API_TOKEN`.
 
 ## ARIA
 
@@ -30,10 +40,32 @@ Something a person writes on a board: a post, a post-it, an answer to a question
 One piece of content inside a tab, e.g. a text, a video or a board for post-its. In the UI, a
 building block is sometimes called a "section".
 
+## CMS
+
+The content management system that holds all of SMASCH's content: schools, accounts, protopractices
+and [templates](#template). SMASCH uses Strapi 5 for it; the [web app](#web-app) fetches the content
+over a REST interface. See also [admin panel](#admin-panel).
+
 ## Group account
 
 One login that a whole class or group of pupils shares in a protopractice. In the code: an account
 with the type `pupils_group`.
+
+## JWT
+
+A "JSON Web Token": a signed pass that a logged-in person uses to identify themselves to the
+[CMS](#cms). SMASCH keeps it only on the server, never in the browser.
+
+## Permission
+
+A role's right in the [CMS](#cms) to call an action at all — one checkbox per action in the Strapi
+plugin "Users & Permissions". Whether the person may run the action on **this** record is then
+checked by the [policy](#policy).
+
+## Policy
+
+A rule in the [CMS](#cms) that checks whether **this** person may run an action on **this** record.
+It takes effect after the [permission](#permission) has allowed the action in principle.
 
 ## Protopractice
 
@@ -44,9 +76,19 @@ A project that 2 partner schools work on together in SMASCH. In the code: `proto
 A teacher who can change, finish and delete a protopractice. In the UI: "administrator rights". In
 the code: `owners`.
 
+## School edit rights
+
+A teacher's right to edit their own school's page: `editor` or `admin`. In the code:
+`schoolEditRights`.
+
 ## Screen reader
 
 A program that reads out what's on the screen — for people who can't see well or at all.
+
+## Session
+
+A person's login in the [web app](#web-app). SMASCH stores it in an encrypted cookie and extends it
+on every request.
 
 ## Tab
 
@@ -59,10 +101,15 @@ The partner school your school works with in a protopractice.
 
 ## Template
 
-The model that SMASCH copies when a teacher starts a protopractice. In the UI: "Protopractice
-type". In the code: `pp-template`.
+The model that SMASCH copies when a teacher starts a protopractice. Also: protopractice template. In
+the UI: "Protopractice type". In the code: `pp-template`.
 
 ## WCAG
 
 The "Web Content Accessibility Guidelines" — worldwide rules for making websites usable for
 everyone.
+
+## Web app
+
+SMASCH's frontend: the Next.js application you use in the browser. It fetches its content from the
+[CMS](#cms).

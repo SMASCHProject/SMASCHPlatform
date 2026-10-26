@@ -1,4 +1,4 @@
-# 10 Development
+# Development
 
 > **For:** Developers
 >

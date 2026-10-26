@@ -1,4 +1,4 @@
-# 10 Entwicklung
+# Entwicklung
 
 > **Für:** Entwickler:innen
 >

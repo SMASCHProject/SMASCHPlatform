@@ -295,7 +295,5 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 **Zu prüfen:**
 
-- [ ] „Was die Plattform ermöglicht": Sichtbarkeitseinstellungen – im Original „Status Quo
-      prüfen!". Gegen den Code und die laufende App prüfen.
 - [ ] „Menschen, Rollen und Rechte": Die offenen Fragen in der Tabelle mit
       05 Nutzer, Rollen, Berechtigungen beantworten, sobald das Kapitel existiert.

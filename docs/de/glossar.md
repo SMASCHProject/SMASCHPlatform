@@ -4,8 +4,12 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat einen Satz in
-Einfacher Sprache.
+Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat einen Satz in einfacher Sprache.
+
+## API-Token
+
+Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand angemeldet ist. Zb. für öffentliche Inhalte wie Datenschutzerklärung, oder etwa bei der Registrierung oder für die Schulliste. Im Code:
+`STRAPI_API_TOKEN`.
 
 ## ARIA
 
@@ -14,8 +18,7 @@ Zustand es ist. Die Abkürzung steht für „Accessible Rich Internet Applicatio
 
 ## Baustein
 
-Ein Stück Inhalt in einem Tab, z. B. ein Text, ein Video oder ein Board für Beiträge/Post-its. In der
-Oberfläche heißt ein Baustein manchmal „Abschnitt". Im Code heißt er ggf. "Building Block"
+Ein Stück Inhalt in einem Tab, z. B. ein Text, ein Video oder ein Board für Beiträge/Post-its. In der Oberfläche heißt ein Baustein manchmal „Abschnitt". Im Code heißt er ggf. "Building Block"
 
 ## Board
 
@@ -24,40 +27,64 @@ Antworten auf Fragen.
 
 ## Board-Eintrag
 
-Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine Antwort auf eine Frage
-oder ein Termin.
+Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine Antwort auf eine Frage oder ein Termin.
+
+## CMS
+
+Das Content-Management-System, in dem alle Inhalte von SMASCH liegen: Schulen, Konten, Protopraktiken und [Vorlagen](#vorlage). SMASCH nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
 
 ## Gruppenkonto
 
-Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In
-der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
+Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
+
+## JWT
+
+Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim [CMS](#cms) ausweist. SMASCH hält ihn nur auf dem Server, nie im Browser.
+
+## Kontotyp
+
+Der Grundtyp eines Kontos im Code (`accountType`): ein [Gruppenkonto](#gruppenkonto) (`pupils_group`), ein Admin-Konto (`admin`) oder ein normales Konto einer Lehrkraft.
+
+## Permission
+
+Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen. Ob die Person die Aktion auf **diesem** Datensatz darf, prüft das Strapi-Plugin „Users & Permissions" und danach die [Policy](#policy).
+
+## Policy
+
+Eine Regel im [CMS](#cms), die prüft, ob **diese** Person eine Aktion auf **diesem** Datensatz
+ausführen darf. Sie greift, nachdem die [Permission](#permission) die Aktion grundsätzlich erlaubt
+hat.
 
 ## Protopraktik
 
-Ein Projekt, an dem zwei Partnerschulen in SMASCH gemeinsam arbeiten. Auch: Protopraxis; englisch:
-protopractice. Im Code: `protopractic`.
+Ein Projekt, an dem zwei Partnerschulen in SMASCH gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
 
 ## Protopraktik-Inhaber:in
 
-Eine Lehrkraft, die eine Protopraktik ändern, abschließen und löschen kann. In der Oberfläche:
-„Administratorenrechte". Im Code: `owners`.
+Eine Lehrkraft, die eine Protopraktik ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
+
+## Schulrecht
+
+Das Recht einer Lehrkraft, die Seite ihrer eigenen Schule zu bearbeiten: `editor` oder `admin`. Im Code: `schoolEditRights`.
 
 ## Screenreader
 
-Ein Programm, das vorliest, was auf dem Bildschirm steht — für Menschen, die schlecht oder gar
-nicht sehen.
+Ein Programm, das vorliest, was auf dem Bildschirm steht. Ein Hilfsmittel für Menschen, die schlecht oder gar nicht sehen.
+
+## Session
+
+Die Anmeldung einer Person in der [Web-App](#web-app). SMASCH speichert sie in einem verschlüsselten Cookie und verlängert sie bei jedem Abruf.
 
 ## Strapi-Admin-Panel
 
 Die zweite Anmeldung von SMASCH: Hier verwalten Admins & Redaktion Vorlagen, Schulen und andere
 Inhalte. Das Strapi-Admin-Panel gehört zum Programm Strapi, das alle Inhalte von SMASCH speichert.
 
-Auch: Admin-Bereich, Admin Panel, CMS.
+Auch: Admin-Bereich, Admin Panel.
 
 ## Tab
 
-Ein Teil einer Protopraktik zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine
-zweite Reihe von Tabs, die in einem Tab erscheint.
+Ein Teil einer Protopraktik zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine zweite Reihe von Tabs, die in einem Tab erscheint.
 
 ## Tandemschule
 
@@ -65,10 +92,13 @@ Die Partnerschule, mit der deine Schule in einer Protopraktik zusammenarbeitet.
 
 ## Vorlage
 
-Das Muster, das SMASCH kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch: Protopraktik-Vorlage. In der Oberfläche:
-**Protopraxis Typ**. Im Code: `pp-template`.
+Das Muster, das SMASCH kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
+Protopraktik-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
 
 ## WCAG
 
-Die „Web Content Accessibility Guidelines" — weltweite Regeln dafür, wie Webseiten für alle
-Menschen nutzbar werden.
+Die „Web Content Accessibility Guidelines" — weltweite Regeln dafür, wie Webseiten für alle Menschen nutzbar werden.
+
+## Web-App
+
+Das Frontend von SMASCH: die Next.js-Anwendung, die man im Browser bedient. Sie holt ihre Inhalte aus dem [CMS](#cms).

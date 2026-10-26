@@ -2,40 +2,33 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
-Nicht jede Person darf in SMASCH alles. Eine Schülergruppe darf Post-its schreiben, aber keine
-Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das
-einer fremden. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
-Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue
-Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
+Nicht jede Person darf in SMASCH alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
+Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
 [Anmeldung und Session](anmeldung-und-session.md).
 
 ## Die Grenze ist das CMS
 
-> Jede Regel, wer was darf, gilt im CMS. Die Prüfungen in der Web-App sind nur für die
-> Oberfläche da.
+> Jede Regel, wer was darf, gilt im CMS. Die Prüfungen in der Web-App sind nur für die Oberfläche da.
 
 Die Web-App schickt das Strapi-JWT nie an den Browser (siehe
 [Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie)). Einen direkten Aufruf
 des CMS mit dem eigenen JWT sieht SMASCH nicht vor und unterstützt ihn nicht. Möglich ist er
-trotzdem: Wer an ein gültiges JWT kommt, kann das CMS ohne die Web-App aufrufen. Dazu kommt, dass
-jede Server Action ein eigener Endpunkt ist, den man auch ohne die Oberfläche auslösen kann. Eine
-Regel, die nur in der Web-App gilt, schützt deshalb nichts.
+trotzdem: Wer an ein gültiges JWT kommt, kann das CMS ohne die Web-App aufrufen. Dazu kommt, dass jede Server Action ein eigener Endpunkt ist, den man auch ohne die Oberfläche auslösen kann. Eine Regel, die nur in der Web-App gilt, schützt deshalb nichts.
 
-Im CMS entscheiden 2 Ebenen nacheinander:
+Im CMS entscheiden zwei Ebenen nacheinander:
 
-1. **Permission:** Darf die Rolle diese Aktion überhaupt aufrufen? Das ist ein Haken pro Aktion im
+1. **[Permission](../glossar.md#permission):** Darf die Rolle diese Aktion überhaupt aufrufen? Das ist ein Haken pro Aktion im
    Plugin „Users & Permissions".
-2. **Policy oder Controller:** Darf **diese Person** die Aktion auf **diesem Datensatz** ausführen?
+2. **[Policy](../glossar.md#policy) oder Controller:** Darf **diese Person** die Aktion auf **diesem Datensatz** ausführen?
    Schreibende Routen prüfen das in einer Policy, lesende Routen in einem eigenen Controller.
 
-Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**. So verrät die
-Antwort nicht, dass es ihn gibt.
+Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**. So verrät die Antwort nicht, dass es ihn gibt.
 
 ## Wer mit dem CMS spricht
 
-> 3 Arten von Aufrufern erreichen das CMS. Jede bekommt ihre Rechte auf einem anderen Weg.
+> Drei Arten von Aufrufern erreichen das CMS. Jede bekommt ihre Rechte auf einem anderen Weg.
 
 | Aufrufer                                 | Wie er sich ausweist                                                    | Rechte                                                  |
 | ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
@@ -44,7 +37,7 @@ Antwort nicht, dass es ihn gibt.
 | Admins & Redaktion im Strapi-Admin-Panel | eigenes Konto im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) | Rollen des Strapi-Admin-Panels, getrennt von allem oben |
 
 - **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Lehrkraft,
-  Schülergruppe und Kontotyp Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
+  Schülergruppe und [Kontotyp](../glossar.md#kontotyp) Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
   Konto (siehe [Das Rollenmodell](#das-rollenmodell)).
 - **Die Rolle `public` ist leer.** Alles, was ohne Anmeldung laufen muss (Login, Registrierung,
   Impressum …), geht über das API-Token. Welche Aktionen das Token braucht, steht in
@@ -57,8 +50,7 @@ Antwort nicht, dass es ihn gibt.
 
 ## Das Rollenmodell
 
-> Eine Rolle in SMASCH ist kein einzelnes Feld. Sie ergibt sich aus 3 Dingen: dem Kontotyp, den
-> Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
+> Eine Rolle in SMASCH ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
@@ -72,7 +64,7 @@ Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
 `code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben. Den Kontotyp
 `admin` gibt es also nur über das Strapi-Admin-Panel.
 
-**2. Schulrecht** — Feld `schoolEditRights`, gilt nur für die eigene Schule:
+**2. [Schulrecht](../glossar.md#schulrecht)** — Feld `schoolEditRights`, gilt nur für die eigene Schule:
 
 | Wert     | In der Oberfläche  | Darf                                               |
 | -------- | ------------------ | -------------------------------------------------- |
@@ -110,16 +102,14 @@ mit Schulrecht `admin` sieht keine fremden Protopraktiken.
 | Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                              |
 | Vorlagen lesen                                                                   | jedes Konto                                                                                                                                   |
 
-Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion
-im Strapi-Admin-Panel.
+Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
 
 ## Permissions: was der Start freischaltet
 
 > Beim Start schaltet das CMS für die Rolle `authenticated` genau die Aktionen frei, die geprüft
 > sind. Es schaltet nie etwas ab.
 
-- `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für die
-  Aktionen in `REVIEWED_ACTIONS` (`code/cms/src/features/permissions/reviewedActions.js`).
+- `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für die Aktionen in `REVIEWED_ACTIONS` (`code/cms/src/features/permissions/reviewedActions.js`).
 - **Es schaltet nie ab.** Ein Haken, den jemand im Strapi-Admin-Panel gesetzt hat, bleibt über jeden
   Neustart. Dafür schreibt der Start für jede freigeschaltete Aktion außerhalb von
   `REVIEWED_ACTIONS` eine Warnung ins Log: `UNREVIEWED PERMISSIONS ENABLED ON THE AUTHENTICATED ROLE`.
@@ -131,8 +121,7 @@ im Strapi-Admin-Panel.
 
 ## Policies: Freischalten heißt nicht absichern
 
-> Strapi legt von sich aus keine Policy an eine Route. Eine freigeschaltete Aktion ohne Policy
-> darf jede angemeldete Person aufrufen — auch auf fremden Daten.
+> Strapi legt von sich aus keine Policy an eine Route. Eine freigeschaltete Aktion ohne Policy darf jede angemeldete Person aufrufen.
 
 - `createCoreRouter` setzt keine Policies. Custom-Routen mit `policies: []` auch nicht. Jede
   schreibende Route bekommt deshalb eine Policy, z. B. in
@@ -159,8 +148,7 @@ im Strapi-Admin-Panel.
 
 ## Lesen: Scopes in den Controllern
 
-> Lesende Routen haben keine Policy, sondern einen eigenen Controller. Er filtert, was die Person
-> sehen darf, und kürzt, welche Felder sie bekommt.
+> Lesende Routen haben keine Policy, sondern einen eigenen Controller. Er filtert, was die Person sehen darf, und kürzt, welche Felder sie bekommt.
 
 - Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Protopraktik, Schule, Tab) und für
   Konten in `code/cms/src/features/policies/user-visibility.js`.
@@ -178,8 +166,7 @@ im Strapi-Admin-Panel.
 
 ## Zusammenspiel Web-App und CMS
 
-> Die Web-App spiegelt die Regeln des CMS, um Knöpfe und Menüs auszublenden. Gilt eine Regel nur in
-> der Web-App, gilt sie nicht.
+> Die Web-App spiegelt die Regeln des CMS, um Knöpfe und Menüs auszublenden. Gilt eine Regel nur in der Web-App, gilt sie nicht.
 
 | Regel in der Web-App                                           | Gegenstück im CMS                                   |
 | -------------------------------------------------------------- | --------------------------------------------------- |
@@ -206,8 +193,7 @@ Regeln für den Code der Web-App:
 
 ## Uploads
 
-> Wer eine Datei löschen oder verschieben darf, hängt am Ordner, in dem sie liegt. Der Name des
-> Unterordners ist die Zuordnung.
+> Wer eine Datei löschen oder verschieben darf, hängt am Ordner, in dem sie liegt. Der Name des Unterordners ist die Zuordnung.
 
 Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`
 und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Titel.
@@ -307,7 +293,5 @@ Server Action in der Web-App.
       [Bestehende Dokumente übernehmen](../../write_doc.md#4-bestehende-dokumente-übernehmen)
       überführen: Inhalt prüfen, an der alten Stelle durch einen Link ersetzen. Die akzeptierten
       Risiken in `docs/security.md` bleiben intern und kommen nicht in die Doku.
-- [ ] Glossar-Einträge für **Policy**, **Permission**, **Kontotyp** und **Schulrecht** anlegen und
-      beim ersten Vorkommen verlinken.
 - [ ] „Was welche Rolle darf": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
       existiert (`fullProtopracticePopulate` ↔ `PROTOPRACTICE_POPULATE`).

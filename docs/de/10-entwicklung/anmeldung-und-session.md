@@ -29,7 +29,7 @@ sequenceDiagram
 ```
 
 Das Diagramm zeigt die Anmeldung: Der Browser ruft Auth.js auf, Auth.js meldet die Person mit dem
-API-Token am CMS an und legt das Ergebnis im Session-Cookie ab.
+[API-Token](../glossar.md#api-token) am CMS an und legt das Ergebnis im [Session](../glossar.md#session)-Cookie ab.
 
 - **Auth.js** ist das Paket `next-auth` in Version 5. Es läuft in der Web-App auf dem Server, die
   Routen dafür liegen unter `/api/auth/*`.
@@ -47,7 +47,7 @@ API-Token am CMS an und legt das Ergebnis im Session-Cookie ab.
 
 ## Zwei Tokens, ein Cookie
 
-> Im Spiel sind 2 verschiedene JWTs: das Session-Cookie von Auth.js und das JWT des CMS. Das
+> Im Spiel sind 2 verschiedene [JWTs](../glossar.md#jwt): das Session-Cookie von Auth.js und das JWT des CMS. Das
 > zweite steckt im ersten. Der Browser bekommt keines davon zu lesen.
 
 | Was                      | Wer stellt es aus | Lebensdauer                                    | Wer liest es                                              |
@@ -236,8 +236,6 @@ freischalten muss.
       einer Seite `05-nutzer-rollen-berechtigungen/konten.md` beschreiben und hier verlinken.
 - [ ] „Fallen": `JWTSessionError` auch in `08-fehlerbehebung/anmelden.md` aufnehmen (Problem aus
       Sicht der Nutzer:innen: „Ich bin plötzlich abgemeldet"), sobald es die Seite gibt.
-- [ ] Glossar-Einträge für **Session**, **JWT** und **API-Token** anlegen und beim ersten Vorkommen
-      verlinken.
 
 **Zu prüfen:**
 

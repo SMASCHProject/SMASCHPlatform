@@ -2,13 +2,11 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
-SMASCH besteht aus 2 Programmen. Die **Web-App** ist die Webseite, die Lehrkräfte und
-Schülergruppen im Browser sehen. Das **CMS** speichert alle Inhalte: Schulen, Konten,
+SMASCH besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
 Protopraktiken und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
-Seite zeigt dir, wie die Teile zusammenhängen. Jedes Thema bleibt kurz — die Details stehen auf
-eigenen Seiten.
+Seite zeigt dir, wie die Teile zusammenhängen. Jedes Thema bleibt kurz. Tiefere Informationen findest du auf den verlinkten Detailseiten.
 
 ## Das System im Überblick
 
@@ -28,8 +26,7 @@ flowchart LR
 ```
 
 Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter dem CMS, das
-[Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) als zweiten Zugang zum CMS und die externen Dienste
-für E-Mail und Übersetzung.
+[Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) als zweiten Zugang zum CMS und die externen Dienste für E-Mail und Übersetzung.
 
 - **Web-App** (`code/web/`): Next.js 16 mit App Router, React 19, MUI. Sie rendert die Seiten auf
   dem Server und führt dort auch alle Anfragen an das CMS aus.
@@ -88,12 +85,11 @@ Sprache.
 Ob eine Person einen bestimmten Datensatz sehen oder ändern darf, entscheidet nicht der Proxy.
 Das prüfen die Seite selbst (z. B. `userCanViewSchool`) und vor allem die Policies im CMS.
 
-Wie Anmeldung, Session, API-Token, Policies und Upload-Rechte im Detail funktionieren, steht in
-[Rechte und Policies](sicherheit.md).
+Wie Anmeldung, Session, API-Token, Policies und Upload-Rechte im Detail funktionieren, steht in [Rechte und Policies](sicherheit.md).
 
 ## Layouts und Provider
 
-> 2 Layouts umschließen jede Seite. Das äußere stellt Anmeldung, Design und Sprache bereit, das
+> Zwei Layouts umschließen jede Seite. Das äußere stellt Anmeldung, Design und Sprache bereit, das
 > innere den Rahmen mit Navigation, Kopf und Fuß.
 
 - **`app/[locale]/layout.tsx`** (Server): prüft die Sprache im Pfad und legt 3 Provider um die
@@ -142,9 +138,8 @@ auf, z. B. `updateSchool`. Das geht, weil diese Dateien Server Actions sind (`'u
 Aufruf läuft auf dem Server und schreibt über `putToCMS`, `postToCMS` oder `deleteFromCMS` ins
 CMS. Dateien in `src/api`, die nur Server Components aufrufen, brauchen `'use server'` nicht.
 
-**Neue Daten nach dem Schreiben:** Es gibt 2 Muster. Die Boards übernehmen die Antwort der Server
-Action in ihren lokalen State, z. B. `PostItBoardContainerContent`. Die Formulare für Profil und
-Schule rufen danach `router.refresh()` auf — die Seite lädt dann ihre Daten auf dem Server neu.
+**Neue Daten nach dem Schreiben:** Es gibt zwei Muster. Die Boards übernehmen die Antwort der Server Action in ihren lokalen State, z. B. `PostItBoardContainerContent`. Die Formulare für Profil und
+Schule rufen danach `router.refresh()` auf. Die Seite lädt dann ihre Daten auf dem Server neu.
 
 **Kein Cache:** `requestToCMS` fragt standardmäßig mit `cache: 'no-cache'`. Es gibt kein
 `revalidate` und kein `'use cache'`. Jede Seite lädt ihre Daten bei jedem Aufruf frisch aus dem
@@ -302,25 +297,3 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 - [ ] „Das System im Überblick": Build und Deployment (Dockerfiles, CI-Stufen, Zielordner
       `deploy/` mit docker-compose und Caddy) in `07-betreiben/` beschreiben, sobald das
       Monorepo steht, und hier verlinken.
-- [ ] Glossar-Einträge für **CMS** und **Web-App** anlegen und beim ersten Vorkommen verlinken.
-
-**Zu prüfen:**
-
-- [ ] „Das System im Überblick": alle 3 Diagramme auf GitLab anzeigen und prüfen, ob sie lesbar
-      sind.
-- [ ] „Das System im Überblick": Der Browser lädt Bilder und Dateien direkt vom CMS. Gelesen in
-      `mapRFile` und `images.remotePatterns` in `next.config.js`; nicht im Netzwerk-Tab gesehen.
-- [ ] „Das System im Überblick": Das CMS verschickt die E-Mails für Bestätigung und Passwort.
-      Gelesen: Provider `nodemailer` in `code/cms/config/plugins.js`; nicht mit einer echten
-      E-Mail ausprobiert.
-- [ ] „Datenfluss": Alle Anfragen an das CMS laufen auf dem Server über `src/api`. Gesucht nach
-      `fetch(` in `src/`: Treffer nur in `requestToCMS.ts`, `confirmEmailAddress.ts` (Server
-      Action) und `translate.ts` (DeepL, Server Action). Nicht im Netzwerk-Tab des Browsers
-      gesehen.
-- [ ] „Datenfluss": Die 2 Muster nach dem Schreiben (lokaler State, `router.refresh()`). Gelesen
-      in `PostItBoardContainerContent`, `EditSchoolModal`, `EditProfileModal`; nicht jeden
-      Screen durchgesehen.
-- [ ] „Layouts und Provider": Login und Registrierung zeigen den Rahmen ohne Navigation. Gelesen
-      in `(smasch)/layout.tsx` (`isSignupRoute`); nicht in der App angesehen.
-- [ ] „Mehrsprachigkeit": Wie die Web-App die Sprachversion eines Tabs auswählt. Nicht im Code
-      nachverfolgt.
