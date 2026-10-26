@@ -316,7 +316,7 @@ export const de = {
             'Zeigen Sie Fotos, die Ihrer Meinung nach am besten geeignet sind, um einen ersten Eindruck zu vermitteln (z. B. Lieblingszimmer, Bibliothek usw.).'
     },
     pp: {
-        create_pp_success_message: 'Protopractice erfolgreich erstellt.',
+        create_pp_success_message: 'Protopraktik erfolgreich erstellt.',
         protopractices_intro_title: 'Willkommen bei deinen Protopraktiken',
         protopractices_intro_text:
             'Hier findest du deine aktuellen und abgeschlossenen Protopraktiken. Oder du kannst eine neue Protopraxis mit einer Tandemschule beginnen.',

@@ -3,7 +3,8 @@ import { mapTimeStampAttributes } from './mapTimestamps';
 
 /*
 Strapi sends ISO strings, the domain types declare Dates. This is the only place that converts,
-and three mappers rely on it -- see the remote/domain split in CLAUDE.md.
+and three mappers rely on it -- see the remote/domain split in
+docs/de/10-entwicklung/architektur.md ("Remote-, Domänen- und Mapping-Typen").
 */
 describe('mapTimeStampAttributes', () => {
     it('parses the strings into dates', () => {

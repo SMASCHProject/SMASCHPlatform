@@ -32,7 +32,7 @@ junit.xml
 # Pulls from the private work repos; must not be published.
 tools/
 
-# Internal working docs — kept here for convenience, never published.
+# Internal working docs 
 docs/internal/
 docs/plans/
 docs/redaktion/

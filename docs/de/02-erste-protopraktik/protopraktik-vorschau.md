@@ -2,29 +2,29 @@
 
 > **Für:** Lehrkräfte · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
-Bevor du eine Protopraktik startest, kannst du dir jeden Typ ansehen, den es gibt. Die Vorschau
+Bevor du eine Protopraktik startest, kannst du dir jede Vorlage ansehen, die es gibt. Die Vorschau
 zeigt die Tabs und Texte jeder [Vorlage](../glossar.md#vorlage). Du siehst sie so, wie eine neue
-Protopraktik anfängt. Das hilft dir bei der Wahl: Welcher Typ passt zu deiner Klasse?
+Protopraktik anfängt. Das hilft dir bei der Wahl: Welche Vorlage passt zu deinem Vorhaben?
 
 ## Für Nutzer:innen
 
-### Einen Protopraktik-Typ ansehen
+### Eine Protopraktik-Vorlage ansehen
 
 _Für: Lehrkräfte_
 
-> Die Vorschau zeigt jeden Protopraktik-Typ so, wie er anfängt. Du kannst darin lesen, aber nicht
-> schreiben. So findest du den Typ, der zu deiner Klasse passt.
+> Die Vorschau zeigt jede Protopraktik-Vorlage so, wie sie anfängt. Du kannst darin lesen, aber nicht
+> schreiben. So findest du die passende Vorlage, die zu deiner Klasse passt.
 
 **So geht's:**
 
 1. Klicke im Menü links auf **Protopraxis Vorschau**.
-2. Klicke unter **Beispiel Protopraktiken** auf den Namen eines Typs.
+2. Klicke unter **Beispiel Protopraktiken** auf den Namen einer Vorlage.
 3. Klicke dich oben auf der Seite durch die Tabs.
 4. Klicke oben links auf den Pfeil. Dann kommst du zurück zur Liste.
 
-<!-- Screenshot: die Übersicht der Vorschau mit mehreren Karten für die Typen, vorschau-uebersicht.png -->
+<!-- Screenshot: die Übersicht der Vorschau mit mehreren Karten für die Vorlagen, vorschau-uebersicht.png -->
 
 In der Vorschau sind die Boards versteckt, auf denen Schüler:innen Beiträge, Post-its oder Antworten
 schreiben. Außerdem siehst du die Tabs, die nur für Lehrkräfte gedacht sind — siehe
@@ -34,7 +34,7 @@ schreiben. Außerdem siehst du die Tabs, die nur für Lehrkräfte gedacht sind �
 
 _Für: Lehrkräfte_
 
-Du hast einen passenden Typ gefunden? Klicke auf der Seite **Protopraxis Vorschau** oben rechts auf
+Du hast eine passende Vorlage gefunden? Klicke auf der Seite **Protopraxis Vorschau** oben rechts auf
 **Anlegen**. Dann geht dasselbe Fenster auf wie auf **Meine Protopraktiken** — siehe
 [Eine Protopraktik starten](protopraktik-starten.md#das-fenster-zum-anlegen-öffnen).
 
@@ -73,11 +73,11 @@ Du hast einen passenden Typ gefunden? Klicke auf der Seite **Protopraxis Vorscha
 
 **Vor dem Release:**
 
-- [ ] „Einen Protopraktik-Typ ansehen": den Screenshot `vorschau-uebersicht.png` machen (Platzhalter
+- [ ] „Eine Protopraktik-Vorlage ansehen": den Screenshot `vorschau-uebersicht.png` machen (Platzhalter
       im Text).
 
 **Zu prüfen:**
 
-- [ ] „Einen Protopraktik-Typ ansehen": Die Liste zeigt nur veröffentlichte Vorlagen. Gelesen in
+- [ ] „Eine Protopraktik-Vorlage ansehen": Die Liste zeigt nur veröffentlichte Vorlagen. Gelesen in
       `fetchProtopracticeTemplates` (kein Parameter `status`, also liefert Strapi 5 die
       veröffentlichten Dokumente); nicht mit einer Vorlage im Entwurf ausprobiert.

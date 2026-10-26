@@ -158,7 +158,7 @@ Freie Erklärung, optional mit Mermaid-Diagramm oder eigenen ###-Themen.
 
 ### Wo liegt der Code?
 
-### Rezept: <Aufgabe>
+### Rezept: \<Aufgabe>
 
 ### Fallen
 
@@ -274,8 +274,7 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 - **2 Gruppen,** jede eine fette Bezeichnung mit einer Checkbox-Liste darunter. Eine leere Gruppe
   lässt du weg.
     - **Vor dem Release:** Arbeit, die noch zu tun ist — Links auf Seiten, die es noch nicht gibt,
-      Screenshots, Glossar-Einträge, Issues für gefundene Bugs, Wissen, das aus `CLAUDE.md`
-      raus soll ([Bestehende Dokumente übernehmen](write_doc.md#4-bestehende-dokumente-übernehmen)).
+      Screenshots, Glossar-Einträge.
     - **Zu prüfen:** Aussagen auf der Seite, die sich beim Schreiben nur teilweise belegen ließen.
       Sag, was geprüft wurde und was fehlt: „Gelesen in `can-create.js`; nicht in einem echten
       Request gesehen."
@@ -363,7 +362,7 @@ Kurzeinleitung + typische Einsätze im Unterricht.
 
 ### So legst du ihn in einer Vorlage an
 
-_Für: Admins & Redaktion_ — Kurzeinleitung / So geht's / <details>Technische Details</details>
+_Für: Admins & Redaktion_ — Kurzeinleitung / So geht's / `<details>`-Block „Technische Details"
 
 ### So arbeitest du damit
 

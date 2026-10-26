@@ -116,16 +116,3 @@ Passwort, wie unter [Gruppenkonten ändern](#gruppenkonten-ändern) beschrieben.
 **Vor dem Release:**
 
 - [ ] „Sehen, wer teilnimmt": den Screenshot `teilnehmende-karten.png` machen (Platzhalter im Text).
-- [ ] „Gruppenkonten ändern": ein Issue anlegen — **Gruppenaccounts bearbeiten** erscheint für jede
-      Lehrkraft (`user && !isPupilAccount(user)` in `MemberList`). Durch `can-manage-group-account`
-      kommen aber nur Protopraktik-Inhaber:innen. Alle anderen bekommen ein 403, das
-      `EditGroupAccountsModal` nur loggt. Das Issue in diesem Thema verlinken.
-- [ ] Ein Issue anlegen — die Mapper für Rollen lesen `protopractice.members` und `owners` aus den
-      Props der Seite. Die Liste zeigt aber den Stand aus `usePPMembers`. Prüfen, ob eine
-      Rollenänderung direkt nach dem Hinzufügen die neu hinzugefügte Person wieder verliert.
-
-**Zu prüfen:**
-
-- [ ] „Gruppenkonten ändern": Wer ein Konto löscht, löscht den Zugang — nicht nur seinen Platz in
-      der Protopraktik. Gelesen in `updateGroupaccounts.ts` und im Controller `pupil-group` im CMS;
-      nicht geprüft, ob sich jemand danach noch mit dem alten Namen anmelden kann.

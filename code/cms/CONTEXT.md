@@ -1,7 +1,6 @@
 # Domänensprache
 
-Begriffe, die im Code als Namen auftreten und deshalb einheitlich gemeint sein müssen. Die
-Frontend-Kopplung und die Fallen stehen in `CLAUDE.md`.
+Begriffe, die im Code als Namen auftreten und deshalb einheitlich gemeint sein müssen.
 
 ## Inhaltsmodell
 
@@ -31,7 +30,7 @@ landet, ist geteilter Vertrag mit dem Frontend.
 
 **Container / Section / Item** — die Verschachtelung unter einem Buildingblock. Die Feldnamen
 unterscheiden sich pro Blocktyp (`postContainer`/`postItContainer`/`meetingContainer`/
-`questionsContainer`), die *Rollen* nicht. Achtung: `meetingContainer` zeigt auf die Component
+`questionsContainer`), die _Rollen_ nicht. Achtung: `meetingContainer` zeigt auf die Component
 `bb-components.question-container` — der Dateiname trägt den falschen Namen, nicht das Feld.
 
 **Register** (`src/features/building-blocks/registry.js`) — die eine Beschreibung aller

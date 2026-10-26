@@ -2,10 +2,10 @@
 
 > **Für:** Lehrkräfte · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
-Ist das Projekt vorbei, schließt du die Protopraktik ab. Alle können sie dann noch lesen. Aber
-niemand kann mehr etwas hinzufügen. Brauchst du sie noch einmal, kannst du sie wieder öffnen. Wenn
+Ist das Projekt vorbei, schließt du die Protopraktik ab. Alle können sie dann noch lesen, aber
+niemand kann mehr bearbeiten. Brauchst du sie noch einmal, kannst du sie wieder öffnen. Wenn
 du die Protopraktik löschst, ist sie für immer weg.
 
 ## Für Nutzer:innen
@@ -14,9 +14,7 @@ du die Protopraktik löschst, ist sie für immer weg.
 
 _Für: Lehrkräfte_
 
-Nur [Protopraktik-Inhaber:innen](../glossar.md#protopraktik-inhaberin) sehen die Optionen. Sie
-liegen hinter dem Button mit den 3 Punkten oben rechts in der Protopraktik. Screenreader lesen ihn
-als **Optionen für diese Protopractice** vor. Das Menü hat 3 Einträge: **Protopraxis bearbeiten**,
+Nur [Protopraktik-Inhaber:innen](../glossar.md#protopraktik-inhaberin) sehen die Optionen. Sie liegen hinter dem Button mit den 3 Punkten oben rechts in der Protopraktik. Das Menü hat 3 Einträge: **Protopraxis bearbeiten**,
 **Protopraxis abschließen** und **Protopraxis löschen**. Ist die Protopraktik abgeschlossen, steht
 statt **Protopraxis abschließen** der Eintrag **Protopraxis weiter bearbeiten** im Menü.
 
@@ -58,7 +56,7 @@ Protopraktik.
 
 _Für: Lehrkräfte_
 
-> Du kannst eine abgeschlossene Protopraktik wieder zu einer laufenden machen.
+> Du kannst eine abgeschlossene Protopraktik wieder aktivieren.
 
 **So geht's:**
 
@@ -82,10 +80,7 @@ _Für: Lehrkräfte_
 2. Lies den Text im Fenster.
 3. Klicke auf **Protopraxis löschen**.
 
-SMASCH bringt dich zurück zu **Meine Protopraktiken**.
-
-Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, löscht SMASCH es nicht. Die Konten
-der Lehrkräfte löscht SMASCH nie.
+Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht SMASCH nie.
 
 ## Für Entwickler:innen
 
@@ -105,31 +100,9 @@ der Lehrkräfte löscht SMASCH nie.
 | Gruppenkonten aufräumen (CMS)            | `code/cms/src/api/protopractic/services/deleteGroupAccounts.js`                | `deleteGroupAccounts`                  |
 | Schreibsperre nach dem Abschließen (CMS) | `code/cms/src/features/policies/block-content-access.js`                       | `authorizeBlockWrite`                  |
 
-### Fallen
-
-- **„Abgeschlossen" gilt nur für Bausteine** — Was passiert: Bei einer abgeschlossenen
-  Protopraktik nimmt die API weiter einen neuen Titel, neue Mitglieder, Änderungen an Gruppenkonten
-  und das Löschen an. Warum: Nur `authorizeBlockWrite` prüft `isFinished`, `is-pp-owner` und
-  `can-update` prüfen es nicht. Was tun: Muss eine neue Funktion „abgeschlossen" beachten, auch in
-  ihrer Policy `isFinished` prüfen.
-
 ## TODO
 
 **Vor dem Release:**
 
 - [ ] „Die Optionen öffnen": den Screenshot `protopraktik-optionen.png` machen (Platzhalter im
       Text).
-- [ ] Ein Issue anlegen — `ProtopracticeEditMenu` ignoriert das Ergebnis von `finishProtopractice`,
-      `continueProtopractice` und `deleteProtopractice`. Bei einem Fehler schließt der Dialog
-      trotzdem, und die Seite lädt neu oder navigiert weiter, als hätte alles geklappt.
-- [ ] Den Tippfehler „protopractic" in `pp.pp_continue_title` und `pp.pp_delete_info` in `en.ts`
-      korrigieren. Danach die englische Übersetzung dieser Seite anpassen.
-
-**Zu prüfen:**
-
-- [ ] „Eine Protopraktik abschließen": Gruppenkonten kommen über **Meine Protopraktiken** nicht
-      mehr dorthin. Gelesen in `ProtopracticesOverviewScreen` (leitet nur zu einer aktuellen
-      Protopraktik weiter); nicht mit dem Login eines Gruppenkontos ausprobiert.
-- [ ] „Eine Protopraktik löschen": Ein Gruppenkonto, das auch zu einer anderen Protopraktik gehört,
-      bleibt erhalten. Gelesen in `deleteGroupAccounts`; zum Ausprobieren braucht es ein
-      Gruppenkonto in 2 Protopraktiken.

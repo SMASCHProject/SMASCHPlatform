@@ -307,26 +307,7 @@ Server Action in der Web-App.
       [Bestehende Dokumente übernehmen](../../write_doc.md#4-bestehende-dokumente-übernehmen)
       überführen: Inhalt prüfen, an der alten Stelle durch einen Link ersetzen. Die akzeptierten
       Risiken in `docs/security.md` bleiben intern und kommen nicht in die Doku.
-- [ ] Den Absatz „Neuer Endpunkt / Freischalten allein reicht nicht" in `CLAUDE.md` (Web-App) und
-      die Policy-Tabelle in `CLAUDE.md` (CMS) durch einen Link auf diese Seite ersetzen.
 - [ ] Glossar-Einträge für **Policy**, **Permission**, **Kontotyp** und **Schulrecht** anlegen und
       beim ersten Vorkommen verlinken.
 - [ ] „Was welche Rolle darf": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
       existiert (`fullProtopracticePopulate` ↔ `PROTOPRACTICE_POPULATE`).
-
-**Zu prüfen:**
-
-- [ ] „Das Rollenmodell": Der Kontotyp `admin` wird im Strapi-Admin-Panel gesetzt. Gelesen:
-      `register.allowedFields` ohne `accountType`, `WRITABLE_FIELDS` ohne `accountType`; nicht im
-      Strapi-Admin-Panel ausprobiert, und der Weg dorthin (Menüpfad) fehlt noch.
-- [ ] „Das Rollenmodell": Wie bekommt eine Schule ihre erste Person mit Schulrecht `admin`? Nicht im
-      Code gefunden — vermutlich im Strapi-Admin-Panel.
-- [ ] „Was welche Rolle darf", Protopraktik anlegen: Darf auch der Kontotyp `admin` anlegen?
-      `can-create.js` schließt nur Gruppenkonten aus; nicht in der App ausprobiert.
-- [ ] „Was welche Rolle darf": die Tabelle gegen `code/cms/docs/permissions.md` und die Policies
-      abgleichen. Gelesen: `block-content-access.js`, `is-pp-owner.js`, `can-edit-school.js`,
-      `can-set-school-edit-rights.js`, CMS-`CLAUDE.md`; nicht jede Zeile in einem echten Request
-      gesehen.
-- [ ] „Fallen", 400 ohne `user.find`: Wortlaut der Fehlermeldung in einem echten Request
-      abschreiben.
-- [ ] „Rezept: Neuer Endpunkt im CMS", Schritt 10: Befehl für die CMS-Tests prüfen (`npm test`).

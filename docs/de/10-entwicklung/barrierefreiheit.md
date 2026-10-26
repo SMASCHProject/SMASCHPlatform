@@ -272,10 +272,3 @@ Lies zuerst docs/de/10-entwicklung/barrierefreiheit.md.
 Schreib für <Komponente> einen Komponenten-Test mit expectNoViolations(container).
 Prüfe zusätzlich ausdrücklich den Namen jedes Controls, das nur ein Icon zeigt.
 ```
-
-## TODO
-
-**Vor dem Release:**
-
-- [ ] Den Abschnitt „Accessibility" in der `CLAUDE.md` der Web-App durch einen Link auf diese Seite
-      ersetzen.

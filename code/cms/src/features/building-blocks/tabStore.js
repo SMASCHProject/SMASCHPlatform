@@ -10,7 +10,7 @@ const TAB_UID = 'api::tab.tab';
 /**
  * The seam to data access. `mutateBlock` only knows this interface, not `strapi.documents` —
  * which lets the tests run against a small in-memory store instead of a `global.strapi` mock, and
- * makes the migration of Strapi data access noted in CLAUDE.md a matter of one file rather than
+ * makes the migration of Strapi data access noted in docs/de/10-entwicklung/architektur.md a matter of one file rather than
  * fifteen.
  *
  * @typedef {Object} TabStore

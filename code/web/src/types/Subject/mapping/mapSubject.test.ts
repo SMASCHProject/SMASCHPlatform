@@ -22,7 +22,7 @@ describe('mapSubject', () => {
 
     /*
     A subject without a category cannot be sorted into the profile form, so it is dropped -- one
-    item in a collection, per the rule in CLAUDE.md.
+    item in a collection, per the mapping rule in docs/de/10-entwicklung/architektur.md.
     */
     it('drops a subject without a category', () => {
         expect(mapSubject(rSubject({ category: undefined }))).toBeUndefined();

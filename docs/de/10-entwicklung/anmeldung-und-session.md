@@ -238,8 +238,6 @@ freischalten muss.
       Sicht der Nutzer:innen: „Ich bin plötzlich abgemeldet"), sobald es die Seite gibt.
 - [ ] Glossar-Einträge für **Session**, **JWT** und **API-Token** anlegen und beim ersten Vorkommen
       verlinken.
-- [ ] Den Absatz zu `JWTSessionError` und zu `proxy.ts` in `CLAUDE.md` durch einen Link auf diese
-      Seite ersetzen.
 
 **Zu prüfen:**
 

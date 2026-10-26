@@ -30,7 +30,8 @@ describe('mapProtopractice', () => {
     });
 
     // The aggregate a detail page is about: incomplete data throws and names the record, so the
-    // page shows an error rather than "not found" (see the mapping rule in CLAUDE.md).
+    // page shows an error rather than "not found" (see the mapping rule in
+    // docs/de/10-entwicklung/architektur.md).
     it('throws when base was not populated', () => {
         expect(() => mapProtopractice(rProtopractice({ base: undefined }))).toThrow('pp-1');
     });
@@ -111,7 +112,8 @@ describe('mapProtopractices', () => {
     });
 
     // One element of a collection: dropped and logged, so a broken record does not empty the
-    // overview. The id is what makes the log line actionable in production -- see CLAUDE.md.
+    // overview. The id is what makes the log line actionable in production -- see
+    // docs/de/10-entwicklung/architektur.md.
     it('drops and logs the records it could not map instead of failing the list', () => {
         const withoutOwners = rProtopractice({
             id: 2,

@@ -11,17 +11,17 @@ durchführst. Es erklärt auch, was Admins vorher vorbereiten müssen.
 
 ## Seiten in diesem Kapitel
 
-| Seite                                                                     | Worum geht's?                                               | Für                                              |
-| ------------------------------------------------------------------------- | ----------------------------------------------------------- | ------------------------------------------------ |
-| [Vorschau auf Protopraktiken](protopraktik-vorschau.md)                   | Jeden Protopraktik-Typ ansehen, bevor du startest           | Lehrkräfte, Entwickler:innen                     |
-| [Eine Protopraktik starten](protopraktik-starten.md)                      | Typ wählen, Lehrkräfte einladen, Gruppenkonten einrichten   | Lehrkräfte, Admins & Redaktion, Entwickler:innen |
-| [In der Protopraktik arbeiten](in-der-protopraktik-arbeiten.md)           | Tabs, Einstellungen der Boards, QR-Codes, Sprachen          | Lehrkräfte, Schülergruppen, Entwickler:innen     |
-| [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md)               | Lehrkräfte hinzufügen, Rechte ändern, Gruppenkonten pflegen | Lehrkräfte, Entwickler:innen                     |
-| [Eine Protopraktik abschließen und löschen](protopraktik-abschliessen.md) | Titel ändern, abschließen, wieder öffnen, löschen           | Lehrkräfte, Entwickler:innen                     |
+| Seite                                                                     | Worum geht's?                                                 | Für                                              |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------ |
+| [Vorschau auf Protopraktiken](protopraktik-vorschau.md)                   | Jede Protopraktik-Vorlage ansehen, bevor du startest          | Lehrkräfte, Entwickler:innen                     |
+| [Eine Protopraktik starten](protopraktik-starten.md)                      | Vorlage wählen, Lehrkräfte einladen, Gruppenkonten einrichten | Lehrkräfte, Admins & Redaktion, Entwickler:innen |
+| [In der Protopraktik arbeiten](in-der-protopraktik-arbeiten.md)           | Tabs, Einstellungen der Boards, QR-Codes, Sprachen            | Lehrkräfte, Schülergruppen, Entwickler:innen     |
+| [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md)               | Lehrkräfte hinzufügen, Rechte ändern, Gruppenkonten pflegen   | Lehrkräfte, Entwickler:innen                     |
+| [Eine Protopraktik abschließen und löschen](protopraktik-abschliessen.md) | Titel ändern, abschließen, wieder öffnen, löschen             | Lehrkräfte, Entwickler:innen                     |
 
 ## Hier anfangen
 
-- **Lehrkräfte:** [Einen Protopraktik-Typ ansehen](protopraktik-vorschau.md#einen-protopraktik-typ-ansehen),
+- **Lehrkräfte:** [Eine Protopraktik-Vorlage ansehen](protopraktik-vorschau.md#eine-protopraktik-vorlage-ansehen),
   danach [Bevor du anfängst](protopraktik-starten.md#bevor-du-anfängst)
 - **Schülergruppen:** [Zwischen Tabs wechseln](in-der-protopraktik-arbeiten.md#zwischen-tabs-wechseln)
 - **Admins & Redaktion:** [Tandemschulen verbinden](protopraktik-starten.md#tandemschulen-verbinden)

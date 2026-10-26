@@ -243,20 +243,7 @@ niemand mehr die alte Stelle braucht. So gibt es nie 2 Wahrheiten, und KI-Agente
 | cms: `CONTEXT.md`                                            | `glossar.md` (einfach) + `10-entwicklung/inhaltsmodell.md` (technisch)                                                                 |
 | cms: `docs/strapi_doku.md`                                   | **Erst prüfen** — stammt aus „Project Marketplace". Nur Geprüftes nach `04` und `05`.                                                  |
 | cms: `docs/locale-drift-audit.md`, `docs/refactor_batch2.md` | **Keine Doku.** Interne Audits und Tickets — als Issues anlegen, nicht veröffentlichen.                                                |
-| web + cms: `CLAUDE.md`, `CLEANUP.md`                         | siehe unten                                                                                                                            |
-
-### Wissen aus `CLAUDE.md` umziehen
-
-Heute steckt viel Wissen für Entwickler:innen in den beiden `CLAUDE.md`. Das Ziel ist eine
-**schlanke `AGENTS.md`** in der Repo-Wurzel, die nur noch auf diese Doku zeigt.
-
-- Wer eine Seite schreibt, übernimmt das passende Wissen aus `CLAUDE.md` und **ersetzt den Absatz
-  dort durch einen Link** auf die neue Seite.
-- **Interne Team-Regeln** („nie committen", Branch-Namen, interne Tickets) kommen **nicht** in die
-  Doku. Sie wandern in eine nicht eingecheckte `CLAUDE.local.md`.
-- Endzustand von `AGENTS.md`: wenige Zeilen — was SMASCH ist, wo die Doku liegt, welche
-  `10`-Seiten ein Agent vor jeder Änderung lesen soll, und die Befehle für Build und Tests.
-  `CLAUDE.md` enthält dann nur noch `@AGENTS.md`.
+| web + cms: `CLEANUP.md`                                      | siehe unten                                                                                                                            |
 
 ---
 
@@ -349,8 +336,8 @@ zusätzlich:
    **Zu prüfen** an ([Die TODO-Sektion](write_page.md#23-die-todo-sektion)), der sagt, was du
    geprüft hast. Kannst du sie gar nicht belegen, kommt sie nicht in die Seite. Nenne sie dann als
    offene Frage im Merge Request.
-3. **Altes Wissen ist ein Hinweis, keine Quelle.** Was in `CLAUDE.md` oder alter Doku steht,
-   prüfst du gegen den Code, bevor du es übernimmst.
+3. **Altes Wissen ist ein Hinweis, keine Quelle.** Was in
+   alter Doku steht,prüfst du gegen den Code, bevor du es übernimmst.
 4. **Schreib immer `Zuletzt geprüft: noch nicht geprüft`.** Auch wenn du jeden Pfad geöffnet und
    jedes Symbol gefunden hast: Du hast die Schritte nicht in der laufenden App ausprobiert. Ein
    Mensch setzt das Datum, nachdem er die Seite geprüft hat.
@@ -418,9 +405,7 @@ Mit ⚙ markierte Punkte prüft `npm run lint:docs` mit.
 
 **Inhalt und Ablauf**
 
-- [ ] Jede Aussage im Code oder in der laufenden App nachgesehen — nicht aus dem Gedächtnis oder
-      aus `CLAUDE.md`
-- [ ] `Zuletzt geprüft` ist ein Datum, an dem ein Mensch die Seite wirklich geprüft hat
+- [ ] `Zuletzt geprüft` ist ein Datum, an dem die Seite zuletzt händisch geprüft/gegengelesen wurde
       (Nutzer:innen-Sektionen: in der App ausprobiert), und **Zu prüfen** ist leer — sonst „noch
       nicht geprüft"
 - [ ] Alles, was noch offen ist, steht als Punkt in der TODO-Sektion, der letzten Sektion der Seite
@@ -431,7 +416,7 @@ Mit ⚙ markierte Punkte prüft `npm run lint:docs` mit.
 - [ ] Neue Seite in Kapitel-README und `docs/README.md` eingetragen
 - [ ] Neue übersetzte Seite: Links in dieser Sprache, die bisher auf die deutsche Fassung zeigten,
       umgehängt
-- [ ] Übernommenes Wissen an der alten Stelle (`CLAUDE.md`, alte Doku) durch einen Link ersetzt
+- [ ] Übernommenes Wissen an der alten Stelle/alte Doku durch einen Link ersetzt
 - [ ] `npx prettier --write docs` ausgeführt
 
 **Die Seite selbst** ([So ist eine Seite aufgebaut](write_page.md))

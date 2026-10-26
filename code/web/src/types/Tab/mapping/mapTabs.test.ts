@@ -4,7 +4,8 @@ import { mapTab, mapTabs } from './mapTabs';
 
 /*
 A tab is the aggregate a page renders, so mapTab logs and rethrows rather than degrading -- unlike
-the building blocks inside it, which are dropped one by one. See the rule in CLAUDE.md.
+the building blocks inside it, which are dropped one by one. See the mapping rule in
+docs/de/10-entwicklung/architektur.md.
 */
 
 describe('mapTab', () => {

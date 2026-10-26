@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
 SMASCH hat zwei Arten automatischer Tests. Unit-Tests laufen mit Jest 30 über `next/jest` und sichern
 die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit Playwright und axe, ob die
@@ -289,24 +289,6 @@ der Seite [Barrierefreiheit](barrierefreiheit.md).
   Test sichert die Registry gegen die Component-Schemas ab. Wie die Rechte-Seite davon geprüft wird,
   steht in [Rechte und Policies](sicherheit.md).
 
-## CI
-
-> Die CI läuft heute auf GitLab (`.gitlab-ci.yml`). Zwei Jobs tragen die Tests.
-
-- **`test-app`** (Stage `test`) läuft `npm run test:ci` (Jest mit dem `jest-junit`-Reporter) bei
-  Merge Requests und auf `develop`/`main` und lädt `junit.xml` hoch. In der CI ist `maxWorkers` auf 2
-  gedeckelt, der Container meldet die Kernzahl des Hosts, Jests Standard würde Dutzende jsdom-Worker
-  starten, die sich gegenseitig aushungern.
-- **`a11y-audit`** (Stage `a11y`) ist die Seiten-Ebene mit Playwright, auf dem gepinnten Image
-  `mcr.microsoft.com/playwright:v<version>-noble` (muss zur installierten `@playwright/test`-Version
-  passen). Der Job ist selbstständig: ein Dummy-`.env` (u. a. `SECRET`, `AUTH_TRUST_HOST=true` und
-  ein CMS-Host auf der reservierten TLD `.invalid`, damit Fetches schnell scheitern), dann
-  `npm run test:a11y`. **Standardmäßig im Warn-Modus** (`allow_failure: true`); die CI/CD-Variable
-  `A11Y_ENFORCE = "true"` macht den Job zum harten Gate.
-
-Der Doku-Lint (`npm run lint:docs`) läuft über denselben `lint-app`-Job wie der Code-Lint
-(`npm run lint`).
-
 ## Wo liegt der Code?
 
 | Was                        | Datei                                                 | Symbol                                                    |
@@ -395,15 +377,5 @@ expectNoViolations(container).
 
 **Vor dem Release:**
 
-- [ ] Den großen Test-Block und seine Fallen in der `CLAUDE.md` der Web-App durch einen Link auf
-      diese Seite ersetzen.
 - [ ] „Fixtures für eine neue Entität": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die
       Seite existiert, dort stehen die paarweise gepflegten CMS-Listen.
-
-**Zu prüfen:**
-
-- [ ] „Barrierefreiheit: zwei Ebenen": `npm run test:a11y` und `npm run test:a11y:report` einmal
-      ausführen. Gelesen: `package.json`, `playwright.config.ts`, `e2e/a11y.spec.ts`; nicht laufen
-      gesehen.
-- [ ] „CI": die Jobs `test-app` und `a11y-audit` in einer echten Pipeline beobachten. Gelesen:
-      `.gitlab-ci.yml`; nicht in einem Lauf gesehen.

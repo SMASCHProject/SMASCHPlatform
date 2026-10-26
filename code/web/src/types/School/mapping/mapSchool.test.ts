@@ -68,7 +68,8 @@ describe('mapSchool', () => {
     });
 
     // A tandem school is an element of a collection: a broken one is dropped, it must not take
-    // down the page of the school that references it (see the mapping rule in CLAUDE.md).
+    // down the page of the school that references it (see the mapping rule in
+    // docs/de/10-entwicklung/architektur.md).
     it('drops a broken tandem school and still maps the school holding it', () => {
         const brokenTandem = rSchool({
             id: 2,

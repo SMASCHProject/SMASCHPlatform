@@ -2,28 +2,27 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-26
 
 Eine Protopraktik ist in [Tabs](../glossar.md#tab) aufgeteilt, so wie ein Buch in Kapitel. Jeder
-Tab enthält [Bausteine](../glossar.md#baustein): Texte, Videos und Boards. Auf den Boards schreiben
-die Schüler:innen beider Schulen. Diese Seite erklärt, wie du dich zurechtfindest. Und sie zeigt,
-wie Lehrkräfte festlegen, wer ein Board sieht und darauf schreibt.
+Tab enthält [Bausteine](../glossar.md#baustein): Texte, Videos und interaktive Boards. In den interaktiven Teilen arbeiten
+die Schüler:innen beider Schulen parallel. Diese Seite erklärt, wie du dich zurechtfindest und zeigt,
+wie Lehrkräfte einstellen können, wer ein Board sieht und bearbeitet.
 
 ## Für Nutzer:innen
 
 ### Zwischen Tabs wechseln
 
 Die Tabs stehen oben in der Protopraktik. Klicke auf einen Tab, um ihn zu öffnen. Manche Tabs haben
-Untertabs. Sie erscheinen unter dem Tab. Manche Tabs sind nur für Lehrkräfte gedacht.
-Gruppenkonten sehen diese Tabs nicht.
+Untertabs. Sie erscheinen innerhalb ihres Muttertabs. Manche Tabs sind nur für Lehrkräfte einsehbar, Schüler:innenkonten sehen diese Tabs dann nicht.
 
 Der erste Tab zeigt außerdem die Teilnehmenden beider Schulen. Mehr dazu steht unter
 [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md).
 
-### Auf einem Board schreiben
+### Auf einem interaktiven Board arbeiten
 
 Boards sind die Bausteine, auf denen Schüler:innen und Lehrkräfte schreiben: Beiträge, Post-its,
-Antworten auf Fragen und Termine. Jede Art von Board funktioniert ein wenig anders. Was du auf
+Fragen/Antworten und Terminboard. Jede Art von Board funktioniert ein wenig anders. Was du auf
 welchem Board tun kannst, erklären die Seiten in Kapitel 03 „Bausteine".
 
 ### Festlegen, wer ein Board sieht und darauf schreibt
@@ -88,10 +87,6 @@ in deiner Sprache.
   Populate der Protopraktik hinzugefügt hast, fehlt in der Antwort, ohne Fehlermeldung. Warum: Das
   CMS kürzt jedes `populate` auf `PROTOPRACTICE_POPULATE` in
   `code/cms/src/api/protopractic/services/readScope.js`. Was tun: Den Pfad auch dort eintragen.
-- **`?tab=` ist eine Position, keine ID** — Was passiert: Nach einem Sprachwechsel kann dieselbe URL
-  einen anderen Tab zeigen. Warum: Der Index zählt die Tabs, die es in der aktuellen Locale gibt und
-  die die Person sehen darf. Was tun: Links, die einen Sprachwechsel überstehen müssen, nicht allein
-  auf den Index bauen.
 
 ## TODO
 
@@ -99,17 +94,5 @@ in deiner Sprache.
 
 - [ ] „Festlegen, wer ein Board sieht und darauf schreibt": einen Screenshot vom Fenster mit den
       Einstellungen ergänzen, `board-einstellungen.png`.
-- [ ] Ein Issue anlegen — das Beitrags-Board zeigt den Schalter **Neue Beiträge müssen von einem
-      Administrator bestätigt werden, bevor sie sichtbar sind.**, aber `PostBoardContainerContent`
-      liest `isAdminConfirm` nie.
-- [ ] Ein Issue anlegen — ein Link aus einem QR-Code verliert seinen Teil `?tab=`, `?subtab=` und
-      `#…`, wenn die Person abgemeldet ist. Der Grund: `withAuthorization` behält in `from` nur den
-      Pfad.
 - [ ] „Auf einem Board schreiben": den Satz zu Kapitel 03 durch Links auf die Board-Seiten in
       `03-bausteine/` ersetzen, sobald es sie gibt.
-
-**Zu prüfen:**
-
-- [ ] „Festlegen, wer ein Board sieht und darauf schreibt": Schule 1 und Schule 2 in den
-      Einstellungen sind dieselben wie in der Liste der Teilnehmenden. Beide lesen
-      `protopractice.schools` nach Position; nicht in der App ausprobiert.
