@@ -12,7 +12,7 @@ Boards fest und tauschen sich über Kommentare und Reflexionsfragen aus. Eine
 SMASCH ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
 Vorhaben anpassen und weiterentwickeln.
 
-Ausführlich: [Was ist SMASCH?](docs/de/00-ueberblick/was-ist-smasch.md) ·
+Ausführlich: [Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md) ·
 Projektseite: [smasch.eu](https://smasch.eu)
 
 ## Funktionen
@@ -37,7 +37,7 @@ Projektseite: [smasch.eu](https://smasch.eu)
 <!-- Screenshot: Protopraktik-Raum mit Arbeitsphasen und Boards, images/00-ueberblick/protopraktik-raum.png -->
 
 Alle Funktionen im Detail:
-[Was ist SMASCH?](docs/de/00-ueberblick/was-ist-smasch.md)
+[Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md)
 
 ## Technischer Überblick
 
@@ -88,14 +88,12 @@ Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 - **Dokumentation** (alles unter `docs/`):
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)
 
-Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden mit der Veröffentlichung
-ergänzt.
+Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden ergänzt.
 
 ## Projekt und Kontakt
 
 - Projektseite: [smasch.eu](https://smasch.eu)
-- Mitwirken: Ein Leitfaden für Beiträge (`CONTRIBUTING.md`) folgt mit der
-  Veröffentlichung.
+- Mitwirken: Ein Leitfaden für Beiträge (`CONTRIBUTING.md`) folgt.
 
 ## TODO
 
