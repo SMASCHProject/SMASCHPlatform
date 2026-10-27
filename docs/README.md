@@ -8,6 +8,9 @@ Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und
 wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
 [So ist eine Seite aufgebaut](write_page.md).
 
+Diese Dokumentation steht unter [CC BY 4.0](LICENSE) (Copyright © 2026
+Helmut-Schmidt-Universität).
+
 ## Kapitel
 
 ### 00 Überblick
@@ -100,4 +103,3 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
 - [ ] Die Kapitel 01, 03–09 eintragen, sobald ihre `README.md` angelegt ist.
-- [ ] `docs/LICENSE` (CC BY 4.0) anlegen und im Kopf verlinken.
