@@ -144,7 +144,9 @@ einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` 
 
     ```ts
     // Eine Schule ohne Sichtbarkeit würde rendern, als wäre sie öffentlich.
-    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow('Gesamtschule Kiel');
+    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow(
+        'Gesamtschule Beispielstadt'
+    );
     ```
 
 - **Sammlungs-Auslassen**, der Mapper lässt das kaputte Element weg und loggt über
