@@ -15,7 +15,7 @@ wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
 Was ist SMASCH, und wie hängt alles zusammen? · **Für:** alle
 
 - [Übersicht](de/00-ueberblick/README.md)
-- [Was ist SMASCH?](de/00-ueberblick/was-ist-smasch.md)
+- [Die Plattform auf einen Blick](de/00-ueberblick/was-ist-smasch.md)
 - [Domänenmodell](de/00-ueberblick/domaenenmodell.md)
 
 ### 01 Schnellstart
