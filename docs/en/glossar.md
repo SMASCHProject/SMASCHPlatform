@@ -2,7 +2,7 @@
 
 > **For:** Teachers · Pupil groups · Admins & editors · Operators · Developers
 >
-> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-26
+> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-27
 
 This page explains words that come up often in the docs. Each entry has one sentence in plain
 language.
@@ -56,6 +56,10 @@ with the type `pupils_group`.
 A "JSON Web Token": a signed pass that a logged-in person uses to identify themselves to the
 [CMS](#cms). SMASCH keeps it only on the server, never in the browser.
 
+## Meeting
+
+A scheduled appointment in a [protopractice](#protopractice) that someone announces with date, time and place. Technically it is a kind of [board entry](#board-entry); in the code: `meeting`.
+
 ## Permission
 
 A role's right in the [CMS](#cms) to call an action at all — one checkbox per action in the Strapi
@@ -75,6 +79,10 @@ A project that 2 partner schools work on together in SMASCH. In the code: `proto
 
 A teacher who can change, finish and delete a protopractice. In the UI: "administrator rights". In
 the code: `owners`.
+
+## School
+
+A school that takes part on the platform: it has teachers, and two schools together form a [protopractice](#protopractice). Its partner is the [tandem school](#tandem-school); in the code: `school`.
 
 ## School edit rights
 
