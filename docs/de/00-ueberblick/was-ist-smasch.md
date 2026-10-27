@@ -1,8 +1,10 @@
-# Was ist SMASCH?
+# Die Plattform auf einen Blick
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-27
+
+_Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
 Die SMASCH-Plattform ist eine transnationale, digitalitätsorientierte Schulentwicklungsplattform.
 Sie soll Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
@@ -14,6 +16,8 @@ dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umga
 ## Für Nutzer:innen
 
 ### Hintergrund und pädagogischer Ansatz
+
+_Was ist SMASCH? Wie verstehen wir Schulentwicklung und Digitalität? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
 
 SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt, das Schulen dabei
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
@@ -52,6 +56,8 @@ mitgestalten können.
 
 ### Was die Plattform ermöglicht
 
+_Welche Funktionen gibt es tatsächlich? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
+
 Die Plattform ermöglicht Schulen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
 Schulentwicklung zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Sie
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und
@@ -78,7 +84,7 @@ Die folgende Übersicht basiert auf den Beschreibungen und Screenshots einer Pr�
 
 - **Gemeinsam entwickeln:** Schulen bearbeiten ein Thema über mehrere Arbeitsphasen hinweg und
   bringen unterschiedliche Beteiligte zusammen.
-- **Erfahrungen vergleichen / bündeln / gegenüberstellen:** Getrennte, aber nebeneinander
+- **Erfahrungen gegenüberstellen:** Getrennte, aber nebeneinander
   aufgeführte Arbeitsbereiche machen sichtbar, wie zwei Schulen dieselbe Aufgabe in ihrem jeweiligen
   Kontext bearbeiten und ermöglichen eine einfache Gegenüberstellung.
 - **Praxis reflektieren:** Fragen und Kommentare verbinden die Dokumentation des Handelns mit der
@@ -93,6 +99,8 @@ Pädagogische Erkenntnisse und Veränderungen entstehen durch die Arbeit der Bet
 Inhalten.
 
 ### Menschen, Rollen und Rechte
+
+_Wer beteiligt sich? Wer kann Inhalte ansehen, erstellen, bearbeiten, freigeben oder verwalten?_
 
 An der SMASCH-Plattform können erwachsene Schulmitglieder, beispielsweise Lehrkräfte und
 ICT-Koordinatorinnen, sowie Schüler:innen mitwirken. Erwachsene nutzen persönliche Konten und können
@@ -116,6 +124,8 @@ Verwalten müssen ergänzend anhand der technischen Rollen und Berechtigungen do
 | Administration                     | In der Präsentation nicht näher beschrieben                                                                                                                                 | Wer verwaltet Konten, Schulen, Räume, Aufgaben und Berechtigungen?                      |
 
 ### Typische Anwendungsszenarien
+
+_Wie sieht die Nutzung im Bildungsalltag aus – vom Anlass bis zum Ergebnis?_
 
 Die Plattform begleitet gemeinsame Prozesse im Bildungsalltag: Schulen greifen eine konkrete Frage
 oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. Aufgaben und
@@ -154,6 +164,8 @@ Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases.
 
 ### Andere/außerschulische Einsatzmöglichkeiten
 
+_Welche Funktionen lassen sich auf andere Kontexte übertragen? Was muss dafür angepasst werden?_
+
 Die SMASCH-Plattform wurde für die Zusammenarbeit zwischen Schulen entwickelt. Ihre Grundfunktionen
 – **strukturierte Arbeitsräume, getrennte und gemeinsame Aufgabenbearbeitung, Beiträge, Kommentare,
 Reflexionsfragen und Übersetzungen** – lassen sich grundsätzlich auch für andere Bildungs- und
@@ -188,6 +200,8 @@ Kontext angepasst sowie Zugriffsrechte und Vertraulichkeit geklärt werden. Ob d
 
 ### Voraussetzungen und Grenzen
 
+_Was braucht es organisatorisch, pädagogisch und technisch? Was leistet die Plattform, was müssen Menschen übernehmen?_
+
 Die Nutzung der SMASCH-Plattform braucht **organisatorisch** ein gemeinsames Vorhaben, klare
 Verantwortlichkeiten und Zeit für Erprobung und Austausch.
 
@@ -212,6 +226,8 @@ wesentlich von ihrer Zusammenarbeit und der Begleitung des Prozesses ab.
 ## Für Betreiber:innen
 
 ### Eine eigene Plattform starten
+
+_Wer sollte beteiligt sein? Welche Entscheidungen stehen vor der Installation an? Wo beginnt die technische Anleitung?_
 
 Wer eine eigene SMASCH-Plattform betreiben möchte, sollte pädagogische und technische
 Verantwortliche frühzeitig zusammenbringen. Benötigt werden Menschen, die das Vorhaben koordinieren,
@@ -262,38 +278,36 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 **Vor dem Release:**
 
-- [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen unter den Überschriften sind weggelassen. Text
+- [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen stehen jetzt sichtbar unter den Überschriften — bewusst abweichend von `write_page.md`, das stattdessen eine Kurzeinleitung je Thema vorsieht. Text
       anschließend an [So ist eine Seite aufgebaut](../../write_page.md) anpassen (Einführung für
-      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Schülergruppen", „Gruppenkonto").
+      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Schülergruppen", „Gruppenkonto"). (→ Aliena)
 - [ ] Einführung: Mit „Transnationale" auch Kollaboration im Allgemeinen nennen, damit Leser:innen
-      ohne transnationalen Kontext nicht abgeschreckt werden (Kommentar Nina/Aliena: bisher
-      Originalzitat der Website).
+      ohne transnationalen Kontext nicht abgeschreckt werden ([Kommentar Nina/Aliena](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=jjCi5t&nav=eyJjIjoxNDk4NjA2NzQ1fQ%3D%3D): bisher
+      Originalzitat der Website). (→ Aliena)
 - [ ] „Hintergrund und pädagogischer Ansatz": Durchgehend Vergangenheitsform, da SMASCH beim
-      Release abgeschlossen ist (Kommentar Nina).
+      Release abgeschlossen ist ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IoWcT6&nav=eyJjIjo2ODk4OTkzNX0%3D)). (→ Aliena)
 - [ ] „Hintergrund und pädagogischer Ansatz": Digitalitätsverständnis konkreter fassen, siehe
-      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) (Kommentar Nina).
-- [ ] „Hintergrund und pädagogischer Ansatz": Eine der beiden Leitfragen auswählen – Nina schlägt
-      die konkretere zweite Frage vor.
+      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)
+- [ ] „Hintergrund und pädagogischer Ansatz": Eine der beiden Leitfragen auswählen. Nina schlägt
+      die konkretere zweite Frage vor. (→ Nina/Aliena)
 - [ ] „Was die Plattform ermöglicht": Erklären, wie die Plattform zusammen mit den Protopraktiken
       genutzt wurde und wie sich Protopraktiken von Blaupausen und Best Practices unterscheiden
-      (Kommentar Nina).
+      ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina)
 - [ ] „Was die Plattform ermöglicht": Pinnwand und Posting-Bereich als eigene Funktionen mit
       Hintergrund vorstellen; Kommentare gibt es nur im Posting-Bereich, nicht bei Post-its
-      (Kommentar Nina).
+      ([Kommentar1 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IRz01e&nav=eyJjIjoxMjUwNjY3OTE0fQ%3D%3D)), [Kommentar2 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=BXDuz4&nav=eyJjIjoxNjk3NjI0NDAwfQ%3D%3D) (→ Birte/Milan)
 - [ ] „Was die Plattform ermöglicht": Bei „Übersetzung eigener Inhalte" auf
-      Übersetzung/DeepL-API-Key in 07 Betreiben verlinken, sobald die Seite existiert.
-- [ ] „Pädagogisch ermöglicht …": Ein Wort statt „vergleichen / bündeln / gegenüberstellen"
-      wählen (Kommentar Nina: „vergleichen" klingt nach Wertung).
+      Übersetzung/DeepL-API-Key in 07 Betreiben verlinken, sobald die Seite existiert.[siehe hier](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ecOTAS&nav=eyJjIjozMDY4MzQ2MDB9) (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Erklären, dass es das Gerüst der Plattform und ein CMS zum
-      Einpflegen der Inhalte gibt; auf 04 Vorlagen und Inhalte verlinken (Kommentar Nina/Aliena).
+      Einpflegen der Inhalte gibt; auf 04 Vorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen
-      oder streichen.
+      oder streichen.(→ Aliena)[Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=6bi4fn&nav=eyJjIjoxNTMzOTA2MDY3fQ%3D%3D)
 - [ ] „Voraussetzungen und Grenzen", „Eine eigene Plattform starten": „07 Betreiben, folgt" durch
-      Links ersetzen, sobald `07-betreiben/README.md` existiert.
+      Links ersetzen, sobald `07-betreiben/README.md` existiert. (→ Birte/Milan)
 - [ ] „Beitrag zur Open Source Community": Absatz prüfen (Vermerk im Original). Die Lizenz EUPL 1.2
-      mit `write_doc.md` abgleichen – dort ist die Code-Lizenz noch als offen markiert.
+      mit `write_doc.md` abgleichen – dort ist die Code-Lizenz noch als offen markiert. (→ Birte/Milan)
 
 **Zu prüfen:**
 
 - [ ] „Menschen, Rollen und Rechte": Die offenen Fragen in der Tabelle mit
-      05 Nutzer, Rollen, Berechtigungen beantworten, sobald das Kapitel existiert.
+      05 Nutzer, Rollen, Berechtigungen beantworten, sobald das Kapitel existiert. (→ Birte/Milan)

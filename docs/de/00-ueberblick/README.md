@@ -10,10 +10,10 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 
 ## Seiten in diesem Kapitel
 
-| Seite                                | Worum geht's?                                                          | Für                                                              |
-| ------------------------------------ | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| [Was ist SMASCH?](was-ist-smasch.md) | Hintergrund, Funktionen, Einsatzszenarien, Voraussetzungen und Grenzen | Lehrkräfte, Schülergruppen, Admins & Redaktion, Betreiber:innen  |
-| [Domänenmodell](domaenenmodell.md)   | Wie Schulen, Lehrkräfte, Protopraktiken und Inhalte zusammenhängen     | Lehrkräfte, Schülergruppen, Admins & Redaktion, Entwickler:innen |
+| Seite                                              | Worum geht's?                                                          | Für                                                              |
+| -------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [Die Plattform auf einen Blick](was-ist-smasch.md) | Hintergrund, Funktionen, Einsatzszenarien, Voraussetzungen und Grenzen | Lehrkräfte, Schülergruppen, Admins & Redaktion, Betreiber:innen  |
+| [Domänenmodell](domaenenmodell.md)                 | Wie Schulen, Lehrkräfte, Protopraktiken und Inhalte zusammenhängen     | Lehrkräfte, Schülergruppen, Admins & Redaktion, Entwickler:innen |
 
 ## An wen richtet sich diese Doku?
 
@@ -23,8 +23,8 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 | Wer?                                                                                                                             | Was suchst du hier?                                            | Hier anfangen                                               |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
 | **Lehrkräfte und Schulleitungen**, die gemeinsame, digitale Bildungsprojekte gestalten                                           | Wie läuft eine Protopraktik ab, und was brauche ich dafür?     | [02 Erste Protopraktik](../02-erste-protopraktik/README.md) |
-| **Menschen, die SMASCH nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann SMASCH, und wie hängt alles zusammen?                 | [Was ist SMASCH?](was-ist-smasch.md)                        |
-| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt SMASCH zu unserer Art der Zusammenarbeit?                | [Was ist SMASCH?](was-ist-smasch.md)                        |
+| **Menschen, die SMASCH nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann SMASCH, und wie hängt alles zusammen?                 | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
+| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt SMASCH zu unserer Art der Zusammenarbeit?                | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
 | **IT-Verantwortliche und technische Dienstleister:innen**, die SMASCH für eine Einrichtung installieren und betreiben            | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
 | **Entwickler:innen**, die den Code für eigene Vorhaben anpassen und weiterentwickeln                                             | Wie ist der Code aufgebaut, und wo fange ich an?               | [10 Entwicklung](../10-entwicklung/README.md)               |
 
@@ -46,4 +46,5 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 - [ ] „An wen richtet sich diese Doku?": „07 Betreiben (folgt)" durch einen Link ersetzen, sobald
       `07-betreiben/README.md` existiert.
 - [ ] „An wen richtet sich diese Doku?": Prüfen, ob die Zeilen für Menschen, die SMASCH vorstellen, und für
-      NGOs auf eine bessere Einstiegsseite zeigen können, sobald es eine Seite „Was ist SMASCH?" gibt.
+      NGOs auf eine bessere Einstiegsseite zeigen können, sobald es eine Seite „Die Plattform auf
+      einen Blick" gibt.
