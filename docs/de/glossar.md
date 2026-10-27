@@ -2,7 +2,7 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-27
 
 Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat einen Satz in einfacher Sprache.
 
@@ -63,6 +63,10 @@ Ein Projekt, an dem zwei Partnerschulen in SMASCH gemeinsam arbeiten. Auch: Prot
 
 Eine Lehrkraft, die eine Protopraktik ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
 
+## Schule
+
+Eine Schule, die auf der Plattform mitarbeitet: Sie hat Lehrkräfte, und zwei Schulen bilden zusammen eine [Protopraktik](#protopraktik). Die Partnerschule heißt [Tandemschule](#tandemschule); im Code: `school`.
+
 ## Schulrecht
 
 Das Recht einer Lehrkraft, die Seite ihrer eigenen Schule zu bearbeiten: `editor` oder `admin`. Im Code: `schoolEditRights`.
@@ -89,6 +93,10 @@ Ein Teil einer Protopraktik zum Anklicken, so wie ein Kapitel. Ein Tab kann Unte
 ## Tandemschule
 
 Die Partnerschule, mit der deine Schule in einer Protopraktik zusammenarbeitet.
+
+## Termin
+
+Ein verabredeter Termin in einer [Protopraktik](#protopraktik), den jemand mit Datum, Uhrzeit und Ort ankündigt. Technisch ist er eine Art [Board-Eintrag](#board-eintrag); im Code: `meeting`.
 
 ## Vorlage
 
