@@ -9,8 +9,8 @@ const rSchool = (overrides: Partial<RSchool> = {}): RSchool =>
     ({
         id: 1,
         documentId: 'school-1',
-        name: 'Gesamtschule Kiel',
-        city: 'Kiel',
+        name: 'Gesamtschule Beispielstadt',
+        city: 'Beispielstadt',
         country: 'DE',
         pupilCount: 800,
         pupilMinAge: null,

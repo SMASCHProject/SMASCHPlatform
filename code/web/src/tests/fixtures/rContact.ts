@@ -10,7 +10,7 @@ const rContact = (overrides: Partial<RContact> = {}): RContact =>
         firstname: 'Birte',
         lastname: 'Beispiel',
         email: 'birte@example.com',
-        city: 'Kiel',
+        city: 'Beispielstadt',
         country: 'Deutschland',
         website: null,
         ...overrides

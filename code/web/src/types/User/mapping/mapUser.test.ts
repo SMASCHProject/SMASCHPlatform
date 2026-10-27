@@ -19,7 +19,7 @@ follow from that: which shapes the mappers refuse outright, and which ones they 
 
 describe('mapUser', () => {
     it('composes the display name from first and last name', () => {
-        expect(mapUser(rUser()).username).toBe('Carina König');
+        expect(mapUser(rUser()).username).toBe('Alex Beispiel');
     });
 
     it('defaults the unpopulated relations to empty lists', () => {
@@ -61,7 +61,7 @@ describe('mapUser', () => {
 
         expect(mapped).toMatchObject({
             type: AccountType.Pupils,
-            username: 'carina',
+            username: 'alex',
             schoolEditRights: SchoolEditRights.Member
         });
     });
@@ -123,7 +123,7 @@ describe('mapUser', () => {
     it('carries a truthy canContact through when the caller may contact the user', () => {
         const mapped = mapUser(rUser({ canContact: true }));
 
-        expect(mapped).toMatchObject({ canContact: true, email: 'carina@example.org' });
+        expect(mapped).toMatchObject({ canContact: true, email: 'alex.beispiel@example.org' });
     });
 });
 
@@ -169,7 +169,7 @@ describe('mapNestedSchoolMember', () => {
     it('falls back to the username when the name is missing', () => {
         const mapped = mapNestedSchoolMember(rUser({ firstname: null, lastname: null }));
 
-        expect(mapped?.username).toBe('carina');
+        expect(mapped?.username).toBe('alex');
     });
 
     // `me`'s `school.members` rows are stripped like a foreign user -- a colleague's email is
@@ -187,11 +187,11 @@ describe('mapAuthor', () => {
     });
 
     it('uses the full name when there is one', () => {
-        expect(mapAuthor(rUser())).toMatchObject({ id: 7, username: 'Carina König' });
+        expect(mapAuthor(rUser())).toMatchObject({ id: 7, username: 'Alex Beispiel' });
     });
 
     it('falls back to the username', () => {
-        expect(mapAuthor(rUser({ firstname: null })).username).toBe('carina');
+        expect(mapAuthor(rUser({ firstname: null })).username).toBe('alex');
     });
 });
 

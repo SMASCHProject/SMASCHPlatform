@@ -10,7 +10,7 @@ const school = (overrides: Partial<School> = {}): School =>
         id: 1,
         documentId: 'school-1',
         name: 'Schule 1',
-        city: 'Kiel',
+        city: 'Beispielstadt',
         country: 'DE',
         profileVisibility: PrivacyLevel.School,
         galleryImages: [],

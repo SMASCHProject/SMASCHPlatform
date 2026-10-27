@@ -6,8 +6,8 @@ import { SchoolCard } from './SchoolCard';
 const school: School = {
     id: 1,
     documentId: 'school-1',
-    name: 'Gesamtschule Kiel',
-    city: 'Kiel',
+    name: 'Gesamtschule Beispielstadt',
+    city: 'Beispielstadt',
     country: 'Deutschland',
     profileVisibility: PrivacyLevel.Everybody,
     galleryImages: [],
@@ -36,7 +36,7 @@ describe('SchoolCard', () => {
     it('is one tab stop named after the school', () => {
         renderCard();
 
-        const link = screen.getByRole('link', { name: 'Gesamtschule Kiel' });
+        const link = screen.getByRole('link', { name: 'Gesamtschule Beispielstadt' });
         expect(link.closest('h3')).not.toBeNull();
     });
 
@@ -47,7 +47,7 @@ describe('SchoolCard', () => {
     it('renders its heading at the level it is given', () => {
         renderCard(4);
 
-        expect(screen.getByRole('heading', { level: 4, name: 'Gesamtschule Kiel' })).not.toBeNull();
+        expect(screen.getByRole('heading', { level: 4, name: 'Gesamtschule Beispielstadt' })).not.toBeNull();
     });
 
     /**

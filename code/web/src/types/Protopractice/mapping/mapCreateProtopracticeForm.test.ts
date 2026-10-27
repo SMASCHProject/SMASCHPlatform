@@ -21,7 +21,7 @@ const form = (overrides: Record<string, unknown> = {}) =>
     ({
         [CreatePPStep.General]: {
             templateId: { value: 'tpl-cd' },
-            title: { value: 'Tandem Kiel/Rostock' }
+            title: { value: 'Tandem Beispielstadt/Musterstadt' }
         },
         [CreatePPStep.Participants]: {
             school1: { value: { id: 10 } },

@@ -24,7 +24,7 @@ const protopractice = (overrides: Partial<Protopractice> = {}) =>
     ({
         id: 100,
         documentId: 'pp-100',
-        title: 'Tandem Kiel/Rostock',
+        title: 'Tandem Beispielstadt/Musterstadt',
         owners: [owner, secondOwner],
         members: [participant, secondParticipant],
         schools: [{ id: 10 }, { id: 11 }],
@@ -46,7 +46,7 @@ describe('mapMakeAdminUpdateToBody', () => {
     it('keeps title and schools untouched', () => {
         const body = mapMakeAdminUpdateToBody(protopractice(), participant);
 
-        expect(body.base.title).toBe('Tandem Kiel/Rostock');
+        expect(body.base.title).toBe('Tandem Beispielstadt/Musterstadt');
         expect(ids(body.base.schools)).toEqual(['10', '11']);
     });
 });

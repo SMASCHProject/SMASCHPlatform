@@ -8,14 +8,14 @@ import { checkIsFormValid } from './form';
 describe('checkIsFormValid', () => {
     it('is valid when nothing errors and mandatory fields are filled', () => {
         const form: Form = {
-            name: { value: 'Kiel', isMandatory: true },
+            name: { value: 'Beispielstadt', isMandatory: true },
             note: { value: '', isMandatory: false }
         };
         expect(checkIsFormValid(form)).toBe(true);
     });
 
     it('is invalid when any field carries an error', () => {
-        const form: Form = { name: { value: 'Kiel', hasError: true } };
+        const form: Form = { name: { value: 'Beispielstadt', hasError: true } };
         expect(checkIsFormValid(form)).toBe(false);
     });
 

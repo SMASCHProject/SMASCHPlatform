@@ -5,16 +5,16 @@ import { mapEditUserFormToUserBody } from './mapEditUserForm';
 describe('mapEditUserFormToUserBody', () => {
     it('maps the fields it is given', async () => {
         const body = await mapEditUserFormToUserBody({
-            firstname: { value: 'Carina' },
-            lastname: { value: 'König' },
+            firstname: { value: 'Alex' },
+            lastname: { value: 'Beispiel' },
             allowedToContact: { value: PrivacyLevel.Everybody },
             profileVisibility: { value: PrivacyLevel.School },
             subjects: { value: [{ id: 5, localizations: [{ id: 6 }] }] }
         } as unknown as Partial<ProfileForm>);
 
         expect(body).toMatchObject({
-            firstname: 'Carina',
-            lastname: 'König',
+            firstname: 'Alex',
+            lastname: 'Beispiel',
             allowedToContact: PrivacyLevel.Everybody,
             profileVisibility: PrivacyLevel.School
         });
@@ -26,7 +26,7 @@ describe('mapEditUserFormToUserBody', () => {
     absent has to stay absent -- Strapi would otherwise overwrite it.
     */
     it('leaves untouched fields undefined', async () => {
-        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Carina' } });
+        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Alex' } });
 
         expect(body.lastname).toBeUndefined();
         expect(body.pronouns).toBeUndefined();
@@ -39,7 +39,7 @@ describe('mapEditUserFormToUserBody', () => {
     additional role and interests whenever another section was saved.
     */
     it('leaves the three text fields out when they were not edited', async () => {
-        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Carina' } });
+        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Alex' } });
 
         expect(body.job).toBeUndefined();
         expect(body.additionalRole).toBeUndefined();
@@ -60,7 +60,7 @@ describe('mapEditUserFormToUserBody', () => {
     user's languages and subjects.
     */
     it('leaves the relations out when they were not edited', async () => {
-        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Carina' } });
+        const body = await mapEditUserFormToUserBody({ firstname: { value: 'Alex' } });
 
         expect(body.spokenLanguages).toBeUndefined();
         expect(body.subjects).toBeUndefined();
