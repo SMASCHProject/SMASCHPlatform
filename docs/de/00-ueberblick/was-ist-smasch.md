@@ -63,6 +63,9 @@ Schulentwicklung zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber au
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und
 Übersetzung.
 
+<img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
+
+
 Die folgende Übersicht basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten Funktionsumfang.
 
 | Funktion                                     | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
