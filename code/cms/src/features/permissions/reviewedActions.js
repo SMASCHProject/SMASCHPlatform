@@ -3,9 +3,9 @@
 /**
  * The content-API actions the authenticated role may have enabled: each one is guarded by a
  * policy, scoped in a custom controller, or serves editorial content without personal data (the
- * reasons per action are in docs/permissions.md, "Authenticated role"). Default deny: the boot
- * warns about every other action it finds enabled, including the ones Strapi or an admin ticked,
- * and those a new content type or plugin brings along. Adding to the list needs a policy or a
+ * reasons per action are in docs/de/10-entwicklung/berechtigungen.md, "Rolle `authenticated`").
+ * Default deny: the boot warns about every other action it finds enabled, including the ones
+ * Strapi or an admin ticked, and those a new content type or plugin brings along. Adding to the list needs a policy or a
  * controller that scopes the read -- `createCoreRouter` adds neither.
  *
  * tests/unit/bootstrap/setupPermissions.test.js pins that the bootstrap enables exactly these.

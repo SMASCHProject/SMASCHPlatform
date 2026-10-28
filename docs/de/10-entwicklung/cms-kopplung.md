@@ -1,0 +1,127 @@
+# Kopplung von Web-App und CMS
+
+> **Für:** Entwickler:innen
+>
+> **Zuletzt geprüft:** noch nicht geprüft
+
+Web-App und CMS teilen sich keinen Code. Trotzdem müssen an vielen Stellen beide Seiten
+zusammenpassen: Die Web-App fragt nach Feldern, die das CMS kennen muss, und schickt Daten, die
+das CMS annehmen muss. Diese Seite listet alle Stellen, die du in beiden Paketen gemeinsam ändern
+musst. Wie die beiden Programme grundsätzlich zusammenspielen, steht in
+[Architektur](architektur.md).
+
+## Kein geteilter Vertrag
+
+> Es gibt keinen Codegen und keine gemeinsamen Typen. Ändert sich ein Schema im CMS, merkt
+> TypeScript in der Web-App davon nichts.
+
+Die Remote-Typen unter `code/web/src/types/<Entity>/remote/` sind von Hand geschrieben (siehe
+[Remote-, Domänen- und Mapping-Typen](architektur.md#remote--domänen--und-mapping-typen)). Wer nur
+eine Seite ändert, baut einen Fehler, der erst zur Laufzeit auffällt — oft still, als fehlendes
+Feld.
+
+Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
+
+## Die Listen, die beide Seiten pflegen
+
+> Ändere eine Zeile dieser Tabelle immer auf beiden Seiten im selben Merge Request. Die Pfade
+> stehen relativ zum jeweiligen Paket.
+
+| Was                         | Web-App (`code/web/`)                                                                                   | CMS (`code/cms/`)                                                                                                                                        |
+| --------------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| UIDs der Bausteine          | `src/types/BuildingBlock/domain/building-block.ts` (`BuildingBlockType`)                                | `src/api/tab/content-types/tab/schema.json` (Dynamische Zone `content`)                                                                                  |
+| `populate` der Tabs         | nichts: `src/api/tabs/fetchTabs.ts` schickt kein `populate`. Das Mapping in `src/types/Tab` muss passen | `src/features/building-blocks/registry.js`                                                                                                               |
+| `populate` der Protopraktik | `src/api/protopractices/fetchProtopractices.ts` (`fullProtopracticePopulate`), `usePPMembers.ts`        | `src/api/protopractic/services/readScope.js` (`PROTOPRACTICE_POPULATE`)                                                                                  |
+| `populate` der Schule       | `src/api/schools/fetchSchools.ts`, `PPStepParticipants.tsx`                                             | `src/api/school/services/readScope.js` (`SCHOOL_POPULATE`)                                                                                               |
+| `populate` der Konten       | `src/api/users/fetchUsers.ts` und jeder Aufruf von `fetchCurrentUser`                                   | `src/features/users/restrictUserQuery.js` (`USER_POPULATE`, `ME_POPULATE`)                                                                               |
+| Endpunkte                   | `constants.ts` (`enum Endpoint`)                                                                        | `src/api/building-block/routes/building-block.js`; Schreibrouten für Konten in `src/extensions/users-permissions/strapi-server.js` (`USER_WRITE_ROUTES`) |
+| Felder des eigenen Profils  | `src/types/User/remote/user.ts` (`ROwnProfileBody`), `mapEditUserForm.ts`, `WelcomeModal.tsx`           | `src/features/users/updateOwnProfile.js` (`WRITABLE_FIELDS`)                                                                                             |
+| Upload-Typen                | `src/utils/uploadPolicy.ts` (Typen und Limits je Zweck, Deny-Liste)                                     | `src/components/building-block/*.json` (`allowedTypes`), `config/plugins.js` (`deniedTypes`), `src/features/uploads/upload-types.js`                     |
+| Upload-Größe (1 GB)         | `next.config.js` (`bodySizeLimit`), `constants.ts` (`MAX_UPLOAD_PAYLOAD_IN_BYTES`)                      | `config/plugins.js` (`sizeLimit`), `config/middlewares.js` (`formLimit`, `maxFileSize`)                                                                  |
+| Upload-Ordner               | `src/types/Upload/remote/upload.ts` (`RParentFolder`) und die Upload-Actions                            | `src/bootstrap/setupFolders.js` (Wurzeln), `src/features/policies/upload-ownership.js` (Unterordner)                                                     |
+
+<details>
+<summary>Technische Details: Warum das CMS das <code>populate</code> der Tabs allein festlegt</summary>
+
+Das Register `registry.js` speist jeden Lesezugriff auf Tabs, alle Endpunkte der Bausteine und das
+Kopieren von Vorlagen. Der Tab-Controller ignoriert das `populate` der Anfrage. So gibt es für die
+Form eines Tabs nur eine Quelle. `fetchTabs.test.ts` prüft, dass die Web-App wirklich keins
+schickt.
+
+</details>
+
+## Was das CMS still verwirft
+
+> Viele Fehler zwischen Web-App und CMS erzeugen keine Fehlermeldung. Das CMS lässt dann nur ein
+> Feld weg.
+
+- **`populate` ist eine Allowlist.** Lesezugriffe auf Protopraktiken, Schulen und Konten kürzen
+  jedes `populate` auf ihre Liste. Ein neuer Pfad in der Web-App ohne Eintrag im CMS kommt nicht
+  an.
+- **Profilfelder sind eine Allowlist mit Fehler.** `PUT /users/me` antwortet auf jedes Feld
+  außerhalb von `WRITABLE_FIELDS` mit 400 und nennt das Feld. Ein neues Feld ist schreibgeschützt,
+  bis es auf der Liste steht.
+- **Unbekannte Bausteine fallen weg.** Schickt das CMS einen Baustein, den `BuildingBlockType`
+  nicht kennt, lässt `mapBuildingBlocks` ihn weg. Fehlt nur der Fall in `ProtopracticeTab.tsx`,
+  ist er gemappt, erscheint aber nicht.
+
+## Rezept: Neuer Baustein
+
+1. Leg das Schema der Komponente unter `code/cms/src/components/building-block/` an.
+2. Trag die UID in die Dynamische Zone `content` in
+   `code/cms/src/api/tab/content-types/tab/schema.json` ein.
+3. Trag den Baustein in das Register `code/cms/src/features/building-blocks/registry.js` ein. Es
+   steuert `populate` (auch für die Sprachversionen), die Navigation der Endpunkte und welche IDs
+   beim Kopieren wegfallen.
+4. Ergänze `BuildingBlockType` und die Union `BuildingBlock` in
+   `code/web/src/types/BuildingBlock/domain/building-block.ts`.
+5. Schreib den Mapper und ergänze den `switch` in
+   `code/web/src/types/BuildingBlock/mapping/mapBuildingBlocks.ts`.
+6. Ergänze den Fall in `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`.
+7. Prüfen: `npm test` im CMS (`registry.test.js` prüft das Register gegen die Schemas) und in der
+   Web-App (`mapBuildingBlocks.test.ts`). Leg den Baustein in einer Vorlage an und öffne eine
+   Protopraktik daraus.
+
+## Fallen
+
+- **Skalares Feld in `populate`** — Was passiert: Das CMS antwortet mit 400
+  `Invalid key … at content.…`. Die Meldung nennt den Wurzelknoten der Dynamischen Zone, nicht
+  den schuldigen Pfad. Warum: Seit Strapi 5.51 prüft der Query-Validator, dass `populate` nur
+  Relationen und Komponenten nennt. Was tun: Nur Relationen und Komponenten populieren. Felder
+  innerhalb einer Komponente kommen mit, wenn du die Komponente populierst.
+- **Upload-Typ nur auf einer Seite erlaubt** — Was passiert: Die Web-App lässt die Datei zu, das
+  CMS lehnt sie ab, oder umgekehrt. Warum: Die erlaubten Typen und die Deny-Liste stehen gespiegelt
+  in beiden Paketen. Was tun: `uploadPolicy.ts` und `upload-types.js` zusammen ändern. SVG, HTML,
+  XML und JS bleiben auf der Deny-Liste: Das CMS liefert Dateien von seiner eigenen Adresse aus.
+- **Upload-Ordner nach einem Titel benannt** — Was passiert: Niemand darf die Datei später löschen
+  oder verschieben. Warum: `upload-ownership.js` leitet die Rechte aus dem Namen des Unterordners
+  ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`,
+  `protopracticesImages/<documentId der Protopraktik>`. Was tun: Unterordner immer nach der ID
+  benennen.
+
+## KI-Prompts
+
+```text
+Lies zuerst docs/de/10-entwicklung/cms-kopplung.md und docs/de/10-entwicklung/architektur.md.
+Lege den neuen Baustein <name> mit den Feldern <felder> an. Folge dem Rezept „Neuer Baustein":
+zuerst Schema, Dynamische Zone und Register im CMS, dann Typ, Mapper und Anzeige in der Web-App.
+```
+
+## Siehe auch
+
+- [Architektur](architektur.md) — Tabs und Bausteine als wichtigste Kopplung.
+- [Rechte und Policies](sicherheit.md) — wie die Allowlists beim Lesen entstehen.
+- [Testen](testen.md#was-nicht-unit-getestet-wird) — welche Teile der Kopplung kein Test abdeckt.
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] „Rezept: Neuer Baustein": auf das Rezept in `03-bausteine/README.md` verlinken oder es
+      dorthin umziehen, sobald das Kapitel existiert.
+- [ ] „Die Listen, die beide Seiten pflegen", Upload-Zeilen: auf `06-uploads-und-bilder/`
+      verlinken, sobald es existiert.
+
+**Zu prüfen:**
+
+- [ ] „Rezept: Neuer Baustein": die Schritte einmal mit einem echten neuen Baustein durchgehen.

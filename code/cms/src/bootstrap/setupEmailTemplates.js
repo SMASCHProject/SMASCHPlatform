@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const TEMPLATE_DIR = path.join(__dirname, '..', '..', 'docs', 'templates');
+const TEMPLATE_DIR = path.join(__dirname, 'email-templates');
 
 // A template still carrying one of these Strapi stock phrases is an untouched default and may be
 // replaced. Anything else — an admin edit, or an already-seeded SMASCH template — is left alone,
@@ -33,9 +33,9 @@ const isDefault = (template, marker) => (template?.options?.message || '').inclu
 module.exports = {
     /**
      * Seeds the users-permissions email templates (confirmation + reset password) with the SMASCH
-     * versions from docs/templates/. Only templates that still hold Strapi's defaults are replaced,
-     * so admin-panel customizations are never overwritten. Failures are logged and swallowed so a
-     * missing template file can never crash-loop the server.
+     * versions from ./email-templates/. Only templates that still hold Strapi's defaults are
+     * replaced, so admin-panel customizations are never overwritten. Failures are logged and
+     * swallowed so a missing template file can never crash-loop the server.
      *
      * The confirmation template needs FRONTEND_BASE_URL; without it that one template is left on the
      * Strapi default rather than written with a broken link.

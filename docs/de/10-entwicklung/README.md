@@ -12,14 +12,20 @@ Bereich — in der Sektion „Für Entwickler:innen".
 
 | Seite                                             | Worum geht's?                                              | Für              |
 | ------------------------------------------------- | ---------------------------------------------------------- | ---------------- |
+| [Lokale Umgebung](lokale-umgebung.md)             | CMS und Web-App auf dem eigenen Rechner starten            | Entwickler:innen |
 | [Architektur](architektur.md)                     | Wie Web-App und CMS zusammenspielen                        | Entwickler:innen |
+| [Kopplung von Web-App und CMS](cms-kopplung.md)   | Die Stellen, die beide Pakete gemeinsam pflegen            | Entwickler:innen |
 | [Anmeldung und Session](anmeldung-und-session.md) | Login gegen das CMS, Session-Cookie, geschützte Seiten     | Entwickler:innen |
 | [Rechte und Policies](sicherheit.md)              | Rollen, Permissions und Policies im CMS                    | Entwickler:innen |
+| [Berechtigungen](berechtigungen.md)               | Jede freigeschaltete Aktion und ihre Absicherung           | Entwickler:innen |
 | [Barrierefreiheit](barrierefreiheit.md)           | Regeln und Tests, damit alle Menschen SMASCH nutzen können | Entwickler:innen |
 | [Testen](testen.md)                               | Teststrategie, Test-Kit und die zwei Ebenen der a11y-Tests | Entwickler:innen |
 
 ## Hier anfangen
 
-- **Neu im Code:** [Architektur](architektur.md)
+- **Neu im Code:** [Lokale Umgebung](lokale-umgebung.md), danach [Architektur](architektur.md)
+- **Neuer Baustein:** [Rezept: Neuer Baustein](cms-kopplung.md#rezept-neuer-baustein)
 - **Neuer Endpunkt im CMS:** [Rezept: Neuer Endpunkt im CMS](sicherheit.md#rezept-neuer-endpunkt-im-cms)
+- **Neue öffentliche Seite:** [Rezept: Eine neue öffentliche Seite](anmeldung-und-session.md#rezept-eine-neue-öffentliche-seite)
 - **Neue Komponente bauen:** [Rezept: Eine neue Komponente barrierefrei bauen](barrierefreiheit.md#rezept-eine-neue-komponente-barrierefrei-bauen)
+- **Ersten Test schreiben:** [Rezept: Den ersten Test in einem neuen Bereich schreiben](testen.md#rezept-den-ersten-test-in-einem-neuen-bereich-schreiben)

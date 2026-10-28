@@ -84,11 +84,14 @@ _Folgt._
 Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 
 - [Übersicht](de/10-entwicklung/README.md) · [Overview (en)](en/10-entwicklung/README.md)
+- [Lokale Umgebung](de/10-entwicklung/lokale-umgebung.md)
 - [Architektur](de/10-entwicklung/architektur.md)
+- [Kopplung von Web-App und CMS](de/10-entwicklung/cms-kopplung.md)
 - [Anmeldung und Session](de/10-entwicklung/anmeldung-und-session.md)
 - [Rechte und Policies](de/10-entwicklung/sicherheit.md)
+- [Berechtigungen](de/10-entwicklung/berechtigungen.md)
 - [Barrierefreiheit](de/10-entwicklung/barrierefreiheit.md) · [Accessibility (en)](en/10-entwicklung/barrierefreiheit.md)
-- [Testen](de/10-entwicklung/testen.md)
+- [Testen](de/10-entwicklung/testen.md) · [Testing (en)](en/10-entwicklung/testen.md)
 
 ## Glossar
 

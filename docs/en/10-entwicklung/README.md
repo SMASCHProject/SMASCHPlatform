@@ -13,7 +13,9 @@ to the whole codebase. Anything that only concerns one area is on the page for t
 | Page                                 | What is it about?                                    | For        |
 | ------------------------------------ | ---------------------------------------------------- | ---------- |
 | [Accessibility](barrierefreiheit.md) | Rules and tests that make SMASCH usable for everyone | Developers |
+| [Testing](testen.md)                 | Test strategy, test kit and the two a11y test tiers  | Developers |
 
 ## Start here
 
 - **Building a new component:** [Recipe: Building an accessible component](barrierefreiheit.md#recipe-building-an-accessible-component)
+- **Writing your first test:** [Recipe: Writing the first test in a new area](testen.md#recipe-writing-the-first-test-in-a-new-area)

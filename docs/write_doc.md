@@ -142,6 +142,7 @@ Startliste für `10-entwicklung/` (darf wachsen):
 | `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
 | `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
 | `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
+| `berechtigungen.md`   | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens           |
 | `konventionen.md`     | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
@@ -239,7 +240,7 @@ niemand mehr die alte Stelle braucht. So gibt es nie 2 Wahrheiten, und KI-Agente
 | web: `docs/testing.md`, `docs/testing_advanced.md`           | `10-entwicklung/testen.md`                                                                                                             |
 | web: `docs/security.md`                                      | `10-entwicklung/sicherheit.md` — **ohne Schwachstellen und akzeptierte Risiken**, siehe [Abschnitt 6](#6-sicherheit-und-vertrauliches) |
 | cms: `docs/creating-a-protopractice-template.md`             | `04-vorlagen-und-inhalte/`                                                                                                             |
-| cms: `docs/permissions.md`                                   | Entwickler:innen-Sektion von `05-…/rollen-und-berechtigungen.md` + `10-entwicklung/sicherheit.md`                                      |
+| cms: `docs/permissions.md`                                   | `10-entwicklung/berechtigungen.md`                                                                                                     |
 | cms: `CONTEXT.md`                                            | `glossar.md` (einfach) + `10-entwicklung/inhaltsmodell.md` (technisch)                                                                 |
 | cms: `docs/strapi_doku.md`                                   | **Erst prüfen** — stammt aus „Project Marketplace". Nur Geprüftes nach `04` und `05`.                                                  |
 | cms: `docs/locale-drift-audit.md`, `docs/refactor_batch2.md` | **Keine Doku.** Interne Audits und Tickets — als Issues anlegen, nicht veröffentlichen.                                                |

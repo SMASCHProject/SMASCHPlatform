@@ -40,8 +40,8 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
   Schülergruppe und [Kontotyp](../glossar.md#kontotyp) Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
   Konto (siehe [Das Rollenmodell](#das-rollenmodell)).
 - **Die Rolle `public` ist leer.** Alles, was ohne Anmeldung laufen muss (Login, Registrierung,
-  Impressum …), geht über das API-Token. Welche Aktionen das Token braucht, steht in
-  `code/cms/docs/permissions.md` unter „API token".
+  Impressum …), geht über das API-Token. Welche Aktionen das Token braucht, steht unter
+  [Berechtigungen: API-Token](berechtigungen.md#api-token).
 - **Das API-Token muss vom Typ Custom sein.** Ein Token mit vollem Zugriff umgeht die Permissions
   ganz. Die Policies lehnen dann zwar weiter ab, weil sie keine Person sehen — aber jede Aktion
   ohne Policy steht offen.
@@ -85,8 +85,8 @@ mit Schulrecht `admin` sieht keine fremden Protopraktiken.
 
 ## Was welche Rolle darf
 
-> Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht in
-> `code/cms/docs/permissions.md`.
+> Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht auf der Seite
+> [Berechtigungen](berechtigungen.md).
 
 | Aktion                                                                           | Wer darf                                                                                                                                      |
 | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,7 +117,7 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
   Standard-Haken von Strapi mit (`auth.callback`, `auth.register` …). Entferne sie im Strapi-Admin-Panel.
 - Ein Test (`code/cms/tests/unit/bootstrap/setupPermissions.test.js`) prüft, dass der Start genau
   `REVIEWED_ACTIONS` freischaltet. Ob jede davon eine Policy hat, prüft er nicht — dafür ist die
-  Tabelle in `code/cms/docs/permissions.md` da.
+  Tabelle unter [Berechtigungen](berechtigungen.md#rolle-authenticated) da.
 
 ## Policies: Freischalten heißt nicht absichern
 
@@ -154,7 +154,8 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
   Konten in `code/cms/src/features/policies/user-visibility.js`.
 - **`populate` ist eine Allowlist** oder setzt der Controller selbst. Was nicht auf der Liste steht,
   fällt still weg. Für Protopraktiken muss deshalb jeder neue Pfad in `fullProtopracticePopulate`
-  (Web-App) auch in `PROTOPRACTICE_POPULATE` (CMS) stehen.
+  (Web-App) auch in `PROTOPRACTICE_POPULATE` (CMS) stehen. Alle Listen dieser Art stehen in
+  [Kopplung von Web-App und CMS](cms-kopplung.md).
 - **Fremde Konten kommen gekürzt.** Jede Nutzerzeile einer Antwort läuft durch
   `stripUsersInResponse`: `email` nur mit Kontaktrecht (dazu `canContact`), keine
   Privatsphäre-Einstellungen.
@@ -186,6 +187,14 @@ Regeln für den Code der Web-App:
   `requireCurrentUserToken()` (siehe [Tokens im Server-Code holen](anmeldung-und-session.md#tokens-im-server-code-holen)).
 - **Die Identität kommt aus der Session, nie aus dem Formular.** `sendEmail` nimmt z. B. die
   absendende Person aus der Session und die empfangende als ID. Die E-Mail-Adresse löst das CMS auf.
+  Darum braucht eine Kontaktanfrage auch das Recht, das Profil zu sehen: Antwortet
+  `GET /users/:id` mit 404, geht keine E-Mail raus — auch wenn `allowedToContact` sie erlauben
+  würde.
+- **Keine Server Action gibt ein Token an den Browser.** Strapi antwortet auf Registrierung und
+  neues Passwort mit `{ jwt, user }`. `createUser` und `resetUserPassword` melden nur, ob es
+  geklappt hat.
+- **Auch Übersetzen braucht eine Session.** Die Actions in `code/web/src/utils/translate.ts`
+  lehnen ohne Anmeldung ab, damit niemand das DeepL-Kontingent ohne Konto aufbraucht.
 - **Rechne mit fehlenden Feldern.** Fremde Konten haben oft keine `email`, Zusammenfassungen keine
   Personen. Die Domänentypen in `code/web/src/types/` markieren diese Felder als optional.
 - **404 heißt oft „nicht erlaubt".** Die Detailseiten zeigen dann „nicht gefunden". Das ist so
@@ -205,11 +214,11 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 | Was                                         | Datei                                                                | Symbol                                                                |
 | ------------------------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------- |
 | Geprüfte Aktionen der Rolle `authenticated` | `code/cms/src/features/permissions/reviewedActions.js`               | `REVIEWED_ACTIONS`                                                    |
-| Freischalten beim Start                     | `code/cms/src/bootstrap/setupPermissions.js`                         | `boostrapPermissions`                                                 |
+| Freischalten beim Start                     | `code/cms/src/bootstrap/setupPermissions.js`                         | `bootstrapPermissions`                                                |
 | Bausteine für Policies                      | `code/cms/src/features/policies/protopractic-checks.js`              | `isProtopracticeOwner`, `isProtopracticeParticipant`                  |
 | Regel der Baustein-Policies                 | `code/cms/src/features/policies/block-content-access.js`             | `authorizeBlockWrite`                                                 |
 | Schreibwege für Konten                      | `code/cms/src/extensions/users-permissions/strapi-server.js`         | `USER_WRITE_ROUTES`                                                   |
-| Jede Aktion mit ihrer Absicherung           | `code/cms/docs/permissions.md`                                       | –                                                                     |
+| Jede Aktion mit ihrer Absicherung           | [Berechtigungen](berechtigungen.md)                                  | –                                                                     |
 | Rollen in der Web-App                       | `code/web/src/utils/protopractices.ts`, `code/web/src/utils/user.ts` | `getProtopracticePOV`, `getUserContainerPermissions`, `hasEditRights` |
 | Kontotyp und Schulrecht (Web-App)           | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
 
@@ -224,7 +233,8 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
    `ctx.state.user` nicht vergessen.
 4. Trag die Aktion in `REVIEWED_ACTIONS` ein.
 5. Schalte sie in `code/cms/src/bootstrap/setupPermissions.js` frei.
-6. Trag sie mit ihrer Policy in die Tabelle in `code/cms/docs/permissions.md` ein.
+6. Trag sie mit ihrer Policy in die Tabelle auf der Seite
+   [Berechtigungen](berechtigungen.md#rolle-authenticated) ein.
 7. Trag den Endpunkt in `enum Endpoint` in `code/web/constants.ts` ein.
 8. Schreib die Funktion unter `code/web/src/api/<entity>/`. Hol das Token mit
    `requireCurrentUserToken()`.
@@ -266,10 +276,10 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 ## KI-Prompts
 
 ```text
-Lies zuerst docs/de/10-entwicklung/sicherheit.md und code/cms/docs/permissions.md.
+Lies zuerst docs/de/10-entwicklung/sicherheit.md und docs/de/10-entwicklung/berechtigungen.md.
 Lege im CMS den Endpunkt <METHOD> <pfad> für <zweck> an. Erlaubt ist er für <regel, z. B.
 Mitglieder der Protopraktik ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
-Policy mit Test, REVIEWED_ACTIONS, setupPermissions.js, permissions.md, dann Endpoint und
+Policy mit Test, REVIEWED_ACTIONS, setupPermissions.js, berechtigungen.md, dann Endpoint und
 Server Action in der Web-App.
 ```
 
@@ -289,9 +299,11 @@ Server Action in der Web-App.
       welche Rolle darf" in Einfacher Sprache dorthin übernehmen und hier verlinken.
 - [ ] „Uploads": nach `06-uploads-und-bilder/` umziehen, sobald es das Kapitel gibt, und hier nur
       einen Satz mit Link lassen.
-- [ ] `code/cms/docs/permissions.md` und `docs/security.md` nach
-      [Bestehende Dokumente übernehmen](../../write_doc.md#4-bestehende-dokumente-übernehmen)
-      überführen: Inhalt prüfen, an der alten Stelle durch einen Link ersetzen. Die akzeptierten
-      Risiken in `docs/security.md` bleiben intern und kommen nicht in die Doku.
-- [ ] „Was welche Rolle darf": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
-      existiert (`fullProtopracticePopulate` ↔ `PROTOPRACTICE_POPULATE`).
+- [ ] Die alte Datei `docs/security.md` im Repo `smasch-fe` durch einen Link auf diese Seite
+      ersetzen. Die akzeptierten Risiken dort bleiben intern und kommen nicht in die Doku.
+
+**Zu prüfen:**
+
+- [ ] „Zusammenspiel Web-App und CMS", Übersetzen braucht eine Session: Der Grund
+      (DeepL-Kontingent) ist abgeleitet, nicht belegt. Gelesen in `translate.ts`
+      (`getCurrentUserToken`).
