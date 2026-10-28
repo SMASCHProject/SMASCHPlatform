@@ -193,7 +193,8 @@ der beteiligten Einrichtungen geprüft werden. Die Plattform ist in der Präsent
 Tandemschulen ausgerichtet. Eine Nutzung durch einzelne Einrichtungen, größere Netzwerke oder mehr
 als zwei Partner kann deshalb Änderungen an der Software erfordern.
 
-<img width="1536" height="1024" alt="SMASCH über Schule hinaus" src="https://github.com/user-attachments/assets/942d501f-9877-4604-88d6-234a1507b8cd" />
+
+<img width="1536" height="1024" alt="Gemeinsam erproben, lernen und reflektieren" src="https://github.com/user-attachments/assets/b26975cd-ebcf-4b8f-8aee-873cb13a09bb" />
 
 
 Welche Anpassungen über Einstellungen möglich sind und welche Programmierung benötigen, erläutert die
