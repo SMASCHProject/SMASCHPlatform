@@ -13,6 +13,8 @@ Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbei
 dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. 
 In diesem Rahmen wurde 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
+Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
+
 ## Für Nutzer:innen
 
 ### Hintergrund und pädagogischer Ansatz
