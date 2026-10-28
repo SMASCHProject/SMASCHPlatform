@@ -31,7 +31,11 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 > **Hinweis:** Technikkenntnisse aus dem Alltag helfen beim Einstieg. Sie ersetzen aber nicht das
 > Wissen und die Zuständigkeiten, die ein professioneller Betrieb braucht.
 
-**Was diese Doku dir bieten soll:**
+
+<img width="1774" height="887" alt="SMASCH_ Plattform für Tandem-Kollaboration" src="https://github.com/user-attachments/assets/6b693b0e-6b05-47d1-8db8-efb964d5c6f4" />
+
+
+## Was diese Doku dir bieten soll:
 
 - Sie zeigt, wie du SMASCH im Unterricht und für Projektarbeiten einsetzen kannst.
 - Sie hilft dir einzuschätzen, was du für SMASCH brauchst, was du anpassen kannst und wie der
