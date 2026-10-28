@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-SMASCH ist eine Plattform, auf der Schulen gemeinsam an Projekten arbeiten. Dieses Kapitel zeigt,
+SMASCH ist eine Plattform, auf der Schulen (oder weitere Projektpartner) gemeinsam an Projekten arbeiten. Dieses Kapitel zeigt,
 was SMASCH ist und wie die Teile zusammenhängen. Hier steht auch, für wen diese Doku gedacht ist
 und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel gehst.
 
@@ -17,7 +17,7 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 
 ## An wen richtet sich diese Doku?
 
-> Diese Doku ist für alle, die SMASCH als Ganzes oder einzelne Funktionen davon einsetzen,
+> Diese Doku ist für alle, die die SMASCH-Plattform als Ganzes oder einzelne Funktionen davon einsetzen,
 > anpassen oder weiterentwickeln wollen.
 
 | Wer?                                                                                                                             | Was suchst du hier?                                            | Hier anfangen                                               |
