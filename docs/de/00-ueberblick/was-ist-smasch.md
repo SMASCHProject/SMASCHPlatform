@@ -17,9 +17,9 @@ dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umga
 
 ### Hintergrund und pädagogischer Ansatz
 
-_Was ist SMASCH? Wie verstehen wir Schulentwicklung und Digitalität? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
+_Was ist SMASCH? Wie hängt Schulentwicklung mit Digitalität zusammen? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
 
-SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt, das Schulen dabei
+SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2024-2026), das Schulen dabei
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
 kritisch-reflexiv zu gestalten.
 
@@ -44,13 +44,13 @@ entwickeln Beteiligte gemeinsame Vorstellungen, erproben Veränderungen im Allta
 deren Wirkungen.
 
 Der Austausch zwischen Schulen, auch über Ländergrenzen hinweg, eröffnet neue Perspektiven und macht
-unterschiedliche Erfahrungen für die eigene Entwicklung nutzbar. Außerdem stehen Schulen gerade bei
+unterschiedliche Erfahrungen für die eigene Entwicklung nutzbar. Schulen stehen gerade bei
 Fragen der Digitalität oft unabhängig vom nationalen Kontext vor denselben Fragen.
 
-Eine zentrale Rolle spielen dabei sogenannte Protopraktiken: offene Vorschläge für Unterricht und
-Schulentwicklung, die an bestehende Praktiken anknüpfen und vor Ort erprobt, angepasst und
-weiterentwickelt werden. Sie bieten Orientierung und Gestaltungsspielraum, statt fertige Lösungen
-vorzugeben. So verbindet SMASCH konkrete pädagogische Praxis mit der kritischen Auseinandersetzung
+Eine zentrale Rolle spielten während der Projektlaufzeit sogenannte Protopraktiken: offene Vorschläge für Unterricht und
+Schulentwicklung, die an bestehende Praktiken anknüpften und vor Ort erprobt, angepasst und
+weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen
+vorzugeben. So verband SMASCH konkrete pädagogische Praxis mit der kritischen Auseinandersetzung
 darüber, wie Technologien Bildung prägen und wie Schulgemeinschaften diese Entwicklung selbst
 mitgestalten können.
 
@@ -58,7 +58,7 @@ mitgestalten können.
 
 _Welche Funktionen gibt es tatsächlich? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
 
-Die Plattform ermöglicht Schulen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
+Die Plattform ermöglicht Schulen, aber auch anderen Gruppen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
 Schulentwicklung zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Sie
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und
 Übersetzung.
@@ -67,7 +67,7 @@ Die folgende Übersicht basiert auf den Beschreibungen und Screenshots einer Pr�
 
 | Funktion                                     | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persönliche und gemeinsame Zugänge           | Erwachsene melden sich mit einem persönlichen Konto an. Schüler:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                      | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Schülerinnengruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede/r Schüler/in muss sich ein eigenes Passwort merken.                                                                             |
+| Persönliche und gemeinsame Zugänge           | Erwachsene melden sich mit einem persönlichen Konto an. Schüler:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                      | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Schülergruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede:r Schüler:in muss sich ein eigenes Passwort merken.                                                                             |
 | Persönliche Profile                          | Erwachsene stellen sich und ihre Schule über Interessen, Unterrichtsfächer und ihren Schulalltag vor. Als Profilbild ist beispielsweise ein Gegenstand vorgesehen.                                                                   | Ein Profil, das gegenseitiges Kennenlernen und fachlichen Austausch unterstützt. Personen werden nicht, wie es klassischerweise der Fall ist, mit ihrem Gesicht sichtbar, sondern geben durch das Profilbild auf kreative Weise etwas von ihrer Persönlichkeit preis (z.B. Lieblingskaffeetasse). |
 | Schulseiten                                  | Schulen stellen sich mit Informationen und Bildern vor und legen fest, für wen ihre Seite sichtbar ist.                                                                                                                              | Eine Schulpräsentation, die anderen Einblick in den jeweiligen Kontext gibt. Statt Zahlen und Fakten in den Vordergrund zu stellen, geht es darum die Motivation, Vision und Kultur einer Schule sichtbar zu machen.                                                                              |
 | Protopraktiken-Räume                         | Zwei Tandemschulen arbeiten in einem gemeinsamen Raum an einem Thema. Die Screenshots zeigen eine Einführung, mehrere Arbeitsphasen und eine Übersicht der Beteiligten.                                                              | Ein gemeinsamer, strukturierter Arbeitsbereich für einen Entwicklungsprozess. Nur Mitglieder der Tandemschulen haben Einblick in die gemeinsame Arbeit und können die Teilnehmenden sehen.                                                                                                        |
@@ -280,16 +280,16 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 - [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen stehen jetzt sichtbar unter den Überschriften — bewusst abweichend von `write_page.md`, das stattdessen eine Kurzeinleitung je Thema vorsieht. Text
       anschließend an [So ist eine Seite aufgebaut](../../write_page.md) anpassen (Einführung für
-      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Schülergruppen", „Gruppenkonto"). (→ Aliena)
+      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Schülergruppen", „Gruppenkonto"). (→ Aliena) done.
 - [ ] Einführung: Mit „Transnationale" auch Kollaboration im Allgemeinen nennen, damit Leser:innen
       ohne transnationalen Kontext nicht abgeschreckt werden ([Kommentar Nina/Aliena](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=jjCi5t&nav=eyJjIjoxNDk4NjA2NzQ1fQ%3D%3D): bisher
-      Originalzitat der Website). (→ Aliena)
+      Originalzitat der Website). (→ Aliena) done.
 - [ ] „Hintergrund und pädagogischer Ansatz": Durchgehend Vergangenheitsform, da SMASCH beim
-      Release abgeschlossen ist ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IoWcT6&nav=eyJjIjo2ODk4OTkzNX0%3D)). (→ Aliena)
+      Release abgeschlossen ist ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IoWcT6&nav=eyJjIjo2ODk4OTkzNX0%3D)). (→ Aliena) done
 - [ ] „Hintergrund und pädagogischer Ansatz": Digitalitätsverständnis konkreter fassen, siehe
       [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)
 - [ ] „Hintergrund und pädagogischer Ansatz": Eine der beiden Leitfragen auswählen. Nina schlägt
-      die konkretere zweite Frage vor. (→ Nina/Aliena)
+      die konkretere zweite Frage vor. (→ Nina/Aliena) done.
 - [ ] „Was die Plattform ermöglicht": Erklären, wie die Plattform zusammen mit den Protopraktiken
       genutzt wurde und wie sich Protopraktiken von Blaupausen und Best Practices unterscheiden
       ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina)
@@ -300,7 +300,7 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
       Übersetzung/DeepL-API-Key in 07 Betreiben verlinken, sobald die Seite existiert.[siehe hier](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ecOTAS&nav=eyJjIjozMDY4MzQ2MDB9) (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Erklären, dass es das Gerüst der Plattform und ein CMS zum
       Einpflegen der Inhalte gibt; auf 04 Vorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
-- [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen
+- [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen - Raum für eure Ideen: Birte, Milan, Nina. 
       oder streichen.(→ Aliena)[Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=6bi4fn&nav=eyJjIjoxNTMzOTA2MDY3fQ%3D%3D)
 - [ ] „Voraussetzungen und Grenzen", „Eine eigene Plattform starten": „07 Betreiben, folgt" durch
       Links ersetzen, sobald `07-betreiben/README.md` existiert. (→ Birte/Milan)
