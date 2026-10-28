@@ -6,12 +6,12 @@
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist eine transnationale, digitalitätsorientierte Schulentwicklungsplattform.
-Sie soll Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
+Die SMASCH-Plattform ist 2024 im Rahmes eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
-Rolle einzunehmen. Der Fokus liegt auf (der transnationalen) einer kollaborativen Zusammenarbeit und
-dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
-([Zitat, 06.10.2026](https://smasch.eu/das-ist-smasch-ii/))
+Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
+dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. 
+In diesem Rahmen wurde 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 ## Für Nutzer:innen
 
@@ -23,7 +23,7 @@ SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2024-20
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
 kritisch-reflexiv zu gestalten.
 
-Digitalität beschreibt dabei, wie eng digitale Technologien mit unserem Alltag, unseren Beziehungen
+Digitalität beschreibt, wie eng digitale Technologien mit unserem Alltag, unseren Beziehungen
 und unserem Lernen verwoben sind – und wie sie diese verändern.
 
 SMASCH versteht Digitalität als gesellschaftliche und kulturelle Bedingung, in der analoge und
@@ -37,8 +37,8 @@ sozialen, politischen und ökologischen Auswirkungen kritisch zu reflektieren. K
 im Schulalltag werden so mit der gemeinsamen Frage verbunden, welche Zukunft von Schule wir
 gestalten wollen.
 
-Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess: Ausgehend von der Frage
-„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
+Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess: 
+Ausgehend von der Frage„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
 Kultur der Digitalität und wie können wir diesen Wandel passend zu unserer Schule gestalten?"
 entwickeln Beteiligte gemeinsame Vorstellungen, erproben Veränderungen im Alltag und reflektieren
 deren Wirkungen.
