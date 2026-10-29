@@ -4,8 +4,8 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-SMASCH ist eine Plattform, auf der Schulen (oder weitere Projektpartner) gemeinsam an Projekten arbeiten. Dieses Kapitel zeigt,
-was SMASCH ist und wie die Teile zusammenhängen. Hier steht auch, für wen diese Doku gedacht ist
+Die SMASCH-Plattform ist ein Ort, an dem Schulen (oder weitere Projektpartner) gemeinsam an Projekten arbeiten. Dieses Kapitel zeigt,
+was die SMASCH-Plattform ist und wie die Teile zusammenhängen. Hier steht auch, für wen diese Doku gedacht ist
 und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel gehst.
 
 ## Seiten in diesem Kapitel
@@ -23,9 +23,9 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 | Wer?                                                                                                                             | Was suchst du hier?                                            | Hier anfangen                                               |
 | -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
 | **Lehrkräfte und Schulleitungen**, die gemeinsame, digitale Bildungsprojekte gestalten                                           | Wie läuft eine Protopraktik ab, und was brauche ich dafür?     | [02 Erste Protopraktik](../02-erste-protopraktik/README.md) |
-| **Menschen, die SMASCH nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann SMASCH, und wie hängt alles zusammen?                 | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
-| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt SMASCH zu unserer Art der Zusammenarbeit?                | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
-| **IT-Verantwortliche und technische Dienstleister:innen**, die SMASCH für eine Einrichtung installieren und betreiben            | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
+| **Menschen, die die SMASCH-Plattform nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann die Plattform, und wie hängt alles zusammen?                 | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
+| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt die Plattform zu unserer Art der Zusammenarbeit?                | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
+| **IT-Verantwortliche und technische Dienstleister:innen**, die die SMASCH-Plattform für eine Einrichtung installieren und betreiben            | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
 | **Entwickler:innen**, die den Code für eigene Vorhaben anpassen und weiterentwickeln                                             | Wie ist der Code aufgebaut, und wo fange ich an?               | [10 Entwicklung](../10-entwicklung/README.md)               |
 
 > **Hinweis:** Technikkenntnisse aus dem Alltag helfen beim Einstieg. Sie ersetzen aber nicht das
@@ -37,10 +37,10 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 
 ## Was diese Doku dir bieten soll:
 
-- Sie zeigt, wie du SMASCH im Unterricht und für Projektarbeiten einsetzen kannst.
-- Sie hilft dir einzuschätzen, was du für SMASCH brauchst, was du anpassen kannst und wie der
+- Sie zeigt, wie du die SMASCH-Plattform im Unterricht und für Projektarbeiten einsetzen kannst.
+- Sie hilft dir einzuschätzen, was du für die SMASCH-Plattform brauchst, was du anpassen kannst und wie der
   technische Betrieb aussieht.
-- Sie hilft dir, den Aufwand abzuschätzen und SMASCH sicher in Betrieb zu nehmen.
+- Sie hilft dir, den Aufwand abzuschätzen und die SMASCH-Plattform sicher in Betrieb zu nehmen.
 - Sie zeigt, welche Funktionen du in andere Anwendungen übernehmen kannst.
 
 ## TODO
