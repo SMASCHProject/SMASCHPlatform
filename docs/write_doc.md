@@ -290,6 +290,9 @@ das Issue verlinken. Ist der Bug behoben, verschwindet der Workaround.
 - Der Code hat seine eigene Lizenz (`LICENSE` in der Repo-Wurzel). Code-Beispiele in der Doku
   dürfen zusätzlich unter der Code-Lizenz genutzt werden.
 - Wer zur Doku beiträgt, stimmt zu, dass der Beitrag unter CC BY 4.0 steht.
+- **Zeig, dass beides erwünscht ist.** Die Doku lädt darf dezent zum Weiterverwenden und Mitwirken einladen.
+  Call-to-actions an passender Stelle, nicht aufdringlich. Wie ein solcher Hinweis aussieht und wo er steht,
+  beschreibt [So ist eine Seite aufgebaut](write_page.md#24-einladen-zum-mitwirken-und-nachnutzen).
 - **Fremde Bilder nur unter CC0 oder CC BY** — im Zweifel weglassen. Quelle und Lizenz stehen
   direkt unter dem Bild.
 
@@ -390,6 +393,9 @@ Dimensionen des Reviews:
    oder Listen, Überschriftenebenen, Screenshot-Platzhalter, die später Alt-Text brauchen.
 8. Alles, was dem Projekt in einem öffentlichen Open-Source-Repo peinlich wäre (Ton, interner
    Jargon, durchgesickerte interne Details, allzu offene Beschreibungen von Bugs).
+9. Einladung zum Mitwirken und Nachnutzen: Nutzt die Seite, wo es sich anbietet, einen dezenten
+   Hinweis zum Weiterverwenden oder Mitwirken? Ist er ein „Kann", höchstens einer je Sektion, und
+   nicht aufdringlich? Verlinkt er keine noch fehlenden Dateien (`CONTRIBUTING.md`)?
 
 Ausgabeformat: eine nummerierte Liste von Befunden, die wichtigsten zuerst. Für jeden Befund: Datei
 
@@ -437,6 +443,9 @@ Mit ⚙ markierte Punkte prüft `npm run lint:docs` mit.
 - [ ] Neue Fachbegriffe im Glossar und beim ersten Vorkommen verlinkt
 - [ ] Bilder: Testdaten, ⚙ Alt-Text, richtiger Ordner, fremde Bilder mit Quelle und Lizenz
 - [ ] ⚙ Relative Links funktionieren; keine absoluten Links auf das eigene Repo
+- [ ] Wo es sich anbietet, lädt ein dezenter Hinweis zum Weiterverwenden (CC BY) oder Mitwirken ein —
+      höchstens einer je Sektion, als „Kann"; Links auf noch fehlende Dateien stehen in der
+      TODO-Sektion
 
 ---
 
@@ -460,6 +469,7 @@ Die Entscheidungen zum Format einer Seite stehen in
 | Sicherheitslücken und akzeptierte Risiken bleiben intern       | Die Doku ist öffentlich.                                                                          |
 | Seiten von einer KI beginnen als „noch nicht geprüft"          | Nur ein Mensch kann die Schritte in der laufenden App ausprobieren.                               |
 | Bekannte Bugs kommen in Issues, nicht in die Doku              | Die Doku beschreibt, wie es funktionieren soll. Nach dem Bugfix bliebe eine falsche Seite zurück. |
+| Doku lädt dezent zum Mitwirken und Nachnutzen ein              | Open Source lebt von Beiträgen und Nachnutzung; ein aufdringlicher Daueraufruf nutzt sich ab.     |
 
 ---
 
