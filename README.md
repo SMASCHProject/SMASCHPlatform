@@ -3,11 +3,11 @@
 > Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
-Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat, 
-sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten. 
-Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema, 
-halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über 
-Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die 
+Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
+sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten.
+Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema,
+halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über
+Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die
 Zusammenarbeit über Sprachgrenzen hinweg.
 
 Die SMASCH-Plattform ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
@@ -42,7 +42,7 @@ Alle Funktionen im Detail:
 
 ## Technischer Überblick
 
-SMASCH besteht aus einer Web-App und einem CMS. Die Web-App ist mit **Next.js 16**
+Die SMASCH-Plattform besteht aus einer Web-App und einem CMS. Die Web-App ist mit **Next.js 16**
 (App Router), **React 19** und **TypeScript** gebaut, nutzt **MUI 6** für die
 Oberfläche und **next-intl** für die drei Sprachen. Die Inhalte liefert ein
 **Strapi-5-CMS** über eine REST-Schnittstelle; die Anmeldung läuft über **next-auth**

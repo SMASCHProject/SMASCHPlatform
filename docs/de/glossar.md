@@ -2,7 +2,7 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-27
+> **Zuletzt geprüft:** 2026-10-29
 
 Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat einen Satz in einfacher Sprache.
 
@@ -31,7 +31,7 @@ Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine An
 
 ## CMS
 
-Das Content-Management-System, in dem alle Inhalte von SMASCH liegen: Schulen, Konten, Protopraktiken und [Vorlagen](#vorlage). SMASCH nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
+Das Content-Management-System, in dem alle Inhalte der SMASCH-Plattform liegen: Schulen, Konten, Protopraktiken und [Vorlagen](#vorlage). Die SMASCH-Plattform nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
 
 ## Gruppenkonto
 
@@ -39,7 +39,7 @@ Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer P
 
 ## JWT
 
-Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim [CMS](#cms) ausweist. SMASCH hält ihn nur auf dem Server, nie im Browser.
+Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim [CMS](#cms) ausweist. Die SMASCH-Plattform hält ihn nur auf dem Server, nie im Browser.
 
 ## Kontotyp
 
@@ -57,7 +57,7 @@ hat.
 
 ## Protopraktik
 
-Ein Projekt, an dem zwei Partnerschulen in SMASCH gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
+Ein Projekt, an dem zwei Partnerschulen in der SMASCH-Plattform gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
 
 ## Protopraktik-Inhaber:in
 
@@ -77,12 +77,12 @@ Ein Programm, das vorliest, was auf dem Bildschirm steht. Ein Hilfsmittel für M
 
 ## Session
 
-Die Anmeldung einer Person in der [Web-App](#web-app). SMASCH speichert sie in einem verschlüsselten Cookie und verlängert sie bei jedem Abruf.
+Die Anmeldung einer Person in der [Web-App](#web-app). Die SMASCH-Plattform speichert sie in einem verschlüsselten Cookie und verlängert sie bei jedem Abruf.
 
 ## Strapi-Admin-Panel
 
-Die zweite Anmeldung von SMASCH: Hier verwalten Admins & Redaktion Vorlagen, Schulen und andere
-Inhalte. Das Strapi-Admin-Panel gehört zum Programm Strapi, das alle Inhalte von SMASCH speichert.
+Die zweite Anmeldung der SMASCH-Plattform: Hier verwalten Admins & Redaktion Vorlagen, Schulen und andere
+Inhalte. Das Strapi-Admin-Panel gehört zum Programm Strapi, das alle Inhalte der SMASCH-Plattform speichert.
 
 Auch: Admin-Bereich, Admin Panel.
 
@@ -100,7 +100,7 @@ Ein verabredeter Termin in einer [Protopraktik](#protopraktik), den jemand mit D
 
 ## Vorlage
 
-Das Muster, das SMASCH kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
+Das Muster, das die SMASCH-Plattform kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
 Protopraktik-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
 
 ## WCAG
@@ -109,4 +109,4 @@ Die „Web Content Accessibility Guidelines" — weltweite Regeln dafür, wie We
 
 ## Web-App
 
-Das Frontend von SMASCH: die Next.js-Anwendung, die man im Browser bedient. Sie holt ihre Inhalte aus dem [CMS](#cms).
+Das Frontend der SMASCH-Plattform: die Next.js-Anwendung, die man im Browser bedient. Sie holt ihre Inhalte aus dem [CMS](#cms).

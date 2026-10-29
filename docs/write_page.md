@@ -302,8 +302,8 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 
 ### 2.4 Einladen zum Mitwirken und Nachnutzen
 
-SMASCH ist Open Source. Die Doku darf zeigen, dass das Weiterverwenden der Inhalte und das Mitwirken
-am Projekt erwünscht sind — **dezent und an der passenden Stelle**, nicht als Daueraufruf (siehe
+Die SMASCH-Plattform ist Open Source. Die Doku darf zeigen, dass das Weiterverwenden der Inhalte und
+das Mitwirken am Projekt erwünscht sind — **dezent und an der passenden Stelle**, nicht als Daueraufruf (siehe
 [Ansprache](#ansprache)). Ein solcher Hinweis ist ein **Kann**, keine Pflicht.
 
 Form: ein Zitatblock mit fetter Bezeichnung, wie ein Hinweis. So ist er auf einen Blick erkennbar
@@ -448,8 +448,8 @@ technische Ursache.
 Jede Seite in `09` beginnt nach dem Kopf mit diesem Hinweis:
 
 ```markdown
-> **Hinweis:** Diese Seite beschreibt, wie SMASCH mit Daten umgeht. Sie ist keine
-> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer SMASCH betreibt.
+> **Hinweis:** Diese Seite beschreibt, wie die SMASCH-Plattform mit Daten umgeht. Sie ist keine
+> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer die SMASCH-Plattform betreibt.
 ```
 
 ### 4.4 Entwicklungsseite (`10-entwicklung/`)
@@ -522,7 +522,7 @@ Beispiele für Einfache Sprache:
 | Statt                                                                    | Besser                                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | „Nachdem du das Board angelegt hast, das auch die Tandemschule sieht, …" | „Lege das Board an. Die Tandemschule sieht es auch. Dann …"                 |
-| „Das Post-it wird gespeichert."                                          | „SMASCH speichert dein Post-it."                                            |
+| „Das Post-it wird gespeichert."                                          | „Die SMASCH-Plattform speichert dein Post-it."                              |
 | „Es stehen verschiedene Sichtbarkeitsoptionen zur Verfügung."            | „Du kannst wählen, wer dein Profil sieht: niemand, deine Schule oder alle." |
 | „Nach erfolgter Freigabe durch die Redaktion …"                          | „Die Redaktion gibt die Vorlage frei. Danach …"                             |
 | „Vergiss nicht, vorher zu speichern."                                    | „Speichere zuerst. Dann …"                                                  |
@@ -539,8 +539,8 @@ Beispiele für Einfache Sprache:
 - Keine Wörter, die Leser:innen klein machen: **„einfach", „natürlich", „offensichtlich",
   „selbstverständlich"** streichen, ebenso „nur" im Sinn von „das ist nur ein Klick". Was für dich
   einfach ist, ist es für andere vielleicht nicht.
-- **Einladend, nicht drängend.** SMASCH ist Open Source — die Doku darf zeigen, dass Nachnutzen und
-  Mitwirken erwünscht sind. Tu das dezent: ein freundlicher Hinweis an der passenden Stelle, kein
+- **Einladend, nicht drängend.** Die SMASCH-Plattform ist Open Source — die Doku darf zeigen, dass
+  Nachnutzen und Mitwirken erwünscht sind. Tu das dezent: ein freundlicher Hinweis an der passenden Stelle, kein
   Daueraufruf. Wie und wo ein solcher Hinweis steht, beschreibt
   [Abschnitt 2.4](#24-einladen-zum-mitwirken-und-nachnutzen).
 
