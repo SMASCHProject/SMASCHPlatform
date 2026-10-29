@@ -2,20 +2,19 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
-Diese Seite zeigt dir, wie du die Web-App von SMASCH lokal zum Laufen bringst. Die Web-App liegt im
-Monorepo unter `code/web`. Sie braucht ein laufendes **CMS** — das Programm, in dem alle Inhalte
-liegen; wie du es startest, steht in [CMS lokal einrichten](cms-einrichten.md). Du holst das
-Repository, installierst die Pakete, füllst die Datei `.env` aus und startest den Dev-Server. Für den
-ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" gedacht.
+Diese Seite zeigt dir, wie du die Web-App von SMASCH lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
+Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liege. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
+Du klonst das Repository, installierst die Pakete, füllst die Werte in die `.env` und startest den Dev-Server.
+Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" gedacht.
 
 ## Voraussetzungen
 
 > Du brauchst wenige Werkzeuge und ein laufendes CMS, bevor die Web-App startet.
 
-- **Node 24** und **npm** (npm kommt mit Node).
-- **Git**, um das Repository zu holen.
+- **Node 24**, **npm** und **Git**. Wie du sie installierst, steht in
+  [Werkzeuge installieren](werkzeuge-installieren.md).
 - Ein **laufendes CMS** (Strapi). Wie du es startest und das API-Token erzeugst, steht in
   [CMS lokal einrichten](cms-einrichten.md). Es läuft dann auf <http://localhost:1339>.
 
@@ -41,8 +40,8 @@ ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" geda
 
 ## Umgebungsvariablen (.env)
 
-> Die App liest ihre Konfiguration aus einer Datei `.env` in `code/web`. Du legst sie aus der
-> Vorlage an und füllst die Werte ein.
+> Die App liest ihre Konfiguration aus einer Datei `.env` in `code/web`.
+> Du legst sie aus der Vorlage an und füllst die Werte ein.
 
 **So geht's:**
 
@@ -72,8 +71,8 @@ ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" geda
 | `NODEMAILER_EMAIL`        | Absenderadresse der E-Mails                                          | Nein (lokal nicht nötig)      | `noreply@example.org`                     |
 | `NODEMAILER_PASSWORD`     | SMTP-Passwort                                                        | Nein (lokal nicht nötig)      | `<smtp-passwort>`                         |
 
-> **Achtung:** Trag in `.env` keine echten Zugangsdaten eines Produktivsystems ein. Für lokale
-> Arbeit reichen die Werte des lokalen CMS.
+> **Achtung:** Trag in `.env` keine echten Zugangsdaten eines Produktivsystems ein.
+> Für lokale Arbeit reichen die Werte des lokalen CMS.
 
 Ein paar Hinweise zu den Werten:
 
@@ -98,38 +97,31 @@ Ein paar Hinweise zu den Werten:
 
 2. Die App im Browser öffnen: <http://localhost:3001>.
 
-> **Achtung:** Der Dev-Server läuft auf Port **3001**, nicht 3000. Port 3000 ist dem
-> Produktivbetrieb vorbehalten.
+Woran du merkst, dass es läuft: Der Browser zeigt die Startseite/Login, und das Terminal meldet `Ready`.
 
-Woran du merkst, dass es läuft: Der Browser zeigt die Startseite, und das Terminal meldet `Ready`.
-Kommt stattdessen die Anmeldeseite, läuft die App — das CMS liefert nur noch keine Session.
+> **Tipp:** Vom Repo-Root aus startet `make up` das CMS und die Web-App zusammen; `make web` nur den
+> Dev-Server. Die Ziele stehen im `Makefile`.
 
 ## Nützliche Befehle
 
-> Die Befehle aus `code/web/package.json`, die du beim Entwickeln am häufigsten brauchst. Führe sie
-> in `code/web` aus.
+> Die Befehle aus `code/web/package.json`, die du beim Entwickeln am häufigsten brauchst.
+> Führe sie in `code/web` aus.
 
 | Befehl                 | Was er tut                                              |
 | ---------------------- | ------------------------------------------------------- |
-| `npm run dev`          | Dev-Server mit Turbopack auf Port 3001                  |
+| `npm run dev`          | Dev-Server mit Turbopack auf Port 3001 starten          |
 | `npm run build`        | Produktions-Build — das belastbare Gate vor einem Merge |
 | `npm run check`        | `tsc --noEmit` und Lint zusammen                        |
-| `npm run test`         | Jest-Tests                                              |
+| `npm run test`         | Test durchlaufen lassen                                 |
 | `npm run lint`         | ESLint über den Code                                    |
 | `npm run prettier:fix` | Formatiert den Code mit Prettier                        |
 | `npm run clear`        | Löscht `node_modules` und `.next` und installiert neu   |
 
-Die Prüfung der Doku läuft an anderer Stelle: `npm run lint:docs` im Repo-Root prüft alles unter
-`docs/`.
-
 ## Fallen
 
-- **Port 3001 statt 3000** — Was passiert: Die App antwortet nicht auf `http://localhost:3000`.
-  Warum: Der Dev-Server startet mit `next dev -p 3001`; Port 3000 ist für den Produktivbetrieb.
-  Was tun: Öffne <http://localhost:3001>.
 - **Turbopack hängt nach einer Änderung an `next.config.js`** — Was passiert: Der Server meldet
   `Ready`, beantwortet aber keine Requests und reagiert nicht auf `SIGTERM`. Warum: Turbopack hält
-  einen veralteten Build-Cache. Was tun: Server stoppen, `.next` löschen, neu starten.
+  einen veralteten Build-Cache. Was tun: Server stoppen, `.next` löschen oder `npm run clear`, neu starten.
 - **`JWTSessionError: no matching decryption secret`** — Was passiert: Du wirst beim Öffnen einer
   geschützten Seite zur Anmeldung geleitet, im Log steht diese Meldung. Warum: Ein altes
   Session-Cookie aus der Zeit vor einem Update von `@auth/core`. Was tun: Die Cookies im Browser für
@@ -146,20 +138,13 @@ Die Prüfung der Doku läuft an anderer Stelle: `npm run lint:docs` im Repo-Root
 **Vor dem Release:**
 
 - [ ] „App starten" und Intro: den Verweis auf „01 Schnellstart" durch einen Link ersetzen, sobald
-      das Kapitel existiert.
+      das Kapitel existiert. (→ Birte/Milan)
 - [ ] „Umgebungsvariablen": die Variablen für den Betrieb (`STRAPI_PRODUCTION_URL`, `NODEMAILER_*`,
       die DeepL-Werte) nach „07 Betreiben" umziehen, sobald das Kapitel existiert, und hier nur
-      verlinken.
+      verlinken. (→ Birte/Milan)
 - [ ] „DEEPL_API_KEY": auf die Seite zur Übersetzung verlinken, die beschreibt, wie man einen
-      DeepL-Schlüssel bekommt.
-- [ ] Die heutigen Befehle durch die geplanten `make`-Befehle ergänzen, sobald sie festgelegt sind.
+      DeepL-Schlüssel bekommt. (→ Birte/Milan)
 
 **Zu prüfen:**
 
-- [ ] „App starten": einer frischen Anleitung folgen und prüfen, dass die App wirklich auf
-      `http://localhost:3001` erscheint.
-- [ ] „Umgebungsvariablen": das Minimal-Set der Variablen, ohne die die App nicht bootet. Aus dem
-      Code abgeleitet (`code/web/src/auth/auth.config.ts`, `code/web/src/auth/apiToken.ts`, die
-      `APP_ENV`-Prüfungen in den Mappern), nicht in der laufenden App gemessen.
-- [ ] „Fallen": den Turbopack-Hang und den `JWTSessionError` je einmal selbst auslösen und die
-      Lösung bestätigen.
+- [ ] „App starten": Der Anleitung folgen und prüfen, dass die App wirklich auf `http://localhost:3001` erscheint. (→ Aliena/Testperson)

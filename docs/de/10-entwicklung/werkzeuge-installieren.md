@@ -8,13 +8,13 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
 
 ## Was du brauchst
 
-| Tool                                          | Wofür                                                                      |
-| --------------------------------------------- | -------------------------------------------------------------------------- |
-| **[Git](https://git-scm.com)**                | Den Code klonen                                                            |
-| **[Node 24](https://nodejs.org)** und **npm** | Die Web-App bauen und starten                                              |
-| **[Podman](https://podman.io)** + Compose     | Das CMS in Containern starten                                              |
-| **Einen Editor**                              | Den Code lesen und ändern (z. B. [VS Code](https://code.visualstudio.com)) |
-| **Das Terminal**                              | Die Befehle in dieser Doku ausführen                                       |
+| Tool                                                                    | Wofür                                                                      |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **[Git](https://git-scm.com)**                                          | Den Code klonen                                                            |
+| **[Node 24](https://nodejs.org)** und **[npm](https://www.npmjs.com/)** | Die Web-App bauen und starten                                              |
+| **[Podman](https://podman.io)** + Compose                               | Das CMS in Containern starten                                              |
+| **Einen Editor**                                                        | Den Code lesen und ändern (z. B. [VS Code](https://code.visualstudio.com)) |
+| **Das Terminal**                                                        | Die Befehle in dieser Doku ausführen                                       |
 
 ## macOS
 

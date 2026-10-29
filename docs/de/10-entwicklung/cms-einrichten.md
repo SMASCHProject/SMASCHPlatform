@@ -43,6 +43,9 @@ steht in [Web-App lokal einrichten](web-app-einrichten.md).
     Das Skript fährt zuerst laufende Container herunter und startet sie neu, damit Änderungen greifen.
     Danach läuft Strapi auf <http://localhost:1339>, die MySQL-Datenbank auf Port `3307`.
 
+    > **Tipp:** Vom Repo-Root aus startet `make cms` die Container detached, `make logs` zeigt die
+    > Logs und `make down` stoppt sie. Die Ziele stehen im `Makefile`.
+
 4. Das Strapi-Admin-Panel öffnen: <http://localhost:1339/admin>. Melde dich mit den
    `ADMIN_USER_*`-Daten aus deiner `.env` an.
 
