@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-SMASCH besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
+Die SMASCH-Plattform besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
 Protopraktiken und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
 Seite zeigt dir, wie die Teile zusammenhängen. Jedes Thema bleibt kurz. Tiefere Informationen findest du auf den verlinkten Detailseiten.
 
@@ -197,8 +197,8 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.** Ein neuer Ba
 
 ## Mehrsprachigkeit
 
-> SMASCH gibt es auf Deutsch, Englisch und Polnisch. Die Sprache steht im Pfad der Seite, z. B.
-> `/en/schools`. Die Texte der Oberfläche und die Inhalte aus dem CMS übersetzt SMASCH getrennt.
+> Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Die Sprache steht im Pfad der Seite, z. B.
+> `/en/schools`. Die Texte der Oberfläche und die Inhalte aus dem CMS übersetzt die Plattform getrennt.
 
 - **Sprache im Pfad:** Alle Seiten liegen unter `src/app/[locale]/`. `withI18n` (die Middleware
   von `next-intl`) erkennt die Sprache, Standard ist Deutsch.
