@@ -1,10 +1,10 @@
-# In der Protopraxis arbeiten
+# In der Protopraktik arbeiten
 
 > **Für:** Lehrkräfte · Schülergruppen · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Eine Protopraxis ist in [Tabs](../glossar.md#tab) aufgeteilt, so wie ein Buch in Kapitel. Jeder
+Eine Protopraktik ist in [Tabs](../glossar.md#tab) aufgeteilt, so wie ein Buch in Kapitel. Jeder
 Tab enthält [Bausteine](../glossar.md#baustein): Texte, Videos und interaktive Boards. In den interaktiven Teilen arbeiten
 die Schüler:innen beider Schulen parallel. Diese Seite erklärt, wie du dich zurechtfindest und zeigt,
 wie Lehrkräfte einstellen können, wer ein Board sieht und bearbeitet.
@@ -13,7 +13,7 @@ wie Lehrkräfte einstellen können, wer ein Board sieht und bearbeitet.
 
 ### Zwischen Tabs wechseln
 
-Die Tabs stehen oben in der Protopraxis. Klicke auf einen Tab, um ihn zu öffnen. Manche Tabs haben
+Die Tabs stehen oben in der Protopraktik. Klicke auf einen Tab, um ihn zu öffnen. Manche Tabs haben
 Untertabs. Sie erscheinen innerhalb ihres Muttertabs. Manche Tabs sind nur für Lehrkräfte einsehbar, Schüler:innenkonten sehen diese Tabs dann nicht.
 
 Der erste Tab zeigt außerdem die Teilnehmenden beider Schulen. Mehr dazu steht unter
@@ -30,7 +30,7 @@ welchem Board tun kannst, erklären die Seiten in Kapitel 03 „Bausteine".
 _Für: Lehrkräfte_
 
 > Jedes Board hat eigene Einstellungen. Sie legen fest, ob die Schüler:innen einer Schule das Board
-> sehen und darauf schreiben dürfen. [Protopraxis-Inhaber:innen](../glossar.md#protopraxis-inhaberin)
+> sehen und darauf schreiben dürfen. [Protopraktik-Inhaber:innen](../glossar.md#protopraktik-inhaberin)
 > können die Einstellungen ändern. Andere Lehrkräfte können sie nur ansehen.
 
 **So geht's:**
@@ -57,14 +57,14 @@ müssen sie sich mit ihrem Gruppenkonto anmelden.
 
 ### Die Sprache wechseln
 
-Die Sprache wählst du im Menü oben. Jede Person sieht die Protopraxis in ihrer eigenen Sprache. So
+Die Sprache wählst du im Menü oben. Jede Person sieht die Protopraktik in ihrer eigenen Sprache. So
 lesen die Schüler:innen beider Schulen sie jeweils in ihrer Sprache. Texte, die Schüler:innen
 schreiben, bleiben in ihrer Originalsprache. Klicke darunter auf **Übersetzen**. Dann liest du sie
 in deiner Sprache.
 
 ## Für Entwickler:innen
 
-> Die Detailseite lädt die Protopraxis und ihre Tabs in der aktuellen Locale. Für jeden Tab rendert
+> Die Detailseite lädt die Protopraktik und ihre Tabs in der aktuellen Locale. Für jeden Tab rendert
 > sie einen `ProtopracticeTab`. Was jemand auf einem Board darf, ergibt sich aus dem POV der Person
 > (`getProtopracticePOV`) und den Container-Einstellungen (`getUserContainerPermissions`).
 > Änderungen an den Einstellungen gehen an `PUT /settings/…`. Das CMS überträgt sie auf jede
@@ -84,7 +84,7 @@ in deiner Sprache.
 ### Fallen
 
 - **Populate-Pfade außerhalb der Allowlist verschwinden** — Was passiert: Ein Feld, das du dem
-  Populate der Protopraxis hinzugefügt hast, fehlt in der Antwort, ohne Fehlermeldung. Warum: Das
+  Populate der Protopraktik hinzugefügt hast, fehlt in der Antwort, ohne Fehlermeldung. Warum: Das
   CMS kürzt jedes `populate` auf `PROTOPRACTICE_POPULATE` in
   `code/cms/src/api/protopractic/services/readScope.js`. Was tun: Den Pfad auch dort eintragen.
 

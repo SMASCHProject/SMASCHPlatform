@@ -263,7 +263,7 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 **Zu prüfen:**
 
 - [ ] „Passwort zurücksetzen bei Gruppenkonten": Die E-Mail zum Zurücksetzen geht an eine Person,
-      der die Protopraxis gehört. Gelesen in `resolveRecoveryEmails`; nicht mit einer echten
+      der die Protopraktik gehört. Gelesen in `resolveRecoveryEmails`; nicht mit einer echten
       E-Mail ausprobiert.
 - [ ] „Schritt 3": mit einem Gruppennamen speichern, den es schon gibt.
 ```
@@ -476,13 +476,13 @@ Entwickler:innen. Deshalb gibt es keine Zielgruppen-Sektionen:
   „Gruppenkonto — in der Oberfläche: **Gruppenaccount**".
 - Heißt der Begriff **im Code** anders, steht auch das im Eintrag:
   „Schülergruppe — im Code: `pupils_group`".
-- **Synonyme, Plural und Übersetzungen der Produktbegriffe** stehen im Eintrag, damit man den Begriff
-  unter jedem Wort findet: „Protopraxis — Plural: Protopraktiken; englisch: protopractice". Das
-  übersetzte Glossar nennt umgekehrt das deutsche Wort: "Protopractice — German: Protopraxis".
+- **Synonyme und Übersetzungen der Produktbegriffe** stehen im Eintrag, damit man den Begriff unter
+  jedem Wort findet: „Protopraktik — auch: Protopraxis; englisch: protopractice". Das übersetzte
+  Glossar nennt umgekehrt das deutsche Wort: "Protopractice — German: Protopraktik".
 - Kommt ein neuer Begriff in eine Seite, kommt er im selben Merge Request ins Glossar.
 - **Bevor du einen Begriff prägst, prüf das Glossar und die Rollennamen**
   ([Zielgruppen](write_doc.md#2-zielgruppen)). Ein neuer Begriff darf mit keinem bestehenden
-  kollidieren — „Protopraxis-Admin" neben der Rolle „Admins & Redaktion" lässt „Admin" zwei Dinge
+  kollidieren — „Protopraktik-Admin" neben der Rolle „Admins & Redaktion" lässt „Admin" zwei Dinge
   bedeuten. Nimm lieber das Wort, das die Oberfläche verwendet.
 
 ---
@@ -514,7 +514,7 @@ Fachwissen, nicht nach dem Regelwerk der Leichten Sprache.
   Post-its zeigen".
 - **Keine doppelte Verneinung:** „Du kannst das ändern", nicht „Das ist nicht unmöglich".
 - **Lange Wörter gliedern.** Hat ein zusammengesetztes Wort mehr als 3 Teile, setz einen
-  Bindestrich: „Protopraxis-Vorlage", „Upload-Berechtigung".
+  Bindestrich: „Protopraktik-Vorlage", „Upload-Berechtigung".
 - **Zahlen als Ziffern:** „3 Schritte", nicht „drei Schritte".
 
 Beispiele für Einfache Sprache:
@@ -546,10 +546,9 @@ Beispiele für Einfache Sprache:
 
 ### Begriffe
 
-- **Ein Wort pro Sache.** Was im Glossar „Protopraxis" heißt, heißt in der Doku überall so — nicht
-  mal „Projekt", mal „Praxis". Der Plural dazu ist „Protopraktiken" (nicht „Protopraxen"). Das
-  Glossar nennt solche Formen und Synonyme im Eintrag; benutzt wird in der Doku trotzdem nur dieses
-  eine Wort.
+- **Ein Wort pro Sache.** Was im Glossar „Protopraktik" heißt, heißt in der Doku überall so — nicht
+  mal „Projekt", mal „Praxis". Das Glossar nennt Synonyme, z. B. „Protopraxis" für Protopraktik —
+  benutzt wird in der Doku trotzdem nur ein Wort.
 - **Fachbegriffe beim ersten Vorkommen auf der Seite erklären** und ins Glossar verlinken:
   „Das [CMS](../glossar.md#cms) — das Programm, in dem alle Inhalte gespeichert sind — …".
 - **Deutsche Wörter vor Anglizismen**, wenn es ein gängiges gibt: „hochladen" statt „uploaden",

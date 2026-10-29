@@ -27,17 +27,17 @@ Wie fange ich an: erste Anmeldung, erste Demo? · **Für:** alle
 
 _Folgt._
 
-### 02 Erste Protopraxis
+### 02 Erste Protopraktik
 
-Wie führe ich eine Protopraxis von Anfang bis Ende durch? · **Für:** Lehrkräfte,
+Wie führe ich eine Protopraktik von Anfang bis Ende durch? · **Für:** Lehrkräfte,
 Schülergruppen
 
-- [Übersicht](de/02-erste-protopraxis/README.md)
-- [Vorschau auf Protopraktiken](de/02-erste-protopraxis/protopraxis-vorschau.md)
-- [Eine Protopraxis starten](de/02-erste-protopraxis/protopraxis-starten.md)
-- [In der Protopraxis arbeiten](de/02-erste-protopraxis/in-der-protopraxis-arbeiten.md)
-- [Teilnehmende und Gruppenkonten](de/02-erste-protopraxis/teilnehmende-verwalten.md)
-- [Eine Protopraxis abschließen und löschen](de/02-erste-protopraxis/protopraxis-abschliessen.md)
+- [Übersicht](de/02-erste-protopraktik/README.md)
+- [Vorschau auf Protopraktiken](de/02-erste-protopraktik/protopraktik-vorschau.md)
+- [Eine Protopraktik starten](de/02-erste-protopraktik/protopraktik-starten.md)
+- [In der Protopraktik arbeiten](de/02-erste-protopraktik/in-der-protopraktik-arbeiten.md)
+- [Teilnehmende und Gruppenkonten](de/02-erste-protopraktik/teilnehmende-verwalten.md)
+- [Eine Protopraktik abschließen und löschen](de/02-erste-protopraktik/protopraktik-abschliessen.md)
 
 ### 03 Bausteine
 

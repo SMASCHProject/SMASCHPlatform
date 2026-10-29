@@ -277,7 +277,7 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 - [Domänenmodell](domaenenmodell.md) – wie Schulen, Protopraktiken, Tabs und Bausteine technisch
   zusammenhängen.
-- [02 Erste Protopraxis](../02-erste-protopraxis/README.md) – eine Protopraxis Schritt für
+- [02 Erste Protopraktik](../02-erste-protopraktik/README.md) – eine Protopraktik Schritt für
   Schritt durchführen.
 
 ## TODO

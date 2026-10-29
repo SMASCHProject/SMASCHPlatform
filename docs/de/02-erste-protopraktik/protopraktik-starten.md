@@ -1,11 +1,11 @@
-# Eine Protopraxis starten
+# Eine Protopraktik starten
 
 > **Für:** Lehrkräfte · Admins & Redaktion · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Eine [Protopraxis](../glossar.md#protopraxis) ist ein Projekt, an dem zwei Partnerschulen in gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
-Diese Seite zeigt dir, wie du eine Protopraxis startest und was vorher bereit sein muss.
+Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem zwei Partnerschulen in gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
+Diese Seite zeigt dir, wie du eine Protopraktik startest und was vorher bereit sein muss.
 
 ## Für Nutzer:innen
 
@@ -28,7 +28,7 @@ Prüf zuerst diese Punkte:
 
 _Für: Lehrkräfte_
 
-> Du startest eine Protopraxis auf der Seite **Meine Protopraktiken**. Dort geht ein Fenster auf.
+> Du startest eine Protopraktik auf der Seite **Meine Protopraktiken**. Dort geht ein Fenster auf.
 > Es führt dich durch drei Schritte.
 
 **So geht's:**
@@ -38,7 +38,7 @@ _Für: Lehrkräfte_
 3. Ein Fenster geht auf. Oben siehst du die 3 Schritte: **Allgemein**, **Teilnehmende** und
    **Gruppenaccount**.
 
-<!-- Screenshot: das Fenster zum Anlegen mit den 3 Schritten oben, protopraxis-anlegen-schritte.png -->
+<!-- Screenshot: das Fenster zum Anlegen mit den 3 Schritten oben, protopraktik-anlegen-schritte.png -->
 
 Felder mit einem `*` musst du ausfüllen. Erst dann kannst du auf **Weiter** klicken. Mit **Zurück**
 kommst du zum Schritt davor. Die SMASCH-Plattform behält, was du eingegeben hast.
@@ -47,7 +47,7 @@ kommst du zum Schritt davor. Die SMASCH-Plattform behält, was du eingegeben has
 
 _Für: Lehrkräfte_
 
-> Die Vorlage legt fest, was in deiner Protopraxis steckt. Der Titel ist der Name, den alle sehen.
+> Die Vorlage legt fest, was in deiner Protopraktik steckt. Der Titel ist der Name, den alle sehen.
 
 **So geht's:**
 
@@ -58,9 +58,9 @@ _Für: Lehrkräfte_
 <details>
 <summary>Technische Details: Woher die Vorlagen kommen</summary>
 
-Eine [Vorlage](../glossar.md#vorlage) ist das Muster für eine Protopraxis. Die SMASCH-Plattform kopiert alle [Tabs](../glossar.md#tab)
-und [Bausteine](../glossar.md#baustein) der Vorlage in deine neue Protopraxis. Ändert jemand die
-Vorlage später, bleibt deine Protopraxis, wie sie ist.
+Eine [Vorlage](../glossar.md#vorlage) ist das Muster für eine Protopraktik. Die SMASCH-Plattform kopiert alle [Tabs](../glossar.md#tab)
+und [Bausteine](../glossar.md#baustein) der Vorlage in deine neue Protopraktik. Ändert jemand die
+Vorlage später, bleibt deine Protopraktik, wie sie ist.
 
 </details>
 
@@ -69,7 +69,7 @@ Vorlage später, bleibt deine Protopraxis, wie sie ist.
 _Für: Lehrkräfte_
 
 > Hier wählst du, welche Lehrkräfte von beiden Schulen mitmachen. Eine von ihnen wird zusammen mit
-> dir [Protopraxis-Inhaber:in](../glossar.md#protopraxis-inhaberin).
+> dir [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin).
 
 Unter **Deine Schule** steht der Name deiner Schule. Du kannst ihn nicht ändern.
 
@@ -81,18 +81,18 @@ Unter **Deine Schule** steht der Name deiner Schule. Du kannst ihn nicht ändern
    Tandemschule. **Die erste Person in der Liste erhält Administratorenrechte.**
 4. Klicke auf **Weiter**.
 
-Du nimmst immer teil und bist immer Protopraxis-Inhaber:in. Das gilt auch, wenn du dich nicht
+Du nimmst immer teil und bist immer Protopraktik-Inhaber:in. Das gilt auch, wenn du dich nicht
 selbst auswählst. Wählst du eine andere Tandemschule, leert die SMASCH-Plattform die Liste mit den Lehrkräften von
 Schule 2.
 
 <details>
-<summary>Technische Details: Wer Protopraxis-Inhaber:in wird</summary>
+<summary>Technische Details: Wer Protopraktik-Inhaber:in wird</summary>
 
-Die SMASCH-Plattform macht genau zwei Personen zu Protopraxis-Inhaber:innen: dich und die erste Lehrkraft, die du
-von der Tandemschule gewählt hast. Protopraxis-Inhaber:innen können die Protopraxis ändern,
+Die SMASCH-Plattform macht genau zwei Personen zu Protopraktik-Inhaber:innen: dich und die erste Lehrkraft, die du
+von der Tandemschule gewählt hast. Protopraktik-Inhaber:innen können die Protopraktik ändern,
 abschließen und löschen.
 
-Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Sie gehört der Protopraxis-Inhaber:in
+Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Sie gehört der Protopraktik-Inhaber:in
 seiner Schule: bei Schule 1 dir, bei Schule 2 der anderen Person. Will jemand das Passwort einer
 Gruppe zurücksetzen, geht die E-Mail an diese Adresse.
 
@@ -116,7 +116,7 @@ _Für: Lehrkräfte_
 Jeder Name darf in der SMASCH-Plattform nur einmal vorkommen. Gibt es den Namen schon, wird das Feld rot und zeigt
 **Gruppenname ist schon vergeben.** Wähle dann einen anderen Namen.
 
-Die SMASCH-Plattform legt die Protopraxis an und öffnet sie. Eine Meldung zeigt **Protopraxis erfolgreich
+Die SMASCH-Plattform legt die Protopraktik an und öffnet sie. Eine Meldung zeigt **Protopraktik erfolgreich
 erstellt.**
 
 ### Die Gruppenkonten weitergeben
@@ -132,16 +132,16 @@ _Für: Lehrkräfte_
 2. Schick die Zugangsdaten für Schule 2 an die Lehrkräfte der Tandemschule.
 
 Auf der Anmeldeseite wählen die Schüler:innen **Gruppenaccount**. Öffnen sie dann **Meine
-Protopraktiken**, bringt die SMASCH-Plattform sie direkt zu ihrer Protopraxis.
+Protopraktiken**, bringt die SMASCH-Plattform sie direkt zu ihrer Protopraktik.
 
-### Eine Protopraxis-Vorlage bereitstellen
+### Eine Protopraktik-Vorlage bereitstellen
 
 _Für: Admins & Redaktion_
 
 > Die Liste **Protopraxis Typ** zeigt jede [Vorlage](../glossar.md#vorlage), die im
 > [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) veröffentlicht ist. Die Vorlage muss es außerdem in
 > der Sprache der Lehrkraft geben. Und sie braucht mindestens einen Tab. Sonst lässt sich die
-> Protopraxis nicht starten.
+> Protopraktik nicht starten.
 
 Die vollständigen Schritte folgen in Kapitel 04 „Vorlagen und Inhalte".
 
@@ -161,7 +161,7 @@ Die vollständigen Schritte folgen in Kapitel 05 „Nutzer, Rollen und Berechtig
 > Absenden mappt eine Server Action das Formular auf einen flachen Body und schickt ihn an
 > `POST /api/protopractics`. Im CMS prüft die Policy `can-create` den Body. Danach legt der Service
 > `createProtopractice` die Gruppenkonten an, kopiert die Tabs der Vorlage und legt zuletzt die
-> Protopraxis an.
+> Protopraktik an.
 
 ```mermaid
 flowchart LR
@@ -171,7 +171,7 @@ flowchart LR
     D --> E[Policy can-create]
     E --> F[Controller create]
     F --> G[Service createProtopractice]
-    G --> H[Gruppenkonten, Tab-Kopien, Protopraxis]
+    G --> H[Gruppenkonten, Tab-Kopien, Protopraktik]
 ```
 
 Das Diagramm zeigt, welchen Weg das Formular beim Absenden nimmt: vom Modal in der Web-App über
@@ -188,8 +188,8 @@ Zwei Verträge zwischen Web-App und CMS sieht man dem Code einer Seite allein ni
 | `base.owners`  | `[caller, members2[0]]`, in dieser Reihenfolge                                  | `can-create`: Die aufrufende Person ist darunter. `resolveRecoveryEmails`: Die erste Person aus `owners` je Schule bekommt die Reset-Mails |
 | `base.schools` | `[user.school, Tandemschule]`, die Tandemschule aus `user.school.tandemSchools` | `can-create`: nur die Schule der aufrufenden Person und deren `tandemSchools`                                                              |
 
-Gruppenkonten können keine Protopraxis anlegen. Die Übersichtsseite leitet sie zu ihrer
-Protopraxis weiter, und `can-create` lehnt sie ebenfalls ab.
+Gruppenkonten können keine Protopraktik anlegen. Die Übersichtsseite leitet sie zu ihrer
+Protopraktik weiter, und `can-create` lehnt sie ebenfalls ab.
 
 ### Wo liegt der Code?
 
@@ -217,7 +217,7 @@ Protopraxis weiter, und `can-create` lehnt sie ebenfalls ab.
 7. Web-App: Mappe das Feld in `mapCreateProtopracticeFormToBody`.
 8. Web-App: Trage das Feld-Label für alle Sprachen in `code/web/src/dictionaries/de.ts`, `en.ts` und `pl.ts` ein.
 9. Prüfen: Erweitere `mapCreateProtopracticeForm.test.ts` und führe
-   `npm test -- mapCreateProtopracticeForm` aus. Starte danach im Browser eine Protopraxis und öffne
+   `npm test -- mapCreateProtopracticeForm` aus. Starte danach im Browser eine Protopraktik und öffne
    sie im Strapi-Admin-Panel — das Feld hat den Wert, den du eingegeben hast.
 
 ### Fallen
@@ -236,7 +236,7 @@ Protopraxis weiter, und `can-create` lehnt sie ebenfalls ab.
 ### KI-Prompts
 
 ```text
-Lies zuerst docs/de/02-erste-protopraxis/protopraxis-starten.md (Sektion
+Lies zuerst docs/de/02-erste-protopraktik/protopraktik-starten.md (Sektion
 „Für Entwickler:innen"). Füge dem Schritt <schrittname> des Anlege-Assistenten das Feld
 <feldname> vom Typ <typ> hinzu. Folge dem Rezept „Neues Feld im Anlege-Assistenten" und
 ändere CMS und Web-App gemeinsam. Erweitere mapCreateProtopracticeForm.test.ts um das neue Feld.
@@ -246,9 +246,9 @@ Lies zuerst docs/de/02-erste-protopraxis/protopraxis-starten.md (Sektion
 
 **Vor dem Release:**
 
-- [ ] „Das Fenster zum Anlegen öffnen": den Screenshot `protopraxis-anlegen-schritte.png` machen
+- [ ] „Das Fenster zum Anlegen öffnen": den Screenshot `protopraktik-anlegen-schritte.png` machen
       (Platzhalter im Text).
-- [ ] „Eine Protopraxis-Vorlage bereitstellen": den Satz zu Kapitel 04 durch einen Link ersetzen,
+- [ ] „Eine Protopraktik-Vorlage bereitstellen": den Satz zu Kapitel 04 durch einen Link ersetzen,
       sobald `04-vorlagen-und-inhalte/` eine Seite zum Veröffentlichen von Vorlagen hat.
 - [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald
       `05-nutzer-rollen-berechtigungen/` eine Seite zu Tandemschulen hat.

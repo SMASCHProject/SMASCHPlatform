@@ -4,9 +4,9 @@
 >
 > **Zuletzt geprüft:** noch nicht geprüft
 
-Während eine Protopraxis läuft, kannst du weitere Lehrkräfte einladen. Du kannst ändern, wer
-Protopraxis-Inhaber:in ist. Und du kannst die Zugänge der Schüler:innen verwalten. Das alles
-machst du in der Liste der Teilnehmenden auf dem ersten Tab der Protopraxis.
+Während eine Protopraktik läuft, kannst du weitere Lehrkräfte einladen. Du kannst ändern, wer
+Protopraktik-Inhaber:in ist. Und du kannst die Zugänge der Schüler:innen verwalten. Das alles
+machst du in der Liste der Teilnehmenden auf dem ersten Tab der Protopraktik.
 
 ## Für Nutzer:innen
 
@@ -14,11 +14,11 @@ machst du in der Liste der Teilnehmenden auf dem ersten Tab der Protopraxis.
 
 _Für: Lehrkräfte_
 
-Öffne den ersten Tab der Protopraxis. Neben dem Inhalt siehst du für jede Schule eine Karte. Jede
+Öffne den ersten Tab der Protopraktik. Neben dem Inhalt siehst du für jede Schule eine Karte. Jede
 Karte zeigt:
 
 - den Namen der Schule,
-- unter **Teilnehmende** die Lehrkräfte. [Protopraxis-Inhaber:innen](../glossar.md#protopraxis-inhaberin)
+- unter **Teilnehmende** die Lehrkräfte. [Protopraktik-Inhaber:innen](../glossar.md#protopraktik-inhaberin)
   stehen oben und sind mit **Administrator** markiert,
 - unter **Gruppenaccount** die [Gruppenkonten](../glossar.md#gruppenkonto) dieser Schule.
 
@@ -28,7 +28,7 @@ Karte zeigt:
 
 _Für: Lehrkräfte_
 
-> Protopraxis-Inhaber:innen können jederzeit Lehrkräfte von beiden Schulen hinzufügen.
+> Protopraktik-Inhaber:innen können jederzeit Lehrkräfte von beiden Schulen hinzufügen.
 
 **So geht's:**
 
@@ -37,13 +37,13 @@ _Für: Lehrkräfte_
 3. Klicke auf **Ok**.
 
 Die Liste zeigt nur Lehrkräfte, die zu dieser Schule gehören und noch nicht teilnehmen. In der
-Web-App kannst du keine Lehrkraft aus einer Protopraxis entfernen.
+Web-App kannst du keine Lehrkraft aus einer Protopraktik entfernen.
 
-### Ändern, wer Protopraxis-Inhaber:in ist
+### Ändern, wer Protopraktik-Inhaber:in ist
 
 _Für: Lehrkräfte_
 
-> Protopraxis-Inhaber:innen können andere Lehrkräfte zu Protopraxis-Inhaber:innen machen. Sie
+> Protopraktik-Inhaber:innen können andere Lehrkräfte zu Protopraktik-Inhaber:innen machen. Sie
 > können ihnen diese Rolle auch wieder nehmen.
 
 **So geht's:**
@@ -51,7 +51,7 @@ _Für: Lehrkräfte_
 1. Such auf der Karte der Schule die Lehrkraft.
 2. Wähle in der Liste neben dem Namen **Administrator** oder **Editor**.
 
-Jede Schule behält mindestens 1 Protopraxis-Inhaber:in. Ist eine Person die letzte Inhaber:in
+Jede Schule behält mindestens 1 Protopraktik-Inhaber:in. Ist eine Person die letzte Inhaber:in
 ihrer Schule, kannst du ihre Einstellung nicht ändern.
 
 ### Gruppenkonten ändern
@@ -59,7 +59,7 @@ ihrer Schule, kannst du ihre Einstellung nicht ändern.
 _Für: Lehrkräfte_
 
 > Du kannst Gruppenkonten umbenennen, ein neues Passwort setzen, neue Konten anlegen und Konten
-> löschen. Speichern können die Änderungen nur Protopraxis-Inhaber:innen.
+> löschen. Speichern können die Änderungen nur Protopraktik-Inhaber:innen.
 
 **So geht's:**
 
@@ -75,7 +75,7 @@ _Für: Lehrkräfte_
 4. Klicke auf **Speichern**.
 
 Gib den neuen Namen oder das neue Passwort an die Schüler:innen weiter. Wie das geht, steht unter
-[Die Gruppenkonten weitergeben](protopraxis-starten.md#die-gruppenkonten-weitergeben).
+[Die Gruppenkonten weitergeben](protopraktik-starten.md#die-gruppenkonten-weitergeben).
 
 ### Wenn Schüler:innen ihr Passwort vergessen
 
