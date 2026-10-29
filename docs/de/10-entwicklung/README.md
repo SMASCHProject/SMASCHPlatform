@@ -12,6 +12,7 @@ Bereich — in der Sektion „Für Entwickler:innen".
 
 | Seite                                             | Worum geht's?                                              | Für              |
 | ------------------------------------------------- | ---------------------------------------------------------- | ---------------- |
+| [Lokale Umgebung](lokale-umgebung.md)             | Repo klonen, `.env`, starten, typische Probleme            | Entwickler:innen |
 | [Architektur](architektur.md)                     | Wie Web-App und CMS zusammenspielen                        | Entwickler:innen |
 | [Anmeldung und Session](anmeldung-und-session.md) | Login gegen das CMS, Session-Cookie, geschützte Seiten     | Entwickler:innen |
 | [Rechte und Policies](sicherheit.md)              | Rollen, Permissions und Policies im CMS                    | Entwickler:innen |
@@ -20,6 +21,7 @@ Bereich — in der Sektion „Für Entwickler:innen".
 
 ## Hier anfangen
 
+- **Neu aufsetzen:** [Lokale Umgebung](lokale-umgebung.md)
 - **Neu im Code:** [Architektur](architektur.md)
 - **Neuer Endpunkt im CMS:** [Rezept: Neuer Endpunkt im CMS](sicherheit.md#rezept-neuer-endpunkt-im-cms)
 - **Neue Komponente bauen:** [Rezept: Eine neue Komponente barrierefrei bauen](barrierefreiheit.md#rezept-eine-neue-komponente-barrierefrei-bauen)
