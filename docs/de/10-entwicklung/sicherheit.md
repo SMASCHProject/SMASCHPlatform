@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Nicht jede Person darf in SMASCH alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
+Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
 Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
 [Anmeldung und Session](anmeldung-und-session.md).
 
@@ -14,7 +14,7 @@ Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und w
 
 Die Web-App schickt das Strapi-JWT nie an den Browser (siehe
 [Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie)). Einen direkten Aufruf
-des CMS mit dem eigenen JWT sieht SMASCH nicht vor und unterstützt ihn nicht. Möglich ist er
+des CMS mit dem eigenen JWT sieht die SMASCH-Plattform nicht vor und unterstützt ihn nicht. Möglich ist er
 trotzdem: Wer an ein gültiges JWT kommt, kann das CMS ohne die Web-App aufrufen. Dazu kommt, dass jede Server Action ein eigener Endpunkt ist, den man auch ohne die Oberfläche auslösen kann. Eine Regel, die nur in der Web-App gilt, schützt deshalb nichts.
 
 Im CMS entscheiden zwei Ebenen nacheinander:
@@ -50,7 +50,7 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 
 ## Das Rollenmodell
 
-> Eine Rolle in SMASCH ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
+> Eine Rolle auf der SMASCH-Plattform ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
