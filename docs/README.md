@@ -56,7 +56,8 @@ _Folgt._
 
 Wer darf was sehen und ändern, und wie entstehen Konten? · **Für:** alle
 
-_Folgt._
+- [Übersicht](de/05-nutzer-rollen-berechtigungen/README.md)
+- [Konten im Strapi-Admin-Panel](de/05-nutzer-rollen-berechtigungen/strapi-konten.md)
 
 ### 06 Uploads und Bilder
 
@@ -105,4 +106,4 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 **Vor dem Release:**
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
-- [ ] Die Kapitel 01, 03–09 eintragen, sobald ihre `README.md` angelegt ist.
+- [ ] Die Kapitel 01, 03 und 06–09 eintragen, sobald ihre `README.md` angelegt ist.

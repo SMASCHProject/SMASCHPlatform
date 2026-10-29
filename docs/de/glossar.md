@@ -33,6 +33,12 @@ Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine An
 
 Das Content-Management-System, in dem alle Inhalte von SMASCH liegen: Schulen, Konten, Protopraktiken und [Vorlagen](#vorlage). SMASCH nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
 
+## Container
+
+Ein Bereich in einem [Board](#board). Ein Board hat 1 Container, den beide Schulen teilen, oder 2
+Container, einen pro Schule. Im Code: `postContainer`, `postItContainer`, `meetingContainer`,
+`questionsContainer`.
+
 ## Gruppenkonto
 
 Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.

@@ -1,0 +1,30 @@
+# 05 Nutzer, Rollen und Berechtigungen
+
+> **Für:** Admins & Redaktion · Betreiber:innen · Entwickler:innen
+>
+> **Zuletzt geprüft:** noch nicht geprüft
+
+Wer darf in SMASCH was sehen und ändern? Das hängt vom Konto ab und von der Rolle, die es hat.
+SMASCH hat 2 Arten von Konten: Konten für die Web-App und Konten für das
+[Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dieses Kapitel zeigt dir, wie Konten
+entstehen und welche Rechte sie haben.
+
+## Seiten in diesem Kapitel
+
+| Seite                                            | Worum geht's?                                               | Für                                                   |
+| ------------------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------------- |
+| [Konten im Strapi-Admin-Panel](strapi-konten.md) | Personen einladen, Rollen vergeben, das erste Konto anlegen | Admins & Redaktion, Betreiber:innen, Entwickler:innen |
+
+## Hier anfangen
+
+- **Admins & Redaktion:** [Eine Person einladen](strapi-konten.md#eine-person-einladen)
+- **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen)
+- **Entwickler:innen:** [Wo liegt der Code?](strapi-konten.md#wo-liegt-der-code)
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] Die übrigen Seiten des Kapitels anlegen: Konten der Web-App, Gruppenkonten, Rollen und
+      Berechtigungen, Tandemschulen verbinden. Danach „Für" und „Hier anfangen" um Lehrkräfte und
+      Schülergruppen ergänzen.
