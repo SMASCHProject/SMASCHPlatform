@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-14
+> **Zuletzt geprüft:** 2026-10-29
 
 Dieses Kapitel ist für alle, die den Code der SMASCH-Plattform erweitern wollen. Hier stehen die Themen,
 die für den ganzen Code gelten. Was nur einen Bereich betrifft, findest du auf der Seite zu diesem

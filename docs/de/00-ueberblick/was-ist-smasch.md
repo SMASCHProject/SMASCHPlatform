@@ -6,12 +6,12 @@
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist 2024 im Rahmes eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
 Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
 Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
 dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
-In diesem Rahmen wurde 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
+In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 

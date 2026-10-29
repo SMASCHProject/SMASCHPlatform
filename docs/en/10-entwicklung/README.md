@@ -2,7 +2,7 @@
 
 > **For:** Developers
 >
-> **Translated from:** [de/10-entwicklung/README.md](../../de/10-entwicklung/README.md), as of 2026-10-14
+> **Translated from:** [de/10-entwicklung/README.md](../../de/10-entwicklung/README.md), as of 2026-10-29
 
 This chapter is for everyone who wants to extend the SMASCH platform's code. It covers the topics that apply
 to the whole codebase. Anything that only concerns one area is on the page for that area — in the

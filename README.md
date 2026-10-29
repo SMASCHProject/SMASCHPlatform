@@ -4,7 +4,7 @@
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
 Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
-sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten.
+sich in einer Kultur der Digitalität zurechtzufinden und sie selbst mitzugestalten.
 Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema,
 halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über
 Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die

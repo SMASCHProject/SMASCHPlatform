@@ -290,7 +290,7 @@ das Issue verlinken. Ist der Bug behoben, verschwindet der Workaround.
 - Der Code hat seine eigene Lizenz (`LICENSE` in der Repo-Wurzel). Code-Beispiele in der Doku
   dürfen zusätzlich unter der Code-Lizenz genutzt werden.
 - Wer zur Doku beiträgt, stimmt zu, dass der Beitrag unter CC BY 4.0 steht.
-- **Zeig, dass beides erwünscht ist.** Die Doku lädt darf dezent zum Weiterverwenden und Mitwirken einladen.
+- **Zeig, dass beides erwünscht ist.** Die Doku darf dezent zum Weiterverwenden und Mitwirken einladen.
   Call-to-actions an passender Stelle, nicht aufdringlich. Wie ein solcher Hinweis aussieht und wo er steht,
   beschreibt [So ist eine Seite aufgebaut](write_page.md#24-einladen-zum-mitwirken-und-nachnutzen).
 - **Fremde Bilder nur unter CC0 oder CC BY** — im Zweifel weglassen. Quelle und Lizenz stehen

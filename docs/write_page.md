@@ -309,8 +309,8 @@ das Mitwirken am Projekt erwünscht sind — **dezent und an der passenden Stell
 Form: ein Zitatblock mit fetter Bezeichnung, wie ein Hinweis. So ist er auf einen Blick erkennbar
 und überspringbar. Es gibt zwei:
 
-- **Weiterverwenden** (englisch: **Reuse**) — für Leser:innen, die Code-Inhalte übernehmen.Gerne auch Möglichkeiten aufzeigen,
-  wie Teile des Codes anderweiter wiedeverwendbar wären.
+- **Weiterverwenden** (englisch: **Reuse**) — für Leser:innen, die Code-Inhalte übernehmen. Gerne auch Möglichkeiten aufzeigen,
+  wie Teile des Codes anderweitig wiederverwendbar wären.
 - **Mitwirken** (englisch: **Get involved**) — für Beiträge zu Code und Doku. Am Ende einer
   Zielgruppen-Sektion (meist der für Entwickler:innen) oder als Block in `## Siehe auch`.
 
@@ -319,7 +319,7 @@ und überspringbar. Es gibt zwei:
 > an. Nenne dieses Projekt als Quelle.
 
 > **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen. Der Leitfaden
-> dazzu (`CONTRIBUTING.md`) folgt.
+> dazu (`CONTRIBUTING.md`) folgt.
 ```
 
 Regeln, damit es nicht aufdringlich wird:
