@@ -2,9 +2,9 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
-SMASCH gibt es auf Deutsch, Englisch und Polnisch. Jede [Vorlage](../glossar.md#vorlage) braucht
+Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Jede [Vorlage](../glossar.md#vorlage) braucht
 deshalb alle 3 Sprachen. Du baust sie nicht 3-mal von Hand. Du baust die deutsche Fassung fertig.
 Dann kopiert eine Aktion im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) die Struktur in
 die anderen Sprachen. Danach übersetzt du nur noch die Texte. Diese Seite zeigt dir, wie das geht.
@@ -16,8 +16,8 @@ die anderen Sprachen. Danach übersetzt du nur noch die Texte. Diese Seite zeigt
 > Jede Sprache hat dieselben [Bausteine](../glossar.md#baustein) in derselben Reihenfolge. Sonst
 > fehlen in einer Sprache Einträge, die in einer anderen stehen.
 
-Schreibt eine Schülergruppe ein Post-it, speichert SMASCH es in allen 3 Sprachen der Protopraktik.
-Dafür sucht SMASCH in jeder Sprache den passenden Baustein. Das klappt nur, wenn alle Sprachen
+Schreibt eine Schülergruppe ein Post-it, speichert die SMASCH-Plattform es in allen 3 Sprachen der Protopraktik.
+Dafür sucht sie in jeder Sprache den passenden Baustein. Das klappt nur, wenn alle Sprachen
 gleich aufgebaut sind. Deshalb gilt:
 
 - **Übersetze nur.** Füge in einer einzelnen Sprache keine Bausteine hinzu, lösche keine und
@@ -28,41 +28,25 @@ gleich aufgebaut sind. Deshalb gilt:
   vollständigen Struktur.
 
 <details>
-<summary>Technische Details: Wie SMASCH die Sprachen zuordnet</summary>
+<summary>Technische Details: Wie die SMASCH-Plattform die Sprachen zuordnet</summary>
 
-SMASCH sucht in jeder Sprache den n-ten Baustein derselben Art: das 2. **BB PostItBoard** im Tab
+Die Plattform sucht in jeder Sprache den n-ten Baustein derselben Art: das 2. **BB PostItBoard** im Tab
 gehört zum 2. **BB PostItBoard** in den anderen Sprachen. Innerhalb eines Bausteins zählt die
 Position — der 1. Container zum 1. Container, die 2. Frage zur 2. Frage. Fehlt der passende
 Baustein in einer Sprache, fehlt dort der neue Eintrag.
 
 </details>
 
-### Schritt 1: Die Vorlage in den anderen Sprachen anlegen
-
-> Die Vorlage selbst braucht in jeder Sprache einen übersetzten Namen. Der Code gilt für alle
-> Sprachen.
-
-**So geht's:**
-
-1. Öffne im **Inhalts-Manager** unter **-> PP Template** deine Vorlage.
-2. Stell oben rechts die Sprache auf **English (en)**. Strapi bietet an, die Sprache zu erstellen.
-   Bestätige das.
-3. Übersetze den `name`. Den `identifier` musst du nicht noch einmal eintragen.
-4. Prüf unter `tabs`, ob dort dieselben Tabs stehen wie auf Deutsch. Fehlt einer, füge ihn hinzu.
-5. Klicke auf **Speichern**.
-6. Wiederhole die Schritte für **Polish (pl)**.
-
-### Schritt 2: Die Struktur jedes Tabs kopieren
+### Schritt 1: Die Struktur jedes Tabs kopieren
 
 > Die Aktion **Copy structure to the other languages** legt die fehlenden Sprachen eines Tabs an.
-> Sie übernimmt alle Bausteine und die deutschen Texte. Die Texte übersetzt du danach.
+> Sie übernimmt alle Bausteine und die deutschen Texte. Die Texte übersetzt du später.
 
 **So geht's:**
 
-1. Öffne im **Inhalts-Manager** unter **-> Tab** einen Tab deiner Vorlage mit der Sprache
+1. Öffne im **Content Manager** unter **-> Tab** einen Tab deiner Vorlage mit der Sprache
    **German (de)**.
-2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch im Menü
-   **Weitere Aktionen** und in der Liste der Tabs im Menü jeder Zeile.
+2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch in der Liste der Tabs im Menü jeder Zeile.
 3. Ein Fenster geht auf. Oben steht **Copy structure**. Bestätige.
 4. Unten erscheint eine Meldung. Sie nennt unter **Created** die neuen Sprachen und unter
    **Skipped** die Sprachen, die es schon gab.
@@ -76,6 +60,25 @@ meldet sie unter **Skipped**. Du kannst die Aktion also ohne Risiko noch einmal 
 
 Woran du merkst, dass es geklappt hat: Stell oben rechts die Sprache auf **English (en)**. Der Tab
 zeigt dieselben Bausteine wie auf Deutsch, mit den deutschen Texten.
+
+### Schritt 2: Die Vorlage in den anderen Sprachen anlegen
+
+> Die Vorlage braucht in jeder Sprache einen übersetzten Namen und ihre Tabs. Eine neue Sprache
+> der Vorlage hat noch keine Tabs. Du verbindest sie von Hand — deshalb kopierst du die Tabs vorher
+> in Schritt 1.
+
+**So geht's:**
+
+1. Öffne im **Content Manager** unter **-> PP Template** deine Vorlage.
+2. Klicke oben rechts auf **Sprache English (en) erstellen**.
+3. Übersetze den `name`. Den `identifier` musst du nicht noch einmal eintragen.
+4. Füge unter `tabs` dieselben Tabs hinzu wie auf Deutsch, in derselben Reihenfolge. Füge keine
+   Untertabs hinzu.
+5. Klicke auf **Speichern**.
+6. Wiederhole die Schritte für **Polish (pl)**.
+
+Fehlt ein Tab in der Auswahl unter `tabs`, gibt es ihn in dieser Sprache noch nicht. Kopiere ihn
+dann zuerst wie in Schritt 1.
 
 ### Schritt 3: Die Texte übersetzen
 
@@ -117,7 +120,7 @@ Beim Löschen gilt dasselbe: Lösch den Baustein in allen 3 Sprachen.
 
 Der Ablauf:
 
-1. `CopyToLocalesAction` hängt sich als Document Action in den Inhalts-Manager. Sie erscheint nur
+1. `CopyToLocalesAction` hängt sich als Document Action in den Content Manager. Sie erscheint nur
    bei `api::tab.tab` und nimmt die gerade gewählte Sprache als Quelle.
 2. `POST /tab-copy/to-locales` ist eine Admin-Route, keine Content-API. Sie verlangt eine
    Anmeldung im Strapi-Admin-Panel und das Recht `explorer.update` auf `api::tab.tab`.
@@ -164,21 +167,10 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 **Vor dem Release:**
 
-- [ ] „Schritt 2": den Screenshot `tab-struktur-kopieren.png` machen — das Menü mit der Aktion
+- [ ] „Schritt 1": den Screenshot `tab-struktur-kopieren.png` machen — das Menü mit der Aktion
       **Copy structure to the other languages**.
-- [ ] „Schritt 2": Die Aktion ist im Code nur auf Englisch beschriftet. Entscheiden, ob sie eine
-      deutsche Beschriftung bekommt; dann die Seite anpassen.
 
 **Zu prüfen:**
 
-- [ ] „Schritt 1": Übernimmt Strapi beim Anlegen einer neuen Sprache die Tabs unter `tabs`, oder
-      muss man sie von Hand hinzufügen? Nicht ausprobiert.
-- [ ] „Schritt 1": genaue Beschriftung, wenn Strapi anbietet, eine Sprache zu erstellen (laut
-      Übersetzungsdatei „Sprache … erstellen").
-- [ ] „Schritt 2": Wo genau die Aktion im deutschen Strapi-Admin-Panel steht (rechte Spalte, Menü
-      **Weitere Aktionen**, Zeilenmenü). Gelesen in `CopyToLocalesAction.jsx` (`position`);
-      nicht im Browser gesehen.
-- [ ] „Die wichtigste Regel": Post-its und andere Einträge werden in alle Sprachen geschrieben.
-      Gelesen in `mutateBlock.js` und `locate.js`; nicht in einer laufenden Protopraktik gesehen.
 - [ ] „Fallen: Untertabs zweiter Ebene": Klappt die Aktion auf einem Untertab mit eigenen
       Untertabs? Nicht ausprobiert.

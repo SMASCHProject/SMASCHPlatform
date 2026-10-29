@@ -4,8 +4,8 @@
 >
 > **Zuletzt geprüft:** noch nicht geprüft
 
-Wer darf in SMASCH was sehen und ändern? Das hängt vom Konto ab und von der Rolle, die es hat.
-SMASCH hat 2 Arten von Konten: Konten für die Web-App und Konten für das
+Wer darf auf der SMASCH-Plattform was sehen und ändern? Das hängt vom Konto ab und von der Rolle, die es hat.
+Die Plattform hat 2 Arten von Konten: Konten für die Web-App und Konten für das
 [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dieses Kapitel zeigt dir, wie Konten
 entstehen und welche Rechte sie haben.
 

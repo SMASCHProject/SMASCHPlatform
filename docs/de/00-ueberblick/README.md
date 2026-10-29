@@ -20,20 +20,18 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 > Diese Doku ist für alle, die die SMASCH-Plattform als Ganzes oder einzelne Funktionen davon einsetzen,
 > anpassen oder weiterentwickeln wollen.
 
-| Wer?                                                                                                                             | Was suchst du hier?                                            | Hier anfangen                                               |
-| -------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ----------------------------------------------------------- |
-| **Lehrkräfte und Schulleitungen**, die gemeinsame, digitale Bildungsprojekte gestalten                                           | Wie läuft eine Protopraktik ab, und was brauche ich dafür?     | [02 Erste Protopraktik](../02-erste-protopraktik/README.md) |
-| **Menschen, die die SMASCH-Plattform nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt     | Was kann die Plattform, und wie hängt alles zusammen?                 | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
-| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen | Passt die Plattform zu unserer Art der Zusammenarbeit?                | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
-| **IT-Verantwortliche und technische Dienstleister:innen**, die die SMASCH-Plattform für eine Einrichtung installieren und betreiben            | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
-| **Entwickler:innen**, die den Code für eigene Vorhaben anpassen und weiterentwickeln                                             | Wie ist der Code aufgebaut, und wo fange ich an?               | [10 Entwicklung](../10-entwicklung/README.md)               |
+| Wer?                                                                                                                                       | Was suchst du hier?                                            | Hier anfangen                                               |
+| ------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------- |
+| **Lehrkräfte und Schulleitungen**, die gemeinsame, digitale Bildungsprojekte gestalten                                                     | Wie läuft eine Protopraktik ab, und was brauche ich dafür?     | [02 Erste Protopraktik](../02-erste-protopraktik/README.md) |
+| **Menschen, die die SMASCH-Plattform nutzen oder vorstellen** Als Beispiel für Bildungstechnik, die auf Zusammenarbeit und Reflexion setzt | Was kann die Plattform, und wie hängt alles zusammen?          | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
+| **NGOs, öffentliche Einrichtungen und andere Organisationen**, die gemeinsame Projekt- und Lernprozesse digital begleiten wollen           | Passt die Plattform zu unserer Art der Zusammenarbeit?         | [Die Plattform auf einen Blick](was-ist-smasch.md)          |
+| **IT-Verantwortliche und technische Dienstleister:innen**, die die SMASCH-Plattform für eine Einrichtung installieren und betreiben        | Was brauche ich für den Betrieb, und wie viel Aufwand ist das? | 07 Betreiben (folgt)                                        |
+| **Entwickler:innen**, die den Code für eigene Vorhaben anpassen und weiterentwickeln                                                       | Wie ist der Code aufgebaut, und wo fange ich an?               | [10 Entwicklung](../10-entwicklung/README.md)               |
 
 > **Hinweis:** Technikkenntnisse aus dem Alltag helfen beim Einstieg. Sie ersetzen aber nicht das
 > Wissen und die Zuständigkeiten, die ein professioneller Betrieb braucht.
 
-
 <img width="1774" height="887" alt="SMASCH_ Plattform für Tandem-Kollaboration" src="https://github.com/user-attachments/assets/6b693b0e-6b05-47d1-8db8-efb964d5c6f4" />
-
 
 ## Was diese Doku dir bieten soll:
 

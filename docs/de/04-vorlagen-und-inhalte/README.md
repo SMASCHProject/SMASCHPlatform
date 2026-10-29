@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
 Jede [Protopraktik](../glossar.md#protopraktik) beginnt mit einer [Vorlage](../glossar.md#vorlage).
 Die Redaktion baut Vorlagen im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel), übersetzt sie

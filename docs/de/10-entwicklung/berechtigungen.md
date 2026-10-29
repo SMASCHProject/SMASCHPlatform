@@ -66,7 +66,7 @@ Warum `user.find` freigeschaltet bleiben muss, steht unter den
 > Diese Routen meldet `code/cms/src/index.js` mit `type: 'admin'` an. Sie brauchen ein Token des
 > Strapi-Admin-Panels, und es gelten die Rollen des Strapi-Admin-Panels.
 
-| Route                         | Recht im Strapi-Admin-Panel (Inhalts-Manager)     |
+| Route                         | Recht im Strapi-Admin-Panel (Content Manager)     |
 | ----------------------------- | ------------------------------------------------- |
 | `POST /pp-template/newLocale` | `explorer.create` auf `pp-template` und auf `tab` |
 | `POST /tab-copy/to-locales`   | `explorer.update` auf `tab`                       |

@@ -2,9 +2,9 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
-Alle Inhalte von SMASCH liegen im [CMS](../glossar.md#cms). Das CMS heißt Strapi. Seine Oberfläche
+Alle Inhalte der SMASCH-Plattform liegen im [CMS](../glossar.md#cms). Das CMS heißt Strapi. Seine Oberfläche
 ist das [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dort baust du Vorlagen und pflegst
 Texte wie das Impressum oder die FAQ. Diese Seite zeigt dir, wie du dich anmeldest, wo du was
 findest und wovon du besser die Finger lässt.
@@ -33,7 +33,7 @@ Du hast noch kein Konto? Dann lies
 
 **So geht's:**
 
-1. Klicke unten links auf deinen Namen und dann auf **Profil**.
+1. Klicke unten links auf deinen Namen und dann auf **Profil-Einstellungen**.
 2. Wähle unter **Bedienung** bei **Sprache der Oberfläche** die Sprache **Deutsch**.
 3. Klicke auf **Speichern**.
 
@@ -41,12 +41,12 @@ Die Namen der Inhaltstypen und Bausteine bleiben auf englisch, z. B. **-> PP Tem
 
 ### Sich zurechtfinden
 
-> Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Inhalts-Manager**.
+> Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Content-Manager**.
 
 | Bereich               | Wofür du ihn brauchst                                                                                                                                                      |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Inhalts-Manager**   | Inhalte ansehen, anlegen und ändern. Unter **Sammlungen** stehen Inhaltstypen mit vielen Einträgen, unter **Einzel-Einträge** solche mit genau einem, z. B. das Impressum. |
-| **Mediathek**         | Alle Dateien, die jemand hochgeladen hat.                                                                                                                                  |
+| **Content-Manager**   | Inhalte ansehen, anlegen und ändern. Unter **Sammlungen** stehen Inhaltstypen mit vielen Einträgen, unter **Einzel-Einträge** solche mit genau einem, z. B. das Impressum. |
+| **Medienbibliothek**  | Alle Dateien, die jemand hochgeladen hat.                                                                                                                                  |
 | **Einstellungen**     | Konten, Rollen, Sprachen und andere Einstellungen für die ganze Plattform. Ändere hier nur etwas, wenn du weißt, was es bewirkt.                                           |
 | **Inhaltstyp-Editor** | Nur für Entwickler:innen. Auf dem Server kannst du dort nichts ändern.                                                                                                     |
 
@@ -71,7 +71,7 @@ gewählt ist.
 
 **So geht's:**
 
-1. Öffne den **Inhalts-Manager** und klicke links auf den Inhaltstyp.
+1. Öffne den **Content Manager** und klicke links auf den Inhaltstyp.
 2. Öffne den Eintrag oder klicke auf **Neuer Eintrag**.
 3. Stell oben rechts die Sprache ein.
 4. Ändere den Text und klicke auf **Speichern**.
@@ -94,10 +94,10 @@ Sprache, die du geändert hast. Dein Text erscheint.
 
 > **Achtung:** Was du hier löschst, ist weg. Es gibt keinen Papierkorb.
 
-### Die Mediathek
+### Die Medienbibliothek
 
-> In der Mediathek liegen alle Dateien, die jemand hochgeladen hat. Die Ordner sind wichtig:
-> SMASCH erkennt am Namen eines Ordners, wem die Dateien darin gehören.
+> In der Medienbibliothek liegen alle Dateien, die jemand hochgeladen hat. Die Ordner sind wichtig:
+> Die SMASCH-Plattform erkennt am Namen eines Ordners, wem die Dateien darin gehören.
 
 | Ordner                      | Was darin liegt                                                                |
 | --------------------------- | ------------------------------------------------------------------------------ |
@@ -120,13 +120,13 @@ Dateien, die du selbst für eine Vorlage hochlädst, kannst du ablegen, wo du wi
   niemand angemeldet ist, z. B. das Impressum. Lösche das Token nicht und erzeuge es nicht neu.
   Sonst funktionieren Anmelden, Registrieren und viele Seiten nicht mehr.
 - **Nutzer- & Berechtigungen-Plugin → Rollen:** Hier steht, was Konten der Web-App dürfen. Schalte
-  hier nichts aus. SMASCH schaltet fehlende Rechte beim nächsten Start wieder ein, entfernt aber
+  hier nichts aus. Die SMASCH-Plattform schaltet fehlende Rechte beim nächsten Start wieder ein, entfernt aber
   keine.
 - **Nutzer- & Berechtigungen-Plugin → E-Mail-Templates:** die E-Mails zum Bestätigen der
   E-Mail-Adresse und zum Zurücksetzen des Passworts. Sie sind in HTML geschrieben. Lass die
   Platzhalter wie `<%= URL %>` stehen, sonst fehlt der Link in der E-Mail. Deine Änderungen bleiben
   erhalten, auch nach einem Neustart.
-- **Internationalisierung:** die 3 Sprachen von SMASCH, Standard ist Deutsch. Lösche keine Sprache.
+- **Internationalisierung:** die 3 Sprachen der SMASCH-Plattform, Standard ist Deutsch. Lösche keine Sprache.
   Strapi löscht sonst alle Inhalte in dieser Sprache.
 - **Administrationsoberfläche → Benutzer** und **Rollen:** die Konten für das Strapi-Admin-Panel.
   Mehr dazu in
@@ -156,7 +156,7 @@ Was die Rollen der Web-App dürfen und warum, steht in
 | ---------------------------------------- | ------------------------------------------------------------------- | ----------------------- |
 | Sprachen der Oberfläche, eigene Aktionen | `code/cms/src/admin/app.js`                                         | `config`, `bootstrap`   |
 | Sprachen der Inhalte                     | `code/cms/src/bootstrap/setupLocale.js`                             | `setupLocale`           |
-| Ordner der Mediathek                     | `code/cms/src/bootstrap/setupFolders.js`                            | –                       |
+| Ordner der Medienbibliothek              | `code/cms/src/bootstrap/setupFolders.js`                            | –                       |
 | E-Mail-Vorlagen                          | `code/cms/src/bootstrap/setupEmailTemplates.js`, `email-templates/` | `STRAPI_DEFAULT_MARKER` |
 | Rechte der Rollen der Web-App            | `code/cms/src/bootstrap/setupPermissions.js`                        | –                       |
 | Erstes Konto                             | `code/cms/src/bootstrap/setupAdminUser.js`                          | `setupAdminUser`        |
@@ -185,23 +185,7 @@ Was die Rollen der Web-App dürfen und warum, steht in
 
 **Vor dem Release:**
 
-- [ ] „Die Mediathek": auf die Seite in Kapitel 06 verlinken, sobald es sie gibt.
+- [ ] „Die Medienbibliothek": auf die Seite in Kapitel 06 verlinken, sobald es sie gibt.
 - [ ] „Inhalte von Nutzer:innen": auf eine Seite zum Moderieren verlinken, sobald es sie gibt.
 - [ ] „Sich zurechtfinden": den Screenshot `strapi-admin-panel-menue.png` machen — das Menü links
-      mit **Inhalts-Manager**, **Mediathek** und **Einstellungen**.
-
-**Zu prüfen:**
-
-- [ ] „Anmelden": Beschriftung des Knopfs im deutschen Strapi-Admin-Panel (laut Übersetzungsdatei
-      **Login**).
-- [ ] „Die Oberfläche auf Deutsch stellen": Weg zum **Profil** (unten links über den eigenen
-      Namen); nicht im Browser gesehen.
-- [ ] „Welche Inhalte du pflegst": FAQ und Kontakte erscheinen auf der Seite unter `/service`.
-      Gelesen in `code/web/src/app/[locale]/(smasch)/service/page.tsx`; den Namen **Hilfe** im Menü
-      und die Bereiche nicht in der App gesehen.
-- [ ] „Welche Inhalte du pflegst": **Languages** auch im Schulprofil. Gelesen in
-      `GeneralSection.tsx`; nicht in der App gesehen.
-- [ ] „Einstellungen, die du kennen solltest": genaue Menüpfade unter **Einstellungen** im
-      deutschen Strapi-Admin-Panel (Bezeichnungen aus den Übersetzungsdateien von Strapi).
-- [ ] „Sich zurechtfinden": Der Inhaltstyp-Editor ist auf dem Server schreibgeschützt. Strapi-
-      Standardverhalten außerhalb von `develop`; nicht auf einem Server ausprobiert.
+      mit **Content Manager**, **Medienbibliothek** und **Einstellungen**.

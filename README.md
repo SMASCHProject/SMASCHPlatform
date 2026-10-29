@@ -1,13 +1,13 @@
-# SMASCH
+# SMASCH-Plattform
 
 > Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
-Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat, 
-sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten. 
-Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema, 
-halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über 
-Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die 
+Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
+sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten.
+Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema,
+halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über
+Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die
 Zusammenarbeit über Sprachgrenzen hinweg.
 
 Die SMASCH-Plattform ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
@@ -42,7 +42,7 @@ Alle Funktionen im Detail:
 
 ## Technischer Überblick
 
-SMASCH besteht aus einer Web-App und einem CMS. Die Web-App ist mit **Next.js 16**
+Die SMASCH-Plattform besteht aus einer Web-App und einem CMS. Die Web-App ist mit **Next.js 16**
 (App Router), **React 19** und **TypeScript** gebaut, nutzt **MUI 6** für die
 Oberfläche und **next-intl** für die drei Sprachen. Die Inhalte liefert ein
 **Strapi-5-CMS** über eine REST-Schnittstelle; die Anmeldung läuft über **next-auth**
@@ -74,12 +74,12 @@ Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
 
 ## Hier anfangen
 
-| Wer bist du?                                | Hier anfangen                                                    |
-| ------------------------------------------- | ---------------------------------------------------------------- |
-| Du willst wissen, was SMASCH ist            | [00 Überblick](docs/de/00-ueberblick/README.md)                  |
-| **Lehrkräfte und Schulen**                  | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md) |
-| **Betreiber:innen** (Installation, Betrieb) | 07 Betreiben (folgt)                                             |
-| **Entwickler:innen** (Code erweitern)       | [10 Entwicklung](docs/de/10-entwicklung/README.md)               |
+| Wer bist du?                                   | Hier anfangen                                                    |
+| ---------------------------------------------- | ---------------------------------------------------------------- |
+| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                  |
+| **Lehrkräfte und Schulen**                     | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md) |
+| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                             |
+| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)               |
 
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
@@ -109,4 +109,4 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren.
-- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen.
+- [ ] Kurzbeschreibung der SMASCH-Plattform mit der HSU abstimmen.

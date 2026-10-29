@@ -1,6 +1,6 @@
-# SMASCH-Dokumentation
+# Dokumentation der SMASCH-Plattform
 
-Dies ist das Inhaltsverzeichnis der SMASCH-Doku. Jedes Kapitel beantwortet eine
+Dies ist das Inhaltsverzeichnis der Doku zur SMASCH-Plattform. Jedes Kapitel beantwortet eine
 Frage; eine Seite gehört zu der Frage, mit der jemand sie sucht.
 
 **Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhängen. Fehlt eine

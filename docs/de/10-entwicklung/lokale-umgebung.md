@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** noch nicht geprüft
 
-Um an SMASCH zu arbeiten, startest du 2 Programme auf deinem Rechner: das CMS mit seiner Datenbank
+Um an der SMASCH-Plattform zu arbeiten, startest du 2 Programme auf deinem Rechner: das CMS mit seiner Datenbank
 und die Web-App. Diese Seite zeigt, was du dafür brauchst, wie du beides startest und welche
 Einstellungen die beiden verbinden. Wie die Teile zusammenspielen, steht in
 [Architektur](architektur.md).
@@ -65,7 +65,7 @@ den MySQL-Container.
 
 ## Die Rolle `public` leeren
 
-Eine frische Datenbank bringt für die Rolle `public` die Standard-Haken von Strapi mit. SMASCH
+Eine frische Datenbank bringt für die Rolle `public` die Standard-Haken von Strapi mit. Die SMASCH-Plattform
 braucht dort keinen einzigen. Entferne sie im Strapi-Admin-Panel unter **Einstellungen** →
 **Users & Permissions plugin** → **Rollen** → **Public**. Welche das sind, steht unter
 [Berechtigungen: Rolle `public`](berechtigungen.md#rolle-public).

@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
 Wer Vorlagen baut oder Texte pflegt, arbeitet im
 [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dafür braucht man ein eigenes Konto. Es ist
@@ -27,11 +27,11 @@ und Konten wieder löschst.
 > Strapi bringt 3 Rollen mit. Für die Redaktion reicht meist **Editor**. **Super Admin** bekommen
 > nur wenige Personen.
 
-| Rolle           | Was sie darf                                              | Für wen                                      |
-| --------------- | --------------------------------------------------------- | -------------------------------------------- |
-| **Super Admin** | alles, auch alle **Einstellungen**                        | 1–2 Personen, die die Plattform verantworten |
-| **Editor**      | alle Inhalte anlegen, ändern, veröffentlichen und löschen | die Redaktion                                |
-| **Autor**       | eigene Inhalte anlegen und ändern                         | wird in SMASCH bisher nicht gebraucht        |
+| Rolle           | Was sie darf                                              | Für wen                                       |
+| --------------- | --------------------------------------------------------- | --------------------------------------------- |
+| **Super Admin** | alles, auch alle **Einstellungen**                        | 1–2 Personen, die die Plattform verantworten  |
+| **Editor**      | alle Inhalte anlegen, ändern, veröffentlichen und löschen | die Redaktion                                 |
+| **Autor**       | eigene Inhalte anlegen und ändern                         | wird auf der Plattform bisher nicht gebraucht |
 
 Du kannst die Rechte jeder Rolle sehr genau einstellen, z. B. pro Inhaltstyp. Bleib möglichst bei
 den 3 Rollen. Feine Regeln sind schwer zu überblicken.
@@ -53,7 +53,7 @@ Wer Vorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Tem
 2. Klicke oben rechts auf **Benutzer einladen**.
 3. Gib Vorname, Nachname und E-Mail-Adresse ein.
 4. Wähle unter **Rolle des Benutzers** eine Rolle, meist **Editor**.
-5. Klicke auf **Benutzer einladen**.
+5. Klicke auf **Nutzer erstellen**.
 6. Strapi zeigt einen Link. Kopiere ihn und schick ihn der Person, z. B. per E-Mail.
 
 Woran du merkst, dass es geklappt hat: In der Liste steht die Person unter **Benutzerstatus** mit
@@ -82,7 +82,7 @@ Löschst du ein Konto, bleiben die Inhalte erhalten, die die Person angelegt hat
 **So geht's:**
 
 1. Registriere dich in der Web-App mit einem normalen Konto.
-2. Öffne im Strapi-Admin-Panel den **Inhalts-Manager** und klicke unter **Sammlungen** auf
+2. Öffne im Strapi-Admin-Panel den **Content Manager** und klicke unter **Sammlungen** auf
    **User**.
 3. Öffne das Konto.
 4. Wähle unter `accountType` den Wert `admin`.
@@ -94,7 +94,7 @@ Melde dich danach in der Web-App ab und wieder an.
 
 ### Das erste Konto anlegen
 
-> Ein neues CMS hat noch kein Konto. SMASCH legt beim Start ein Konto mit der Rolle **Super Admin**
+> Ein neues CMS hat noch kein Konto. Die SMASCH-Plattform legt beim Start ein Konto mit der Rolle **Super Admin**
 > an, wenn du dafür 5 Umgebungsvariablen setzt.
 
 | Variable               | Inhalt                                        |
@@ -112,14 +112,14 @@ Melde dich danach in der Web-App ab und wieder an.
 3. Melde dich mit E-Mail-Adresse und Passwort im Strapi-Admin-Panel an.
 4. Ändere dort dein Passwort und lösch `ADMIN_USER_PASSWORD` aus der Umgebung.
 
-Fehlt eine der 5 Variablen, legt SMASCH kein Konto an. Im Log steht dann
+Fehlt eine der 5 Variablen, legt die SMASCH-Plattform kein Konto an. Im Log steht dann
 `At least one admin user environment variable is not set. Skipping user creation.` Gibt es die
-E-Mail-Adresse schon, ändert SMASCH nichts — auch nicht das Passwort.
+E-Mail-Adresse schon, ändert sie nichts — auch nicht das Passwort.
 
 <details>
 <summary>Technische Details</summary>
 
-Fehlt die Rolle **Super Admin**, legt SMASCH sie vorher an. SMASCH sucht das Konto nur über die
+Fehlt die Rolle **Super Admin**, legt die SMASCH-Plattform sie vorher an. Sie sucht das Konto nur über die
 E-Mail-Adresse. Ändert sich `ADMIN_USER_MAIL`, entsteht beim nächsten Start ein zweites Konto.
 
 </details>
@@ -163,16 +163,3 @@ nur Inhaber:innen und Teilnehmenden einer Protopraktik — siehe
 
 - [ ] „Das erste Konto anlegen": auf die Seite zum Konfigurieren in Kapitel 07 verlinken, sobald es
       sie gibt.
-
-**Zu prüfen:**
-
-- [ ] „Rollen im Strapi-Admin-Panel": Die Rechte von **Editor** und **Autor** sind Strapis
-      Standard. Prüfen, ob jemand sie im laufenden System geändert hat, und ob **Editor** die
-      Aktion **Copy structure to the other languages** ausführen darf (braucht Ändern auf
-      **-> Tab**).
-- [ ] „Eine Person einladen": Beschriftung des Knopfs im Fenster (Schritt 5) und ob Strapi eine
-      E-Mail verschickt, wenn ein E-Mail-Anbieter eingerichtet ist.
-- [ ] „Ein Admin-Konto für die Web-App bekommen": alle Schritte. Muss das Konto einer Schule
-      angehören? Reicht Ab- und Anmelden, damit die Web-App den neuen Kontotyp kennt?
-- [ ] „Ein Konto ändern oder löschen": Bleiben Inhalte erhalten, wenn ein Konto gelöscht wird?
-      Strapi-Standard; nicht ausprobiert.

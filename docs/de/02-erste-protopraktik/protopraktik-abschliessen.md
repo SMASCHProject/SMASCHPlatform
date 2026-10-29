@@ -80,7 +80,7 @@ _Für: Lehrkräfte_
 2. Lies den Text im Fenster.
 3. Klicke auf **Protopraxis löschen**.
 
-Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht SMASCH nie.
+Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht die SMASCH-Plattform nie.
 
 ## Für Entwickler:innen
 

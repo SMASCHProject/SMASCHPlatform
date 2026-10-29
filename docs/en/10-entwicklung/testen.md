@@ -4,7 +4,7 @@
 >
 > **Translated from:** [de/10-entwicklung/testen.md](../../de/10-entwicklung/testen.md), as of 2026-10-26
 
-SMASCH has automated tests in both packages. In the web app, unit tests run on Jest 30 via
+The SMASCH platform has automated tests in both packages. In the web app, unit tests run on Jest 30 via
 `next/jest` and guard the logic that could break silently. A page audit uses Playwright and axe to
 check that the public pages are accessible in a real browser. In the CMS, unit tests on Jest 30
 mainly guard permissions, policies and the building-block registry. This page shows how we test
@@ -273,7 +273,7 @@ reset-password, privacy, imprint — plus the states the auth screens reach thro
 interaction (login steps, invalid input, a failed login, forgot password, email code confirmation
 and its failure, a weak new password). Each state is its own entry, because axe only sees what is
 rendered when it runs; a `setup` drives the screen there and waits for the result. Almost all of
-SMASCH sits behind login (`code/web/src/middlewares/withAuthorization.ts` redirects every
+the platform sits behind login (`code/web/src/middlewares/withAuthorization.ts` redirects every
 non-public route to `/login`), so this is honestly a **form-labelling, landmark and contrast check
 on the auth and legal pages** — it does **not** audit the school, protopractice, tab or profile
 screens. Auditing those needs a stand-in for the CMS: its data is fetched server-side, out of reach

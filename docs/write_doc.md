@@ -1,6 +1,6 @@
 # So schreiben wir die Doku
 
-Diese Datei legt fest, wie die SMASCH-Doku unter `docs/` organisiert ist und wie wir daran
+Diese Datei legt fest, wie die Doku zur SMASCH-Plattform unter `docs/` organisiert ist und wie wir daran
 arbeiten: Kapitel, Zielgruppen, Sprachen, Pflege und Prüfungen. Sie gilt für alle, die an der Doku
 schreiben — Menschen und KI-Assistenten.
 
@@ -73,28 +73,28 @@ in Themenseiten, und `README.md` wird zur Übersicht.
 
 Jedes Kapitel beantwortet eine Leitfrage:
 
-| Ordner                             | Leitfrage                                                         | Vor allem für                  |
-| ---------------------------------- | ----------------------------------------------------------------- | ------------------------------ |
-| `00-ueberblick/`                   | Was ist SMASCH, und wie hängt alles zusammen?                     | alle                           |
-| `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                   | alle                           |
-| `02-erste-protopraktik/`           | Wie führe ich eine Protopraktik von Anfang bis Ende durch?        | Lehrkräfte, Schülergruppen     |
-| `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                 | Lehrkräfte, Admins & Redaktion |
-| `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Vorlagen?              | Admins & Redaktion             |
-| `05-nutzer-rollen-berechtigungen/` | Wer darf was sehen und ändern, und wie entstehen Konten?          | alle                           |
-| `06-uploads-und-bilder/`           | Welche Dateien darf ich hochladen, und wer darf sie löschen?      | alle                           |
-| `07-betreiben/`                    | Wie installiere, aktualisiere und sichere ich SMASCH?             | Betreiber:innen                |
-| `08-fehlerbehebung/`               | Etwas geht nicht — was nun?                                       | alle                           |
-| `09-datenschutz/`                  | Welche Daten speichert SMASCH, wer sieht sie, wie lösche ich sie? | alle                           |
-| `10-entwicklung/`                  | Was muss ich wissen, um den Code zu erweitern?                    | Entwickler:innen               |
+| Ordner                             | Leitfrage                                                                       | Vor allem für                  |
+| ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------ |
+| `00-ueberblick/`                   | Was ist die SMASCH-Plattform, und wie hängt alles zusammen?                     | alle                           |
+| `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                                 | alle                           |
+| `02-erste-protopraktik/`           | Wie führe ich eine Protopraktik von Anfang bis Ende durch?                      | Lehrkräfte, Schülergruppen     |
+| `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                               | Lehrkräfte, Admins & Redaktion |
+| `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Vorlagen?                            | Admins & Redaktion             |
+| `05-nutzer-rollen-berechtigungen/` | Wer darf was sehen und ändern, und wie entstehen Konten?                        | alle                           |
+| `06-uploads-und-bilder/`           | Welche Dateien darf ich hochladen, und wer darf sie löschen?                    | alle                           |
+| `07-betreiben/`                    | Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform?             | Betreiber:innen                |
+| `08-fehlerbehebung/`               | Etwas geht nicht — was nun?                                                     | alle                           |
+| `09-datenschutz/`                  | Welche Daten speichert die SMASCH-Plattform, wer sieht sie, wie lösche ich sie? | alle                           |
+| `10-entwicklung/`                  | Was muss ich wissen, um den Code zu erweitern?                                  | Entwickler:innen               |
 
 Manche Kapitel haben Seiten mit eigenem Aufbau — Bausteine, Fehlerbehebung, Datenschutz,
 Entwicklung und das Glossar. Sie stehen unter [Sonderformen](write_page.md#4-sonderformen).
 
-**Wer startet SMASCH wo?** 3 Kapitel beschreiben, wie man SMASCH startet. Damit sich nichts
+**Wer startet die SMASCH-Plattform wo?** 3 Kapitel beschreiben, wie man die Plattform startet. Damit sich nichts
 doppelt:
 
 - `01-schnellstart/` — die Demo mit einem Befehl und die erste Anmeldung. Keine Konfiguration.
-- `07-betreiben/` — SMASCH auf einem Server einrichten und konfigurieren.
+- `07-betreiben/` — die Plattform auf einem Server einrichten und konfigurieren.
 - `10-entwicklung/lokale-umgebung.md` — die Umgebung zum Entwickeln. Für den ersten Start
   verlinkt sie auf `01`.
 
@@ -162,10 +162,10 @@ Wie eine `10`-Seite aufgebaut ist, steht unter
 
 ### Die 2 READMEs außerhalb der Kapitel
 
-| Datei                     | Inhalt                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| `README.md` (Repo-Wurzel) | Was ist SMASCH (3–5 Sätze), die 3 `make`-Befehle, je ein Link „Hier anfangen" pro Zielgruppe |
-| `docs/README.md`          | Inhaltsverzeichnis aller Kapitel und Seiten, alle Sprachen                                   |
+| Datei                     | Inhalt                                                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `README.md` (Repo-Wurzel) | Was ist die SMASCH-Plattform (3–5 Sätze), die 3 `make`-Befehle, je ein Link „Hier anfangen" pro Zielgruppe |
+| `docs/README.md`          | Inhaltsverzeichnis aller Kapitel und Seiten, alle Sprachen                                                 |
 
 Steht etwas schon in einem Kapitel, verlinken die READMEs darauf, statt es zu wiederholen.
 
@@ -173,7 +173,7 @@ Steht etwas schon in einem Kapitel, verlinken die READMEs darauf, statt es zu wi
 
 ## 2. Zielgruppen
 
-Wir schreiben für 3 Gruppen. Die **Nutzer:innen** teilen sich in Rollen auf, weil SMASCH ihnen
+Wir schreiben für 3 Gruppen. Die **Nutzer:innen** teilen sich in Rollen auf, weil die SMASCH-Plattform ihnen
 unterschiedliche Dinge erlaubt.
 
 | Gruppe               | Rolle                  | Wer ist das?                                                                                 | Anmeldung                      |
@@ -181,7 +181,7 @@ unterschiedliche Dinge erlaubt.
 | **Nutzer:innen**     | **Lehrkräfte**         | Leiten eine Protopraktik an ihrer Schule                                                     | Web-App                        |
 |                      | **Schülergruppen**     | Eine Klasse oder Gruppe, die sich **ein** Konto teilt — meist zusammen mit der Lehrkraft     | Web-App                        |
 |                      | **Admins & Redaktion** | Bauen Vorlagen, verwalten Konten, moderieren Inhalte. Auch Personen außerhalb des Kernteams. | Web-App und Strapi-Admin-Panel |
-| **Betreiber:innen**  | –                      | z. B. die IT einer Schule oder Uni — installieren und pflegen SMASCH                         | Server                         |
+| **Betreiber:innen**  | –                      | z. B. die IT einer Schule oder Uni — installieren und pflegen die SMASCH-Plattform           | Server                         |
 | **Entwickler:innen** | –                      | Erweitern den Code, oft mit Hilfe von KI                                                     | Code                           |
 
 Was jede Gruppe braucht:
@@ -197,7 +197,7 @@ Jede Seite bedient die Gruppen in einer eigenen Sektion, in fester Reihenfolge (
   (eigenes Konto, eigene Rollen), wo sie Vorlagen bauen und Inhalte pflegen, und die Web-App (ein
   Konto mit Kontotyp „Admin"), wo sie alle Protopraktiken und Schulen sehen. Den Großteil ihrer
   Arbeit erledigen sie im Strapi-Admin-Panel. Die Schritte eines Themas machen klar, wo sie passieren,
-  z. B. „Öffne im Strapi-Admin-Panel den **Inhalts-Manager**".
+  z. B. „Öffne im Strapi-Admin-Panel den **Content Manager**".
 - **Nicht diese Rolle:** Lehrkräfte mit Bearbeitungsrechten auf der Seite ihrer Schule (`editor` /
   `admin`) und Lehrkräfte, denen eine Protopraktik gehört. Sie fallen unter die Rolle Lehrkräfte.
 - Faustregel: Wer nach der Nutzer:innen-Sektion aufhört zu lesen, hat trotzdem alles, was es für
@@ -263,7 +263,7 @@ niemand mehr die alte Stelle braucht. So gibt es nie 2 Wahrheiten, und KI-Agente
 
 ## 6. Sicherheit und Vertrauliches
 
-Die Doku ist öffentlich. Was hier steht, liest auch jemand, der SMASCH angreifen will.
+Die Doku ist öffentlich. Was hier steht, liest auch jemand, der die SMASCH-Plattform angreifen will.
 
 - **Offene Sicherheitslücken kommen nie in die Doku** — auch nicht als Falle, als „bekanntes
   Problem" oder als Punkt in der TODO-Sektion. Wer eine findet, meldet sie über den Weg in
@@ -361,7 +361,7 @@ zusätzlich:
 
 Wenn du fertige Doku reviewst, halte dich an diese Vorgaben:
 
-Kontext: SMASCH ist eine Web-App (Next.js) für Schulpartnerschaften mit einem Strapi-CMS. Die Doku
+Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Schulpartnerschaften mit einem Strapi-CMS. Die Doku
 wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
 TODO-Sektion ist in diesem Stadium erwartet — melde das nicht als Befund.
 
@@ -449,7 +449,7 @@ Die Entscheidungen zum Format einer Seite stehen in
 
 | Entscheidung                                                   | Warum                                                                                             |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Schulen, die SMASCH zuerst nutzen, arbeiten auf Deutsch.                     |
+| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Schulen, die die SMASCH-Plattform zuerst nutzen, arbeiten auf Deutsch.       |
 | Ordner auf oberster Ebene englisch, Kapitel und Seiten deutsch | Die Struktur ist international lesbar, der Inhalt entsteht auf Deutsch.                           |
 | Alle Sprachen nutzen die Ordner- und Dateinamen von `de/`      | Übersetzungspaare sind leicht zu finden, Dateipfade bleiben gleich.                               |
 | Nach Themen ordnen, nicht nach Repos                           | Leser:innen suchen mit einer Frage, nicht nach Web-App oder CMS.                                  |

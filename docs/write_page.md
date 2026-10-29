@@ -105,7 +105,7 @@ keine Pflicht.
 Nutzer:innen-Rollen der Seite.
 
 **Admins & Redaktion arbeiten an 2 Orten.** Ihre Schritte machen klar, ob sie im Strapi-Admin-Panel
-oder in der Web-App passieren, z. B. „Öffne im Strapi-Admin-Panel den **Inhalts-Manager**" (siehe
+oder in der Web-App passieren, z. B. „Öffne im Strapi-Admin-Panel den **Content Manager**" (siehe
 [Zielgruppen](write_doc.md#2-zielgruppen)).
 
 ```markdown
@@ -420,8 +420,8 @@ technische Ursache.
 Jede Seite in `09` beginnt nach dem Kopf mit diesem Hinweis:
 
 ```markdown
-> **Hinweis:** Diese Seite beschreibt, wie SMASCH mit Daten umgeht. Sie ist keine
-> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer SMASCH betreibt.
+> **Hinweis:** Diese Seite beschreibt, wie die SMASCH-Plattform mit Daten umgeht. Sie ist keine
+> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer die Plattform betreibt.
 ```
 
 ### 4.4 Entwicklungsseite (`10-entwicklung/`)
@@ -494,7 +494,7 @@ Beispiele für Einfache Sprache:
 | Statt                                                                    | Besser                                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | „Nachdem du das Board angelegt hast, das auch die Tandemschule sieht, …" | „Lege das Board an. Die Tandemschule sieht es auch. Dann …"                 |
-| „Das Post-it wird gespeichert."                                          | „SMASCH speichert dein Post-it."                                            |
+| „Das Post-it wird gespeichert."                                          | „Die SMASCH-Plattform speichert dein Post-it."                              |
 | „Es stehen verschiedene Sichtbarkeitsoptionen zur Verfügung."            | „Du kannst wählen, wer dein Profil sieht: niemand, deine Schule oder alle." |
 | „Nach erfolgter Freigabe durch die Redaktion …"                          | „Die Redaktion gibt die Vorlage frei. Danach …"                             |
 | „Vergiss nicht, vorher zu speichern."                                    | „Speichere zuerst. Dann …"                                                  |
@@ -517,6 +517,11 @@ Beispiele für Einfache Sprache:
 - **Ein Wort pro Sache.** Was im Glossar „Protopraktik" heißt, heißt in der Doku überall so — nicht
   mal „Projekt", mal „Praxis". Das Glossar nennt Synonyme, z. B. „Protopraxis" für Protopraktik —
   benutzt wird in der Doku trotzdem nur ein Wort.
+- **SMASCH oder SMASCH-Plattform?** „SMASCH" ist das Projekt und seine Idee, die
+  „SMASCH-Plattform" die Software. Geht es um die Software, schreib immer „SMASCH-Plattform",
+  nie nur „SMASCH". Nach der ersten Nennung im Absatz genügt „die Plattform" oder „sie". Zitierte
+  Beschriftungen der Oberfläche und Titel fremder Dokumente bleiben, wie sie sind. Siehe
+  [Glossar](de/glossar.md#smasch-plattform).
 - **Fachbegriffe beim ersten Vorkommen auf der Seite erklären** und ins Glossar verlinken:
   „Das [CMS](../glossar.md#cms) — das Programm, in dem alle Inhalte gespeichert sind — …".
 - **Deutsche Wörter vor Anglizismen**, wenn es ein gängiges gibt: „hochladen" statt „uploaden",
@@ -622,6 +627,8 @@ Die englische Übersetzung folgt denselben [Sprachregeln](#5-sprachregeln), ange
 - Leser:innen werden mit **you** angesprochen.
 - Geschlechtergerecht: "they" für eine einzelne Person, "teachers" statt "he or she".
 - Der Produktbegriff ist **protopractice** (Plural: protopractices).
+- Die Software heißt **SMASCH platform** (klein geschrieben), das Projekt **SMASCH** — wie im
+  Deutschen.
 - Lass **"simply", "just", "obviously", "of course"** weg.
 - Beschriftungen der Oberfläche kommen aus `code/web/src/dictionaries/en.ts`; im Strapi-Admin-Panel
   stellst du die Sprache auf Englisch. Die `displayName`s von Inhaltstypen und Bausteinen bleiben

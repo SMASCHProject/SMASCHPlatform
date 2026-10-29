@@ -10,16 +10,16 @@ Bereich — in der Sektion „Für Entwickler:innen".
 
 ## Seiten in diesem Kapitel
 
-| Seite                                             | Worum geht's?                                              | Für              |
-| ------------------------------------------------- | ---------------------------------------------------------- | ---------------- |
-| [Lokale Umgebung](lokale-umgebung.md)             | CMS und Web-App auf dem eigenen Rechner starten            | Entwickler:innen |
-| [Architektur](architektur.md)                     | Wie Web-App und CMS zusammenspielen                        | Entwickler:innen |
-| [Kopplung von Web-App und CMS](cms-kopplung.md)   | Die Stellen, die beide Pakete gemeinsam pflegen            | Entwickler:innen |
-| [Anmeldung und Session](anmeldung-und-session.md) | Login gegen das CMS, Session-Cookie, geschützte Seiten     | Entwickler:innen |
-| [Rechte und Policies](sicherheit.md)              | Rollen, Permissions und Policies im CMS                    | Entwickler:innen |
-| [Berechtigungen](berechtigungen.md)               | Jede freigeschaltete Aktion und ihre Absicherung           | Entwickler:innen |
-| [Barrierefreiheit](barrierefreiheit.md)           | Regeln und Tests, damit alle Menschen SMASCH nutzen können | Entwickler:innen |
-| [Testen](testen.md)                               | Teststrategie, Test-Kit und die zwei Ebenen der a11y-Tests | Entwickler:innen |
+| Seite                                             | Worum geht's?                                                            | Für              |
+| ------------------------------------------------- | ------------------------------------------------------------------------ | ---------------- |
+| [Lokale Umgebung](lokale-umgebung.md)             | CMS und Web-App auf dem eigenen Rechner starten                          | Entwickler:innen |
+| [Architektur](architektur.md)                     | Wie Web-App und CMS zusammenspielen                                      | Entwickler:innen |
+| [Kopplung von Web-App und CMS](cms-kopplung.md)   | Die Stellen, die beide Pakete gemeinsam pflegen                          | Entwickler:innen |
+| [Anmeldung und Session](anmeldung-und-session.md) | Login gegen das CMS, Session-Cookie, geschützte Seiten                   | Entwickler:innen |
+| [Rechte und Policies](sicherheit.md)              | Rollen, Permissions und Policies im CMS                                  | Entwickler:innen |
+| [Berechtigungen](berechtigungen.md)               | Jede freigeschaltete Aktion und ihre Absicherung                         | Entwickler:innen |
+| [Barrierefreiheit](barrierefreiheit.md)           | Regeln und Tests, damit alle Menschen die SMASCH-Plattform nutzen können | Entwickler:innen |
+| [Testen](testen.md)                               | Teststrategie, Test-Kit und die zwei Ebenen der a11y-Tests               | Entwickler:innen |
 
 ## Hier anfangen
 

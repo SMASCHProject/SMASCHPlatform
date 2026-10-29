@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-10-29
 
 Jede [Protopraktik](../glossar.md#protopraktik) beginnt als Kopie einer
 [Vorlage](../glossar.md#vorlage). Die Vorlage legt fest, welche [Tabs](../glossar.md#tab) und
@@ -55,7 +55,7 @@ fertig. Wie du sie danach übersetzt, steht in
 
 **So geht's:**
 
-1. Öffne im Strapi-Admin-Panel den **Inhalts-Manager**.
+1. Öffne im Strapi-Admin-Panel den **Content Manager**.
 2. Klicke unter **Sammlungen** auf **-> PP Template**.
 3. Klicke oben rechts auf **Neuer Eintrag**.
 4. Stell oben rechts die Sprache auf **German (de)**.
@@ -81,7 +81,7 @@ Code zeigt die Web-App gar nicht an.
 
 **So geht's:**
 
-1. Klicke im **Inhalts-Manager** unter **Sammlungen** auf **-> Tab**.
+1. Klicke im **Content Manager** unter **Sammlungen** auf **-> Tab**.
 2. Klicke auf **Neuer Eintrag** und stell die Sprache auf **German (de)**.
 3. Fülle die Felder aus:
 
@@ -97,7 +97,7 @@ Code zeigt die Web-App gar nicht an.
 
 **Untertabs verbinden:** Öffne den übergeordneten Tab. Füge unter `subtabs` seine Untertabs hinzu
 und klicke auf **Speichern**. Untertabs haben selbst keine Untertabs. Eine dritte Ebene kopiert
-SMASCH nicht in neue Protopraktiken.
+die SMASCH-Plattform nicht in neue Protopraktiken.
 
 > **Achtung:** Tabs haben keinen Entwurf. Was du speicherst, gilt sofort. Ist die Vorlage schon
 > veröffentlicht, sehen Lehrkräfte die Änderung gleich in der Vorschau.
@@ -171,7 +171,7 @@ Lehrkräfte können diese Einstellungen später in ihrer Protopraktik ändern. W
 <summary>Technische Details: Das Feld isTogether</summary>
 
 Die Boards haben auch ein Feld `isTogether`. Du musst es nicht setzen. Startet eine Lehrkraft eine
-Protopraktik, zählt SMASCH die Container. Bei 1 Container schaltet SMASCH `isTogether` ein, sonst
+Protopraktik, zählt die SMASCH-Plattform die Container. Bei 1 Container schaltet sie `isTogether` ein, sonst
 aus. Was du in der Vorlage einträgst, spielt keine Rolle.
 
 </details>
@@ -182,7 +182,7 @@ aus. Was du in der Vorlage einträgst, spielt keine Rolle.
 
 **So geht's:**
 
-1. Öffne im **Inhalts-Manager** unter **-> PP Template** deine Vorlage mit der Sprache
+1. Öffne im **Content Manager** unter **-> PP Template** deine Vorlage mit der Sprache
    **German (de)**.
 2. Füge unter `tabs` die Tabs hinzu, die oben in der Protopraktik stehen sollen. Füge **keine**
    Untertabs hinzu. Die hängen schon an ihrem übergeordneten Tab.
@@ -202,7 +202,7 @@ zurück.
 
 **So geht's:**
 
-1. Öffne im **Inhalts-Manager** unter **-> PP Template** deine Vorlage.
+1. Öffne im **Content Manager** unter **-> PP Template** deine Vorlage.
 2. Stell oben rechts die Sprache ein, z. B. **German (de)**.
 3. Klicke auf **Veröffentlichen**.
 4. Wiederhole das für **English (en)** und **Polish (pl)**.
@@ -308,17 +308,3 @@ Folge dem Rezept „Eigenes Bild für eine neue Vorlage". Das Bild liegt als SVG
       gibt.
 - [ ] „Schritt 3": den Screenshot `vorlage-baustein-hinzufuegen.png` machen — ein Tab mit dem
       Feld `content` und der Auswahl der Bausteine.
-
-**Zu prüfen:**
-
-- [ ] „Schritt 3": genaue Beschriftung des Knopfs unter `content` im deutschen Strapi-Admin-Panel
-      (laut Übersetzungsdatei „Füge content eine Komponente hinzu").
-- [ ] „Ein Board für beide Schulen oder eines pro Schule": Welcher der 2 Container gehört zu
-      Schule 1? Gelesen in `BuildingBlockContainer.tsx` (erster Container links, zweiter rechts);
-      nicht in einer laufenden Protopraktik gesehen.
-- [ ] „Schritt 4": Bestimmt die Reihenfolge unter `tabs` die Reihenfolge in der Protopraktik?
-      Nicht im Code belegt.
-- [ ] „Eine Vorlage später ändern": Was passiert mit laufenden Protopraktiken, wenn jemand die
-      Vorlage löscht? Nicht ausprobiert; die Empfehlung „nicht löschen" ist vorsichtig gewählt.
-- [ ] „Schritt 2": `isTeachersOnly` gilt auch für Untertabs. Gelesen in der Policy
-      `can-edit-block-content` (`isTeachersOnlyTab`); nicht in der Web-App gesehen.
