@@ -71,7 +71,7 @@ Das Diagramm zeigt die Anmeldung: Der Browser ruft Auth.js auf, Auth.js meldet d
 <summary>Technische Details: Was passiert, wenn das Strapi-JWT zuerst abläuft</summary>
 
 Auth.js verlängert das Session-Cookie bei jedem Abruf von `/api/auth/session` um einen weiteren
-Tag. Das Strapi-JWT im Cookie verlängert sich dabei nicht. Wer SMASCH länger als 25 Stunden ohne
+Tag. Das Strapi-JWT im Cookie verlängert sich dabei nicht. Wer die SMASCH-Plattform länger als 25 Stunden ohne
 neue Anmeldung offen hat, hat also eine gültige Session mit einem abgelaufenen Strapi-JWT.
 
 Das fängt `useCurrentUser` ab: `fetchCurrentUser` bekommt von `GET /users/me` eine 401 und meldet
