@@ -135,7 +135,7 @@ einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` 
 ## Fehlerpfad eines Mappers testen
 
 > Die Mapping-Schicht folgt einer Regel: **`throw` für das Aggregat**, um das eine Seite geht
-> (Schule, [Protopraktik](../glossar.md#protopraktik), [Tab](../glossar.md#tab)), **stilles
+> (Schule, [Protopraxis](../glossar.md#protopraxis), [Tab](../glossar.md#tab)), **stilles
 > Auslassen, mit Log, für ein kaputtes Element einer Sammlung** (ein
 > [Baustein](../glossar.md#baustein), ein Mitglied). Beide Fälle haben ihr eigenes Testmuster.
 
@@ -253,7 +253,7 @@ neues Passwort). Jeder Zustand ist ein eigener Eintrag, weil axe nur sieht, was 
 gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast die ganze SMASCH-Plattform
 liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet jede nicht-öffentliche
 Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
-Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Schul-, Protopraktik-, Tab- oder
+Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Schul-, Protopraxis-, Tab- oder
 Profilseiten. Die bräuchten einen Ersatz fürs CMS: Ihre Daten holt der Server, außer Reichweite von
 Playwrights Request-Interception.
 

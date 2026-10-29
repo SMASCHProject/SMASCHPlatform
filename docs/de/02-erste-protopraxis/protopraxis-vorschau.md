@@ -4,17 +4,17 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Bevor du eine Protopraktik startest, kannst du dir jede Vorlage ansehen, die es gibt. Die Vorschau
+Bevor du eine Protopraxis startest, kannst du dir jede Vorlage ansehen, die es gibt. Die Vorschau
 zeigt die Tabs und Texte jeder [Vorlage](../glossar.md#vorlage). Du siehst sie so, wie eine neue
-Protopraktik anfängt. Das hilft dir bei der Wahl: Welche Vorlage passt zu deinem Vorhaben?
+Protopraxis anfängt. Das hilft dir bei der Wahl: Welche Vorlage passt zu deinem Vorhaben?
 
 ## Für Nutzer:innen
 
-### Eine Protopraktik-Vorlage ansehen
+### Eine Protopraxis-Vorlage ansehen
 
 _Für: Lehrkräfte_
 
-> Die Vorschau zeigt jede Protopraktik-Vorlage so, wie sie anfängt. Du kannst darin lesen, aber nicht
+> Die Vorschau zeigt jede Protopraxis-Vorlage so, wie sie anfängt. Du kannst darin lesen, aber nicht
 > schreiben. So findest du die passende Vorlage, die zu deiner Klasse passt.
 
 **So geht's:**
@@ -28,15 +28,15 @@ _Für: Lehrkräfte_
 
 In der Vorschau sind die Boards versteckt, auf denen Schüler:innen Beiträge, Post-its oder Antworten
 schreiben. Außerdem siehst du die Tabs, die nur für Lehrkräfte gedacht sind — siehe
-[Zwischen Tabs wechseln](in-der-protopraktik-arbeiten.md#zwischen-tabs-wechseln).
+[Zwischen Tabs wechseln](in-der-protopraxis-arbeiten.md#zwischen-tabs-wechseln).
 
-### Aus der Vorschau eine Protopraktik starten
+### Aus der Vorschau eine Protopraxis starten
 
 _Für: Lehrkräfte_
 
 Du hast eine passende Vorlage gefunden? Klicke auf der Seite **Protopraxis Vorschau** oben rechts auf
 **Anlegen**. Dann geht dasselbe Fenster auf wie auf **Meine Protopraktiken** — siehe
-[Eine Protopraktik starten](protopraktik-starten.md#das-fenster-zum-anlegen-öffnen).
+[Eine Protopraxis starten](protopraxis-starten.md#das-fenster-zum-anlegen-öffnen).
 
 ## Für Entwickler:innen
 
@@ -73,11 +73,11 @@ Du hast eine passende Vorlage gefunden? Klicke auf der Seite **Protopraxis Vorsc
 
 **Vor dem Release:**
 
-- [ ] „Eine Protopraktik-Vorlage ansehen": den Screenshot `vorschau-uebersicht.png` machen (Platzhalter
+- [ ] „Eine Protopraxis-Vorlage ansehen": den Screenshot `vorschau-uebersicht.png` machen (Platzhalter
       im Text).
 
 **Zu prüfen:**
 
-- [ ] „Eine Protopraktik-Vorlage ansehen": Die Liste zeigt nur veröffentlichte Vorlagen. Gelesen in
+- [ ] „Eine Protopraxis-Vorlage ansehen": Die Liste zeigt nur veröffentlichte Vorlagen. Gelesen in
       `fetchProtopracticeTemplates` (kein Parameter `status`, also liefert Strapi 5 die
       veröffentlichten Dokumente); nicht mit einer Vorlage im Entwurf ausprobiert.

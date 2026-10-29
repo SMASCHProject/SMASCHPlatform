@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
+Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraxis löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
 Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
 [Anmeldung und Session](anmeldung-und-session.md).
 
@@ -50,15 +50,15 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 
 ## Das Rollenmodell
 
-> Eine Rolle auf der SMASCH-Plattform ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
+> Eine Rolle auf der SMASCH-Plattform ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraxis.
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
-| Wert           | Wer                                                                      | Wie entsteht das Konto                                                  |
-| -------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                            |
-| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraktik           | Eine Lehrkraft legt sie mit der Protopraktik an (`POST /group-account`) |
-| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                      |
+| Wert           | Wer                                                                      | Wie entsteht das Konto                                                 |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                           |
+| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraxis            | Eine Lehrkraft legt sie mit der Protopraxis an (`POST /group-account`) |
+| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                     |
 
 Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
 `code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben. Den Kontotyp
@@ -75,32 +75,32 @@ Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
 Achtung: Das Schulrecht `admin` und der Kontotyp `admin` sind 2 verschiedene Dinge. Eine Lehrkraft
 mit Schulrecht `admin` sieht keine fremden Protopraktiken.
 
-**3. Teilnahme an einer Protopraktik** — Listen `base.owners` und `base.members` der
-[Protopraktik](../glossar.md#protopraktik):
+**3. Teilnahme an einer Protopraxis** — Listen `base.owners` und `base.members` der
+[Protopraxis](../glossar.md#protopraxis):
 
-- **Inhaber:innen** (`owners`, siehe [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin))
-  verwalten die Protopraktik.
-- **Mitglieder** (`members`) arbeiten in ihr. Auch die Gruppenkonten der Protopraktik sind
-  Mitglieder — ein Gruppenkonto hat keine eigene Relation zu seiner Protopraktik.
+- **Inhaber:innen** (`owners`, siehe [Protopraxis-Inhaber:in](../glossar.md#protopraxis-inhaberin))
+  verwalten die Protopraxis.
+- **Mitglieder** (`members`) arbeiten in ihr. Auch die Gruppenkonten der Protopraxis sind
+  Mitglieder — ein Gruppenkonto hat keine eigene Relation zu seiner Protopraxis.
 
 ## Was welche Rolle darf
 
 > Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht in
 > `code/cms/docs/permissions.md`.
 
-| Aktion                                                                           | Wer darf                                                                                                                                      |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Protopraktik ganz lesen                                                          | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs         |
-| Protopraktik anlegen                                                             | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                    |
-| Protopraktik ändern, löschen, Gruppenkonten verwalten                            | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                           |
-| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraktik. Gruppenkonten nicht in Tabs nur für Lehrkräfte |
-| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                         |
-| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene            |
-| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                            |
-| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                     |
-| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                             |
-| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                              |
-| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                   |
+| Aktion                                                                           | Wer darf                                                                                                                                     |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| Protopraxis ganz lesen                                                           | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs        |
+| Protopraxis anlegen                                                              | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                   |
+| Protopraxis ändern, löschen, Gruppenkonten verwalten                             | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                          |
+| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraxis. Gruppenkonten nicht in Tabs nur für Lehrkräfte |
+| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                        |
+| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene           |
+| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                           |
+| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                    |
+| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                            |
+| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                             |
+| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                  |
 
 Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
 
@@ -142,15 +142,15 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
   `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld.
 - **Die Person kommt aus `ctx.state.user`, nie aus dem Body.** `POST /group-account` setzt z. B. die
   E-Mail des neuen Kontos auf die der aufrufenden Lehrkraft.
-- **Ein Tab kennt seine Protopraktik nicht.** Die Baustein-Policies suchen sie über
-  `findProtopracticeForTab` (Tabs und Untertabs). Ein Tab einer Vorlage findet keine Protopraktik
+- **Ein Tab kennt seine Protopraxis nicht.** Die Baustein-Policies suchen sie über
+  `findProtopracticeForTab` (Tabs und Untertabs). Ein Tab einer Vorlage findet keine Protopraxis
   und ist damit gesperrt.
 
 ## Lesen: Scopes in den Controllern
 
 > Lesende Routen haben keine Policy, sondern einen eigenen Controller. Er filtert, was die Person sehen darf, und kürzt, welche Felder sie bekommt.
 
-- Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Protopraktik, Schule, Tab) und für
+- Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Protopraxis, Schule, Tab) und für
   Konten in `code/cms/src/features/policies/user-visibility.js`.
 - **`populate` ist eine Allowlist** oder setzt der Controller selbst. Was nicht auf der Liste steht,
   fällt still weg. Für Protopraktiken muss deshalb jeder neue Pfad in `fullProtopracticePopulate`
@@ -196,7 +196,7 @@ Regeln für den Code der Web-App:
 > Wer eine Datei löschen oder verschieben darf, hängt am Ordner, in dem sie liegt. Der Name des Unterordners ist die Zuordnung.
 
 Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`
-und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Titel.
+und `protopracticesImages/<documentId der Protopraxis>` — nie nach einem Titel.
 `code/cms/src/features/policies/upload-ownership.js` leitet daraus die Rechte ab. Hochladen prüft
 `global::can-upload-file`, Löschen `global::can-delete-file`, Verschieben `can-move-files`.
 
@@ -250,7 +250,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
   Route `GET /users` selbst antwortet trotzdem mit 403.
 - **Stock-`update` nimmt `populate` aus der Query** — Was passiert: Die Antwort enthält Daten am
   Scope vorbei. Warum: Der Core-Controller wertet die Query auch beim Schreiben aus. Was tun: Wie in
-  den Controllern von Protopraktik und Schule `ctx.query = {}` setzen, bevor `super.update` läuft.
+  den Controllern von Protopraxis und Schule `ctx.query = {}` setzen, bevor `super.update` läuft.
 - **Filter über `ctx.query` setzen** — Was passiert: Eine Liste mit mehr als 100 Einträgen oder eine
   leere Liste fällt weg, der Read läuft ohne Scope. Warum: Strapi parst die Query mit
   `arrayLimit: 100`. Was tun: Scopes über `findWithScope`
@@ -268,7 +268,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 ```text
 Lies zuerst docs/de/10-entwicklung/sicherheit.md und code/cms/docs/permissions.md.
 Lege im CMS den Endpunkt <METHOD> <pfad> für <zweck> an. Erlaubt ist er für <regel, z. B.
-Mitglieder der Protopraktik ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
+Mitglieder der Protopraxis ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
 Policy mit Test, REVIEWED_ACTIONS, setupPermissions.js, permissions.md, dann Endpoint und
 Server Action in der Web-App.
 ```
@@ -277,7 +277,7 @@ Server Action in der Web-App.
 
 - [Anmeldung und Session](anmeldung-und-session.md) — wie das JWT entsteht, das das CMS hier prüft.
 - [Architektur](architektur.md) — wie Anfragen von der Web-App ins CMS laufen.
-- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — Protopraktik, Schule, Tab und ihre
+- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — Protopraxis, Schule, Tab und ihre
   Relationen.
 
 ## TODO

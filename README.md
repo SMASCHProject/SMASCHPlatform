@@ -22,7 +22,7 @@ Projektseite: [smasch.eu](https://smasch.eu)
   Schülergruppen teilen sich ein Gruppenkonto.
 - **Schulprofile und Schulseiten**: Schulen stellen sich vor und legen fest, für wen
   ihre Seite sichtbar ist.
-- **Protopraktik-Räume**: gemeinsamer, in Arbeitsphasen gegliederter Arbeitsbereich
+- **Protopraxis-Räume**: gemeinsamer, in Arbeitsphasen gegliederter Arbeitsbereich
   zweier Tandemschulen.
 - **Getrennte und gemeinsame Arbeitsbereiche**: dieselbe Aufgabe nebeneinander oder
   zusammen bearbeiten.
@@ -35,7 +35,7 @@ Projektseite: [smasch.eu](https://smasch.eu)
 - **Übersetzung eigener Inhalte**: Beiträge auf Wunsch in eine andere Sprache
   übersetzen.
 
-<!-- Screenshot: Protopraktik-Raum mit Arbeitsphasen und Boards, images/00-ueberblick/protopraktik-raum.png -->
+<!-- Screenshot: Protopraxis-Raum mit Arbeitsphasen und Boards, images/00-ueberblick/protopraxis-raum.png -->
 
 Alle Funktionen im Detail:
 [Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md)
@@ -74,12 +74,12 @@ Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
 
 ## Hier anfangen
 
-| Wer bist du?                                | Hier anfangen                                                    |
-| ------------------------------------------- | ---------------------------------------------------------------- |
-| Du willst wissen, was SMASCH ist            | [00 Überblick](docs/de/00-ueberblick/README.md)                  |
-| **Lehrkräfte und Schulen**                  | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md) |
-| **Betreiber:innen** (Installation, Betrieb) | 07 Betreiben (folgt)                                             |
-| **Entwickler:innen** (Code erweitern)       | [10 Entwicklung](docs/de/10-entwicklung/README.md)               |
+| Wer bist du?                                | Hier anfangen                                                  |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| Du willst wissen, was SMASCH ist            | [00 Überblick](docs/de/00-ueberblick/README.md)                |
+| **Lehrkräfte und Schulen**                  | [02 Erste Protopraxis](docs/de/02-erste-protopraxis/README.md) |
+| **Betreiber:innen** (Installation, Betrieb) | 07 Betreiben (folgt)                                           |
+| **Entwickler:innen** (Code erweitern)       | [10 Entwicklung](docs/de/10-entwicklung/README.md)             |
 
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
@@ -105,7 +105,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 **Vor dem Release:**
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
-      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
+      (`images/00-ueberblick/protopraxis-raum.png`, Alt-Text ergänzen).
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren.

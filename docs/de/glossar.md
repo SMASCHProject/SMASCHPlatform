@@ -35,7 +35,7 @@ Das Content-Management-System, in dem alle Inhalte der SMASCH-Plattform liegen: 
 
 ## Gruppenkonto
 
-Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
+Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraxis teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
 
 ## JWT
 
@@ -55,17 +55,17 @@ Eine Regel im [CMS](#cms), die prüft, ob **diese** Person eine Aktion auf **die
 ausführen darf. Sie greift, nachdem die [Permission](#permission) die Aktion grundsätzlich erlaubt
 hat.
 
-## Protopraktik
+## Protopraxis
 
-Ein Projekt, an dem zwei Partnerschulen in der SMASCH-Plattform gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
+Ein Projekt, an dem zwei Partnerschulen in der SMASCH-Plattform gemeinsam arbeiten. Plural: Protopraktiken; englisch: protopractice. Im Code: `protopractic`.
 
-## Protopraktik-Inhaber:in
+## Protopraxis-Inhaber:in
 
-Eine Lehrkraft, die eine Protopraktik ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
+Eine Lehrkraft, die eine Protopraxis ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
 
 ## Schule
 
-Eine Schule, die auf der Plattform mitarbeitet: Sie hat Lehrkräfte, und zwei Schulen bilden zusammen eine [Protopraktik](#protopraktik). Die Partnerschule heißt [Tandemschule](#tandemschule); im Code: `school`.
+Eine Schule, die auf der Plattform mitarbeitet: Sie hat Lehrkräfte, und zwei Schulen bilden zusammen eine [Protopraxis](#protopraxis). Die Partnerschule heißt [Tandemschule](#tandemschule); im Code: `school`.
 
 ## Schulrecht
 
@@ -88,20 +88,20 @@ Auch: Admin-Bereich, Admin Panel.
 
 ## Tab
 
-Ein Teil einer Protopraktik zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine zweite Reihe von Tabs, die in einem Tab erscheint.
+Ein Teil einer Protopraxis zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine zweite Reihe von Tabs, die in einem Tab erscheint.
 
 ## Tandemschule
 
-Die Partnerschule, mit der deine Schule in einer Protopraktik zusammenarbeitet.
+Die Partnerschule, mit der deine Schule in einer Protopraxis zusammenarbeitet.
 
 ## Termin
 
-Ein verabredeter Termin in einer [Protopraktik](#protopraktik), den jemand mit Datum, Uhrzeit und Ort ankündigt. Technisch ist er eine Art [Board-Eintrag](#board-eintrag); im Code: `meeting`.
+Ein verabredeter Termin in einer [Protopraxis](#protopraxis), den jemand mit Datum, Uhrzeit und Ort ankündigt. Technisch ist er eine Art [Board-Eintrag](#board-eintrag); im Code: `meeting`.
 
 ## Vorlage
 
-Das Muster, das die SMASCH-Plattform kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
-Protopraktik-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
+Das Muster, das die SMASCH-Plattform kopiert, wenn eine Lehrkraft eine Protopraxis startet. Auch:
+Protopraxis-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
 
 ## WCAG
 

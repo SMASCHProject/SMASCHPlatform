@@ -44,7 +44,7 @@ docs/
 ├── de/                           Quelle — hier wird zuerst geschrieben
 │   ├── 00-ueberblick/
 │   ├── 01-schnellstart/
-│   ├── 02-erste-protopraktik/
+│   ├── 02-erste-protopraxis/
 │   ├── 03-bausteine/
 │   ├── 04-vorlagen-und-inhalte/
 │   ├── 05-nutzer-rollen-berechtigungen/
@@ -77,7 +77,7 @@ Jedes Kapitel beantwortet eine Leitfrage:
 | ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------ |
 | `00-ueberblick/`                   | Was ist die SMASCH-Plattform, und wie hängt alles zusammen?                     | alle                           |
 | `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                                 | alle                           |
-| `02-erste-protopraktik/`           | Wie führe ich eine Protopraktik von Anfang bis Ende durch?                      | Lehrkräfte, Schülergruppen     |
+| `02-erste-protopraxis/`            | Wie führe ich eine Protopraxis von Anfang bis Ende durch?                       | Lehrkräfte, Schülergruppen     |
 | `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                               | Lehrkräfte, Admins & Redaktion |
 | `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Vorlagen?                            | Admins & Redaktion             |
 | `05-nutzer-rollen-berechtigungen/` | Wer darf was sehen und ändern, und wie entstehen Konten?                        | alle                           |
@@ -113,7 +113,7 @@ Wir ordnen die Doku nach **Themen, nicht nach Repos**. Das CMS (Strapi) bekommt 
 Kapitel. Jedes Thema beschreibt Web-App und CMS zusammen, getrennt nach Zielgruppe. Beispiel
 „Rollen und Berechtigungen":
 
-- **Lehrkräfte:** Wer kann meine Protopraktik sehen und ändern?
+- **Lehrkräfte:** Wer kann meine Protopraxis sehen und ändern?
 - **Admins & Redaktion:** Wie vergebe ich Rollen im Strapi-Admin-Panel?
 - **Entwickler:innen:** `setupPermissions.js`, Policies, `upload-ownership.js`.
 
@@ -132,17 +132,17 @@ verlinken dann dorthin, statt ihn zu wiederholen.
 
 Startliste für `10-entwicklung/` (darf wachsen):
 
-| Datei                 | Inhalt                                                                                    |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `README.md`           | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
-| `architektur.md`      | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
-| `lokale-umgebung.md`  | Repo klonen, `make up`, Ports, typische Probleme beim Einrichten                          |
-| `inhaltsmodell.md`    | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
-| `cms-kopplung.md`     | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
-| `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
-| `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
-| `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
-| `konventionen.md`     | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
+| Datei                 | Inhalt                                                                                   |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| `README.md`           | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                      |
+| `architektur.md`      | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                               |
+| `lokale-umgebung.md`  | Repo klonen, `make up`, Ports, typische Probleme beim Einrichten                         |
+| `inhaltsmodell.md`    | Protopraxis, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
+| `cms-kopplung.md`     | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                      |
+| `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                         |
+| `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                         |
+| `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                 |
+| `konventionen.md`     | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                        |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
 [Entwicklungsseite](write_page.md#44-entwicklungsseite-10-entwicklung).
@@ -177,7 +177,7 @@ ihnen unterschiedliche Dinge erlaubt.
 
 | Gruppe               | Rolle                  | Wer ist das?                                                                                 | Anmeldung                      |
 | -------------------- | ---------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ |
-| **Nutzer:innen**     | **Lehrkräfte**         | Leiten eine Protopraktik an ihrer Schule                                                     | Web-App                        |
+| **Nutzer:innen**     | **Lehrkräfte**         | Leiten eine Protopraxis an ihrer Schule                                                      | Web-App                        |
 |                      | **Schülergruppen**     | Eine Klasse oder Gruppe, die sich **ein** Konto teilt — meist zusammen mit der Lehrkraft     | Web-App                        |
 |                      | **Admins & Redaktion** | Bauen Vorlagen, verwalten Konten, moderieren Inhalte. Auch Personen außerhalb des Kernteams. | Web-App und Strapi-Admin-Panel |
 | **Betreiber:innen**  | –                      | z. B. die IT einer Schule oder Uni — installieren und pflegen die SMASCH-Plattform           | Server                         |
@@ -198,7 +198,7 @@ Jede Seite bedient die Gruppen in einer eigenen Sektion, in fester Reihenfolge (
   Arbeit erledigen sie im Strapi-Admin-Panel. Die Schritte eines Themas machen klar, wo sie passieren,
   z. B. „Öffne im Strapi-Admin-Panel den **Inhalts-Manager**".
 - **Nicht diese Rolle:** Lehrkräfte mit Bearbeitungsrechten auf der Seite ihrer Schule (`editor` /
-  `admin`) und Lehrkräfte, denen eine Protopraktik gehört. Sie fallen unter die Rolle Lehrkräfte.
+  `admin`) und Lehrkräfte, denen eine Protopraxis gehört. Sie fallen unter die Rolle Lehrkräfte.
 - Faustregel: Wer nach der Nutzer:innen-Sektion aufhört zu lesen, hat trotzdem alles, was es für
   die Arbeit in der Oberfläche braucht — auch im Strapi-Admin-Panel.
 

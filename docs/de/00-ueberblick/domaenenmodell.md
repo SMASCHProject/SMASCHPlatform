@@ -6,25 +6,25 @@
 
 Auf der SMASCH-Plattform gehören einige Dinge zusammen: Schulen, Lehrkräfte, Protopraktiken und ihre Inhalte.
 Diese Seite zeigt, wie sie verbunden sind. Um die SMASCH-Plattform zu benutzen, brauchst du die Seite nicht. Sie
-hilft dir aber zu verstehen, warum etwas so funktioniert. Ein Beispiel: Du änderst die Vorlage einer Protopraktik.
-Eine Protopraktik, die schon läuft, zeigt die Änderung trotzdem nicht.
+hilft dir aber zu verstehen, warum etwas so funktioniert. Ein Beispiel: Du änderst die Vorlage einer Protopraxis.
+Eine Protopraxis, die schon läuft, zeigt die Änderung trotzdem nicht.
 
 ## Für Nutzer:innen
 
 ### Das große Ganze
 
-> Eine Schule hat Lehrkräfte. Zwei Schulen arbeiten in einer Protopraktik zusammen. Eine Protopraktik
+> Eine Schule hat Lehrkräfte. Zwei Schulen arbeiten in einer Protopraxis zusammen. Eine Protopraxis
 > besteht aus Tabs, und die Tabs bestehen aus Bausteinen.
 
 ```mermaid
 erDiagram
-    "Vorlage" ||--o{ "Protopraktik" : "wird kopiert in"
+    "Vorlage" ||--o{ "Protopraxis" : "wird kopiert in"
     "Schule" }o--o{ "Schule" : "ist Tandemschule von"
     "Schule" ||--o{ "Lehrkraft" : "hat"
-    "Schule" }|--o{ "Protopraktik" : "nimmt teil an"
-    "Lehrkraft" }|--o{ "Protopraktik" : "besitzt oder nimmt teil an"
-    "Protopraktik" ||--|{ "Tab" : "hat"
-    "Protopraktik" ||--o{ "Gruppenkonto" : "hat"
+    "Schule" }|--o{ "Protopraxis" : "nimmt teil an"
+    "Lehrkraft" }|--o{ "Protopraxis" : "besitzt oder nimmt teil an"
+    "Protopraxis" ||--|{ "Tab" : "hat"
+    "Protopraxis" ||--o{ "Gruppenkonto" : "hat"
     "Tab" ||--o{ "Baustein" : "enthält"
     "Gruppenkonto" |o--o{ "Board-Eintrag" : "schreibt"
     "Baustein" ||--o{ "Board-Eintrag" : "sammelt"
@@ -32,7 +32,7 @@ erDiagram
 ```
 
 Das Diagramm zeigt 8 Dinge und wie sie zusammenhängen. Du siehst Schulen und ihre Tandemschulen.
-Du siehst die Lehrkräfte und Gruppenkonten in einer Protopraktik. Und du siehst den Weg von der
+Du siehst die Lehrkräfte und Gruppenkonten in einer Protopraxis. Und du siehst den Weg von der
 Vorlage über Tab und Baustein bis zum Board-Eintrag.
 
 **So liest du das Diagramm:** Jeder Kasten ist ein Ding. Eine Linie zwischen 2 Kästen bedeutet: Die
@@ -49,23 +49,23 @@ es gibt:
 Ein Beispiel ist die Linie zwischen **Schule** und **Lehrkraft**. Sie sagt: Eine Schule hat keine, 1
 oder mehrere Lehrkräfte. Und jede Lehrkraft gehört zu genau 1 Schule.
 
-### Wer nimmt an einer Protopraktik teil?
+### Wer nimmt an einer Protopraxis teil?
 
 _Für: Lehrkräfte, Schülergruppen_
 
-> Jede Protopraktik hat genau zwei Schulen: deine Schule und eine [Tandemschule](../glossar.md#tandemschule).
+> Jede Protopraxis hat genau zwei Schulen: deine Schule und eine [Tandemschule](../glossar.md#tandemschule).
 
 - **Lehrkräfte** von beiden Schulen nehmen teil. Mindestens eine von ihnen ist
-  [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin). Diese Person kann die
-  Protopraktik ändern, abschließen und löschen.
-- **Gruppenkonten** entstehen zusammen mit der Protopraktik. Ein
-  [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu einer Schule und zu einer Protopraktik. Löscht jemand
-  die Protopraktik, werden ihre Gruppenkonten mit gelöscht.
+  [Protopraxis-Inhaber:in](../glossar.md#protopraxis-inhaberin). Diese Person kann die
+  Protopraxis ändern, abschließen und löschen.
+- **Gruppenkonten** entstehen zusammen mit der Protopraxis. Ein
+  [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu einer Schule und zu einer Protopraxis. Löscht jemand
+  die Protopraxis, werden ihre Gruppenkonten mit gelöscht.
 - Eine Lehrkraft kann an vielen Protopraktiken gleichzeitig teilnehmen.
 
-### Woher kommt der Inhalt einer Protopraktik?
+### Woher kommt der Inhalt einer Protopraxis?
 
-> Startet eine Lehrkraft eine Protopraktik, kopiert die SMASCH-Plattform alle Tabs der gewählten [Vorlage](../glossar.md#vorlage). Ab dann kann in der Protopraktik gearbeitet werden.
+> Startet eine Lehrkraft eine Protopraxis, kopiert die SMASCH-Plattform alle Tabs der gewählten [Vorlage](../glossar.md#vorlage). Ab dann kann in der Protopraxis gearbeitet werden.
 
 - Eine **Vorlage** ist das Muster. Admins & Redaktion bauen sie im
   [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel).
@@ -123,15 +123,15 @@ Inhaltstypen ohne Relationen. `language` und `subject` dienen nur den Profil- un
 
 ### Wo liegt der Code?
 
-| Was                                   | Datei                                                                      | Symbol                                   |
-| ------------------------------------- | -------------------------------------------------------------------------- | ---------------------------------------- |
-| Inhaltstypen (CMS)                    | `code/cms/src/api/<type>/content-types/<type>/schema.json`                 | –                                        |
-| Teilnehmende einer Protopraktik (CMS) | `code/cms/src/components/protopractic/protopractic-base.json`              | –                                        |
-| Felder der Nutzerkonten (CMS)         | `code/cms/src/extensions/users-permissions/content-types/user/schema.json` | `accountType`                            |
-| Tabs der Vorlage kopieren (CMS)       | `code/cms/src/api/protopractic/services/createProtopractice.js`            | `makeBlueprint`, `createTabCopy`         |
-| Gruppenkonten löschen (CMS)           | `code/cms/src/api/protopractic/services/deleteGroupAccounts.js`            | `deleteGroupAccounts`                    |
-| Domänentypen (Frontend)               | `code/web/src/types/<Entity>/domain/`                                      | `Protopractice`, `School`, `User`, `Tab` |
-| Baustein-Typen (Frontend)             | `code/web/src/types/BuildingBlock/domain/building-block.ts`                | `BuildingBlock`                          |
+| Was                                  | Datei                                                                      | Symbol                                   |
+| ------------------------------------ | -------------------------------------------------------------------------- | ---------------------------------------- |
+| Inhaltstypen (CMS)                   | `code/cms/src/api/<type>/content-types/<type>/schema.json`                 | –                                        |
+| Teilnehmende einer Protopraxis (CMS) | `code/cms/src/components/protopractic/protopractic-base.json`              | –                                        |
+| Felder der Nutzerkonten (CMS)        | `code/cms/src/extensions/users-permissions/content-types/user/schema.json` | `accountType`                            |
+| Tabs der Vorlage kopieren (CMS)      | `code/cms/src/api/protopractic/services/createProtopractice.js`            | `makeBlueprint`, `createTabCopy`         |
+| Gruppenkonten löschen (CMS)          | `code/cms/src/api/protopractic/services/deleteGroupAccounts.js`            | `deleteGroupAccounts`                    |
+| Domänentypen (Frontend)              | `code/web/src/types/<Entity>/domain/`                                      | `Protopractice`, `School`, `User`, `Tab` |
+| Baustein-Typen (Frontend)            | `code/web/src/types/BuildingBlock/domain/building-block.ts`                | `BuildingBlock`                          |
 
 ### Fallen
 
@@ -142,15 +142,15 @@ Inhaltstypen ohne Relationen. `language` und `subject` dienen nur den Profil- un
   Schulen eintragen.
 - **Änderungen an der Vorlage erreichen laufende Protopraktiken nicht** — Was passiert: Ein
   korrigierter Tippfehler in einer Vorlage bleibt in bestehenden Protopraktiken stehen. Warum:
-  `createProtopractice` kopiert die Tabs einmal, wenn die Protopraktik startet. Was tun: Die Tabs
+  `createProtopractice` kopiert die Tabs einmal, wenn die Protopraxis startet. Was tun: Die Tabs
   der laufenden, instanziierten Protopraktiken selbst ändern.
 
 ## Siehe auch
 
-- [Eine Protopraktik starten](../02-erste-protopraktik/protopraktik-starten.md): Was Schritt für
-  Schritt passiert, wenn aus einer Vorlage eine Protopraktik wird.
-- [Teilnehmende und Gruppenkonten](../02-erste-protopraktik/teilnehmende-verwalten.md): Wie du in
-  der Oberfläche Protopraktik-Inhaber:innen, Teilnehmende und Gruppenkonten verwaltest.
+- [Eine Protopraxis starten](../02-erste-protopraxis/protopraxis-starten.md): Was Schritt für
+  Schritt passiert, wenn aus einer Vorlage eine Protopraxis wird.
+- [Teilnehmende und Gruppenkonten](../02-erste-protopraxis/teilnehmende-verwalten.md): Wie du in
+  der Oberfläche Protopraxis-Inhaber:innen, Teilnehmende und Gruppenkonten verwaltest.
 
 ## TODO
 

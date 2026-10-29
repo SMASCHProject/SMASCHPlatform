@@ -165,16 +165,16 @@ geschrieben. Ändert sich ein Schema im CMS, merkt TypeScript das nicht — du m
 Mapper selbst nachziehen.
 
 Fehlen im CMS Daten, gilt eine feste Regel: Fehlt das Ganze, um das es auf einer Seite geht (eine
-Schule, eine Protopraktik), wirft der Mapper. Fehlt ein Element in einer Liste (ein Baustein, ein
+Schule, eine Protopraxis), wirft der Mapper. Fehlt ein Element in einer Liste (ein Baustein, ein
 Mitglied), lässt er es weg und schreibt eine Logzeile.
 
 ## Tabs und Bausteine: der geteilte Vertrag
 
-> Eine Protopraktik besteht aus [Tabs](../glossar.md#tab), ein Tab aus
+> Eine Protopraxis besteht aus [Tabs](../glossar.md#tab), ein Tab aus
 > [Bausteinen](../glossar.md#baustein). Wie die Bausteine aussehen, legen Web-App und CMS
 > gemeinsam fest — das ist die wichtigste Kopplung zwischen den beiden.
 
-Wie Protopraktik, Vorlage, Tab und Baustein zusammenhängen, zeigt das
+Wie Protopraxis, Vorlage, Tab und Baustein zusammenhängen, zeigt das
 [Domänenmodell](../00-ueberblick/domaenenmodell.md#für-entwicklerinnen). Für die Architektur ist
 wichtig:
 
@@ -271,7 +271,7 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 
 - [ ] „Tabs und Bausteine": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
       existiert. Sie listet alle Stellen, die Web-App und CMS gemeinsam pflegen (Baustein-UIDs,
-      `populate` der Protopraktik, Endpunkte, Profilfelder, Upload-Typen und -Ordner).
+      `populate` der Protopraxis, Endpunkte, Profilfelder, Upload-Typen und -Ordner).
 - [ ] „Tabs und Bausteine": auf `10-entwicklung/inhaltsmodell.md` verlinken, sobald die Seite
       existiert — Vorlage, Blueprint und Abgleich der Sprachversionen technisch.
 - [ ] „Tabs und Bausteine": auf das Rezept „Neuen Baustein anlegen" in `03-bausteine/README.md`
