@@ -95,8 +95,8 @@ doppelt:
 
 - `01-schnellstart/` — die Demo mit einem Befehl und die erste Anmeldung. Keine Konfiguration.
 - `07-betreiben/` — SMASCH auf einem Server einrichten und konfigurieren.
-- `10-entwicklung/lokale-umgebung.md` — die Umgebung zum Entwickeln. Für den ersten Start
-  verlinkt sie auf `01`.
+- `10-entwicklung/web-app-einrichten.md` und `10-entwicklung/cms-einrichten.md` — die Umgebung zum
+  Entwickeln, getrennt nach Web-App und CMS. Für den ersten Start verlinken sie auf `01`.
 
 **Faustregel:** Ordne eine Seite nach der Frage ein, mit der jemand sie sucht. „Warum kann die
 Schülergruppe mein Post-it nicht löschen?" ist eine Rollenfrage (`05`), auch wenn die Antwort im
@@ -132,17 +132,18 @@ verlinken dann dorthin, statt ihn zu wiederholen.
 
 Startliste für `10-entwicklung/` (darf wachsen):
 
-| Datei                 | Inhalt                                                                                    |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `README.md`           | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
-| `architektur.md`      | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
-| `lokale-umgebung.md`  | Repo klonen, `make up`, Ports, typische Probleme beim Einrichten                          |
-| `inhaltsmodell.md`    | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
-| `cms-kopplung.md`     | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
-| `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
-| `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
-| `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
-| `konventionen.md`     | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
+| Datei                   | Inhalt                                                                                    |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| `README.md`             | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
+| `architektur.md`        | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
+| `web-app-einrichten.md` | Web-App lokal: Repo klonen, `.env`, Ports, typische Probleme beim Einrichten              |
+| `cms-einrichten.md`     | CMS lokal: Container starten, Admin-Account, API-Token, Demo-Daten                        |
+| `inhaltsmodell.md`      | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
+| `cms-kopplung.md`       | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
+| `testen.md`             | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
+| `barrierefreiheit.md`   | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
+| `sicherheit.md`         | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
+| `konventionen.md`       | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
 [Entwicklungsseite](write_page.md#44-entwicklungsseite-10-entwicklung).

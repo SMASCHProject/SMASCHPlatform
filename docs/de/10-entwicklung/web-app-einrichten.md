@@ -1,4 +1,4 @@
-# Lokale Umgebung
+# Web-App lokal einrichten
 
 > **Für:** Entwickler:innen
 >
@@ -6,9 +6,9 @@
 
 Diese Seite zeigt dir, wie du die Web-App von SMASCH lokal zum Laufen bringst. Die Web-App liegt im
 Monorepo unter `code/web`. Sie braucht ein laufendes **CMS** — das Programm, in dem alle Inhalte
-liegen; das CMS liegt unter `code/cms`. Du holst das Repository, installierst die Pakete, füllst die
-Datei `.env` aus und startest den Dev-Server. Für den ersten Start ohne Konfiguration ist später das
-Kapitel „01 Schnellstart" gedacht.
+liegen; wie du es startest, steht in [CMS lokal einrichten](cms-einrichten.md). Du holst das
+Repository, installierst die Pakete, füllst die Datei `.env` aus und startest den Dev-Server. Für den
+ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" gedacht.
 
 ## Voraussetzungen
 
@@ -16,10 +16,8 @@ Kapitel „01 Schnellstart" gedacht.
 
 - **Node 24** und **npm** (npm kommt mit Node).
 - **Git**, um das Repository zu holen.
-- Ein **laufendes CMS** (Strapi). Du startest es unter `code/cms` mit `./localUp.sh`; es läuft dann
-  auf <http://localhost:1339>. Aus dem CMS brauchst du die Adresse und ein API-Token für die `.env`
-  (siehe [Umgebungsvariablen](#umgebungsvariablen-env)). Die Schritte zum CMS stehen auf der
-  CMS-Setup-Seite (siehe [TODO](#todo)).
+- Ein **laufendes CMS** (Strapi). Wie du es startest und das API-Token erzeugst, steht in
+  [CMS lokal einrichten](cms-einrichten.md). Es läuft dann auf <http://localhost:1339>.
 
 ## Repository einrichten
 
@@ -81,8 +79,8 @@ Ein paar Hinweise zu den Werten:
 
 - **`SECRET`** ist ein beliebiger, zufälliger String. Du erzeugst einen mit
   `openssl rand -base64 32`.
-- **`STRAPI_BASE_URL`** und **`STRAPI_API_TOKEN`** kommen aus deinem lokalen CMS. Das Token legst du
-  im Strapi-Admin-Panel an. Die Schritte dazu stehen auf der CMS-Setup-Seite (siehe [TODO](#todo)).
+- **`STRAPI_BASE_URL`** und **`STRAPI_API_TOKEN`** kommen aus deinem lokalen CMS. Wie du das Token
+  anlegst, steht in [CMS lokal einrichten](cms-einrichten.md).
 - **`DEEPL_API_KEY`** braucht die App erst, wenn du die Übersetzung benutzt. Ohne Schlüssel startet
   die App; sie wirft erst beim Übersetzen den Fehler
   `DEEPL_API_KEY is not defined in environment variables.`. Woher du einen Schlüssel bekommst,
@@ -139,6 +137,7 @@ Die Prüfung der Doku läuft an anderer Stelle: `npm run lint:docs` im Repo-Root
 
 ## Siehe auch
 
+- [CMS lokal einrichten](cms-einrichten.md) — das CMS, das die Web-App mit Daten versorgt.
 - [Architektur](architektur.md) — wie Web-App und CMS zusammenspielen.
 - [Anmeldung und Session](anmeldung-und-session.md) — wie der Login gegen das CMS läuft.
 
@@ -146,8 +145,6 @@ Die Prüfung der Doku läuft an anderer Stelle: `npm run lint:docs` im Repo-Root
 
 **Vor dem Release:**
 
-- [ ] „Voraussetzungen" und „Umgebungsvariablen": den Verweis auf die CMS-Setup-Seite durch einen
-      Link ersetzen, sobald die Seite zu „Setup CMS/Strapi" existiert (Ticket SMASCH-139).
 - [ ] „App starten" und Intro: den Verweis auf „01 Schnellstart" durch einen Link ersetzen, sobald
       das Kapitel existiert.
 - [ ] „Umgebungsvariablen": die Variablen für den Betrieb (`STRAPI_PRODUCTION_URL`, `NODEMAILER_*`,
