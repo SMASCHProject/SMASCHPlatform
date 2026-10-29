@@ -42,8 +42,8 @@ Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter de
   `code/cms/config/plugins.js` und `code/cms/config/middlewares.js`.
 - **E-Mails** verschicken beide Seiten über denselben SMTP-Server: das CMS z. B. für Bestätigung
   und Passwort, die Web-App für Kontaktanfragen und Einladungen (`sendEmail`).
-- **DeepL** übersetzt Inhalte, die Nutzer:innen geschrieben haben, und erkennt ihre Sprache
-  (`code/web/src/utils/translate.ts`).
+- **DeepL** übersetzt Inhalte, die Nutzer:innen geschrieben haben
+  (`code/web/src/utils/translate.ts`). Ihre Sprache erkennt die Web-App vorher selbst.
 
 Wie die Tokens auf dem Server bleiben, steht unter
 [Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie). Wie du beide Programme
@@ -183,6 +183,9 @@ stehen in [Kopplung von Web-App und CMS](cms-kopplung.md).
 - **Inhalte von Nutzer:innen** (Post-its, Beiträge) haben keine Sprachversionen. Sie lassen sich
   über DeepL übersetzen.
 
+Wie du einen Text oder eine Sprache hinzufügst und wie DeepL angebunden ist, steht in
+[Mehrsprachigkeit](mehrsprachigkeit.md).
+
 ## Die Ordner der Web-App
 
 > Die Web-App trennt Routing, Bildschirme, Bausteine der Oberfläche und Datenzugriff in eigene
@@ -246,9 +249,6 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
       existiert — Vorlage, Blueprint und Abgleich der Sprachversionen technisch.
 - [ ] „Tabs und Bausteine": auf das Rezept „Neuen Baustein anlegen" in `03-bausteine/README.md`
       verlinken, sobald es existiert.
-- [ ] „Mehrsprachigkeit": `10-entwicklung/mehrsprachigkeit.md` anlegen und hier verlinken —
-      Wörterbücher, Typprüfung der Keys, Sprachversionen im CMS, Übersetzung mit DeepL. Die Seite
-      in die Startliste in `docs/write_doc.md` aufnehmen.
 - [ ] „Remote-, Domänen- und Mapping-Typen": auf `10-entwicklung/konventionen.md` verlinken,
       sobald die Seite existiert — dort steht die Fehlerregel der Mapping-Schicht mit Logging.
 - [ ] „Das System im Überblick": auf `07-betreiben/` (Server, Konfiguration) verlinken, sobald es

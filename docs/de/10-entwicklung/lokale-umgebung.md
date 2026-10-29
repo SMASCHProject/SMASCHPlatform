@@ -99,7 +99,7 @@ braucht dort keinen einzigen. Entferne sie im Strapi-Admin-Panel unter **Einstel
 | `NEXTAUTH_URL`                                       | `http://localhost:3001`                                                                                  |
 | `STRAPI_BASE_URL`                                    | `http://localhost:1339`                                                                                  |
 | `STRAPI_API_TOKEN`                                   | das Token aus [Das API-Token anlegen](#das-api-token-anlegen)                                            |
-| `DEEPL_API_KEY`                                      | dein DeepL-Key. Steht nicht in `.env.example` — ergänze ihn selbst                                       |
+| `DEEPL_API_KEY`                                      | dein DeepL-Key, siehe [DeepL-Key und Tarif](mehrsprachigkeit.md#deepl-key-und-tarif)                     |
 | `DEEPL_API_URL_TRANSLATE`, `DEEPL_API_URL_LANGUAGES` | aus `.env.example` übernehmen                                                                            |
 | `NODEMAILER_*`                                       | lokal nicht nötig                                                                                        |
 
@@ -129,21 +129,25 @@ Was `SECRET`, `NEXTAUTH_URL` und `STRAPI_API_TOKEN` für die Anmeldung bedeuten,
   Paketen läuft das CMS mit dem alten Stand. Warum: Gestoppte Container behalten ihre alten
   Schichten, `stop` und `start` reichen nicht. Was tun: `./localUp.sh` erneut ausführen — es
   ruft `down` auf.
+- **`Cannot find module '../../../../public/images/pattern_black.svg' or its corresponding type declarations.`**
+  — Was passiert: `npm run check` bricht in einem frischen Checkout mit diesem Fehler ab. Warum:
+  Die Typen für Importe von Bildern wie `*.svg` kommen aus `next-env.d.ts`. Next erzeugt die
+  Datei erst beim ersten `npm run dev` oder `npm run build`, und sie steht in `.gitignore`. Was
+  tun: Einmal `npm run dev` oder `npm run build` in `code/web/` ausführen, danach
+  `npm run check`.
 - **Web-App hängt nach Änderung an `next.config.js`** — Was passiert: Der Dev-Server meldet
   „Ready", antwortet aber nicht und reagiert nicht auf Strg+C. Warum: Turbopack hält einen alten
   Stand im Ordner `.next`. Was tun: Den Prozess beenden, `.next` löschen und neu starten.
 - **`JWTSessionError` im Log** — Was passiert: Du landest nach dem Start beim Login. Warum: Das
   Cookie im Browser wurde mit einem anderen Schlüssel verschlüsselt. Was tun: siehe
   [Anmeldung und Session: Fallen](anmeldung-und-session.md#fallen).
-- **`DEEPL_API_KEY is not defined in environment variables.`** — Was passiert: Übersetzen
-  scheitert. Warum: Die Variable fehlt in `.env.example`. Was tun: `DEEPL_API_KEY` in
-  `code/web/.env` ergänzen.
 
 ## Siehe auch
 
 - [Architektur](architektur.md) — wie Web-App und CMS zusammenspielen.
 - [Berechtigungen](berechtigungen.md) — welche Rechte Rollen und API-Token brauchen.
 - [Testen](testen.md) — die Tests beider Pakete.
+- [Mehrsprachigkeit](mehrsprachigkeit.md#fallen) — was tun, wenn das Übersetzen mit DeepL scheitert.
 
 ## TODO
 
@@ -153,7 +157,6 @@ Was `SECRET`, `NEXTAUTH_URL` und `STRAPI_API_TOKEN` für die Anmeldung bedeuten,
       Befehl.
 - [ ] Die Befehle auf `make` umstellen, sobald das `Makefile` steht (siehe `docs/write_doc.md`,
       TODO „Die 3 `make`-Befehle festlegen").
-- [ ] `DEEPL_API_KEY` in `code/web/.env.example` aufnehmen und die Falle hier löschen.
 - [ ] Die alte Anleitung in `code/cms/README.md` durch einen Link auf diese Seite ersetzen.
 
 **Zu prüfen:**

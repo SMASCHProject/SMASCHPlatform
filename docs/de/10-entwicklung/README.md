@@ -18,6 +18,7 @@ Bereich — in der Sektion „Für Entwickler:innen".
 | [Anmeldung und Session](anmeldung-und-session.md) | Login gegen das CMS, Session-Cookie, geschützte Seiten                   | Entwickler:innen |
 | [Rechte und Policies](sicherheit.md)              | Rollen, Permissions und Policies im CMS                                  | Entwickler:innen |
 | [Berechtigungen](berechtigungen.md)               | Jede freigeschaltete Aktion und ihre Absicherung                         | Entwickler:innen |
+| [Mehrsprachigkeit](mehrsprachigkeit.md)           | Wörterbücher, Sprachen im CMS, Übersetzung mit DeepL                     | Entwickler:innen |
 | [Barrierefreiheit](barrierefreiheit.md)           | Regeln und Tests, damit alle Menschen die SMASCH-Plattform nutzen können | Entwickler:innen |
 | [Testen](testen.md)                               | Teststrategie, Test-Kit und die zwei Ebenen der a11y-Tests               | Entwickler:innen |
 
@@ -27,5 +28,7 @@ Bereich — in der Sektion „Für Entwickler:innen".
 - **Neuer Baustein:** [Rezept: Neuer Baustein](cms-kopplung.md#rezept-neuer-baustein)
 - **Neuer Endpunkt im CMS:** [Rezept: Neuer Endpunkt im CMS](sicherheit.md#rezept-neuer-endpunkt-im-cms)
 - **Neue öffentliche Seite:** [Rezept: Eine neue öffentliche Seite](anmeldung-und-session.md#rezept-eine-neue-öffentliche-seite)
+- **Neuer Text in der Oberfläche:** [Rezept: Ein neuer Text in der Oberfläche](mehrsprachigkeit.md#rezept-ein-neuer-text-in-der-oberfläche)
+- **Neue Sprache:** [Rezept: Eine neue Sprache](mehrsprachigkeit.md#rezept-eine-neue-sprache)
 - **Neue Komponente bauen:** [Rezept: Eine neue Komponente barrierefrei bauen](barrierefreiheit.md#rezept-eine-neue-komponente-barrierefrei-bauen)
 - **Ersten Test schreiben:** [Rezept: Den ersten Test in einem neuen Bereich schreiben](testen.md#rezept-den-ersten-test-in-einem-neuen-bereich-schreiben)

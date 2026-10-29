@@ -36,6 +36,8 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
 | `populate` der Konten       | `src/api/users/fetchUsers.ts` und jeder Aufruf von `fetchCurrentUser`                                   | `src/features/users/restrictUserQuery.js` (`USER_POPULATE`, `ME_POPULATE`)                                                                               |
 | Endpunkte                   | `constants.ts` (`enum Endpoint`)                                                                        | `src/api/building-block/routes/building-block.js`; Schreibrouten für Konten in `src/extensions/users-permissions/strapi-server.js` (`USER_WRITE_ROUTES`) |
 | Felder des eigenen Profils  | `src/types/User/remote/user.ts` (`ROwnProfileBody`), `mapEditUserForm.ts`, `WelcomeModal.tsx`           | `src/features/users/updateOwnProfile.js` (`WRITABLE_FIELDS`)                                                                                             |
+| Sprachen                    | `src/dictionaries/types.ts` (`Dictionaries`), `src/dictionaries/dictionary.ts` (`dictionaries`)         | `src/bootstrap/setupLocale.js` (`requiredLocales`)                                                                                                       |
+| Sprachcodes der Nutzertexte | `src/types/Language/domain/supportedDeepLLanguage.ts` (`DeepLLanguageCode`), `mapLanguage.ts`           | `src/components/general/user-generated-content.json` (Aufzählung `lang`)                                                                                 |
 | Upload-Typen                | `src/utils/uploadPolicy.ts` (Typen und Limits je Zweck, Deny-Liste)                                     | `src/components/building-block/*.json` (`allowedTypes`), `config/plugins.js` (`deniedTypes`), `src/features/uploads/upload-types.js`                     |
 | Upload-Größe (1 GB)         | `next.config.js` (`bodySizeLimit`), `constants.ts` (`MAX_UPLOAD_PAYLOAD_IN_BYTES`)                      | `config/plugins.js` (`sizeLimit`), `config/middlewares.js` (`formLimit`, `maxFileSize`)                                                                  |
 | Upload-Ordner               | `src/types/Upload/remote/upload.ts` (`RParentFolder`) und die Upload-Actions                            | `src/bootstrap/setupFolders.js` (Wurzeln), `src/features/policies/upload-ownership.js` (Unterordner)                                                     |
@@ -112,6 +114,7 @@ zuerst Schema, Dynamische Zone und Register im CMS, dann Typ, Mapper und Anzeige
 - [Architektur](architektur.md) — Tabs und Bausteine als wichtigste Kopplung.
 - [Rechte und Policies](sicherheit.md) — wie die Allowlists beim Lesen entstehen.
 - [Testen](testen.md#was-nicht-unit-getestet-wird) — welche Teile der Kopplung kein Test abdeckt.
+- [Mehrsprachigkeit](mehrsprachigkeit.md) — Rezept für eine neue Sprache in beiden Paketen.
 
 ## TODO
 

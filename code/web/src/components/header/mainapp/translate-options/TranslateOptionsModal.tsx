@@ -72,7 +72,7 @@ const TranslateOptionsModal = ({ isOpen, close }: Props) => {
                 <Body1>{t('translate_content')}</Body1>
                 <Select
                     labelId='translation-options-select-label'
-                    id='tranlation-options-select'
+                    id='translation-options-select'
                     value={selectedLanguage?.code ?? ''}
                     onChange={(e) =>
                         setSelectedLanguage(languages.find((l) => l.code === e.target.value))

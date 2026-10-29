@@ -39,6 +39,12 @@ Ein Bereich in einem [Board](#board). Ein Board hat 1 Container, den beide Schul
 Container, einen pro Schule. Im Code: `postContainer`, `postItContainer`, `meetingContainer`,
 `questionsContainer`.
 
+## DeepL
+
+Ein Übersetzungsdienst im Internet. Die [SMASCH-Plattform](#smasch-plattform) schickt ihm Texte von
+Nutzer:innen, wenn jemand auf **Übersetzen** klickt. Wer die Plattform betreibt, braucht dafür einen
+eigenen Schlüssel von DeepL.
+
 ## Gruppenkonto
 
 Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
@@ -129,3 +135,8 @@ Die „Web Content Accessibility Guidelines" — weltweite Regeln dafür, wie We
 ## Web-App
 
 Das Frontend der SMASCH-Plattform: die Next.js-Anwendung, die man im Browser bedient. Sie holt ihre Inhalte aus dem [CMS](#cms).
+
+## Wörterbuch
+
+Eine Datei mit allen Texten der Oberfläche in einer Sprache, z. B. Knöpfe und Fehlermeldungen. Es
+gibt eins pro Sprache. Im Code: `code/web/src/dictionaries/de.ts`, `en.ts`, `pl.ts`.

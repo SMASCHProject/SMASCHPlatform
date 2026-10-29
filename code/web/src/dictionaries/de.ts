@@ -84,7 +84,7 @@ export const de = {
         show_original: 'Original anzeigen',
         translate_options: 'Übersetzungsoptionen',
         translate_into: 'Übersetzen in ',
-        translate_content: 'Wählen die Übersetzungssprache für benutzergenerierte Inhalte.',
+        translate_content: 'Wähle die Übersetzungssprache für benutzergenerierte Inhalte.',
         member: 'Mitglied',
         wrong_pw_error: 'Das eingegebene Passwort ist falsch.',
         different_new_pw_error: 'Die Passwörter stimmen nicht überein.',

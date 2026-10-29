@@ -139,6 +139,7 @@ Startliste für `10-entwicklung/` (darf wachsen):
 | `lokale-umgebung.md`  | Repo klonen, `make up`, Ports, typische Probleme beim Einrichten                          |
 | `inhaltsmodell.md`    | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
 | `cms-kopplung.md`     | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
+| `mehrsprachigkeit.md` | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |
 | `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
 | `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
 | `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |

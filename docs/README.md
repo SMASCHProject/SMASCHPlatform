@@ -94,6 +94,7 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 - [Anmeldung und Session](de/10-entwicklung/anmeldung-und-session.md)
 - [Rechte und Policies](de/10-entwicklung/sicherheit.md)
 - [Berechtigungen](de/10-entwicklung/berechtigungen.md)
+- [Mehrsprachigkeit](de/10-entwicklung/mehrsprachigkeit.md)
 - [Barrierefreiheit](de/10-entwicklung/barrierefreiheit.md) · [Accessibility (en)](en/10-entwicklung/barrierefreiheit.md)
 - [Testen](de/10-entwicklung/testen.md) · [Testing (en)](en/10-entwicklung/testen.md)
 
