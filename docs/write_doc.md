@@ -481,8 +481,8 @@ löscht den Punkt hier. Offene Entscheidungen zum Format einer Seite stehen in
       of Origin).
 - [ ] **`SECURITY.md` anlegen.** Ein öffentliches Repo braucht ab dem ersten Tag einen Weg, um
       Sicherheitslücken vertraulich zu melden. [Abschnitt 6](#6-sicherheit-und-vertrauliches)
-      verweist darauf.
+      verweist darauf. (→ Milan)
 - [ ] **Die `make`-Befehle für Demo und Betrieb festlegen:** Die Dev-Ziele (`make all`, `make cms`,
       `make web`, `make logs`, `make down`, `make install`) gibt es im `Makefile` und
       `10-entwicklung` beschreibt sie. Offen bleiben `make demo` (01-schnellstart, braucht die
-      Web-App im Compose) und `make backup` (07-betreiben, Sichern/Wiederherstellen).
+      Web-App im Compose) und `make backup` (07-betreiben, Sichern/Wiederherstellen). (→ Birte/Milan)

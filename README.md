@@ -3,11 +3,11 @@
 > Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
-Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat, 
-sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten. 
-Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema, 
-halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über 
-Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die 
+Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
+sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten.
+Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema,
+halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über
+Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die
 Zusammenarbeit über Sprachgrenzen hinweg.
 
 Die SMASCH-Plattform ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
@@ -105,8 +105,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 **Vor dem Release:**
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
-      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
-- [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
-- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
-      setzen, sobald Makefile bzw. Kapitel existieren.
-- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen.
+      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen). (→ Aliena)
+- [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken. (→ Birte/Milan)
+- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben setzen, sobald Makefile bzw. Kapitel existieren.(→ Birte/Milan)
+- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen. (→ Nina/Aliena)

@@ -115,4 +115,4 @@ Passwort, wie unter [Gruppenkonten ändern](#gruppenkonten-ändern) beschrieben.
 
 **Vor dem Release:**
 
-- [ ] „Sehen, wer teilnimmt": den Screenshot `teilnehmende-karten.png` machen (Platzhalter im Text).
+- [ ] „Sehen, wer teilnimmt": den Screenshot `teilnehmende-karten.png` machen (Platzhalter im Text). (→ Birte/Milan)

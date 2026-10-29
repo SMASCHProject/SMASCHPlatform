@@ -32,4 +32,4 @@ durchführst. Es erklärt auch, was Admins vorher vorbereiten müssen.
 **Vor dem Release:**
 
 - [ ] Die 5 Seiten durchgehen, sobald die verlinkten Kapitel (03–09) existieren, und offene
-      „folgt"-Verweise durch Links ersetzen.
+      „folgt"-Verweise durch Links ersetzen. (→ Birte/Milan)
