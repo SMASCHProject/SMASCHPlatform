@@ -20,7 +20,7 @@ Prüf zuerst diese Punkte:
 1. **Du hast ein Konto als Lehrkraft an deiner Schule.**
 2. **Deine Schule hat eine [Tandemschule](../glossar.md#tandemschule).** Das ist die Partnerschule,
    mit der du arbeitest. Fehlt deine Partnerschule später in der Liste? Dann wende dich an die
-   Admins, die SMASCH für euch betreuen. Sie können [die Schulen verbinden](#tandemschulen-verbinden).
+   Admins, die die SMASCH-Plattform für euch betreuen. Sie können [die Schulen verbinden](#tandemschulen-verbinden).
 3. **Die Lehrkräfte, die du einladen willst, haben ein Konto an ihrer Schule.** Du kannst nur
    Personen auswählen, die schon zu einer der Schulen gehören.
 
@@ -41,7 +41,7 @@ _Für: Lehrkräfte_
 <!-- Screenshot: das Fenster zum Anlegen mit den 3 Schritten oben, protopraktik-anlegen-schritte.png -->
 
 Felder mit einem `*` musst du ausfüllen. Erst dann kannst du auf **Weiter** klicken. Mit **Zurück**
-kommst du zum Schritt davor. SMASCH behält, was du eingegeben hast.
+kommst du zum Schritt davor. Die SMASCH-Plattform behält, was du eingegeben hast.
 
 ### Schritt 1: Vorlage und Titel wählen
 
@@ -58,7 +58,7 @@ _Für: Lehrkräfte_
 <details>
 <summary>Technische Details: Woher die Vorlagen kommen</summary>
 
-Eine [Vorlage](../glossar.md#vorlage) ist das Muster für eine Protopraktik. SMASCH kopiert alle [Tabs](../glossar.md#tab)
+Eine [Vorlage](../glossar.md#vorlage) ist das Muster für eine Protopraktik. Die SMASCH-Plattform kopiert alle [Tabs](../glossar.md#tab)
 und [Bausteine](../glossar.md#baustein) der Vorlage in deine neue Protopraktik. Ändert jemand die
 Vorlage später, bleibt deine Protopraktik, wie sie ist.
 
@@ -82,13 +82,13 @@ Unter **Deine Schule** steht der Name deiner Schule. Du kannst ihn nicht ändern
 4. Klicke auf **Weiter**.
 
 Du nimmst immer teil und bist immer Protopraktik-Inhaber:in. Das gilt auch, wenn du dich nicht
-selbst auswählst. Wählst du eine andere Tandemschule, leert SMASCH die Liste mit den Lehrkräften von
+selbst auswählst. Wählst du eine andere Tandemschule, leert die SMASCH-Plattform die Liste mit den Lehrkräften von
 Schule 2.
 
 <details>
 <summary>Technische Details: Wer Protopraktik-Inhaber:in wird</summary>
 
-SMASCH macht genau zwei Personen zu Protopraktik-Inhaber:innen: dich und die erste Lehrkraft, die du
+Die SMASCH-Plattform macht genau zwei Personen zu Protopraktik-Inhaber:innen: dich und die erste Lehrkraft, die du
 von der Tandemschule gewählt hast. Protopraktik-Inhaber:innen können die Protopraktik ändern,
 abschließen und löschen.
 
@@ -113,17 +113,17 @@ _Für: Lehrkräfte_
 3. Du brauchst mehr Gruppen? Klicke unter der Schule auf **Gruppenaccount hinzufügen**.
 4. Klicke auf **Speichern**.
 
-Jeder Name darf in SMASCH nur einmal vorkommen. Gibt es den Namen schon, wird das Feld rot und zeigt
+Jeder Name darf in der SMASCH-Plattform nur einmal vorkommen. Gibt es den Namen schon, wird das Feld rot und zeigt
 **Gruppenname ist schon vergeben.** Wähle dann einen anderen Namen.
 
-SMASCH legt die Protopraktik an und öffnet sie. Eine Meldung zeigt **Protopraktik erfolgreich
+Die SMASCH-Plattform legt die Protopraktik an und öffnet sie. Eine Meldung zeigt **Protopraktik erfolgreich
 erstellt.**
 
 ### Die Gruppenkonten weitergeben
 
 _Für: Lehrkräfte_
 
-> Die Schüler:innen brauchen den Gruppennamen und das Passwort, um sich anzumelden. SMASCH
+> Die Schüler:innen brauchen den Gruppennamen und das Passwort, um sich anzumelden. Die SMASCH-Plattform
 > verschickt diese Daten nicht. Du gibst sie selbst weiter.
 
 **So geht's:**
@@ -132,7 +132,7 @@ _Für: Lehrkräfte_
 2. Schick die Zugangsdaten für Schule 2 an die Lehrkräfte der Tandemschule.
 
 Auf der Anmeldeseite wählen die Schüler:innen **Gruppenaccount**. Öffnen sie dann **Meine
-Protopraktiken**, bringt SMASCH sie direkt zu ihrer Protopraktik.
+Protopraktiken**, bringt die SMASCH-Plattform sie direkt zu ihrer Protopraktik.
 
 ### Eine Protopraktik-Vorlage bereitstellen
 

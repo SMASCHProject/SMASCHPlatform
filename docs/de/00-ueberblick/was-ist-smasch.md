@@ -51,7 +51,7 @@ Fragen der Digitalität oft unabhängig vom nationalen Kontext vor denselben Fra
 
 Eine zentrale Rolle spielten während der Projektlaufzeit sogenannte Protopraktiken: offene Vorschläge für Unterricht und
 Schulentwicklung, die an bestehende Praktiken anknüpften und vor Ort erprobt, angepasst und
-weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen
+weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen oder sogenannte Blaupausen
 vorzugeben. So verband SMASCH konkrete pädagogische Praxis mit der kritischen Auseinandersetzung
 darüber, wie Technologien Bildung prägen und wie Schulgemeinschaften diese Entwicklung selbst
 mitgestalten können.
@@ -296,12 +296,12 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 - [ ] „Hintergrund und pädagogischer Ansatz": Durchgehend Vergangenheitsform, da SMASCH beim
       Release abgeschlossen ist ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IoWcT6&nav=eyJjIjo2ODk4OTkzNX0%3D)). (→ Aliena) done
 - [ ] „Hintergrund und pädagogischer Ansatz": Digitalitätsverständnis konkreter fassen, siehe
-      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)
+      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)wurde durch Aliena schon erledigt?
 - [ ] „Hintergrund und pädagogischer Ansatz": Eine der beiden Leitfragen auswählen. Nina schlägt
       die konkretere zweite Frage vor. (→ Nina/Aliena) done.
 - [ ] „Was die Plattform ermöglicht": Erklären, wie die Plattform zusammen mit den Protopraktiken
       genutzt wurde und wie sich Protopraktiken von Blaupausen und Best Practices unterscheiden
-      ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina)
+      ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina) done
 - [ ] „Was die Plattform ermöglicht": Pinnwand und Posting-Bereich als eigene Funktionen mit
       Hintergrund vorstellen; Kommentare gibt es nur im Posting-Bereich, nicht bei Post-its
       ([Kommentar1 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IRz01e&nav=eyJjIjoxMjUwNjY3OTE0fQ%3D%3D)), [Kommentar2 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=BXDuz4&nav=eyJjIjoxNjk3NjI0NDAwfQ%3D%3D) (→ Birte/Milan)

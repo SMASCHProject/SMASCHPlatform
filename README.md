@@ -85,11 +85,15 @@ Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
 ## Lizenz
 
-- **Code:** [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
-- **Dokumentation** (alles unter `docs/`):
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)
+Copyright © 2026 Helmut-Schmidt-Universität.
 
-Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden ergänzt.
+- **Code:** [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) —
+  Lizenztext in [`LICENSE`](LICENSE).
+- **Dokumentation** (alles unter `docs/`):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) —
+  Lizenzangabe in [`docs/LICENSE`](docs/LICENSE).
+
+Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/styles/montserrat/OFL.txt).
 
 ## Projekt und Kontakt
 
@@ -102,7 +106,6 @@ Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden ergänzt.
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
       (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
-- [ ] `LICENSE` (EUPL-1.2) und `docs/LICENSE` (CC BY 4.0) anlegen und hier verlinken.
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren.

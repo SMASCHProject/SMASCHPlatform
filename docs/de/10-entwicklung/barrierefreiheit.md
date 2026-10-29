@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-14
 
-SMASCH soll für alle Menschen nutzbar sein. Auch für Menschen, die schlecht sehen, keine Maus
+Die SMASCH-Plattform soll für alle Menschen nutzbar sein. Auch für Menschen, die schlecht sehen, keine Maus
 benutzen oder einen [Screenreader](../glossar.md#screenreader) verwenden.  
 Diese Seite zeigt dir, was wir dafür im Code beachten müssen und wie wir das automatisiert prüfen können.
 
@@ -51,7 +51,7 @@ Der Browser baut aus deinem HTML einen zweiten Baum: den **Accessibility-Baum**.
 liest ein Screenreader. Ein `<button>` steht dort als „Button" mit seinem Text. Ein
 `<div onClick={…}>` kann für sehende Menschen aussehen wie ein Button, aber erst mit ARIA kann ein Screenreader das erkennen.
 
-Die wichtigsten Attribute, die wir in SMASCH benutzen:
+Die wichtigsten Attribute, die wir in der SMASCH-Plattform benutzen:
 
 | Attribut          | Wozu?                                                 | Beispiel bei uns                            |
 | ----------------- | ----------------------------------------------------- | ------------------------------------------- |

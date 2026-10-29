@@ -69,7 +69,7 @@ Die Protopraktik steht wieder unter **Aktuelle Protopraktiken**. Alle können wi
 
 _Für: Lehrkräfte_
 
-> Löschst du die Protopraktik, entfernt SMASCH sie und die Gruppenkonten beider Schulen. Danach
+> Löschst du die Protopraktik, entfernt die SMASCH-Plattform sie und die Gruppenkonten beider Schulen. Danach
 > kann niemand sie mehr öffnen.
 
 > **Achtung:** Das kannst du nicht rückgängig machen.

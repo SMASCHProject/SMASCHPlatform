@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-SMASCH hat zwei Arten automatischer Tests. Unit-Tests laufen mit Jest 30 über `next/jest` und sichern
+Die SMASCH-Plattform hat zwei Arten automatischer Tests. Unit-Tests laufen mit Jest 30 über `next/jest` und sichern
 die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit Playwright und axe, ob die
 öffentlichen Seiten im echten Browser barrierefrei sind. Diese Seite zeigt, wie wir hier testen,
 welche Bausteine es dafür gibt und welche Fallen auf dich warten. Wie du eine Komponente gegen die
@@ -250,7 +250,7 @@ Registrierung, Bestätigung, Passwort-Reset, Datenschutz, Impressum, dazu die Zu
 Auth-Seiten über URL-Parameter oder Interaktion erreichen (Login-Schritte, ungültige Eingabe, ein
 fehlgeschlagener Login, Passwort-vergessen, E-Mail-Code-Bestätigung und ihr Fehler, ein schwaches
 neues Passwort). Jeder Zustand ist ein eigener Eintrag, weil axe nur sieht, was im Moment des Laufs
-gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast ganz SMASCH
+gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast die ganze SMASCH-Plattform
 liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet jede nicht-öffentliche
 Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
 Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Schul-, Protopraktik-, Tab- oder

@@ -8,11 +8,14 @@ Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und
 wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
 [So ist eine Seite aufgebaut](write_page.md).
 
+Diese Dokumentation steht unter [CC BY 4.0](LICENSE) (Copyright © 2026
+Helmut-Schmidt-Universität).
+
 ## Kapitel
 
 ### 00 Überblick
 
-Was ist SMASCH, und wie hängt alles zusammen? · **Für:** alle
+Was ist die SMASCH-Plattform, und wie hängt alles zusammen? · **Für:** alle
 
 - [Übersicht](de/00-ueberblick/README.md)
 - [Die Plattform auf einen Blick](de/00-ueberblick/was-ist-smasch.md)
@@ -63,7 +66,7 @@ _Folgt._
 
 ### 07 Betreiben
 
-Wie installiere, aktualisiere und sichere ich SMASCH? · **Für:** Betreiber:innen
+Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform? · **Für:** Betreiber:innen
 
 _Folgt._
 
@@ -75,7 +78,7 @@ _Folgt._
 
 ### 09 Datenschutz
 
-Welche Daten speichert SMASCH, wer sieht sie, wie lösche ich sie? · **Für:** alle
+Welche Daten speichert die SMASCH-Plattform, wer sieht sie, wie lösche ich sie? · **Für:** alle
 
 _Folgt._
 
@@ -101,4 +104,3 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
 - [ ] Die Kapitel 01, 03–09 eintragen, sobald ihre `README.md` angelegt ist.
-- [ ] `docs/LICENSE` (CC BY 4.0) anlegen und im Kopf verlinken.
