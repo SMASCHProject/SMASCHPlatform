@@ -4,8 +4,8 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-In SMASCH gehören einige Dinge zusammen: Schulen, Lehrkräfte, Protopraktiken und ihre Inhalte.
-Diese Seite zeigt, wie sie verbunden sind. Um SMASCH zu benutzen, brauchst du die Seite nicht. Sie
+Auf der SMASCH-Plattform gehören einige Dinge zusammen: Schulen, Lehrkräfte, Protopraktiken und ihre Inhalte.
+Diese Seite zeigt, wie sie verbunden sind. Um die SMASCH-Plattform zu benutzen, brauchst du die Seite nicht. Sie
 hilft dir aber zu verstehen, warum etwas so funktioniert. Ein Beispiel: Du änderst die Vorlage einer Protopraktik.
 Eine Protopraktik, die schon läuft, zeigt die Änderung trotzdem nicht.
 
@@ -65,7 +65,7 @@ _Für: Lehrkräfte, Schülergruppen_
 
 ### Woher kommt der Inhalt einer Protopraktik?
 
-> Startet eine Lehrkraft eine Protopraktik, kopiert SMASCH alle Tabs der gewählten [Vorlage](../glossar.md#vorlage). Ab dann kann in der Protopraktik gearbeitet werden.
+> Startet eine Lehrkraft eine Protopraktik, kopiert die SMASCH-Plattform alle Tabs der gewählten [Vorlage](../glossar.md#vorlage). Ab dann kann in der Protopraktik gearbeitet werden.
 
 - Eine **Vorlage** ist das Muster. Admins & Redaktion bauen sie im
   [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel).
@@ -75,7 +75,7 @@ _Für: Lehrkräfte, Schülergruppen_
 - Ein **Board-Eintrag** ist das, was jemand auf ein Board schreibt: ein Beitrag, ein Post-it, eine
   Antwort auf eine Frage oder ein Termin.
 
-SMASCH kopiert die Tabs. Deshalb kommt eine Änderung an der Vorlage nur in Protopraktiken an, die
+Die SMASCH-Plattform kopiert die Tabs. Deshalb kommt eine Änderung an der Vorlage nur in Protopraktiken an, die
 danach starten. Protopraktiken, die schon laufen, behalten ihre alten Tabs.
 
 ## Für Entwickler:innen
