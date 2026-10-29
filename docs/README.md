@@ -15,7 +15,7 @@ Helmut-Schmidt-Universität).
 
 ### 00 Überblick
 
-Was ist SMASCH, und wie hängt alles zusammen? · **Für:** alle
+Was ist die SMASCH-Plattform, und wie hängt alles zusammen? · **Für:** alle
 
 - [Übersicht](de/00-ueberblick/README.md)
 - [Die Plattform auf einen Blick](de/00-ueberblick/was-ist-smasch.md)
@@ -67,7 +67,7 @@ _Folgt._
 
 ### 07 Betreiben
 
-Wie installiere, aktualisiere und sichere ich SMASCH? · **Für:** Betreiber:innen
+Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform? · **Für:** Betreiber:innen
 
 _Folgt._
 
@@ -79,7 +79,7 @@ _Folgt._
 
 ### 09 Datenschutz
 
-Welche Daten speichert SMASCH, wer sieht sie, wie lösche ich sie? · **Für:** alle
+Welche Daten speichert die SMASCH-Plattform, wer sieht sie, wie lösche ich sie? · **Für:** alle
 
 _Folgt._
 
