@@ -12,7 +12,7 @@ describe('generateStrapiQueryString', () => {
     });
 
     it('encodes a single scalar filter', () => {
-        expect(generateStrapiQueryString({ filters: { name: 'Kiel' } })).toBe('?filters[name]=Kiel');
+        expect(generateStrapiQueryString({ filters: { name: 'Beispielstadt' } })).toBe('?filters[name]=Beispielstadt');
     });
 
     it('uses indexed array syntax for a multi-value filter', () => {
@@ -53,11 +53,11 @@ describe('generateStrapiQueryString', () => {
     it('combines filters, populate, locale and sort in the qs field order', () => {
         expect(
             generateStrapiQueryString({
-                filters: { name: 'Kiel' },
+                filters: { name: 'Beispielstadt' },
                 populate: ['members'],
                 locale: 'de',
                 sort: ['name:asc']
             })
-        ).toBe('?filters[name]=Kiel&populate[0]=members&locale=de&sort[0]=name:asc');
+        ).toBe('?filters[name]=Beispielstadt&populate[0]=members&locale=de&sort[0]=name:asc');
     });
 });

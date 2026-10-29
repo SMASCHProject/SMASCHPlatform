@@ -57,7 +57,7 @@ describe('mapEditSchoolForm', () => {
         const mapped = mapSchool({
             id: 1,
             documentId: 'school-1',
-            name: 'Gesamtschule Kiel',
+            name: 'Gesamtschule Beispielstadt',
             profileVisibility: PrivacyLevel.School,
             interests: body.interests
         } as unknown as RSchool);
@@ -72,7 +72,7 @@ describe('mapEditSchoolForm', () => {
         const mapped = mapSchool({
             id: 1,
             documentId: 'school-1',
-            name: 'Gesamtschule Kiel',
+            name: 'Gesamtschule Beispielstadt',
             profileVisibility: PrivacyLevel.School,
             interests: body.interests
         } as unknown as RSchool);

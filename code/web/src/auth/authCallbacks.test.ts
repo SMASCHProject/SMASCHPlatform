@@ -18,7 +18,7 @@ const buildToken = (user?: User): JWT => ({ user }) as JWT;
 const buildSession = (): Session =>
     ({
         // Deliberately polluted incoming session: nothing but the id may survive.
-        user: { id: 'stale-id', name: 'Carina König', email: 'cakoe@email.com', jwt: STRAPI_JWT },
+        user: { id: 'stale-id', name: 'Alex Beispiel', email: 'alex.beispiel@example.org', jwt: STRAPI_JWT },
         expires: '2026-09-22T00:00:00.000Z'
     }) as unknown as Session;
 
