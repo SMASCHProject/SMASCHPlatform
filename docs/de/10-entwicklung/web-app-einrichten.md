@@ -99,8 +99,8 @@ Ein paar Hinweise zu den Werten:
 
 Woran du merkst, dass es läuft: Der Browser zeigt die Startseite/Login, und das Terminal meldet `Ready`.
 
-> **Tipp:** Vom Repo-Root aus startet `make up` das CMS und die Web-App zusammen; `make web` nur den
-> Dev-Server. Die Ziele stehen im `Makefile`.
+> **Tipp:** Vom Repo-Root aus startet `make all` das CMS und die Web-App zusammen;
+> `make web` nur den Dev-Server. Die Ziele stehen im [Makefile](../../../Makefile).
 
 ## Nützliche Befehle
 

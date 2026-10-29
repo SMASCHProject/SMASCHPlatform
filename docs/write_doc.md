@@ -26,7 +26,7 @@ beiden Arbeits-Repos dorthin gespiegelt; die Doku schreibst und änderst du hier
 - **Pfade zeigen auf `code/web/…` und `code/cms/…`** — die Stelle im Code, die eine Seite meint.
 - **Noch nicht vorhanden:** `SECURITY.md`, `example-protopractice/` und die
   `LICENSE`-Dateien. Du darfst sie erwähnen, aber es gibt noch nichts zu verlinken.
-- **`make`:** Die Dev-Ziele (`make up`, `make cms`, `make web`, `make logs`, `make down`,
+- **`make`:** Die Dev-Ziele (`make all`, `make cms`, `make web`, `make logs`, `make down`,
   `make install`) stehen im `Makefile`. `make demo` und `make backup` gibt es noch nicht, statt
   ihrer nennst du die heutigen Befehle (`./localUp.sh`).
 - **Veröffentlicht wird auf GitHub.** Ein „Merge Request" heißt dort „Pull Request".
@@ -482,7 +482,7 @@ löscht den Punkt hier. Offene Entscheidungen zum Format einer Seite stehen in
 - [ ] **`SECURITY.md` anlegen.** Ein öffentliches Repo braucht ab dem ersten Tag einen Weg, um
       Sicherheitslücken vertraulich zu melden. [Abschnitt 6](#6-sicherheit-und-vertrauliches)
       verweist darauf.
-- [ ] **Die `make`-Befehle für Demo und Betrieb festlegen:** Die Dev-Ziele (`make up`, `make cms`,
+- [ ] **Die `make`-Befehle für Demo und Betrieb festlegen:** Die Dev-Ziele (`make all`, `make cms`,
       `make web`, `make logs`, `make down`, `make install`) gibt es im `Makefile` und
       `10-entwicklung` beschreibt sie. Offen bleiben `make demo` (01-schnellstart, braucht die
       Web-App im Compose) und `make backup` (07-betreiben, Sichern/Wiederherstellen).

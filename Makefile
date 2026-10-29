@@ -2,10 +2,10 @@
 #
 # Schneller Start:
 #   make install   # einmalig: Web-App-Pakete
-#   make up        # CMS (Container) + Web-App (Dev-Server)
+#   make all       # CMS (Container) + Web-App (Dev-Server)
 #
 # Das CMS läuft als Container (detached), die Web-App als Dev-Server im
-# Vordergrund. `make up` stoppst du mit Strg-C — das beendet nur die Web-App;
+# Vordergrund. `make all` stoppst du mit Strg-C — das beendet nur die Web-App;
 # das CMS läuft weiter, bis `make down`. Hintergründe:
 # docs/de/10-entwicklung/cms-einrichten.md und web-app-einrichten.md.
 
@@ -14,14 +14,14 @@ WEB_DIR := code/web
 COMPOSE := podman-compose -f docker-compose.development.yml
 
 .DEFAULT_GOAL := help
-.PHONY: help install cms web up down logs
+.PHONY: help install cms web all down logs
 
 help:
 	@echo "SMASCH – Dev-Befehle:"
 	@echo "  make install   Web-App-Pakete installieren (einmalig, nach Updates)"
 	@echo "  make cms       CMS-Container starten (detached)"
 	@echo "  make web       Web-App-Dev-Server starten (http://localhost:3001)"
-	@echo "  make up        CMS starten, dann die Web-App"
+	@echo "  make all       CMS starten, dann die Web-App"
 	@echo "  make logs      CMS-Logs anzeigen (Strg-C beendet nur die Anzeige)"
 	@echo "  make down      CMS-Container stoppen"
 
@@ -34,7 +34,7 @@ cms:
 web:
 	cd $(WEB_DIR) && npm run dev
 
-up:
+all:
 	$(MAKE) cms
 	$(MAKE) web
 
