@@ -74,10 +74,10 @@ jest.mock('next-auth/react', () => ({
 
 const mockUser = {
     id: 7,
-    email: 'cakoe@email.com',
-    firstname: 'Carina',
-    lastname: 'König',
-    username: 'CarinaKoenig123',
+    email: 'alex.beispiel@example.org',
+    firstname: 'Alex',
+    lastname: 'Beispiel',
+    username: 'AlexBeispiel123',
     password: 'password',
     createdAt: '2023-09-21T07:42:53.238Z',
     updatedAt: '2023-09-29T07:42:02.285Z',

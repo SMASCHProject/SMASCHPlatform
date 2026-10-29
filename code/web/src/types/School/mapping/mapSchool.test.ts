@@ -10,7 +10,7 @@ describe('mapSchool', () => {
         expect(mapped).toMatchObject({
             id: 1,
             documentId: 'school-1',
-            name: 'Gesamtschule Kiel',
+            name: 'Gesamtschule Beispielstadt',
             pupilMinAge: undefined,
             pupilMaxAge: undefined,
             website: undefined,
@@ -27,7 +27,7 @@ describe('mapSchool', () => {
     // A school without a privacy level would be rendered as if it were public.
     it('refuses a school without a privacy level and names it', () => {
         expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow(
-            'Gesamtschule Kiel'
+            'Gesamtschule Beispielstadt'
         );
     });
 
@@ -68,13 +68,12 @@ describe('mapSchool', () => {
     });
 
     // A tandem school is an element of a collection: a broken one is dropped, it must not take
-    // down the page of the school that references it (see the mapping rule in
-    // docs/de/10-entwicklung/architektur.md).
+    // down the page of the school that references it (see the mapping rule in CLAUDE.md).
     it('drops a broken tandem school and still maps the school holding it', () => {
         const brokenTandem = rSchool({
             id: 2,
             documentId: 'school-2',
-            name: 'Tandemschule Rostock',
+            name: 'Tandemschule Musterstadt',
             profileVisibility: undefined
         });
 

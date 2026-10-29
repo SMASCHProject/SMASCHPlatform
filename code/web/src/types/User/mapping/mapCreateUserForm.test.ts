@@ -4,10 +4,10 @@ import { mapCreateUserFormToBody } from './mapCreateUserForm';
 
 const form = (overrides: Record<string, unknown> = {}) =>
     ({
-        email: { value: 'carina@example.org' },
+        email: { value: 'alex.beispiel@example.org' },
         password: { value: 'a-password' },
-        firstname: { value: 'Carina' },
-        lastname: { value: 'König' },
+        firstname: { value: 'Alex' },
+        lastname: { value: 'Beispiel' },
         school: { value: { id: 10 } },
         pronouns: { value: Pronouns.She },
         ...overrides
@@ -20,10 +20,10 @@ describe('mapCreateUserFormToBody', () => {
     it('uses the email as the username and sends no account type', () => {
         expect(mapCreateUserFormToBody(form())).toEqual({
             pronouns: Pronouns.She,
-            firstname: 'Carina',
-            lastname: 'König',
-            username: 'carina@example.org',
-            email: 'carina@example.org',
+            firstname: 'Alex',
+            lastname: 'Beispiel',
+            username: 'alex.beispiel@example.org',
+            email: 'alex.beispiel@example.org',
             password: 'a-password',
             school: { set: ['10'] }
         });

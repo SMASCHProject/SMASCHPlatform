@@ -1,6 +1,7 @@
 {
     "name": "smasch",
     "private": true,
+    "license": "EUPL-1.2",
     "scripts": {
         "lint:docs": "eslint docs",
         "format:docs": "prettier --write docs"

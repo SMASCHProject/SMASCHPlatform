@@ -16,7 +16,7 @@ describe('mapContacts', () => {
             firstname: 'Birte',
             lastname: 'Beispiel',
             email: 'birte@example.com',
-            city: 'Kiel',
+            city: 'Beispielstadt',
             country: 'Deutschland',
             website: 'https://example.com'
         });

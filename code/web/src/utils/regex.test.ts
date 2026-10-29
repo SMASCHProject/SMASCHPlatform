@@ -22,7 +22,7 @@ describe('isURL', () => {
 
 describe('isEmail', () => {
     it.each([
-        ['carina@example.de', true],
+        ['alex@example.de', true],
         ['first.last@sub.example.co', true],
         ['plainaddress', false],
         ['missing@dot', false],

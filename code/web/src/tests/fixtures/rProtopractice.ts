@@ -14,7 +14,7 @@ const rProtopractice = (overrides: Partial<RProtopractice> = {}): RProtopractice
         updatedAt: '2026-01-03T10:00:00.000Z',
         publishedAt: null,
         base: {
-            title: 'Tandem Kiel/Rostock',
+            title: 'Tandem Beispielstadt/Musterstadt',
             owners: [rOwner()],
             members: [],
             schools: []

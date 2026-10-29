@@ -74,7 +74,7 @@ describe('useCurrentUser', () => {
         useSessionMock.mockReturnValue({ data: null });
     });
 
-    const user = { id: 7, firstname: 'Carina', lastname: 'König' };
+    const user = { id: 7, firstname: 'Alex', lastname: 'Beispiel' };
 
     it('starts in loading', () => {
         fetchCurrentUserMock.mockReturnValue(new Promise(() => {}));

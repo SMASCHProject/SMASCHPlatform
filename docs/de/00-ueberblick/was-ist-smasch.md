@@ -6,12 +6,14 @@
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist eine transnationale, digitalitätsorientierte Schulentwicklungsplattform.
-Sie soll Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
+Die SMASCH-Plattform ist 2024 im Rahmes eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
-Rolle einzunehmen. Der Fokus liegt auf (der transnationalen) einer kollaborativen Zusammenarbeit und
-dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
-([Zitat, 06.10.2026](https://smasch.eu/das-ist-smasch-ii/))
+Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
+dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. 
+In diesem Rahmen wurde 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
+
+Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 
 ## Für Nutzer:innen
 
@@ -23,7 +25,7 @@ SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2024-20
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
 kritisch-reflexiv zu gestalten.
 
-Digitalität beschreibt dabei, wie eng digitale Technologien mit unserem Alltag, unseren Beziehungen
+Digitalität beschreibt, wie eng digitale Technologien mit unserem Alltag, unseren Beziehungen
 und unserem Lernen verwoben sind – und wie sie diese verändern.
 
 SMASCH versteht Digitalität als gesellschaftliche und kulturelle Bedingung, in der analoge und
@@ -37,8 +39,8 @@ sozialen, politischen und ökologischen Auswirkungen kritisch zu reflektieren. K
 im Schulalltag werden so mit der gemeinsamen Frage verbunden, welche Zukunft von Schule wir
 gestalten wollen.
 
-Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess: Ausgehend von der Frage
-„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
+Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess: 
+Ausgehend von der Frage„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
 Kultur der Digitalität und wie können wir diesen Wandel passend zu unserer Schule gestalten?"
 entwickeln Beteiligte gemeinsame Vorstellungen, erproben Veränderungen im Alltag und reflektieren
 deren Wirkungen.
@@ -49,7 +51,7 @@ Fragen der Digitalität oft unabhängig vom nationalen Kontext vor denselben Fra
 
 Eine zentrale Rolle spielten während der Projektlaufzeit sogenannte Protopraktiken: offene Vorschläge für Unterricht und
 Schulentwicklung, die an bestehende Praktiken anknüpften und vor Ort erprobt, angepasst und
-weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen
+weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen oder sogenannte Blaupausen
 vorzugeben. So verband SMASCH konkrete pädagogische Praxis mit der kritischen Auseinandersetzung
 darüber, wie Technologien Bildung prägen und wie Schulgemeinschaften diese Entwicklung selbst
 mitgestalten können.
@@ -191,7 +193,8 @@ der beteiligten Einrichtungen geprüft werden. Die Plattform ist in der Präsent
 Tandemschulen ausgerichtet. Eine Nutzung durch einzelne Einrichtungen, größere Netzwerke oder mehr
 als zwei Partner kann deshalb Änderungen an der Software erfordern.
 
-<img width="1536" height="1024" alt="SMASCH über Schule hinaus" src="https://github.com/user-attachments/assets/942d501f-9877-4604-88d6-234a1507b8cd" />
+
+<img width="1536" height="1024" alt="Gemeinsam erproben, lernen und reflektieren" src="https://github.com/user-attachments/assets/b26975cd-ebcf-4b8f-8aee-873cb13a09bb" />
 
 
 Welche Anpassungen über Einstellungen möglich sind und welche Programmierung benötigen, erläutert die
@@ -293,12 +296,12 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 - [ ] „Hintergrund und pädagogischer Ansatz": Durchgehend Vergangenheitsform, da SMASCH beim
       Release abgeschlossen ist ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IoWcT6&nav=eyJjIjo2ODk4OTkzNX0%3D)). (→ Aliena) done
 - [ ] „Hintergrund und pädagogischer Ansatz": Digitalitätsverständnis konkreter fassen, siehe
-      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)
+      [Unsere Philosophie](https://smasch.eu/unsere-philosophie/) ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=RUDf8z&nav=eyJjIjoxNTI2MzI1MjF9)). (→ Nina)wurde durch Aliena schon erledigt?
 - [ ] „Hintergrund und pädagogischer Ansatz": Eine der beiden Leitfragen auswählen. Nina schlägt
       die konkretere zweite Frage vor. (→ Nina/Aliena) done.
 - [ ] „Was die Plattform ermöglicht": Erklären, wie die Plattform zusammen mit den Protopraktiken
       genutzt wurde und wie sich Protopraktiken von Blaupausen und Best Practices unterscheiden
-      ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina)
+      ([Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ickb0G&nav=eyJjIjoxMjg1MDI1MTc2fQ%3D%3D)). (→ Nina) done
 - [ ] „Was die Plattform ermöglicht": Pinnwand und Posting-Bereich als eigene Funktionen mit
       Hintergrund vorstellen; Kommentare gibt es nur im Posting-Bereich, nicht bei Post-its
       ([Kommentar1 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=IRz01e&nav=eyJjIjoxMjUwNjY3OTE0fQ%3D%3D)), [Kommentar2 Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=BXDuz4&nav=eyJjIjoxNjk3NjI0NDAwfQ%3D%3D) (→ Birte/Milan)

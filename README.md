@@ -3,13 +3,14 @@
 > Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
-SMASCH („Smarte Schulen") hilft Schulen, sich in einer Kultur der Digitalität
-zurechtzufinden und sie selbst mitzugestalten. Zwei Tandemschulen arbeiten in
-gemeinsamen Räumen an einem Thema, halten ihre Erfahrungen in Beiträgen und auf
-Boards fest und tauschen sich über Kommentare und Reflexionsfragen aus. Eine
-Übersetzungsfunktion erleichtert die Zusammenarbeit über Sprachgrenzen hinweg.
+Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat, 
+sich in einer Kultur der Digitalitätzurechtzufinden und sie selbst mitzugestalten. 
+Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema, 
+halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über 
+Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die 
+Zusammenarbeit über Sprachgrenzen hinweg.
 
-SMASCH ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
+Die SMASCH-Plattform ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
 Vorhaben anpassen und weiterentwickeln.
 
 Ausführlich: [Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md) ·
@@ -84,11 +85,15 @@ Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
 ## Lizenz
 
-- **Code:** [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12)
-- **Dokumentation** (alles unter `docs/`):
-  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)
+Copyright © 2026 Helmut-Schmidt-Universität.
 
-Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden ergänzt.
+- **Code:** [EUPL-1.2](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12) —
+  Lizenztext in [`LICENSE`](LICENSE).
+- **Dokumentation** (alles unter `docs/`):
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) —
+  Lizenzangabe in [`docs/LICENSE`](docs/LICENSE).
+
+Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/styles/montserrat/OFL.txt).
 
 ## Projekt und Kontakt
 
@@ -101,7 +106,6 @@ Die Lizenzdateien (`LICENSE`, `docs/LICENSE`) werden ergänzt.
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
       (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
-- [ ] `LICENSE` (EUPL-1.2) und `docs/LICENSE` (CC BY 4.0) anlegen und hier verlinken.
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren.

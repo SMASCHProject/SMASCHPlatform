@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-26
 
-SMASCH hat automatische Tests in beiden Paketen. In der Web-App laufen Unit-Tests mit Jest 30 über
+Die SMASCH-Plattform hat automatische Tests in beiden Paketen. In der Web-App laufen Unit-Tests mit Jest 30 über
 `next/jest` und sichern die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit
 Playwright und axe, ob die öffentlichen Seiten im echten Browser barrierefrei sind. Im CMS sichern
 Unit-Tests mit Jest 30 vor allem Rechte, Policies und das Baustein-Register ab. Diese Seite zeigt, wie wir hier testen,
@@ -171,7 +171,9 @@ Weitere Einstellungen in `code/web/jest.config.js`, die du kennen solltest:
 
     ```ts
     // Eine Schule ohne Sichtbarkeit würde rendern, als wäre sie öffentlich.
-    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow('Gesamtschule Kiel');
+    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow(
+        'Gesamtschule Beispielstadt'
+    );
     ```
 
 - **Sammlungs-Auslassen**, der Mapper lässt das kaputte Element weg und loggt über
@@ -280,7 +282,7 @@ Registrierung, Bestätigung, Passwort-Reset, Datenschutz, Impressum, dazu die Zu
 Auth-Seiten über URL-Parameter oder Interaktion erreichen (Login-Schritte, ungültige Eingabe, ein
 fehlgeschlagener Login, Passwort-vergessen, E-Mail-Code-Bestätigung und ihr Fehler, ein schwaches
 neues Passwort). Jeder Zustand ist ein eigener Eintrag, weil axe nur sieht, was im Moment des Laufs
-gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast ganz SMASCH
+gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast die ganze SMASCH-Plattform
 liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet jede nicht-öffentliche
 Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
 Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Schul-, Protopraktik-, Tab- oder
