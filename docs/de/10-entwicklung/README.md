@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-14
 
-Dieses Kapitel ist für alle, die den Code von SMASCH erweitern wollen. Hier stehen die Themen,
+Dieses Kapitel ist für alle, die den Code der SMASCH-Plattform erweitern wollen. Hier stehen die Themen,
 die für den ganzen Code gelten. Was nur einen Bereich betrifft, findest du auf der Seite zu diesem
 Bereich — in der Sektion „Für Entwickler:innen".
 
