@@ -157,7 +157,7 @@ Die Web-App meldet an 4 Stellen ab:
 Warum das API-Token **Custom** sein muss, steht unter
 [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht). Die Vorlage für alle Variablen
 liegt in `code/web/.env.example`. Wie du sie lokal setzt und das API-Token anlegst, steht in
-[Lokale Umgebung](lokale-umgebung.md).
+[CMS lokal einrichten](cms-einrichten.md#api-token-für-die-web-app).
 
 ## Wo liegt der Code?
 

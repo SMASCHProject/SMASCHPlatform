@@ -285,8 +285,8 @@ dann Wörterbuch, Typen und Test in code/web/src/dictionaries/.
 - [Barrierefreiheit](barrierefreiheit.md) — Regeln für zugängliche Namen und `aria-label`.
 - [Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md) — wie
   Admins & Redaktion Sprachversionen im Strapi-Admin-Panel anlegen.
-- [Lokale Umgebung](lokale-umgebung.md#umgebungsvariablen-der-web-app) — alle Umgebungsvariablen
-  der Web-App.
+- [Web-App lokal einrichten](web-app-einrichten.md#umgebungsvariablen-env) — alle
+  Umgebungsvariablen der Web-App.
 
 ## TODO
 

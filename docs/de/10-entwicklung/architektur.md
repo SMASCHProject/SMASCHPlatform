@@ -47,7 +47,8 @@ Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter de
 
 Wie die Tokens auf dem Server bleiben, steht unter
 [Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie). Wie du beide Programme
-auf deinem Rechner startest, steht in [Lokale Umgebung](lokale-umgebung.md).
+auf deinem Rechner startest, steht in [CMS lokal einrichten](cms-einrichten.md) und
+[Web-App lokal einrichten](web-app-einrichten.md).
 
 ## Der Weg einer Anfrage
 

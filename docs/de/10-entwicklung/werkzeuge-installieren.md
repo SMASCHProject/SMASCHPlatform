@@ -108,4 +108,4 @@ podman-compose --version
       Version) und ob Podman Desktop `podman-compose` mitbringt oder es extra installiert werden muss.
 - [ ] macOS: ob `brew install node` eine mit Node 24 kompatible Version liefert oder ob die Doku
       `nvm` als Pflicht nennen sollte.
-- [ ] Ob `podman machine` Standardwerte für CPU und Speicher reichen oder ob SMASCH mehr braucht.
+- [ ] Ob `podman machine` Standardwerte für CPU und Speicher reichen oder ob die SMASCH-Plattform mehr braucht.
