@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-14
+> **Zuletzt geprüft:** 2026-10-29
 
 Die SMASCH-Plattform soll für alle Menschen nutzbar sein. Auch für Menschen, die schlecht sehen, keine Maus
 benutzen oder einen [Screenreader](../glossar.md#screenreader) verwenden.  

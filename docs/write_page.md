@@ -301,6 +301,34 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 - **Wird nicht übersetzt.** Die Sektion gibt es nur in `de/`. Ändert ein Punkt später die deutsche
   Seite, zieht die Übersetzung nach wie bei jeder anderen Änderung.
 
+### 2.4 Einladen zum Mitwirken und Nachnutzen
+
+Die SMASCH-Plattform ist Open Source. Die Doku darf zeigen, dass das Weiterverwenden der Inhalte und
+das Mitwirken am Projekt erwünscht sind — **dezent und an der passenden Stelle**, nicht als Daueraufruf (siehe
+[Ansprache](#ansprache)). Ein solcher Hinweis ist ein **Kann**, keine Pflicht.
+
+Form: ein Zitatblock mit fetter Bezeichnung, wie ein Hinweis. So ist er auf einen Blick erkennbar
+und überspringbar. Es gibt zwei:
+
+- **Weiterverwenden** (englisch: **Reuse**) — für Leser:innen, die Code-Inhalte übernehmen. Gerne auch Möglichkeiten aufzeigen,
+  wie Teile des Codes anderweitig wiederverwendbar wären.
+- **Mitwirken** (englisch: **Get involved**) — für Beiträge zu Code und Doku. Am Ende einer
+  Zielgruppen-Sektion (meist der für Entwickler:innen) oder als Block in `## Siehe auch`.
+
+```markdown
+> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deine Schule
+> an. Nenne dieses Projekt als Quelle.
+
+> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen. Der Leitfaden
+> dazu (`CONTRIBUTING.md`) folgt.
+```
+
+Regeln, damit es nicht aufdringlich wird:
+
+- **Höchstens einer je Sektion**, und nur, wo er sich anbietet.
+- **Übersetzungen** zitieren die Bezeichnung in ihrer Sprache (**Reuse:**, **Get involved:**), wie
+  jede andere Beschriftung auch.
+
 ---
 
 ## 3. Kapitel-README
@@ -421,8 +449,8 @@ technische Ursache.
 Jede Seite in `09` beginnt nach dem Kopf mit diesem Hinweis:
 
 ```markdown
-> **Hinweis:** Diese Seite beschreibt, wie SMASCH mit Daten umgeht. Sie ist keine
-> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer SMASCH betreibt.
+> **Hinweis:** Diese Seite beschreibt, wie die SMASCH-Plattform mit Daten umgeht. Sie ist keine
+> Rechtsberatung. Verantwortlich für den Datenschutz ist, wer die SMASCH-Plattform betreibt.
 ```
 
 ### 4.4 Entwicklungsseite (`10-entwicklung/`)
@@ -495,7 +523,7 @@ Beispiele für Einfache Sprache:
 | Statt                                                                    | Besser                                                                      |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
 | „Nachdem du das Board angelegt hast, das auch die Tandemschule sieht, …" | „Lege das Board an. Die Tandemschule sieht es auch. Dann …"                 |
-| „Das Post-it wird gespeichert."                                          | „SMASCH speichert dein Post-it."                                            |
+| „Das Post-it wird gespeichert."                                          | „Die SMASCH-Plattform speichert dein Post-it."                              |
 | „Es stehen verschiedene Sichtbarkeitsoptionen zur Verfügung."            | „Du kannst wählen, wer dein Profil sieht: niemand, deine Schule oder alle." |
 | „Nach erfolgter Freigabe durch die Redaktion …"                          | „Die Redaktion gibt die Vorlage frei. Danach …"                             |
 | „Vergiss nicht, vorher zu speichern."                                    | „Speichere zuerst. Dann …"                                                  |
@@ -512,6 +540,10 @@ Beispiele für Einfache Sprache:
 - Keine Wörter, die Leser:innen klein machen: **„einfach", „natürlich", „offensichtlich",
   „selbstverständlich"** streichen, ebenso „nur" im Sinn von „das ist nur ein Klick". Was für dich
   einfach ist, ist es für andere vielleicht nicht.
+- **Einladend, nicht drängend.** Die SMASCH-Plattform ist Open Source — die Doku darf zeigen, dass
+  Nachnutzen und Mitwirken erwünscht sind. Tu das dezent: ein freundlicher Hinweis an der passenden Stelle, kein
+  Daueraufruf. Wie und wo ein solcher Hinweis steht, beschreibt
+  [Abschnitt 2.4](#24-einladen-zum-mitwirken-und-nachnutzen).
 
 ### Begriffe
 
@@ -756,16 +788,17 @@ Diese Entscheidungen haben wir mit Absicht getroffen. Wer eine ändern will, bes
 Die Entscheidungen zur Doku als Ganzes stehen in
 [So schreiben wir die Doku](write_doc.md#12-bewusste-entscheidungen).
 
-| Entscheidung                                                             | Warum                                                                                      |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Technische Tiefe in `<details>`, nicht auf eigenen Seiten                | GitLab und GitHub zeigen die Blöcke ohne Werkzeug an, und sie stehen beim Kontext.         |
-| `Zuletzt geprüft` ist ein Datum, kein Commit-Hash                        | Der Hash verschwindet beim Squash-Merge.                                                   |
-| Offene Punkte stehen auf der Seite, in der TODO-Sektion                  | Sie bleiben nach dem Merge bei ihrem Text. Eine Suche zeigt, was noch fehlt.               |
-| Screenshots nur in der deutschen Oberfläche                              | Ein Bildsatz statt einer pro Sprache. Bilder veralten schneller als Text.                  |
-| Übersetzungen zitieren Beschriftungen der Oberfläche in ihrer Sprache    | Leser:innen sehen ihre eigene Oberfläche. Die Wörterbücher passen 1:1 über die Keys.       |
-| Diagramme mit Mermaid                                                    | Lassen sich bearbeiten und übersetzen.                                                     |
-| „nur" steht nicht auf der Liste der Wörter, die Leser:innen klein machen | Meist heißt es „ausschließlich" und ist richtig.                                           |
-| Geschlechtergerecht zuerst neutral, sonst mit Doppelpunkt                | Neutrale Formen lesen sich am flüssigsten; der Doppelpunkt ist kürzer als Doppelnennungen. |
+| Entscheidung                                                             | Warum                                                                                                      |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Technische Tiefe in `<details>`, nicht auf eigenen Seiten                | GitLab und GitHub zeigen die Blöcke ohne Werkzeug an, und sie stehen beim Kontext.                         |
+| `Zuletzt geprüft` ist ein Datum, kein Commit-Hash                        | Der Hash verschwindet beim Squash-Merge.                                                                   |
+| Offene Punkte stehen auf der Seite, in der TODO-Sektion                  | Sie bleiben nach dem Merge bei ihrem Text. Eine Suche zeigt, was noch fehlt.                               |
+| Screenshots nur in der deutschen Oberfläche                              | Ein Bildsatz statt einer pro Sprache. Bilder veralten schneller als Text.                                  |
+| Übersetzungen zitieren Beschriftungen der Oberfläche in ihrer Sprache    | Leser:innen sehen ihre eigene Oberfläche. Die Wörterbücher passen 1:1 über die Keys.                       |
+| Diagramme mit Mermaid                                                    | Lassen sich bearbeiten und übersetzen.                                                                     |
+| „nur" steht nicht auf der Liste der Wörter, die Leser:innen klein machen | Meist heißt es „ausschließlich" und ist richtig.                                                           |
+| Geschlechtergerecht zuerst neutral, sonst mit Doppelpunkt                | Neutrale Formen lesen sich am flüssigsten; der Doppelpunkt ist kürzer als Doppelnennungen.                 |
+| Einladen zum Mitwirken/Nachnutzen ist ein „Kann", als Hinweis-Block      | Dezent statt aufdringlich; die fette Bezeichnung macht ihn überspringbar, eine Pflicht würde ihn abnutzen. |
 
 ---
 

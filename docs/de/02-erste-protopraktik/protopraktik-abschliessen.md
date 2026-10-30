@@ -2,7 +2,7 @@
 
 > **Für:** Lehrkräfte · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-29
 
 Ist das Projekt vorbei, schließt du die Protopraktik ab. Alle können sie dann noch lesen, aber
 niemand kann mehr bearbeiten. Brauchst du sie noch einmal, kannst du sie wieder öffnen. Wenn
@@ -80,7 +80,7 @@ _Für: Lehrkräfte_
 2. Lies den Text im Fenster.
 3. Klicke auf **Protopraxis löschen**.
 
-Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht SMASCH nie.
+Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht die SMASCH-Plattform nie.
 
 ## Für Entwickler:innen
 
