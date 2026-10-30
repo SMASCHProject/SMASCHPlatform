@@ -136,14 +136,28 @@ Danach kann die Web-App das lokale CMS mit diesem Token erreichen (siehe [Web-Ap
 Das CMS legt die Inhalte beim Booten an (`code/cms/src/bootstrap/seedDB.js`), aber nur in Tabellen,
 die noch leer sind:
 
-- Sprachen, Fächer, Schulen, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
-- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ und Testkonten aus
+- Sprachen, Fächer, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
+- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ, 2 erfundene Tandemschulen (die
+  „Gesamtschule Musterstadt" und die „Szkoła Podstawowa Przykładowo") und Testkonten aus
   `code/cms/src/seed/mock/`.
 - Die Rechte der Rolle `authenticated` (siehe [Berechtigungen](berechtigungen.md)).
 
 Die Seed-Daten legen nur `de` und `en` an; auf einer frischen Datenbank fehlen die polnischen
 Inhalte. Protopraktiken legt der Start nicht an. Produktionsdaten brauchst du nicht — der normale
 Start (`./localUp.sh`) importiert keine.
+
+Mit `ADD_MOCK_DATA=true` meldest du dich in der Web-App mit diesen Testkonten an. Alle haben das
+Passwort `smasch-demo`.
+
+| Konto                       | Art                                      | Schule                        |
+| --------------------------- | ---------------------------------------- | ----------------------------- |
+| `alex.beispiel@example.org` | Lehrkraft, Schul-Admin                   | Gesamtschule Musterstadt      |
+| `sam.muster@example.org`    | Lehrkraft, Mitglied                      | Gesamtschule Musterstadt      |
+| `jan.kowalski@example.org`  | Lehrkraft, Schul-Admin                   | Szkoła Podstawowa Przykładowo |
+| `Klasse 7b`                 | Gruppenaccount (Kachel „Gruppenaccount") | Gesamtschule Musterstadt      |
+
+> **Achtung:** Setze `ADD_MOCK_DATA` nie auf einem Server. Das Passwort der Testkonten steht
+> öffentlich in dieser Doku.
 
 ## Nützliche Befehle
 

@@ -1,10 +1,10 @@
 const mockedFaqs = require('../seed/mock/faqs.json');
+const mockedSchools = require('../seed/mock/schools.json');
 const mockedInternalUsers = require('../seed/mock/users.json');
 const contacts = require('../seed/static/contacts.json');
 const imprint = require('../seed/static/imprint.json');
 const languages = require('../seed/static/languages.json');
 const privacy = require('../seed/static/privacy.json');
-const schools = require('../seed/static/schools.json');
 const subjects = require('../seed/static/subjects.json');
 
 module.exports = {
@@ -77,11 +77,12 @@ module.exports = {
 
         await insertBasicData(languages, 'language', true);
         await insertBasicData(subjects, 'subject', true);
-        await insertBasicData(schools, 'school');
         await insertBasicData(contacts, 'contact');
 
         if (addMockData) {
             await insertBasicData(mockedFaqs, 'faq', true);
+            // Before the users: they reference the schools by id
+            await insertBasicData(mockedSchools, 'school');
             await insertUserData(mockedInternalUsers);
         }
     }
