@@ -19,16 +19,6 @@ Kein Funktionsfehler: Das Cookie stammt aus der Zeit vor einem Update von `@auth
 Cookies im Browser für `localhost` löschen und neu anmelden. Beim Produktiv-Deploy werden alle
 Nutzer:innen dadurch einmalig ausgeloggt.
 
-## Der falsche Stack antwortet (Portkonflikt mit tash)
-
-> Auf <http://localhost:1339> oder <http://localhost:3001> antwortet nicht SMASCH, sondern ein
-> anderes Projekt — oder der Start scheitert an belegten Ports.
-
-Ursache: Das Schwesterprojekt **tash** nutzt dieselben Ports. Der CMS-Container bildet außerdem den
-Host-Port `1339` auf containerinternes `1337` ab. **Dem Port allein nicht trauen** — welcher Stack
-läuft, erkennst du am Arbeitsverzeichnis, nicht am Port. Lösung: den tash-Stack stoppen, bevor du
-SMASCH startest.
-
 ## Strapi antwortet mit `400 Invalid key … at content.…`
 
 > Ein Tab-Abruf (oder ein anderer Request mit `populate`) schlägt mit diesem 400 fehl. Die Meldung
