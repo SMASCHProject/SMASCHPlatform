@@ -211,10 +211,4 @@ Passwort `smasch-demo`.
 **Zu prüfen:**
 
 - [ ] „CMS starten": das Setup einmal frisch durchspielen und bestätigen, dass Admin-Login und
-      Grunddaten erscheinen.(→ Aliena/jemand ohne Entwicklungsumgebung)
-- [ ] „CMS starten", Schritt 4: Anmeldung mit `ADMIN_USER_MAIL`. Gelesen in
-      `setupAdminUser.js`; nicht ausprobiert.
-- [ ] „Die Rolle `public` leeren" und „API-Token für die Web-App": Menüpfade im Strapi-Admin-Panel
-      prüfen und entscheiden, ob wir sie auf Deutsch oder Englisch abschreiben.
-- [ ] `ADMIN_JWT_SECRET`: aus `.env.example` und `docker-compose.development.yml` streichen oder in
-      `config/admin.js` wieder nutzen.
+      Demo-Daten erscheinen. (→ Aliena/jemand ohne Entwicklungsumgebung)

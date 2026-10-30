@@ -22,7 +22,7 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
 
 **So geht's:**
 
-1. Das Terminal öffnen und ie Command Line Tools von Apple installieren (enthalten u. a. einen Compiler).
+1. Das Terminal öffnen und die Command Line Tools von Apple installieren (enthalten u. a. einen Compiler).
 
     ```bash
     xcode-select --install
@@ -34,7 +34,7 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
 
-3. [Git](https://git-scm.com/), [Node](https://nodejs.org/), [Podman](https://podman-desktop.io) und den Code-Editor (hier [Visual Studo Code](https://code.visualstudio.com/)) installieren.
+3. [Git](https://git-scm.com/), [Node](https://nodejs.org/), [Podman](https://podman-desktop.io) und den Code-Editor (hier [Visual Studio Code](https://code.visualstudio.com/)) installieren.
 
     ```bash
     brew install git node podman podman-compose
@@ -57,7 +57,7 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
 
 **So geht's:**
 
-1. [Git](https://git-scm.com/), [Node](https://nodejs.org/), und einen Code-Editor(hier [Visual Studo Code](https://code.visualstudio.com/)) installieren (in PowerShell oder der Eingabeaufforderung).
+1. [Git](https://git-scm.com/), [Node](https://nodejs.org/) und einen Code-Editor (hier [Visual Studio Code](https://code.visualstudio.com/)) installieren (in PowerShell oder der Eingabeaufforderung).
 
     ```powershell
     winget install Git.Git
