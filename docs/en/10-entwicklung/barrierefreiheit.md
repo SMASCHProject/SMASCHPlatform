@@ -2,9 +2,9 @@
 
 > **For:** Developers
 >
-> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-14
+> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-29
 
-SMASCH should be usable by everyone. That includes people who don't see well, who don't use a
+The SMASCH platform should be usable by everyone. That includes people who don't see well, who don't use a
 mouse, or who use a [screen reader](../glossar.md#screen-reader).
 This page shows you what we need to pay attention to in the code, and how we can check it
 automatically.
@@ -55,9 +55,9 @@ only reads this tree. A `<button>` shows up there as "button" with its text. A
 `<div onClick={…}>` may look like a button to sighted people, but only with ARIA can a screen
 reader recognise it as one.
 
-The most important attributes we use in SMASCH:
+The most important attributes we use in the SMASCH platform:
 
-| Attribute         | What for?                                       | Example from SMASCH                   |
+| Attribute         | What for?                                       | Example from the SMASCH platform      |
 | ----------------- | ----------------------------------------------- | ------------------------------------- |
 | `role`            | Says what an element is                         | `role='dialog'` on our modals         |
 | `aria-label`      | Gives a name when there is no visible text      | Icon button for the menu              |

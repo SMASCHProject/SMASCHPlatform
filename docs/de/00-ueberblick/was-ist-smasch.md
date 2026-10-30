@@ -2,16 +2,16 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen
 >
-> **Zuletzt geprüft:** 2026-10-27
+> **Zuletzt geprüft:** 2026-10-29
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist 2024 im Rahmes eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
 Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
 Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
-dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. 
-In diesem Rahmen wurde 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
+dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
+In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 
@@ -39,7 +39,7 @@ sozialen, politischen und ökologischen Auswirkungen kritisch zu reflektieren. K
 im Schulalltag werden so mit der gemeinsamen Frage verbunden, welche Zukunft von Schule wir
 gestalten wollen.
 
-Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess: 
+Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess:
 Ausgehend von der Frage„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
 Kultur der Digitalität und wie können wir diesen Wandel passend zu unserer Schule gestalten?"
 entwickeln Beteiligte gemeinsame Vorstellungen, erproben Veränderungen im Alltag und reflektieren
@@ -67,12 +67,11 @@ verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur
 
 <img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
 
-
 Die folgende Übersicht der Funktionen (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
 
 | Funktion                                     | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
 | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persönliche und gemeinsame Zugänge           | Erwachsene melden sich mit einem persönlichen Konto an. Schüler:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                      | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Schülergruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede:r Schüler:in muss sich ein eigenes Passwort merken.                                                                             |
+| Persönliche und gemeinsame Zugänge           | Erwachsene melden sich mit einem persönlichen Konto an. Schüler:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                      | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Schülergruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede:r Schüler:in muss sich ein eigenes Passwort merken.                                                                                  |
 | Persönliche Profile                          | Erwachsene stellen sich und ihre Schule über Interessen, Unterrichtsfächer und ihren Schulalltag vor. Als Profilbild ist beispielsweise ein Gegenstand vorgesehen.                                                                   | Ein Profil, das gegenseitiges Kennenlernen und fachlichen Austausch unterstützt. Personen werden nicht, wie es klassischerweise der Fall ist, mit ihrem Gesicht sichtbar, sondern geben durch das Profilbild auf kreative Weise etwas von ihrer Persönlichkeit preis (z.B. Lieblingskaffeetasse). |
 | Schulseiten                                  | Schulen stellen sich mit Informationen und Bildern vor und legen fest, für wen ihre Seite sichtbar ist.                                                                                                                              | Eine Schulpräsentation, die anderen Einblick in den jeweiligen Kontext gibt. Statt Zahlen und Fakten in den Vordergrund zu stellen, geht es darum die Motivation, Vision und Kultur einer Schule sichtbar zu machen.                                                                              |
 | Protopraktiken-Räume                         | Zwei Tandemschulen arbeiten in einem gemeinsamen Raum an einem Thema. Die Screenshots zeigen eine Einführung, mehrere Arbeitsphasen und eine Übersicht der Beteiligten.                                                              | Ein gemeinsamer, strukturierter Arbeitsbereich für einen Entwicklungsprozess. Nur Mitglieder der Tandemschulen haben Einblick in die gemeinsame Arbeit und können die Teilnehmenden sehen.                                                                                                        |
@@ -193,9 +192,7 @@ der beteiligten Einrichtungen geprüft werden. Die Plattform ist in der Präsent
 Tandemschulen ausgerichtet. Eine Nutzung durch einzelne Einrichtungen, größere Netzwerke oder mehr
 als zwei Partner kann deshalb Änderungen an der Software erfordern.
 
-
 <img width="1536" height="1024" alt="Gemeinsam erproben, lernen und reflektieren" src="https://github.com/user-attachments/assets/b26975cd-ebcf-4b8f-8aee-873cb13a09bb" />
-
 
 Welche Anpassungen über Einstellungen möglich sind und welche Programmierung benötigen, erläutert die
 technische Dokumentation in [10 Entwicklung](../10-entwicklung/README.md).
@@ -309,7 +306,7 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
       Übersetzung/DeepL-API-Key in 07 Betreiben verlinken, sobald die Seite existiert.[siehe hier](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ecOTAS&nav=eyJjIjozMDY4MzQ2MDB9) (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Erklären, dass es das Gerüst der Plattform und ein CMS zum
       Einpflegen der Inhalte gibt; auf 04 Vorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
-- [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen - Raum für eure Ideen: Birte, Milan, Nina. 
+- [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen - Raum für eure Ideen: Birte, Milan, Nina.
       oder streichen.(→ Aliena)[Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=6bi4fn&nav=eyJjIjoxNTMzOTA2MDY3fQ%3D%3D)
 - [ ] „Voraussetzungen und Grenzen", „Eine eigene Plattform starten": „07 Betreiben, folgt" durch
       Links ersetzen, sobald `07-betreiben/README.md` existiert. (→ Birte/Milan)

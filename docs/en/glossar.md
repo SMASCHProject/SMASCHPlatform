@@ -2,7 +2,7 @@
 
 > **For:** Teachers · Pupil groups · Admins & editors · Operators · Developers
 >
-> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-27
+> **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-29
 
 This page explains words that come up often in the docs. Each entry has one sentence in plain
 language.
@@ -14,8 +14,8 @@ The base type of an account in the code (`accountType`): a [group account](#grou
 
 ## Admin panel
 
-The second login of SMASCH, where admins and editors manage templates, schools and other content.
-It belongs to the program Strapi, which stores all content of SMASCH.
+The second login of the SMASCH platform, where admins and editors manage templates, schools and other content.
+It belongs to the program Strapi, which stores all content of the SMASCH platform.
 
 ## API token
 
@@ -42,8 +42,8 @@ building block is sometimes called a "section".
 
 ## CMS
 
-The content management system that holds all of SMASCH's content: schools, accounts, protopractices
-and [templates](#template). SMASCH uses Strapi 5 for it; the [web app](#web-app) fetches the content
+The content management system that holds all of the SMASCH platform's content: schools, accounts, protopractices
+and [templates](#template). The SMASCH platform uses Strapi 5 for it; the [web app](#web-app) fetches the content
 over a REST interface. See also [admin panel](#admin-panel).
 
 ## Group account
@@ -54,7 +54,7 @@ with the type `pupils_group`.
 ## JWT
 
 A "JSON Web Token": a signed pass that a logged-in person uses to identify themselves to the
-[CMS](#cms). SMASCH keeps it only on the server, never in the browser.
+[CMS](#cms). The SMASCH platform keeps it only on the server, never in the browser.
 
 ## Meeting
 
@@ -73,7 +73,7 @@ It takes effect after the [permission](#permission) has allowed the action in pr
 
 ## Protopractice
 
-A project that 2 partner schools work on together in SMASCH. In the code: `protopractic`.
+A project that 2 partner schools work on together in the SMASCH platform. In the code: `protopractic`.
 
 ## Protopractice owner
 
@@ -95,7 +95,7 @@ A program that reads out what's on the screen — for people who can't see well 
 
 ## Session
 
-A person's login in the [web app](#web-app). SMASCH stores it in an encrypted cookie and extends it
+A person's login in the [web app](#web-app). The SMASCH platform stores it in an encrypted cookie and extends it
 on every request.
 
 ## Tab
@@ -109,7 +109,7 @@ The partner school your school works with in a protopractice.
 
 ## Template
 
-The model that SMASCH copies when a teacher starts a protopractice. Also: protopractice template. In
+The model that the SMASCH platform copies when a teacher starts a protopractice. Also: protopractice template. In
 the UI: "Protopractice type". In the code: `pp-template`.
 
 ## WCAG
@@ -119,5 +119,5 @@ everyone.
 
 ## Web app
 
-SMASCH's frontend: the Next.js application you use in the browser. It fetches its content from the
+The SMASCH platform's frontend: the Next.js application you use in the browser. It fetches its content from the
 [CMS](#cms).
