@@ -105,4 +105,4 @@ Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht ge
 **Vor dem Release:**
 
 - [ ] „Die Optionen öffnen": den Screenshot `protopraktik-optionen.png` machen (Platzhalter im
-      Text).
+      Text). (→ Aliena)

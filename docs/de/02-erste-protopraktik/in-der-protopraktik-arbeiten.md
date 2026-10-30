@@ -93,6 +93,6 @@ in deiner Sprache.
 **Vor dem Release:**
 
 - [ ] „Festlegen, wer ein Board sieht und darauf schreibt": einen Screenshot vom Fenster mit den
-      Einstellungen ergänzen, `board-einstellungen.png`.
+      Einstellungen ergänzen, `board-einstellungen.png`. (→ Aliena)
 - [ ] „Auf einem Board schreiben": den Satz zu Kapitel 03 durch Links auf die Board-Seiten in
-      `03-bausteine/` ersetzen, sobald es sie gibt.
+      `03-bausteine/` ersetzen, sobald es sie gibt. (→ Birte/Milan)

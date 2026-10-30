@@ -105,8 +105,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 **Vor dem Release:**
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
-      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen).
-- [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken.
-- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
-      setzen, sobald Makefile bzw. Kapitel existieren.
-- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen.
+      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen). (→ Aliena)
+- [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken. (→ Birte/Milan)
+- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben setzen, sobald Makefile bzw. Kapitel existieren.(→ Birte/Milan)
+- [ ] Kurzbeschreibung von SMASCH mit der HSU abstimmen. (→ Nina/Aliena)

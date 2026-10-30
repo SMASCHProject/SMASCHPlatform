@@ -46,7 +46,7 @@ und was sie dir bieten kann. Lies es zuerst, bevor du in ein anderes Kapitel geh
 **Vor dem Release:**
 
 - [ ] „An wen richtet sich diese Doku?": „07 Betreiben (folgt)" durch einen Link ersetzen, sobald
-      `07-betreiben/README.md` existiert.
+      `07-betreiben/README.md` existiert. (→ Birte/Milan)
 - [ ] „An wen richtet sich diese Doku?": Prüfen, ob die Zeilen für Menschen, die SMASCH vorstellen, und für
       NGOs auf eine bessere Einstiegsseite zeigen können, sobald es eine Seite „Die Plattform auf
-      einen Blick" gibt.
+      einen Blick" gibt. (→ Aliena)

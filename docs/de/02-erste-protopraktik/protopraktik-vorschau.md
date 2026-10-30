@@ -74,10 +74,4 @@ Du hast eine passende Vorlage gefunden? Klicke auf der Seite **Protopraxis Vorsc
 **Vor dem Release:**
 
 - [ ] „Eine Protopraktik-Vorlage ansehen": den Screenshot `vorschau-uebersicht.png` machen (Platzhalter
-      im Text).
-
-**Zu prüfen:**
-
-- [ ] „Eine Protopraktik-Vorlage ansehen": Die Liste zeigt nur veröffentlichte Vorlagen. Gelesen in
-      `fetchProtopracticeTemplates` (kein Parameter `status`, also liefert Strapi 5 die
-      veröffentlichten Dokumente); nicht mit einer Vorlage im Entwurf ausprobiert.
+      im Text).(→ Aliena)

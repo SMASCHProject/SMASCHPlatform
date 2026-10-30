@@ -256,16 +256,15 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 **Vor dem Release:**
 
 - [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald die Seite
-      zu Tandemschulen existiert.
+      zu Tandemschulen existiert. (→ Birte/Milan)
 - [ ] „Den Assistenten öffnen": den Screenshot `protopraktik-anlegen-schritte.png` machen
-      (Platzhalter im Text).
+      (Platzhalter im Text). (→ Birte/Milan)
 
 **Zu prüfen:**
 
 - [ ] „Passwort zurücksetzen bei Gruppenkonten": Die E-Mail zum Zurücksetzen geht an eine Person,
       der die Protopraktik gehört. Gelesen in `resolveRecoveryEmails`; nicht mit einer echten
-      E-Mail ausprobiert.
-- [ ] „Schritt 3": mit einem Gruppennamen speichern, den es schon gibt.
+      E-Mail ausprobiert. (→ Aliena/Testperson)
 ```
 
 - **Position:** immer die letzte Sektion einer Seite — Themenseite, Kapitel-README oder
@@ -280,6 +279,8 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
       Request gesehen."
 - **Ein Punkt, eine Aufgabe.** Beginne mit dem Namen des Themas in Anführungszeichen, damit man die
   Stelle findet. Schreib so, dass jemand anderes die Aufgabe ohne Rückfrage erledigen kann.
+- **Jeder Punkt nennt am Ende, wer ihn übernimmt** — in Klammern mit Pfeil, direkt hinter dem letzten
+  Satz: `(→ Birte/Milan)`. Mehrere Namen trennt ein `/`. So ist klar, bei wem der offene Punkt liegt.
 - **Erledigt heißt gelöscht.** Hak die Box nicht ab — lösch den Punkt. Sind beide Gruppen leer,
   löschst du die Sektion.
 - **Platzhalter bleiben im Text.** Ein Screenshot-Platzhalter oder ein Satz wie „Die vollständigen
@@ -772,11 +773,11 @@ Lies zuerst docs/de/NN-kapitel/<seite>.md (Sektion „Für Entwickler:innen"). �
 
 **Vor dem Release:**
 
-- [ ] „<Thema>": …
+- [ ] „<Thema>": … (→ <Name>)
 
 **Zu prüfen:**
 
-- [ ] „<Thema>": <Aussage>. Geprüft: … Nicht geprüft: …
+- [ ] „<Thema>": <Aussage>. Geprüft: … Nicht geprüft: … (→ <Name>)
 ````
 
 ---
