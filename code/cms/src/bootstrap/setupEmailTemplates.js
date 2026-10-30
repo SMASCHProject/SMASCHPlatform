@@ -23,8 +23,6 @@ const SUBJECT = {
 // baked in here from the env; the other placeholders (CODE, USER.email, URL, TOKEN) stay intact and
 // are resolved by Strapi when the mail is sent.
 const FRONTEND_PLACEHOLDER = /<%=\s*FRONTEND_BASE_URL\s*%>/g;
-// Drops the leading "replace FRONTEND_BASE_URL before using this" note from the template file.
-const LEADING_HTML_COMMENT = /^\s*<!--[\s\S]*?-->\s*/;
 
 const readTemplate = (fileName) => fs.readFileSync(path.join(TEMPLATE_DIR, fileName), 'utf8');
 
@@ -76,9 +74,7 @@ module.exports = {
                 } else {
                     email.email_confirmation.options.message = readTemplate(
                         'email-confirmation-template.txt'
-                    )
-                        .replace(LEADING_HTML_COMMENT, '')
-                        .replace(FRONTEND_PLACEHOLDER, frontendBaseUrl);
+                    ).replace(FRONTEND_PLACEHOLDER, frontendBaseUrl);
                     email.email_confirmation.options.object = SUBJECT.email_confirmation;
                     changed = true;
                     strapi.log.info('Seeded SMASCH email-confirmation template');

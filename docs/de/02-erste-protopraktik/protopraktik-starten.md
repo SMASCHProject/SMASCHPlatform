@@ -2,9 +2,9 @@
 
 > **Für:** Lehrkräfte · Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
-Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem zwei Partnerschulen in gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
+Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem 2 Partnerschulen gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
 Diese Seite zeigt dir, wie du eine Protopraktik startest und was vorher bereit sein muss.
 
 ## Für Nutzer:innen

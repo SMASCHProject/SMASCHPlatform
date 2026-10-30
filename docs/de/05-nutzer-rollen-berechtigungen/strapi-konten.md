@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Wer Vorlagen baut oder Texte pflegt, arbeitet im
 [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dafür braucht man ein eigenes Konto. Es ist
@@ -27,17 +27,20 @@ und Konten wieder löschst.
 > Strapi bringt 3 Rollen mit. Für die Redaktion reicht meist **Editor**. **Super Admin** bekommen
 > nur wenige Personen.
 
-| Rolle           | Was sie darf                                              | Für wen                                       |
-| --------------- | --------------------------------------------------------- | --------------------------------------------- |
-| **Super Admin** | alles, auch alle **Einstellungen**                        | 1–2 Personen, die die Plattform verantworten  |
-| **Editor**      | alle Inhalte anlegen, ändern, veröffentlichen und löschen | die Redaktion                                 |
-| **Autor**       | eigene Inhalte anlegen und ändern                         | wird auf der Plattform bisher nicht gebraucht |
+| Rolle           | Was sie darf                                                               | Für wen                                       |
+| --------------- | -------------------------------------------------------------------------- | --------------------------------------------- |
+| **Super Admin** | alles, auch alle **Einstellungen**                                         | 1–2 Personen, die die Plattform verantworten  |
+| **Editor**      | alle Inhalte anlegen, ändern, veröffentlichen und löschen — außer **User** | die Redaktion                                 |
+| **Author**      | eigene Inhalte anlegen und ändern                                          | wird auf der Plattform bisher nicht gebraucht |
 
 Du kannst die Rechte jeder Rolle sehr genau einstellen, z. B. pro Inhaltstyp. Bleib möglichst bei
 den 3 Rollen. Feine Regeln sind schwer zu überblicken.
 
 Wer Vorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Template** und
 **-> Tab** und zum Veröffentlichen von **-> PP Template**. Die Rolle **Editor** hat diese Rechte.
+Prüf einmal in der Rolle **Editor**, dass die Rechte für alle 3 Sprachen gelten.
+
+Die Konten der Web-App (**User**) sehen und ändern nur Personen mit der Rolle **Super Admin**.
 
 **So änderst du eine Rolle:** Öffne **Einstellungen** → **Administrationsoberfläche** →
 **Rollen** und klicke auf die Rolle.
@@ -77,7 +80,7 @@ Löschst du ein Konto, bleiben die Inhalte erhalten, die die Person angelegt hat
 
 > Mit einem Admin-Konto siehst du in der Web-App alle Protopraktiken und Schulen. Auf Boards
 > schreiben kannst du damit nicht. Den [Kontotyp](../glossar.md#kontotyp) „Admin" kann sich niemand
-> selbst geben. Das macht jemand im Strapi-Admin-Panel.
+> selbst geben. Das macht eine Person mit der Rolle **Super Admin** im Strapi-Admin-Panel.
 
 **So geht's:**
 
@@ -94,8 +97,12 @@ Melde dich danach in der Web-App ab und wieder an.
 
 ### Das erste Konto anlegen
 
-> Ein neues CMS hat noch kein Konto. Die SMASCH-Plattform legt beim Start ein Konto mit der Rolle **Super Admin**
-> an, wenn du dafür 5 Umgebungsvariablen setzt.
+> Ein neues CMS hat noch kein Konto. Die SMASCH-Plattform legt beim Start ein Konto mit der Rolle
+> **Super Admin** an, wenn du dafür 5 Umgebungsvariablen setzt.
+
+Setzt du die Variablen nicht, zeigt das Strapi-Admin-Panel beim ersten Aufruf von `/admin` ein
+Formular für das erste Konto. Wer es ausfüllt, bekommt die Rolle **Super Admin**. Setz die
+Variablen also vor dem ersten Start, oder füll das Formular gleich nach dem Start selbst aus.
 
 | Variable               | Inhalt                                        |
 | ---------------------- | --------------------------------------------- |
@@ -112,15 +119,16 @@ Melde dich danach in der Web-App ab und wieder an.
 3. Melde dich mit E-Mail-Adresse und Passwort im Strapi-Admin-Panel an.
 4. Ändere dort dein Passwort und lösch `ADMIN_USER_PASSWORD` aus der Umgebung.
 
-Fehlt eine der 5 Variablen, legt die SMASCH-Plattform kein Konto an. Im Log steht dann
-`At least one admin user environment variable is not set. Skipping user creation.` Gibt es die
+Fehlt eine der 5 Variablen oder ist sie leer, legt die SMASCH-Plattform kein Konto an. Im Log steht dann
+`At least one admin user environment variable is not set or empty. Skipping user creation.` Gibt es die
 E-Mail-Adresse schon, ändert sie nichts — auch nicht das Passwort.
 
 <details>
 <summary>Technische Details</summary>
 
 Fehlt die Rolle **Super Admin**, legt die SMASCH-Plattform sie vorher an. Sie sucht das Konto nur über die
-E-Mail-Adresse. Ändert sich `ADMIN_USER_MAIL`, entsteht beim nächsten Start ein zweites Konto.
+E-Mail-Adresse. Ändert sich `ADMIN_USER_MAIL`, entsteht beim nächsten Start ein zweites Konto mit
+der Rolle **Super Admin**. Das alte bleibt bestehen.
 
 </details>
 
@@ -145,10 +153,11 @@ nur Inhaber:innen und Teilnehmenden einer Protopraktik — siehe
 
 ### Fallen
 
-- **`accountType` bei der Registrierung** — Was passiert: Ein Wert für `accountType` im Body der
-  Registrierung kommt nicht an, das Konto wird `teacher`. Warum: `accountType` fehlt mit Absicht in
-  `register.allowedFields`, sonst könnte sich jede Person zum Admin machen. Was tun: Den Kontotyp
-  nur im Strapi-Admin-Panel setzen.
+- **`accountType` bei der Registrierung** — Was passiert: Die Registrierung scheitert mit 400
+  `Invalid parameters: accountType`. Warum: `accountType` fehlt mit Absicht in
+  `register.allowedFields`, sonst könnte sich jede Person zum Admin machen. Strapi lehnt jedes Feld
+  außerhalb der Liste ab. Ohne das Feld bekommt das Konto den Standardwert `teacher`. Was tun:
+  `accountType` nicht mitschicken. Den Kontotyp `admin` nur im Strapi-Admin-Panel setzen.
 
 ## Siehe auch
 
@@ -163,3 +172,11 @@ nur Inhaber:innen und Teilnehmenden einer Protopraktik — siehe
 
 - [ ] „Das erste Konto anlegen": auf die Seite zum Konfigurieren in Kapitel 07 verlinken, sobald es
       sie gibt.
+
+**Zu prüfen:**
+
+- [ ] „Rollen im Strapi-Admin-Panel": Gelten die Rechte der Rolle **Editor** auf einer frischen
+      Datenbank für alle 3 Sprachen? Gelesen: Strapi legt **Editor** an, bevor `setupLocale` die
+      Sprachen `de` und `pl` anlegt, und gleicht nur **Super Admin** mit neuen Sprachen ab. Nicht in
+      einer laufenden Instanz nachgesehen. Fehlen Sprachen, den Hinweis „Prüf einmal …" zu einer
+      Schritt-Anleitung ausbauen. (→ Milan)

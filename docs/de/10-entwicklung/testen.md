@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform hat automatische Tests in beiden Paketen. In der Web-App laufen Unit-Tests mit Jest 30 über
 `next/jest` und sichern die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit
@@ -29,8 +29,8 @@ Kommentarblock über `requestToCMS.test.ts`, `deletePostit.test.ts`, `mapBBPostB
 die der Test festnagelt. Das ist die Vorlage: Ein neuer Test sagt, _was bräche_, wenn man ihn
 löschte.
 
-**Ein grüner Lauf sagt über einen beliebigen Teil des Repos wenig aus.** Abgedeckt sind die Hooks
-(`useUser`, `useTranslate`), die Schlüssel-Parität der drei Wörterbücher, die CMS-Mapping-Schicht,
+**Ein grüner Lauf sagt über einen beliebigen Teil des Repos wenig aus.** Abgedeckt sind die meisten Hooks
+in `code/web/src/hooks/` (u. a. `useUser`, `useTranslate`, `useLocale`), die Schlüssel-Parität der drei Wörterbücher, die CMS-Mapping-Schicht,
 `requestToCMS` und jede Fetch-Funktion auf `fetchFromCMS`, einige Server Actions (`deletePostit`,
 `approvePostit`, die Uploads), der Login-Pfad und die a11y-Zusagen einzelner Komponenten (siehe die
 [Exemplare](#exemplare-kopiere-das-nächste)). Der große Rest ist ungetestet, in `code/web/src/api`
@@ -106,7 +106,7 @@ einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` 
 Wie du einen Hook renderst, hängt davon ab, was er braucht:
 
 - **Reiner State, kein Kontext:** `renderHook` aus `@testing-library/react`, Änderungen in `act()`.
-  `useTranslate.test.ts` mockt dazu `translate` an der Grenze.
+  `useTranslate.test.ts` mockt dazu `translateText` an der Grenze.
 - **Liest Kontext** (Wörterbuch, Sprache, Theme): `renderHookWithProviders` aus dem Kit.
 - **Timer** (Ablauf der Session, Throttling): `jest.useFakeTimers()` und `jest.setSystemTime()` in
   `beforeEach`, echte Timer in `afterEach` zurück (siehe `useUser.test.ts`).
@@ -232,7 +232,7 @@ Entitäten eingebettet sind, dann Einzel-Builder, wenn ihre Datei das nächste M
 ## Exemplare: kopiere das nächste
 
 > Für jedes Muster gibt es ein echtes smasch-Exemplar. Kopier das nächste, statt bei null
-> anzufangen. Die Pfade stehen relativ zur Monorepo-Wurzel (`code/web/…`).
+> anzufangen. Die Pfade stehen relativ zu `code/web/`.
 
 | Kategorie                    | Exemplar                                                             | Zeigt                                                                                                     |
 | ---------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
@@ -246,7 +246,7 @@ Entitäten eingebettet sind, dann Einzel-Builder, wenn ihre Datei das nächste M
 | API, Server Action           | `src/api/building-blocks/postit/deletePostit.test.ts`                | `'use server'`-Action (unter Jest inert); Nachbar-Helfer/Auth gemockt, geprüft, was die CMS-Query trägt   |
 | Auth, herausgelöster Kern    | `src/auth/loginWithCredentials.test.ts`                              | Logik aus dem ESM-only `auth.config.ts` in eine eigene Datei gezogen, damit sie testbar ist               |
 | Hook                         | `src/hooks/useUser.test.ts`                                          | `jest.unmock` für den **echten** Hook, Fake-Timer für den Session-Ablauf-Checker                          |
-| Hook mit Mock an der Grenze  | `src/hooks/useTranslate.test.ts`                                     | Übersetzen auf Anfrage, Fehler zurücksetzen; `translate` gemockt                                          |
+| Hook mit Mock an der Grenze  | `src/hooks/useTranslate.test.ts`                                     | Übersetzen auf Anfrage, Fehler zurücksetzen; `translateText` gemockt                                      |
 | Komponente, a11y-Vertrag     | `src/components/dropdown/Dropdown.test.tsx`                          | Der Name landet auf der `combobox`, nicht auf dem Wrapper                                                 |
 | Komponente, Portal-Menü      | `src/components/icon-menu/IconMenu.test.tsx`                         | Menü im Portal, Pflicht-Prop `ariaLabel`, `aria-expanded`                                                 |
 | Komponente, Tastatur         | `src/components/tab-bar/TabBar.test.tsx`                             | Roving Tabindex und Verdrahtung der `tablist`                                                             |
@@ -298,8 +298,8 @@ sagt das (`rendered: "error-page"` in `summary.json`). `summary.json` und die Lo
 kommen aus `e2e/a11y-summary-reporter.ts`, nicht aus dem Spec: Playwright ersetzt nach jedem
 fehlgeschlagenen Test den Worker, was im Spec gehaltenen Zustand zurücksetzen würde.
 
-Wie du eine Komponente barrierefrei baust und wie `expectNoViolations` im Detail arbeitet, steht auf
-der Seite [Barrierefreiheit](barrierefreiheit.md).
+Wie `expectNoViolations` arbeitet, steht oben im [Test-Kit](#das-test-kit-codewebsrctests). Wie
+du eine Komponente barrierefrei baust, steht auf der Seite [Barrierefreiheit](barrierefreiheit.md).
 
 ## Was nicht Unit-getestet wird
 
@@ -334,6 +334,7 @@ der Seite [Barrierefreiheit](barrierefreiheit.md).
 
 ```bash
 cd code/cms
+npm install            # einmal vor dem ersten Lauf
 npm test               # alle Tests
 npm run test:coverage  # mit Abdeckung
 ```
@@ -351,13 +352,15 @@ npm run test:coverage  # mit Abdeckung
 | `fakeTabStore.js`   | Ein kleiner echter Speicher statt Mock. Der Test sieht, was jede Sprachversion nach dem Schreiben enthält |
 | `authStrategies.js` | Der Name der API-Token-Strategie, aus Strapi gelesen statt abgeschrieben                                  |
 
-Tests, die eine Regel über alle Dateien absichern, suchen ihre Fälle selbst im Dateisystem. Ein
-neuer Fall ist damit automatisch dabei:
+Tests, die eine Regel über alle Dateien absichern, suchen ihre Fälle selbst. Ein neuer Fall ist
+damit automatisch dabei:
 
 - `policies/api-token.test.js` — jede Policy lehnt eine Anfrage ohne Person ab.
 - `features/building-blocks/registry.test.js` — das Register passt zu den Schemas der Bausteine.
-- `api/building-block/response-contract.test.js` — die Form der Antworten, die die Web-App
-  erwartet.
+
+`api/building-block/response-contract.test.js` hält die Form der Antworten fest, die die Web-App
+erwartet. Seine Fälle stehen von Hand je Endpunkt: Ein neuer Baustein-Endpunkt braucht dort einen
+eigenen Fall.
 
 Was die Tests rund um Rechte absichern, listet
 [Berechtigungen: Was die Tests absichern](berechtigungen.md#was-die-tests-absichern).

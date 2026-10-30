@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Alle Inhalte der SMASCH-Plattform liegen im [CMS](../glossar.md#cms). Das CMS heißt Strapi. Seine Oberfläche
 ist das [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dort baust du Vorlagen und pflegst
@@ -41,11 +41,11 @@ Die Namen der Inhaltstypen und Bausteine bleiben auf englisch, z. B. **-> PP Tem
 
 ### Sich zurechtfinden
 
-> Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Content-Manager**.
+> Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Content Manager**.
 
 | Bereich               | Wofür du ihn brauchst                                                                                                                                                      |
 | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Content-Manager**   | Inhalte ansehen, anlegen und ändern. Unter **Sammlungen** stehen Inhaltstypen mit vielen Einträgen, unter **Einzel-Einträge** solche mit genau einem, z. B. das Impressum. |
+| **Content Manager**   | Inhalte ansehen, anlegen und ändern. Unter **Sammlungen** stehen Inhaltstypen mit vielen Einträgen, unter **Einzel-Einträge** solche mit genau einem, z. B. das Impressum. |
 | **Medienbibliothek**  | Alle Dateien, die jemand hochgeladen hat.                                                                                                                                  |
 | **Einstellungen**     | Konten, Rollen, Sprachen und andere Einstellungen für die ganze Plattform. Ändere hier nur etwas, wenn du weißt, was es bewirkt.                                           |
 | **Inhaltstyp-Editor** | Nur für Entwickler:innen. Auf dem Server kannst du dort nichts ändern.                                                                                                     |
@@ -90,7 +90,7 @@ Sprache, die du geändert hast. Dein Text erscheint.
 | **Protopractice** | Die Protopraktiken mit Titel, Schulen und Teilnehmenden.                                                                                           |
 | **-> Tab**        | Auch die Tabs jeder Protopraktik — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel der Protopraktik. |
 | **School**        | Die Schulen und ihre [Tandemschulen](../glossar.md#tandemschule).                                                                                  |
-| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto).                                                                     |
+| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.              |
 
 > **Achtung:** Was du hier löschst, ist weg. Es gibt keinen Papierkorb.
 
@@ -134,32 +134,41 @@ Dateien, die du selbst für eine Vorlage hochlädst, kannst du ablegen, wo du wi
 
 ## Für Entwickler:innen
 
-> Das Strapi-Admin-Panel ist Standard-Strapi mit einer Erweiterung: der Aktion zum Kopieren von Tabs
-> in andere Sprachen. Was ein frisches CMS braucht — Sprachen, Ordner, E-Mail-Vorlagen, Rechte,
-> erstes Konto —, richtet der Bootstrap bei jedem Start ein. Jeder Schritt ist so gebaut, dass er
-> bestehende Daten nicht überschreibt.
+> Das Strapi-Admin-Panel ist Standard-Strapi mit 2 eigenen Admin-Routen. Die eine steckt hinter
+> der Aktion zum Kopieren von Tabs in andere Sprachen. Die andere hat keinen Knopf in der
+> Oberfläche. Was ein frisches CMS braucht — Sprachen, Ordner, E-Mail-Vorlagen, Rechte, erstes
+> Konto —, richtet der Bootstrap bei jedem Start ein. Die meisten Schritte lassen Änderungen im
+> Strapi-Admin-Panel stehen. Die Ausnahmen zeigt die Tabelle.
 
-| Schritt beim Start | Was er tut                                                                                       | Überschreibt Änderungen im Strapi-Admin-Panel? |
-| ------------------ | ------------------------------------------------------------------------------------------------ | ---------------------------------------------- |
-| Sprachen           | legt `de`, `en`, `pl` an und macht `de` zum Standard                                             | setzt den Standard immer wieder auf `de`       |
-| Ordner             | legt `profilePictures`, `schoolPictures`, `protopracticesImages` an                              | nein                                           |
-| E-Mail-Vorlagen    | ersetzt die Vorlagen nur, solange sie noch Strapis Standardtext enthalten                        | nein                                           |
-| Rechte             | schaltet die Rechte der Rollen der Web-App ein                                                   | schaltet nie etwas aus                         |
-| Erstes Konto       | legt aus Umgebungsvariablen ein Konto mit **Super Admin** an, wenn es die E-Mail noch nicht gibt | nein                                           |
+`POST /pp-template/newLocale` kopiert eine Vorlage mit allen Tabs und Untertabs in eine neue
+Sprache. Sie verlangt eine Anmeldung im Strapi-Admin-Panel und das Recht `explorer.create` auf
+`api::pp-template.pp-template` und `api::tab.tab`. Für die Redaktion gibt es dafür keinen Knopf;
+sie nutzt die Schritte aus [Eine Protopraktik-Vorlage übersetzen](vorlage-uebersetzen.md).
+
+| Schritt beim Start | Was er tut                                                                                                                                   | Überschreibt Änderungen im Strapi-Admin-Panel?          |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| Sprachen           | legt `de`, `en`, `pl` an und macht `de` zum Standard                                                                                         | setzt den Standard immer wieder auf `de`                |
+| Ordner             | legt `profilePictures`, `schoolPictures`, `protopracticesImages` an                                                                          | nein                                                    |
+| E-Mail-Vorlagen    | ersetzt die Vorlagen nur, solange sie noch Strapis Standardtext enthalten. Die Bestätigungs-E-Mail nur, wenn `FRONTEND_BASE_URL` gesetzt ist | nein                                                    |
+| Rechte             | schaltet die Rechte der Rollen der Web-App ein                                                                                               | schaltet nie etwas aus                                  |
+| Erstes Konto       | legt aus Umgebungsvariablen ein Konto mit **Super Admin** an, wenn alle 5 gesetzt und nicht leer sind und es die E-Mail noch nicht gibt      | nein                                                    |
+| Bilder-Ordner      | benennt Unterordner von `protopracticesImages` vom Titel auf die `documentId` der Protopraktik um                                            | ja: Ordner, die wie der Titel einer Protopraktik heißen |
 
 Was die Rollen der Web-App dürfen und warum, steht in
 [Berechtigungen](../10-entwicklung/berechtigungen.md).
 
 ### Wo liegt der Code?
 
-| Was                                      | Datei                                                               | Symbol                  |
-| ---------------------------------------- | ------------------------------------------------------------------- | ----------------------- |
-| Sprachen der Oberfläche, eigene Aktionen | `code/cms/src/admin/app.js`                                         | `config`, `bootstrap`   |
-| Sprachen der Inhalte                     | `code/cms/src/bootstrap/setupLocale.js`                             | `setupLocale`           |
-| Ordner der Medienbibliothek              | `code/cms/src/bootstrap/setupFolders.js`                            | –                       |
-| E-Mail-Vorlagen                          | `code/cms/src/bootstrap/setupEmailTemplates.js`, `email-templates/` | `STRAPI_DEFAULT_MARKER` |
-| Rechte der Rollen der Web-App            | `code/cms/src/bootstrap/setupPermissions.js`                        | –                       |
-| Erstes Konto                             | `code/cms/src/bootstrap/setupAdminUser.js`                          | `setupAdminUser`        |
+| Was                                      | Datei                                                                                   | Symbol                                                     |
+| ---------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Sprachen der Oberfläche, eigene Aktionen | `code/cms/src/admin/app.js`                                                             | `config`, `bootstrap`                                      |
+| Sprachen der Inhalte                     | `code/cms/src/bootstrap/setupLocale.js`                                                 | `setupLocale`                                              |
+| Ordner der Medienbibliothek              | `code/cms/src/bootstrap/setupFolders.js`                                                | –                                                          |
+| E-Mail-Vorlagen                          | `code/cms/src/bootstrap/setupEmailTemplates.js`, `email-templates/`                     | `STRAPI_DEFAULT_MARKER`                                    |
+| Rechte der Rollen der Web-App            | `code/cms/src/bootstrap/setupPermissions.js`                                            | –                                                          |
+| Erstes Konto                             | `code/cms/src/bootstrap/setupAdminUser.js`                                              | `setupAdminUser`                                           |
+| Vorlage in eine neue Sprache kopieren    | `code/cms/src/index.js`, `code/cms/src/api/pp-template/services/createLocalizations.js` | Route `/pp-template/newLocale`, `copyPPTemplateForNewLang` |
+| Bilder-Ordner umbenennen                 | `code/cms/src/migrations/renameProtopracticeFolders.js`                                 | `renameProtopracticeFolders`                               |
 
 ### Fallen
 

@@ -1,4 +1,3 @@
-<!-- Replace all occurrences of `<%= FRONTEND_BASE_URL %>` with the Base URL of your frontend app before using this in STRAPI!  -->
 <head>
   <style>
     body {

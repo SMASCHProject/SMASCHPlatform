@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
 Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
@@ -109,15 +109,19 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
 > Beim Start schaltet das CMS für die Rolle `authenticated` genau die Aktionen frei, die geprüft
 > sind. Es schaltet nie etwas ab.
 
-- `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für die Aktionen in `REVIEWED_ACTIONS` (`code/cms/src/features/permissions/reviewedActions.js`).
+- `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für eine
+  eigene, fest eingetragene Liste von Aktionen. Welche Aktionen geprüft sind, steht ein zweites
+  Mal in `REVIEWED_ACTIONS` (`code/cms/src/features/permissions/reviewedActions.js`). Die
+  Warnung unten und der Test vergleichen mit dieser zweiten Liste.
 - **Es schaltet nie ab.** Ein Haken, den jemand im Strapi-Admin-Panel gesetzt hat, bleibt über jeden
   Neustart. Dafür schreibt der Start für jede freigeschaltete Aktion außerhalb von
   `REVIEWED_ACTIONS` eine Warnung ins Log: `UNREVIEWED PERMISSIONS ENABLED ON THE AUTHENTICATED ROLE`.
 - **Die Rolle `public` verwaltet der Start nicht.** Eine frische Datenbank bringt dort die
   Standard-Haken von Strapi mit (`auth.callback`, `auth.register` …). Entferne sie im Strapi-Admin-Panel.
-- Ein Test (`code/cms/tests/unit/bootstrap/setupPermissions.test.js`) prüft, dass der Start genau
-  `REVIEWED_ACTIONS` freischaltet. Ob jede davon eine Policy hat, prüft er nicht — dafür ist die
-  Tabelle unter [Berechtigungen](berechtigungen.md#rolle-authenticated) da.
+- Ein Test (`code/cms/tests/unit/bootstrap/setupPermissions.test.js`) prüft, dass die Liste in
+  `setupPermissions.js` genau `REVIEWED_ACTIONS` freischaltet. Steht eine neue Aktion nur in einer
+  der beiden Listen, schlägt er fehl. Ob jede Aktion eine Policy hat, prüft er nicht — dafür ist
+  die Tabelle unter [Berechtigungen](berechtigungen.md#rolle-authenticated) da.
 
 ## Policies: Freischalten heißt nicht absichern
 
@@ -193,8 +197,10 @@ Regeln für den Code der Web-App:
 - **Keine Server Action gibt ein Token an den Browser.** Strapi antwortet auf Registrierung und
   neues Passwort mit `{ jwt, user }`. `createUser` und `resetUserPassword` melden nur, ob es
   geklappt hat.
-- **Auch Übersetzen braucht eine Session.** Die Actions in `code/web/src/utils/translate.ts`
-  lehnen ohne Anmeldung ab, damit niemand das DeepL-Kontingent ohne Konto aufbraucht.
+- **Auch Übersetzen braucht eine Session.** Die Actions in `code/web/src/utils/translate.ts`, die
+  DeepL aufrufen (`translateText`, `fetchAndTranslateLanguages`), lehnen ohne Anmeldung ab, damit
+  niemand das DeepL-Kontingent ohne Konto aufbraucht. `setLanguageForUGC` und `getLanguageOfUGC`
+  erkennen nur die Sprache eines Texts in der Web-App und rufen DeepL nicht auf.
 - **Rechne mit fehlenden Feldern.** Fremde Konten haben oft keine `email`, Zusammenfassungen keine
   Personen. Die Domänentypen in `code/web/src/types/` markieren diese Felder als optional.
 - **404 heißt oft „nicht erlaubt".** Die Detailseiten zeigen dann „nicht gefunden". Das ist so
@@ -232,14 +238,17 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 3. Schreib einen Unit-Test für die Policy unter `code/cms/tests/unit/api/<typ>/`. Fall ohne
    `ctx.state.user` nicht vergessen.
 4. Trag die Aktion in `REVIEWED_ACTIONS` ein.
-5. Schalte sie in `code/cms/src/bootstrap/setupPermissions.js` frei.
+5. Schalte sie in `code/cms/src/bootstrap/setupPermissions.js` frei. Ohne diesen Schritt schlägt
+   `setupPermissions.test.js` fehl.
 6. Trag sie mit ihrer Policy in die Tabelle auf der Seite
    [Berechtigungen](berechtigungen.md#rolle-authenticated) ein.
 7. Trag den Endpunkt in `enum Endpoint` in `code/web/constants.ts` ein.
-8. Schreib die Funktion unter `code/web/src/api/<entity>/`. Hol das Token mit
+8. Ergänze in derselben Datei den `case` in `getStrapiEndpoint`. Fehlt er, meldet `tsc` einen
+   Fehler (`assertUnreachable`).
+9. Schreib die Funktion unter `code/web/src/api/<entity>/`. Hol das Token mit
    `requireCurrentUserToken()`.
-9. Blende Bedienelemente in der Web-App mit derselben Regel aus, die die Policy prüft.
-10. Prüfen: `npm test` im CMS. Starte das CMS neu — im Log steht keine Warnung zu
+10. Blende Bedienelemente in der Web-App mit derselben Regel aus, die die Policy prüft.
+11. Prüfen: `npm test` im CMS. Starte das CMS neu — im Log steht keine Warnung zu
     `UNREVIEWED PERMISSIONS`. Ruf den Endpunkt einmal als Person auf, die ihn darf (2xx), und
     einmal als Person, die ihn nicht darf (403).
 
@@ -266,7 +275,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
   `arrayLimit: 100`. Was tun: Scopes über `findWithScope`
   (`code/cms/src/features/queries/findWithScope.js`) anhängen.
 - **Haken im Strapi-Admin-Panel gesetzt** — Was passiert: Die Aktion bleibt nach jedem Neustart frei,
-  auch wenn sie nicht in `REVIEWED_ACTIONS` steht. Warum: Der Start schaltet nur an, nie ab. Was
+  auch wenn sie in keiner der beiden Listen steht. Warum: Der Start schaltet nur an, nie ab. Was
   tun: Auf die Warnung `UNREVIEWED PERMISSIONS ENABLED ON THE AUTHENTICATED ROLE` im Log achten und
   den Haken entfernen.
 - **Admin-Route unter `src/api/*/routes/`** — Was passiert: Die Route läuft als Content-API, nicht

@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform soll für alle Menschen nutzbar sein. Auch für Menschen, die schlecht sehen, keine Maus
 benutzen oder einen [Screenreader](../glossar.md#screenreader) verwenden.  
@@ -183,9 +183,10 @@ zwischen denen Screenreader-Nutzer:innen direkt hin- und herspringen können.
 > zusätzlich Fehler in Darstellung und Seitenstruktur.
 
 Jeder Komponenten-Test endet mit `expectNoViolations(container)`. Die Seiten-Tests startest du mit
-`npm run test:a11y`. Sie prüfen nur die Seiten, die man ohne Anmeldung erreicht. Wie beide Ebenen
-arbeiten und wo ihre Grenzen liegen, steht unter
-[Testen: Barrierefreiheit auf 2 Ebenen](testen.md#barrierefreiheit-zwei-ebenen).
+`npm run test:a11y`. Sie prüfen nur die Seiten, die man ohne Anmeldung erreicht. Wie
+`expectNoViolations` arbeitet, steht unter [Testen: Das Test-Kit](testen.md#das-test-kit-codewebsrctests).
+Wo die Grenzen der beiden Ebenen liegen, steht unter
+[Testen: Barrierefreiheit: zwei Ebenen](testen.md#barrierefreiheit-zwei-ebenen).
 
 ## Wo liegt der Code?
 

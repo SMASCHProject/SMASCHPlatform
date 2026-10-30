@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Jede [Vorlage](../glossar.md#vorlage) braucht
 deshalb alle 3 Sprachen. Du baust sie nicht 3-mal von Hand. Du baust die deutsche Fassung fertig.
@@ -48,8 +48,9 @@ Baustein in einer Sprache, fehlt dort der neue Eintrag.
    **German (de)**.
 2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch in der Liste der Tabs im Menü jeder Zeile.
 3. Ein Fenster geht auf. Oben steht **Copy structure**. Bestätige.
-4. Unten erscheint eine Meldung. Sie nennt unter **Created** die neuen Sprachen und unter
-   **Skipped** die Sprachen, die es schon gab.
+4. Oben erscheint eine Meldung. Unter **Created** steht jeder neu angelegte Tab mit seiner
+   Sprache, z. B. `co-design-1-start:en`. Unter **Skipped** stehen die Tabs und Sprachen, die es
+   schon gab. Klappt etwas nicht, steht es unter **Errors**.
 5. Wiederhole das für jeden Tab, der oben in der Vorlage steht.
 
 Die Untertabs eines Tabs kopiert die Aktion gleich mit. Du kannst sie aber auch einzeln kopieren.
@@ -112,6 +113,9 @@ beschrieben.
 
 Beim Löschen gilt dasselbe: Lösch den Baustein in allen 3 Sprachen.
 
+**Einen neuen Untertab anhängen:** Lege den Untertab auf Deutsch an und kopiere ihn wie in
+Schritt 1. Verbinde ihn dann in jeder Sprache unter `subtabs` des übergeordneten Tabs.
+
 ## Für Entwickler:innen
 
 > Die Aktion ist eine eigene Erweiterung des Strapi-Admin-Panels. Sie ruft eine Admin-Route im CMS
@@ -146,9 +150,10 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 ### Fallen
 
 - **`subtabs: { set: [] }` beim Schreiben eines Tabs** — Was passiert: Der Tab verliert seine
-  Untertabs in allen Sprachen, auch in der Quelle. Warum: `subtabs` ist eine gemeinsame Relation
-  aller Sprachversionen. Was tun: `subtabs` nur schreiben, wenn es etwas zu setzen gibt — wie
-  `copyTabToLocales` es tut.
+  Untertabs. Warum: `set: []` löst alle verbundenen Untertabs. Ob das nur die geschriebene
+  Sprachversion trifft oder alle, ist offen: Strapi i18n führt Relationen je Sprachversion, der
+  Kommentar in `copyTabToLocales` nennt `subtabs` eine gemeinsame Relation. Was tun: `subtabs`
+  nur schreiben, wenn es etwas zu setzen gibt — wie `copyTabToLocales` es tut.
 - **Untertabs zweiter Ebene** — Was passiert: Sie bekommen keine neuen Sprachen. Warum:
   `copyTabToLocales` lädt nur die direkten `subtabs` des Tabs. Was tun: Die Aktion auf dem Untertab
   selbst ausführen, oder höchstens 2 Ebenen bauen.
@@ -174,3 +179,8 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 - [ ] „Fallen: Untertabs zweiter Ebene": Klappt die Aktion auf einem Untertab mit eigenen
       Untertabs? Nicht ausprobiert.
+- [ ] „Fallen: `subtabs: { set: [] }`": Sind `subtabs` je Sprachversion getrennt oder gemeinsam?
+      Gelesen: Strapi i18n behandelt jede Relation als lokalisiert, `copyTabToLocales` schreibt
+      `subtabs` je Zielsprache; nur der Code-Kommentar und ein Unit-Test mit Mocks sagen
+      „gemeinsam". In einer laufenden Instanz einen Untertab auf Deutsch lösen und auf Englisch
+      nachsehen. Ist die Relation je Sprache getrennt, Falle und Code-Kommentar anpassen. (→ Milan)

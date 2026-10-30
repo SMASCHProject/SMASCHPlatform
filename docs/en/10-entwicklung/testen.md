@@ -27,8 +27,8 @@ comment block atop `requestToCMS.test.ts`, `deletePostit.test.ts`, `mapBBPostBoa
 `Dropdown.test.tsx`, `TabBar.test.tsx` and `PrivacySection.test.tsx` each names the regression the
 test locks down. That is the template: a new test says _what would break_ if it were deleted.
 
-**A green run says little about an arbitrary part of the repo.** The suite covers the hooks
-(`useUser`, `useTranslate`), the three dictionaries' key parity, the CMS mapping layer,
+**A green run says little about an arbitrary part of the repo.** The suite covers most hooks in
+`code/web/src/hooks/` (including `useUser`, `useTranslate`, `useLocale`), the three dictionaries' key parity, the CMS mapping layer,
 `requestToCMS` and every fetch function built on `fetchFromCMS`, a few server actions
 (`deletePostit`, `approvePostit`, the uploads), the login path, and the a11y promises of individual
 components (see the [exemplars](#exemplars-copy-the-nearest-one)). The large remainder is
@@ -102,7 +102,7 @@ instead). jest-dom matchers (`toBeInTheDocument`, `toHaveAttribute`) are typed g
 Match the setup to what the hook depends on:
 
 - **Pure state, no context:** `renderHook` from `@testing-library/react`; wrap state-changing calls
-  in `act()`. `useTranslate.test.ts` mocks the `translate` util at the boundary.
+  in `act()`. `useTranslate.test.ts` mocks `translateText` at the boundary.
 - **Reads context** (dictionary, locale, theme): `renderHookWithProviders` from the kit.
 - **Timers** (session-expiry checker, throttles): `jest.useFakeTimers()` + `jest.setSystemTime()`
   in `beforeEach`, real timers restored in `afterEach` (see `useUser.test.ts`).
@@ -167,7 +167,9 @@ Other settings in `code/web/jest.config.js` worth knowing:
 
     ```ts
     // A school without a privacy level would render as if it were public.
-    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow('Gesamtschule Kiel');
+    expect(() => mapSchool(rSchool({ profileVisibility: undefined }))).toThrow(
+        'Gesamtschule Beispielstadt'
+    );
     ```
 
 - **Collection omit** — the mapper drops the bad element and logs via `getLogger('mapping')` with
@@ -237,7 +239,7 @@ tests, then single-use builders as their file is next touched.
 | API — server action          | `src/api/building-blocks/postit/deletePostit.test.ts`                | `'use server'` action (inert under Jest); neighbouring helper/auth mocked, asserts what the query carries |
 | Auth — extracted core        | `src/auth/loginWithCredentials.test.ts`                              | Logic split out of ESM-only `auth.config.ts` so it can be tested at all                                   |
 | Hook                         | `src/hooks/useUser.test.ts`                                          | `jest.unmock` for the **real** hook, fake timers for the session-expiry checker                           |
-| Hook — mock at the boundary  | `src/hooks/useTranslate.test.ts`                                     | Translate on request, error clearing; `translate` mocked                                                  |
+| Hook — mock at the boundary  | `src/hooks/useTranslate.test.ts`                                     | Translate on request, error clearing; `translateText` mocked                                              |
 | Component — a11y contract    | `src/components/dropdown/Dropdown.test.tsx`                          | The name lands on the `combobox`, not the wrapper                                                         |
 | Component — portal menu      | `src/components/icon-menu/IconMenu.test.tsx`                         | Menu in a portal, mandatory `ariaLabel`, `aria-expanded`                                                  |
 | Component — keyboard         | `src/components/tab-bar/TabBar.test.tsx`                             | Roving tabindex and `tablist` wiring                                                                      |
@@ -325,6 +327,7 @@ How to build an accessible component and how `expectNoViolations` works in detai
 
 ```bash
 cd code/cms
+npm install            # once, before the first run
 npm test               # all tests
 npm run test:coverage  # with coverage
 ```
@@ -342,12 +345,14 @@ npm run test:coverage  # with coverage
 | `fakeTabStore.js`   | A small real store instead of a mock: the test sees what each locale holds after the writes                |
 | `authStrategies.js` | The name of the API-token strategy, read from Strapi instead of written by hand                            |
 
-Tests that guard a rule across all files discover their cases from the file system, so a new case
-is covered automatically:
+Tests that guard a rule across all files discover their cases themselves, so a new case is covered
+automatically:
 
 - `policies/api-token.test.js` — every policy denies a request without a user.
 - `features/building-blocks/registry.test.js` — the registry matches the building-block schemas.
-- `api/building-block/response-contract.test.js` — the response shapes the web app expects.
+
+`api/building-block/response-contract.test.js` pins the response shapes the web app expects. Its
+cases are written by hand per endpoint: a new building-block endpoint needs its own case there.
 
 What the tests around permissions guard is listed in
 [Berechtigungen: Was die Tests absichern](../../de/10-entwicklung/berechtigungen.md#was-die-tests-absichern)

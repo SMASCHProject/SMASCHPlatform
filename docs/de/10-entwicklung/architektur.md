@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
 Protopraktiken und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
@@ -163,7 +163,8 @@ wichtig:
   eine Logzeile `Missing component for building block type` verrät es.
 - **Board-Einträge schreibt das CMS über eigene Routen** unter
   `code/cms/src/api/building-block/`, jede mit einer Policy. `mutateBlock` ändert dabei den
-  Baustein in **jeder Sprachversion** des Tabs, nicht nur in der aufgerufenen.
+  Baustein in **jeder Sprachversion** des Tabs, die ihn hat, nicht nur in der aufgerufenen
+  (siehe [Mehrsprachigkeit](mehrsprachigkeit.md#inhalte-aus-dem-cms)).
 
 Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.** Ein neuer Baustein braucht
 Änderungen in beiden Paketen, zuerst im CMS. Alle Stellen, die Web-App und CMS gemeinsam pflegen,
@@ -257,10 +258,13 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 - [ ] „Das System im Überblick": auf `06-uploads-und-bilder/` verlinken, sobald es existiert —
       Upload-Weg, erlaubte Typen, Upload-Ordner und wer Dateien löschen darf.
 - [ ] „Tabs und Bausteine": `10-entwicklung/inhaltsmodell.md` soll erklären, wie `mutateBlock`
-      Board-Einträge über den Index in alle Sprachversionen schreibt (`ops.js`, `locate.js`).
+      Board-Einträge in alle Sprachversionen schreibt: Bausteine über ihre Position unter
+      Bausteinen desselben Typs, Container und Einträge darin über den Index (`ops.js`,
+      `locate.js`).
 - [ ] „Das System im Überblick": die Konfiguration für Server in `07-betreiben/`
-      beschreiben — `APP_ENV` als Schalter zwischen `STRAPI_BASE_URL` und
-      `STRAPI_PRODUCTION_URL`, die übrigen Variablen aus `code/web/.env.example`. Hier dann einen
+      beschreiben — `APP_ENV` als Schalter für die Datei-URLs zwischen `STRAPI_BASE_URL` und
+      `STRAPI_PRODUCTION_URL` (API-Anfragen gehen immer an `STRAPI_BASE_URL`), die übrigen
+      Variablen aus `code/web/.env.example`. Hier dann einen
       Satz mit Link ergänzen.
 - [ ] „Die Ordner der Web-App": den Start des CMS (`code/cms/src/index.js`: Sprachen, Rechte,
       Upload-Ordner, Admin-Nutzer, Startdaten, Migrationen, Lifecycles, Admin-Routen) in

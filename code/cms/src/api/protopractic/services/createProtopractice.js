@@ -22,10 +22,18 @@ const TEMPLATE_LOCALE_FALLBACK = [undefined, 'en', 'pl'];
 /**
  * Loads the pp-template by its locale-independent `documentId` — its tabs seed the tab blueprint.
  * The locale fallback stays: a template may be authored in one locale only.
+ *
+ * Reads the published version: the Document Service defaults to the draft, so saved but
+ * unpublished edits would otherwise reach new protopractices while the web app still lists and
+ * previews the published one.
  */
 async function resolveTemplate({ documentId }) {
     for (const locale of TEMPLATE_LOCALE_FALLBACK) {
-        const query = { populate: TEMPLATE_POPULATE, ...(locale ? { locale } : {}) };
+        const query = {
+            populate: TEMPLATE_POPULATE,
+            status: 'published',
+            ...(locale ? { locale } : {})
+        };
         const template = await strapi
             .documents('api::pp-template.pp-template')
             .findOne({ documentId, ...query });

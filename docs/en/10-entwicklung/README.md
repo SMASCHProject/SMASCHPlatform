@@ -10,10 +10,21 @@ to the whole codebase. Anything that only concerns one area is on the page for t
 
 ## Pages in this chapter
 
-| Page                                 | What is it about?                                                 | For        |
-| ------------------------------------ | ----------------------------------------------------------------- | ---------- |
-| [Accessibility](barrierefreiheit.md) | Rules and tests that make the SMASCH platform usable for everyone | Developers |
-| [Testing](testen.md)                 | Test strategy, test kit and the two a11y test tiers               | Developers |
+Only 2 pages of this chapter are translated so far. The other links lead to the German original.
+
+| Page                                                                                     | What is it about?                                                 | For        |
+| ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------- | ---------- |
+| [Installing the tools](../../de/10-entwicklung/werkzeuge-installieren.md) (German)       | Node, Git, Podman, editor — macOS and Windows                     | Developers |
+| [Setting up the CMS locally](../../de/10-entwicklung/cms-einrichten.md) (German)         | Start the CMS in containers, admin, API token, seed data          | Developers |
+| [Setting up the web app locally](../../de/10-entwicklung/web-app-einrichten.md) (German) | Clone the repo, `.env`, start, common problems                    | Developers |
+| [Architecture](../../de/10-entwicklung/architektur.md) (German)                          | How the web app and the CMS work together                         | Developers |
+| [Coupling of web app and CMS](../../de/10-entwicklung/cms-kopplung.md) (German)          | The places both packages maintain together                        | Developers |
+| [Sign-in and session](../../de/10-entwicklung/anmeldung-und-session.md) (German)         | Login against the CMS, session cookie, protected pages            | Developers |
+| [Rights and policies](../../de/10-entwicklung/sicherheit.md) (German)                    | Roles, permissions and policies in the CMS                        | Developers |
+| [Permissions](../../de/10-entwicklung/berechtigungen.md) (German)                        | Every enabled action and how it is guarded                        | Developers |
+| [Multilingualism](../../de/10-entwicklung/mehrsprachigkeit.md) (German)                  | Dictionaries, languages in the CMS, translation with DeepL        | Developers |
+| [Accessibility](barrierefreiheit.md)                                                     | Rules and tests that make the SMASCH platform usable for everyone | Developers |
+| [Testing](testen.md)                                                                     | Tests in the web app and the CMS, test kit, the two a11y tiers    | Developers |
 
 ## Start here
 

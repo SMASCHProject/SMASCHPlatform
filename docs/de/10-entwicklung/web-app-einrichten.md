@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Diese Seite zeigt dir, wie du die Web-App der SMASCH-Plattform lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
 Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liegen. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
@@ -26,7 +26,7 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 
     ```bash
     git clone <repo-url>
-    cd smasch/code/web
+    cd SMASCHPlatform/code/web
     ```
 
 2. Pakete installieren.
@@ -35,8 +35,8 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
     npm install
     ```
 
-    Nach der Installation läuft `postinstall` automatisch (`patch-package`) und spielt lokale
-    Patches aus `patches/` ein.
+    Nach der Installation läuft `postinstall` automatisch (`patch-package`). Zurzeit gibt es keine
+    Patches, der Schritt tut also nichts.
 
 ## Umgebungsvariablen (.env)
 
@@ -53,23 +53,23 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 
 2. Die Werte in `.env` eintragen. Diese Tabelle erklärt jede Variable:
 
-| Variable                  | Zweck                                                                                    | Lokal nötig?                  | Beispiel / Platzhalter                    |
-| ------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------- |
-| `APP_ENV`                 | Datei-URLs aus `STRAPI_BASE_URL` statt `STRAPI_PRODUCTION_URL`, Debug-Logs der Anmeldung | Ja                            | `development`                             |
-| `SECRET`                  | Signiert die Session (NextAuth)                                                          | Ja                            | `<zufaelliger-string>`                    |
-| `LOG_LEVEL`               | Wie viel geloggt wird (Pino)                                                             | Nein (Standard reicht)        | `info`                                    |
-| `NEXTAUTH_URL`            | Basis-URL der App; daraus leitet sich Name und Schutz des Cookies ab                     | Ja                            | `http://localhost:3001`                   |
-| `STRAPI_BASE_URL`         | Adresse des lokalen CMS (im dev-Modus)                                                   | Ja                            | `http://localhost:1339`                   |
-| `STRAPI_API_TOKEN`        | Token für den Zugriff der Web-App auf das CMS                                            | Ja                            | `<strapi-api-token>`                      |
-| `STRAPI_PRODUCTION_URL`   | CMS-Adresse im Produktivbetrieb                                                          | Nein (Betrieb → 07 Betreiben) | `https://cms.example.org`                 |
-| `DEEPL_API_KEY`           | Schlüssel für die Übersetzung über DeepL                                                 | Nein (nur fürs Übersetzen)    | `<deepl-api-key>`                         |
-| `DEEPL_API_URL_TRANSLATE` | DeepL-Endpunkt zum Übersetzen                                                            | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/translate` |
-| `DEEPL_API_URL_LANGUAGES` | DeepL-Endpunkt für die Sprachliste                                                       | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/languages` |
-| `NODEMAILER_HOST`         | SMTP-Server für den E-Mail-Versand                                                       | Nein (lokal nicht nötig)      | `smtp.example.org`                        |
-| `NODEMAILER_PORT`         | SMTP-Port (`465` verschlüsselt, sonst `587`)                                             | Nein (lokal nicht nötig)      | `587`                                     |
-| `NODEMAILER_USER`         | SMTP-Benutzername                                                                        | Nein (lokal nicht nötig)      | `<smtp-user>`                             |
-| `NODEMAILER_EMAIL`        | Absenderadresse der E-Mails                                                              | Nein (lokal nicht nötig)      | `noreply@example.org`                     |
-| `NODEMAILER_PASSWORD`     | SMTP-Passwort                                                                            | Nein (lokal nicht nötig)      | `<smtp-passwort>`                         |
+| Variable                  | Zweck                                                                                              | Lokal nötig?                  | Beispiel / Platzhalter                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------- |
+| `APP_ENV`                 | Datei-URLs aus `STRAPI_BASE_URL` statt `STRAPI_PRODUCTION_URL`, Debug-Logs der Anmeldung           | Ja                            | `development`                             |
+| `SECRET`                  | Signiert die Session (NextAuth)                                                                    | Ja                            | `<zufaelliger-string>`                    |
+| `LOG_LEVEL`               | Wie viel geloggt wird (Pino)                                                                       | Nein (Standard reicht)        | `info`                                    |
+| `NEXTAUTH_URL`            | Basis-URL der App; daraus leitet sich Name und Schutz des Cookies ab                               | Ja                            | `http://localhost:3001`                   |
+| `STRAPI_BASE_URL`         | Adresse des CMS für alle API-Anfragen, in jeder Umgebung                                           | Ja                            | `http://localhost:1339`                   |
+| `STRAPI_API_TOKEN`        | Token für den Zugriff der Web-App auf das CMS                                                      | Ja                            | `<strapi-api-token>`                      |
+| `STRAPI_PRODUCTION_URL`   | Öffentliche CMS-Adresse für Datei-URLs (Bilder, Downloads), wenn `APP_ENV` nicht `development` ist | Nein (Betrieb → 07 Betreiben) | `https://cms.example.org`                 |
+| `DEEPL_API_KEY`           | Schlüssel für die Übersetzung über DeepL                                                           | Nein (nur fürs Übersetzen)    | `<deepl-api-key>`                         |
+| `DEEPL_API_URL_TRANSLATE` | DeepL-Endpunkt zum Übersetzen                                                                      | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/translate` |
+| `DEEPL_API_URL_LANGUAGES` | DeepL-Endpunkt für die Sprachliste                                                                 | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/languages` |
+| `NODEMAILER_HOST`         | SMTP-Server für den E-Mail-Versand                                                                 | Nein (lokal nicht nötig)      | `smtp.example.org`                        |
+| `NODEMAILER_PORT`         | SMTP-Port (`465` verschlüsselt, sonst `587`)                                                       | Nein (lokal nicht nötig)      | `587`                                     |
+| `NODEMAILER_USER`         | SMTP-Benutzername                                                                                  | Nein (lokal nicht nötig)      | `<smtp-user>`                             |
+| `NODEMAILER_EMAIL`        | Absenderadresse der E-Mails                                                                        | Nein (lokal nicht nötig)      | `noreply@example.org`                     |
+| `NODEMAILER_PASSWORD`     | SMTP-Passwort                                                                                      | Nein (lokal nicht nötig)      | `<smtp-passwort>`                         |
 
 > **Achtung:** Trag in `.env` keine echten Zugangsdaten eines Produktivsystems ein.
 > Für lokale Arbeit reichen die Werte des lokalen CMS.

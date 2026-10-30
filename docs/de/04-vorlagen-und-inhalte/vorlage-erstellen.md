@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Jede [Protopraktik](../glossar.md#protopraktik) beginnt als Kopie einer
 [Vorlage](../glossar.md#vorlage). Die Vorlage legt fest, welche [Tabs](../glossar.md#tab) und
@@ -67,7 +67,7 @@ fertig. Wie du sie danach übersetzt, steht in
 <details>
 <summary>Technische Details: Wofür die Web-App den Code nutzt</summary>
 
-Der `identifier` steht in der Adresse der Vorschau: `/previews/co-design`. Außerdem wählt die
+Der `identifier` steht in der Adresse der Vorschau, z. B. `/de/previews/co-design`. Außerdem wählt die
 Web-App damit das Bild auf der Karte der Vorlage. Die Codes `ai`, `co-design`, `sound` und
 `vr-plus` haben ein eigenes Bild. Jeder andere Code bekommt ein neutrales Muster. Eine Vorlage ohne
 Code zeigt die Web-App gar nicht an.
@@ -124,8 +124,8 @@ die SMASCH-Plattform nicht in neue Protopraktiken.
 | Baustein                | Was er zeigt                                   | Was du ausfüllst                                                        |
 | ----------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
 | **BB Text**             | einen Text                                     | `blockDescription`                                                      |
-| **BB Media**            | ein Bild, Video oder Audio mit Unterschrift    | `media`, `subtitle`                                                     |
-| **BB DocumentDownload** | eine Datei zum Herunterladen, z. B. ein PDF    | `media`                                                                 |
+| **BB Media**            | Bilder, Videos oder Audios mit Unterschrift    | `media`, `subtitle`                                                     |
+| **BB DocumentDownload** | Dateien zum Herunterladen, z. B. PDFs          | `media`                                                                 |
 | **BB Accordion**        | Einträge zum Auf- und Zuklappen                | je Eintrag unter `accordions`: `accordionTitle`, `accordionText`        |
 | **BB Timeline**         | eine Zeitleiste                                | je Punkt unter `timelinePoint`: `textLeft`, `textRight`                 |
 | **BB 360 Video**        | ein Video, in dem man sich rundum umsieht      | `video` (Pflicht), `poster`, `initialPitch`, `initialYaw`, `autoRotate` |
@@ -137,7 +137,7 @@ die SMASCH-Plattform nicht in neue Protopraktiken.
 | -------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | **BB PostBoard**           | Beiträge mit Text, Bildern und Links               | 1 oder 2 Einträge unter `postContainer`, je mit `settings` und Abschnitten unter `postSections`     |
 | **BB PostItBoard**         | eine Wand mit Post-its                             | 1 oder 2 Einträge unter `postItContainer`, je mit `settings` und Abschnitten unter `postItSections` |
-| **BB MeetingBoard**        | Ankündigungen von [Terminen](../glossar.md#termin) | 1 oder 2 Einträge unter `meetingContainer`                                                          |
+| **BB MeetingBoard**        | Ankündigungen von [Terminen](../glossar.md#termin) | 1 oder 2 Einträge unter `meetingContainer`, ohne `settings`                                         |
 | **BB Reflection Question** | Fragen, die Schüler:innen beantworten              | 1 oder 2 Einträge unter `questionsContainer`, je mit `settings` und Fragen unter `questions`        |
 
 Jeder Abschnitt hat einen `sectionTitle`. Jede Frage steht im Feld `question`. Lass Beiträge,
@@ -154,8 +154,12 @@ Entscheide für jedes Board: Sollen die Schulen zusammen an einem Board arbeiten
 - **Getrennt:** Lege 2 Container an. Mit `settings` legst du fest, welche Schule welchen Container
   sieht und darin schreibt.
 
+Lege nie mehr als 2 Container an. Beim **BB PostItBoard** lässt das Strapi-Admin-Panel zwar mehr
+zu, aber die Einstellungen kennen nur 2 Schulen.
+
 Jeder Container hat einen `containerTitle` und — außer bei **BB Reflection Question** — eine
-`containerDescription`. Die Einstellungen unter `settings` sind am Anfang alle passend gesetzt:
+`containerDescription`. **BB MeetingBoard** hat keine `settings`: Beide Schulen sehen alle Termine.
+Bei den anderen Boards sind die Einstellungen unter `settings` am Anfang alle passend gesetzt:
 Beide Schulen sehen und schreiben, niemand muss etwas bestätigen.
 
 | Feld unter `settings`                     | Was es bewirkt                                                                       |
@@ -211,13 +215,18 @@ Tabs musst du nicht veröffentlichen.
 
 Woran du merkst, dass es geklappt hat: Melde dich in der Web-App an und klicke auf **Protopraxis
 Vorschau**. Deine Vorlage steht in der Liste. Beim Start einer Protopraktik steht sie unter
-**Protopraxis Typ** — aber nur, wenn sie in der Sprache der Lehrkraft veröffentlicht ist und
-mindestens 1 Tab hat.
+**Protopraxis Typ** — aber nur, wenn sie in der Sprache der Lehrkraft veröffentlicht ist. Hat
+die Vorlage keine Tabs, steht sie trotzdem in der Liste. Der Start der Protopraktik scheitert dann
+aber.
 
 ### Eine Vorlage später ändern
 
 > Änderungen an einer Vorlage gelten nur für Protopraktiken, die danach starten. Laufende
 > Protopraktiken haben ihre eigene Kopie und bleiben, wie sie sind.
+
+Ändern sich die `tabs` der Vorlage, musst du die Vorlage neu veröffentlichen. Neue Protopraktiken
+bekommen die Tabs der veröffentlichten Fassung. Änderungen in einem Tab selbst gelten sofort, denn
+Tabs haben keinen Entwurf.
 
 - **Texte ändern:** Öffne den Tab, ändere den Text und klicke auf **Speichern**. Mach das in jeder
   Sprache.
@@ -238,8 +247,9 @@ Den ganzen Ablauf beim Start einer Protopraktik beschreibt
 [Eine Protopraktik starten](../02-erste-protopraktik/protopraktik-starten.md#für-entwicklerinnen).
 Für Vorlagen zählt daraus:
 
-- **Die deutsche Fassung bestimmt die Tabs.** `resolveTemplate` lädt die Vorlage in der
-  Standardsprache (`de`), nur wenn es sie dort nicht gibt, in `en`, dann `pl`. Die Tabs kommen aus
+- **Die veröffentlichte deutsche Fassung bestimmt die Tabs.** `resolveTemplate` lädt die
+  veröffentlichte Vorlage in der Standardsprache (`de`), nur wenn es sie dort nicht gibt, in `en`,
+  dann `pl`. Die Tabs kommen aus
   `tabs` dieser Fassung, ihre Übersetzungen aus `localizations` jedes Tabs.
 - **Die Kopie bereinigt.** `blueprintOf` aus dem Baustein-Register entfernt die `id`s, lässt leere
   Einträge von Nutzer:innen weg und setzt `isTogether` aus der Zahl der Container. Einträge mit

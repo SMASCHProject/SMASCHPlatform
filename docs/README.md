@@ -50,7 +50,10 @@ _Folgt._
 
 Wie baue, übersetze und veröffentliche ich Vorlagen? · **Für:** Admins & Redaktion
 
-_Folgt._
+- [Übersicht](de/04-vorlagen-und-inhalte/README.md)
+- [Das Strapi-Admin-Panel](de/04-vorlagen-und-inhalte/strapi-admin-panel.md)
+- [Eine Protopraktik-Vorlage erstellen](de/04-vorlagen-und-inhalte/vorlage-erstellen.md)
+- [Eine Protopraktik-Vorlage übersetzen](de/04-vorlagen-und-inhalte/vorlage-uebersetzen.md)
 
 ### 05 Nutzer, Rollen, Berechtigungen
 
@@ -111,4 +114,4 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 **Vor dem Release:**
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
-- [ ] Die Kapitel 01, 03 und 06–09 eintragen, sobald ihre `README.md` angelegt ist.
+- [ ] Die Kapitel 01, 03, 06, 07 und 09 eintragen, sobald ihre `README.md` angelegt ist.

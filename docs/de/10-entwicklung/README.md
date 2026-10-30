@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Dieses Kapitel ist für alle, die den Code der SMASCH-Plattform erweitern wollen. Hier stehen die Themen,
 die für den ganzen Code gelten. Was nur einen Bereich betrifft, findest du auf der Seite zu diesem
@@ -22,7 +22,7 @@ Bereich — in der Sektion „Für Entwickler:innen".
 | [Berechtigungen](berechtigungen.md)                 | Jede freigeschaltete Aktion und ihre Absicherung                         | Entwickler:innen |
 | [Mehrsprachigkeit](mehrsprachigkeit.md)             | Wörterbücher, Sprachen im CMS, Übersetzung mit DeepL                     | Entwickler:innen |
 | [Barrierefreiheit](barrierefreiheit.md)             | Regeln und Tests, damit alle Menschen die SMASCH-Plattform nutzen können | Entwickler:innen |
-| [Testen](testen.md)                                 | Teststrategie, Test-Kit und die zwei Ebenen der a11y-Tests               | Entwickler:innen |
+| [Testen](testen.md)                                 | Tests in Web-App und CMS, Test-Kit, die zwei Ebenen der a11y-Tests       | Entwickler:innen |
 
 ## Hier anfangen
 

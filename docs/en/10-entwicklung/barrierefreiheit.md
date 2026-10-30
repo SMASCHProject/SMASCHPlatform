@@ -222,10 +222,13 @@ The page checks have to be started separately:
 npm run test:a11y
 ```
 
-To add an axe test to a component, call `expectNoViolations(container)`:
+To add an axe test to a component, render it with `renderWithProviders` from the test kit
+(`code/web/src/tests`) and call `expectNoViolations(container)`:
 
 ```tsx
-const { container } = render(<Dropdown ariaLabel={t('a11y.language_menu')} options={options} />);
+const { container } = renderWithProviders(
+    <Dropdown ariaLabel={t('a11y.language_menu')} options={options} />
+);
 await expectNoViolations(container);
 ```
 
@@ -252,7 +255,9 @@ await expectNoViolations(container);
    is? If the component opens a dialog: Does focus move into it, and back to the button after it
    closes?
 5. Write a component test with `expectNoViolations(container)`.
-6. Check: `npm run test` and `npm run test:a11y` run without errors.
+6. Check: `npm run test` runs without errors. If the component appears on a page you can reach
+   without signing in (login, registration, imprint …), `npm run test:a11y` also runs without
+   errors.
 
 ## Pitfalls
 

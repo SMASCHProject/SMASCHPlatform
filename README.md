@@ -65,7 +65,8 @@ npm run dev              # http://localhost:3001
 
 # CMS (Podman)
 cd code/cms
-./localUp.sh             # Strapi-Admin unter http://localhost:1339
+cp .env.example .env     # Werte eintragen
+./localUp.sh             # Strapi-Admin unter http://localhost:1339/admin
 ```
 
 Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
@@ -74,12 +75,13 @@ Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
 
 ## Hier anfangen
 
-| Wer bist du?                                   | Hier anfangen                                                    |
-| ---------------------------------------------- | ---------------------------------------------------------------- |
-| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                  |
-| **Lehrkräfte und Schulen**                     | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md) |
-| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                             |
-| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)               |
+| Wer bist du?                                   | Hier anfangen                                                        |
+| ---------------------------------------------- | -------------------------------------------------------------------- |
+| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                      |
+| **Lehrkräfte und Schulen**                     | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md)     |
+| **Admins & Redaktion** (Vorlagen, Inhalte)     | [04 Vorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md) |
+| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                                 |
+| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)                   |
 
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 

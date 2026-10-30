@@ -11,9 +11,10 @@ Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst.
 
 ## Rolle `authenticated`
 
-> Jede Aktion in dieser Tabelle steht in `REVIEWED_ACTIONS`, und der Start des CMS schaltet sie
-> frei. Eine neue Aktion braucht alle 3 Stellen im selben Merge Request: diese Tabelle,
-> `REVIEWED_ACTIONS` und die Policy.
+> Jede Aktion in dieser Tabelle steht in `REVIEWED_ACTIONS`. Der Start des CMS schaltet sie frei,
+> aber aus einer eigenen Liste in `setupPermissions.js`. Ein Test hält beide Listen gleich. Eine
+> neue Aktion braucht deshalb alle 4 Stellen im selben Merge Request: die Policy,
+> `REVIEWED_ACTIONS`, `setupPermissions.js` und diese Tabelle.
 
 | Inhaltstyp                               | Aktionen                                                                                                      | Absicherung                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
@@ -48,15 +49,17 @@ Warum `user.find` freigeschaltet bleiben muss, steht unter den
 
 ## Nie ohne Policy freischalten
 
-> Diese Aktionen bringt Strapi mit. Ohne eigene Policy darf jede angemeldete Person sie auf jedem
-> Datensatz aufrufen. Bleibt der Haken im Strapi-Admin-Panel aus, sind sie gesperrt.
+> Diese Aktionen bringt Strapi mit. Die meisten haben keine Policy: Ist der Haken gesetzt, darf
+> jede angemeldete Person sie auf jedem Datensatz aufrufen. Bleibt der Haken im
+> Strapi-Admin-Panel aus, sind sie gesperrt. `user.update`, `user.count` und `tab.findOne`
+> antworten auch mit Haken mit 403, weil das CMS ihren Controller ersetzt.
 
 | Aktion                                                             | Warum                                                                                       |
 | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- |
 | `users-permissions` `role.*`                                       | `updateRole` schreibt die Rechte jeder Rolle aus dem Body; `find` und `findOne` zeigen alle |
-| `user.update`                                                      | Das Standard-`PUT /users/:id` schreibt jedes Feld jedes Kontos, auch `password` und `role`  |
+| `user.update`                                                      | Der Controller antwortet mit 403. Das Standard-`PUT /users/:id` hat keine Policy            |
 | `user.create`, `user.destroy`                                      | legen ein Konto mit beliebiger Rolle an oder löschen jedes Konto                            |
-| `user.count`                                                       | nimmt `filters` an und verrät damit, welche E-Mail-Adressen es gibt                         |
+| `user.count`                                                       | Der Controller antwortet mit 403. Die Web-App ruft `GET /users/count` nie auf               |
 | `school.create`, `school.delete`                                   | keine Policy; „eigene Schule" gibt es für eine Schule, die noch nicht existiert, nicht      |
 | `tab` create, update, delete; `pp-template` create, update, delete | keine Policies; Inhalte von Tabs schreiben nur die Routen der Bausteine                     |
 | `tab.findOne`                                                      | Der Controller antwortet mit 403. Die Web-App liest nie einen einzelnen Tab                 |
@@ -71,8 +74,8 @@ Warum `user.find` freigeschaltet bleiben muss, steht unter den
 | `POST /pp-template/newLocale` | `explorer.create` auf `pp-template` und auf `tab` |
 | `POST /tab-copy/to-locales`   | `explorer.update` auf `tab`                       |
 
-`pp-template.newLocale` steht trotzdem als Aktion in „Users & Permissions", wie jede Aktion eines
-Controllers. Eine Route in der Content-API hat sie nicht mehr.
+In „Users & Permissions" tauchen `pp-template.newLocale` und `tab-copy.copyToLocales` nicht auf.
+Strapi listet dort nur Aktionen, die eine Route in der Content-API haben.
 
 ## Lesende Routen
 
@@ -168,15 +171,15 @@ von Strapi mit: `auth.callback`, `auth.register`, `auth.connect`, `auth.refresh`
 > Die Tests prüfen, dass Rechte und Policies verdrahtet sind. Ob jede freigeschaltete Aktion
 > abgesichert ist, prüft kein Test — dafür ist die Tabelle oben da.
 
-| Test (unter `code/cms/tests/unit/`)                          | Prüft                                                                                   |
-| ------------------------------------------------------------ | --------------------------------------------------------------------------------------- |
-| `bootstrap/setupPermissions.test.js`                         | Der Start schaltet genau `REVIEWED_ACTIONS` frei                                        |
-| `policies/api-token.test.js`                                 | Jede Policy (aus dem Dateisystem gesucht) lehnt eine Anfrage ohne `ctx.state.user` ab   |
-| `extensions/users-permissions.test.js`, `upload.test.js`     | Die Policies hängen an ihren Routen. Fehlt eine geschützte Route, startet das CMS nicht |
-| `policies/can-upload-file.test.js`, `config/plugins.test.js` | Erlaubte Upload-Typen und die Deny-Liste für SVG, HTML, XML und JS                      |
-| `api/private-relations.test.js`                              | Die privaten Rückwege von Relationen, gegen den echten Validator von Strapi             |
-| `api/building-block/routes.test.js`                          | Welche Route der Bausteine welche der 2 Policies trägt                                  |
-| `register.test.js`                                           | Die Admin-Routen sind als `admin` angemeldet und haben ihre Policies                    |
+| Test (unter `code/cms/tests/unit/`)                                 | Prüft                                                                                   |
+| ------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `bootstrap/setupPermissions.test.js`                                | Die Liste in `setupPermissions.js` schaltet genau `REVIEWED_ACTIONS` frei               |
+| `policies/api-token.test.js`                                        | Jede Policy (aus dem Dateisystem gesucht) lehnt eine Anfrage ohne `ctx.state.user` ab   |
+| `extensions/users-permissions.test.js`, `extensions/upload.test.js` | Die Policies hängen an ihren Routen. Fehlt eine geschützte Route, startet das CMS nicht |
+| `policies/can-upload-file.test.js`, `config/plugins.test.js`        | Erlaubte Upload-Typen und die Deny-Liste für SVG, HTML, XML und JS                      |
+| `api/private-relations.test.js`                                     | Die privaten Rückwege von Relationen, gegen den echten Validator von Strapi             |
+| `api/building-block/routes.test.js`                                 | Welche Route der Bausteine welche der 2 Policies trägt                                  |
+| `register.test.js`                                                  | Die Admin-Routen sind als `admin` angemeldet und haben ihre Policies                    |
 
 ## Wo liegt der Code?
 

@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Schulen, Accounts, Protopraktiken und ihre
 Bausteine. Es ist ein [Strapi](https://strapi.io)-Projekt und liegt unter `code/cms`.
@@ -29,7 +29,7 @@ Wie die Teile zusammenspielen, steht in [Architektur](architektur.md).
 1. In das CMS-Verzeichnis wechseln und die `.env` aus der Vorlage anlegen.
 
     ```bash
-    cd smasch/code/cms
+    cd SMASCHPlatform/code/cms
     cp .env.example .env
     ```
 
@@ -65,21 +65,24 @@ committeten `schema.json`-Dateien sind die Versionierung.
 
 ## Umgebungsvariablen (.env)
 
-> Diese Variablen musst du vor dem ersten Start setzen.
-> Die vollständige Liste steht in `code/cms/README.md` und der [Strapi-Doku](https://docs.strapi.io/cms/configurations/environment).
+> Die meisten dieser Variablen musst du vor dem ersten Start setzen.
+> Alle Variablen stehen in `code/cms/.env.example`, die von Strapi selbst erklärt die [Strapi-Doku](https://docs.strapi.io/cms/configurations/environment).
 
-| Variable                                                                                                           | Zweck                                                                                       | Beispiel / Platzhalter |
-| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ---------------------- |
-| `APP_KEYS`                                                                                                         | Session-Schlüssel von Strapi (kommaseparierte Liste)                                        | `<key1>,<key2>`        |
-| `API_TOKEN_SALT`                                                                                                   | Salt für API-Tokens                                                                         | `<zufaelliger-string>` |
-| `TRANSFER_TOKEN_SALT`                                                                                              | Salt für Transfer-Tokens                                                                    | `<zufaelliger-string>` |
-| `JWT_SECRET`                                                                                                       | Signiert die Nutzer-Sessions und die Sessions im Admin-Panel                                | `<zufaelliger-string>` |
-| `ADMIN_JWT_SECRET`                                                                                                 | Steht in der Vorlage, wird zurzeit aber nicht gelesen: `config/admin.js` nutzt `JWT_SECRET` | `<zufaelliger-string>` |
-| `DATABASE_NAME`                                                                                                    | Name der Datenbank                                                                          | `strapi`               |
-| `DATABASE_USERNAME`                                                                                                | Datenbank-Benutzer                                                                          | `strapi`               |
-| `DATABASE_PASSWORD`                                                                                                | Datenbank-Passwort (frei wählbar)                                                           | `<db-passwort>`        |
-| `ADMIN_USER_MAIL` / `ADMIN_USER_PASSWORD` / `ADMIN_USER_USERNAME` / `ADMIN_USER_FIRSTNAME` / `ADMIN_USER_LASTNAME` | Der Admin-Account, den das CMS beim ersten Start anlegt. Fehlt ein Wert, legt es keinen an  | `admin@example.org`    |
-| `ADD_MOCK_DATA`                                                                                                    | Spielt zusätzlich Test-Daten ein (siehe [Grunddaten](#grunddaten))                          | `true`                 |
+| Variable                                                                                                           | Zweck                                                                                                                                     | Beispiel / Platzhalter  |
+| ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `APP_KEYS`                                                                                                         | Session-Schlüssel von Strapi (kommaseparierte Liste)                                                                                      | `<key1>,<key2>`         |
+| `API_TOKEN_SALT`                                                                                                   | Salt für API-Tokens                                                                                                                       | `<zufaelliger-string>`  |
+| `TRANSFER_TOKEN_SALT`                                                                                              | Salt für Transfer-Tokens                                                                                                                  | `<zufaelliger-string>`  |
+| `JWT_SECRET`                                                                                                       | Signiert die Nutzer-Sessions und die Sessions im Admin-Panel                                                                              | `<zufaelliger-string>`  |
+| `ADMIN_JWT_SECRET`                                                                                                 | Steht in der Vorlage, wird zurzeit aber nicht gelesen: `config/admin.js` nutzt `JWT_SECRET`                                               | `<zufaelliger-string>`  |
+| `DATABASE_NAME`                                                                                                    | Name der Datenbank                                                                                                                        | `strapi`                |
+| `DATABASE_USERNAME`                                                                                                | Datenbank-Benutzer                                                                                                                        | `strapi`                |
+| `DATABASE_PASSWORD`                                                                                                | Datenbank-Passwort (frei wählbar)                                                                                                         | `<db-passwort>`         |
+| `ADMIN_USER_MAIL` / `ADMIN_USER_PASSWORD` / `ADMIN_USER_USERNAME` / `ADMIN_USER_FIRSTNAME` / `ADMIN_USER_LASTNAME` | Der Super-Admin-Account, den das CMS anlegt. Fehlt ein Wert oder ist er leer, legt es keinen an                                           | `admin@example.org`     |
+| `ADD_MOCK_DATA`                                                                                                    | Spielt zusätzlich Test-Daten ein, nur bei genau `true` (siehe [Grunddaten](#grunddaten)). Die Vorlage steht auf `false`                   | `true`                  |
+| `FRONTEND_BASE_URL`                                                                                                | Adresse der Web-App, ohne `/` am Ende. Der Link in der Bestätigungs-E-Mail zeigt darauf. Ohne Wert bleibt die Standard-Vorlage von Strapi | `http://localhost:3001` |
+
+Die `NODEMAILER_*`-Variablen in der Vorlage brauchst du lokal nicht.
 
 Die Schlüssel und Salts sind zufällige Strings. Einen erzeugst du mit `openssl rand -base64 32`.
 `APP_KEYS` ist eine durch Kommas getrennte Liste solcher Strings. Lokal darfst du dir alle Werte
@@ -115,7 +118,7 @@ Entferne sie im Strapi-Admin-Panel unter **Settings** → **Users & Permissions 
 
 **So geht's:**
 
-1. Im Strapi-Admin-Panel unter **Settings → API Tokens** ein neues Token anlegen.
+1. Im Strapi-Admin-Panel unter **Einstellungen** → **API-Tokens** ein neues Token anlegen.
 2. Als Typ **Custom** wählen. ⚠️ Achtung: Ein Token mit **Full access** umgeht alle Rechte (siehe
    [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht)).
 3. Genau die Aktionen aus der Tabelle [API-Token](berechtigungen.md#api-token) freischalten.
@@ -133,14 +136,17 @@ Danach kann die Web-App das lokale CMS mit diesem Token erreichen (siehe [Web-Ap
 
 > Beim ersten Start füllt das CMS die leere Datenbank mit Grunddaten.
 
-Das CMS legt die Inhalte beim Booten an (`code/cms/src/bootstrap/seedDB.js`), aber nur in Tabellen,
-die noch leer sind:
+Das CMS legt die Inhalte bei jedem Start an (`code/cms/src/bootstrap/seedDB.js`), aber nur in
+Tabellen, die noch leer sind:
 
 - Sprachen, Fächer, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
 - Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ, 2 erfundene Tandemschulen (die
   „Gesamtschule Musterstadt" und die „Szkoła Podstawowa Przykładowo") und Testkonten aus
-  `code/cms/src/seed/mock/`.
-- Die Rechte der Rolle `authenticated` (siehe [Berechtigungen](berechtigungen.md)).
+  `code/cms/src/seed/mock/`. Die Vorlage `.env.example` steht auf `false`; stell den Wert vor dem
+  ersten Start um.
+
+Unabhängig davon schaltet jeder Start die Rechte der Rolle `authenticated` frei
+(`code/cms/src/bootstrap/setupPermissions.js`, siehe [Berechtigungen](berechtigungen.md)).
 
 Die Seed-Daten legen nur `de` und `en` an; auf einer frischen Datenbank fehlen die polnischen
 Inhalte. Protopraktiken legt der Start nicht an. Produktionsdaten brauchst du nicht — der normale
@@ -162,7 +168,8 @@ Passwort `smasch-demo`.
 ## Nützliche Befehle
 
 > Die Befehle aus `code/cms/package.json`. Für den Container-Betrieb brauchst du nur `./localUp.sh`.
-> Diese hier sind für den nativen Betrieb und die Entwicklung.
+> Diese hier sind für den nativen Betrieb und die Entwicklung. Führe vorher einmal `npm install` in
+> `code/cms` aus.
 
 | Befehl                   | Was er tut                                                     |
 | ------------------------ | -------------------------------------------------------------- |
@@ -186,9 +193,15 @@ Passwort `smasch-demo`.
   `3306` nicht. Warum: Die Container-Datei bildet MySQL auf den Host-Port `3307` ab. Was tun: Auf dem
   Host Port `3307` verwenden; im Container selbst bleibt es `3306`.
 - **Eine Änderung in der `.env` wirkt nicht** — Was passiert: Du änderst einen Wert, aber das CMS
-  verhält sich wie vorher. Warum: Manche Werte stecken schon im Daten-Volume (z. B. der Admin-Account
-  oder die Datenbank). Was tun: `./localUp.sh` neu ausführen; hilft das nicht, das betroffene Volume
-  entfernen (`podman volume rm <name>`) und neu starten.
+  verhält sich wie vorher. Warum: Manche Werte stecken schon im Daten-Volume (z. B. die Datenbank).
+  Was tun: `./localUp.sh` neu ausführen; hilft das nicht, das betroffene Volume entfernen
+  (`podman volume rm <name>`) und neu starten.
+- **Ein zweiter Super-Admin nach einer Änderung an `ADMIN_USER_*`** — Was passiert: Nach einer
+  neuen `ADMIN_USER_MAIL` gibt es 2 Super-Admins; ein neues `ADMIN_USER_PASSWORD` greift dagegen
+  nicht. Warum: Jeder Start sucht den Account über die E-Mail-Adresse. Findet er keinen, legt er
+  einen neuen an; einen gefundenen Account ändert er nicht. Was tun: Den überzähligen
+  Account im Strapi-Admin-Panel unter **Einstellungen** → **Benutzer** löschen. Ein Passwort dort
+  ändern, nicht in der `.env`.
 
 ## Siehe auch
 
@@ -203,10 +216,10 @@ Passwort `smasch-demo`.
 
 - [ ] `code/cms/README.md`: den Setup-Text durch einen Link auf diese Seite ersetzen (braucht ein Go,
       weil es im CMS-Verzeichnis liegt). (→ Birte/Milan)
-- [ ] Die `NODEMAILER_*`-Variablen (Betrieb) nach „07 Betreiben" umziehen, sobald das Kapitel
-      existiert. (→ Birte/Milan)
+- [ ] „Umgebungsvariablen": die `NODEMAILER_*`-Variablen des CMS in „07 Betreiben" beschreiben und
+      von hier verlinken, sobald das Kapitel existiert. (→ Birte/Milan)
 - [ ] Auf `01-schnellstart/` verlinken, sobald es existiert. Dort steht der erste Start mit einem
-      Befehl.
+      Befehl. (→ Birte/Milan)
 
 **Zu prüfen:**
 

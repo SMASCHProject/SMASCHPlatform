@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Wer auf der Plattform arbeiten will, loggt sich zuerst ein. Die Web-App prüft dann bei jeder Seite, ob du
 angemeldet bist. Dafür merkt sie sich deine Anmeldung in einem Cookie — einer kleinen Datei im
