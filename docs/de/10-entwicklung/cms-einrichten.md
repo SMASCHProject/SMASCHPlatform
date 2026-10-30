@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-29
 
-Das **CMS**(**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Schulen, Accounts, Protopraktiken und ihre
+Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Schulen, Accounts, Protopraktiken und ihre
 Bausteine. Es ist ein [Strapi](https://strapi.io)-Projekt und liegt unter `code/cms`.
 Diese Seite zeigt dir, wie du das CMS lokal in Containern startest, einen Admin-Account bekommst und
 ein API-Token erzeugst, damit die Web-App mit dem CMS reden kann. Wie du die Web-App einrichtest,
@@ -146,4 +146,4 @@ du dafür nicht — der normale Start (`./localUp.sh`) importiert keine.
 **Zu prüfen:**
 
 - [ ] „CMS starten": das Setup einmal frisch durchspielen und bestätigen, dass Admin-Login und
-      Demo-Daten erscheinen.(→ Aliena/jemand ohne Entwicklungsumgebung)
+      Demo-Daten erscheinen. (→ Aliena/jemand ohne Entwicklungsumgebung)
