@@ -88,7 +88,9 @@ _Folgt._
 Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 
 - [Übersicht](de/10-entwicklung/README.md) · [Overview (en)](en/10-entwicklung/README.md)
-- [Lokale Umgebung](de/10-entwicklung/lokale-umgebung.md)
+- [Werkzeuge installieren](de/10-entwicklung/werkzeuge-installieren.md)
+- [CMS lokal einrichten](de/10-entwicklung/cms-einrichten.md)
+- [Web-App lokal einrichten](de/10-entwicklung/web-app-einrichten.md)
 - [Architektur](de/10-entwicklung/architektur.md)
 - [Kopplung von Web-App und CMS](de/10-entwicklung/cms-kopplung.md)
 - [Anmeldung und Session](de/10-entwicklung/anmeldung-und-session.md)

@@ -2,7 +2,7 @@
 
 > **For:** Developers
 >
-> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-14
+> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-29
 
 The SMASCH platform should be usable by everyone. That includes people who don't see well, who don't use a
 mouse, or who use a [screen reader](../glossar.md#screen-reader).

@@ -256,16 +256,15 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 **Vor dem Release:**
 
 - [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald die Seite
-      zu Tandemschulen existiert.
+      zu Tandemschulen existiert. (→ Birte/Milan)
 - [ ] „Den Assistenten öffnen": den Screenshot `protopraktik-anlegen-schritte.png` machen
-      (Platzhalter im Text).
+      (Platzhalter im Text). (→ Birte/Milan)
 
 **Zu prüfen:**
 
 - [ ] „Passwort zurücksetzen bei Gruppenkonten": Die E-Mail zum Zurücksetzen geht an eine Person,
       der die Protopraktik gehört. Gelesen in `resolveRecoveryEmails`; nicht mit einer echten
-      E-Mail ausprobiert.
-- [ ] „Schritt 3": mit einem Gruppennamen speichern, den es schon gibt.
+      E-Mail ausprobiert. (→ Aliena/Testperson)
 ```
 
 - **Position:** immer die letzte Sektion einer Seite — Themenseite, Kapitel-README oder
@@ -280,6 +279,8 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
       Request gesehen."
 - **Ein Punkt, eine Aufgabe.** Beginne mit dem Namen des Themas in Anführungszeichen, damit man die
   Stelle findet. Schreib so, dass jemand anderes die Aufgabe ohne Rückfrage erledigen kann.
+- **Jeder Punkt nennt am Ende, wer ihn übernimmt** — in Klammern mit Pfeil, direkt hinter dem letzten
+  Satz: `(→ Birte/Milan)`. Mehrere Namen trennt ein `/`. So ist klar, bei wem der offene Punkt liegt.
 - **Erledigt heißt gelöscht.** Hak die Box nicht ab — lösch den Punkt. Sind beide Gruppen leer,
   löschst du die Sektion.
 - **Platzhalter bleiben im Text.** Ein Screenshot-Platzhalter oder ein Satz wie „Die vollständigen
@@ -299,6 +300,34 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
   nicht als „Issue anlegen für …".
 - **Wird nicht übersetzt.** Die Sektion gibt es nur in `de/`. Ändert ein Punkt später die deutsche
   Seite, zieht die Übersetzung nach wie bei jeder anderen Änderung.
+
+### 2.4 Einladen zum Mitwirken und Nachnutzen
+
+Die SMASCH-Plattform ist Open Source. Die Doku darf zeigen, dass das Weiterverwenden der Inhalte und
+das Mitwirken am Projekt erwünscht sind — **dezent und an der passenden Stelle**, nicht als Daueraufruf (siehe
+[Ansprache](#ansprache)). Ein solcher Hinweis ist ein **Kann**, keine Pflicht.
+
+Form: ein Zitatblock mit fetter Bezeichnung, wie ein Hinweis. So ist er auf einen Blick erkennbar
+und überspringbar. Es gibt zwei:
+
+- **Weiterverwenden** (englisch: **Reuse**) — für Leser:innen, die Code-Inhalte übernehmen. Gerne auch Möglichkeiten aufzeigen,
+  wie Teile des Codes anderweitig wiederverwendbar wären.
+- **Mitwirken** (englisch: **Get involved**) — für Beiträge zu Code und Doku. Am Ende einer
+  Zielgruppen-Sektion (meist der für Entwickler:innen) oder als Block in `## Siehe auch`.
+
+```markdown
+> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deine Schule
+> an. Nenne dieses Projekt als Quelle.
+
+> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen. Der Leitfaden
+> dazu (`CONTRIBUTING.md`) folgt.
+```
+
+Regeln, damit es nicht aufdringlich wird:
+
+- **Höchstens einer je Sektion**, und nur, wo er sich anbietet.
+- **Übersetzungen** zitieren die Bezeichnung in ihrer Sprache (**Reuse:**, **Get involved:**), wie
+  jede andere Beschriftung auch.
 
 ---
 
@@ -511,6 +540,10 @@ Beispiele für Einfache Sprache:
 - Keine Wörter, die Leser:innen klein machen: **„einfach", „natürlich", „offensichtlich",
   „selbstverständlich"** streichen, ebenso „nur" im Sinn von „das ist nur ein Klick". Was für dich
   einfach ist, ist es für andere vielleicht nicht.
+- **Einladend, nicht drängend.** Die SMASCH-Plattform ist Open Source — die Doku darf zeigen, dass
+  Nachnutzen und Mitwirken erwünscht sind. Tu das dezent: ein freundlicher Hinweis an der passenden Stelle, kein
+  Daueraufruf. Wie und wo ein solcher Hinweis steht, beschreibt
+  [Abschnitt 2.4](#24-einladen-zum-mitwirken-und-nachnutzen).
 
 ### Begriffe
 
@@ -747,11 +780,11 @@ Lies zuerst docs/de/NN-kapitel/<seite>.md (Sektion „Für Entwickler:innen"). �
 
 **Vor dem Release:**
 
-- [ ] „<Thema>": …
+- [ ] „<Thema>": … (→ <Name>)
 
 **Zu prüfen:**
 
-- [ ] „<Thema>": <Aussage>. Geprüft: … Nicht geprüft: …
+- [ ] „<Thema>": <Aussage>. Geprüft: … Nicht geprüft: … (→ <Name>)
 ````
 
 ---
@@ -762,16 +795,17 @@ Diese Entscheidungen haben wir mit Absicht getroffen. Wer eine ändern will, bes
 Die Entscheidungen zur Doku als Ganzes stehen in
 [So schreiben wir die Doku](write_doc.md#12-bewusste-entscheidungen).
 
-| Entscheidung                                                             | Warum                                                                                      |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Technische Tiefe in `<details>`, nicht auf eigenen Seiten                | GitLab und GitHub zeigen die Blöcke ohne Werkzeug an, und sie stehen beim Kontext.         |
-| `Zuletzt geprüft` ist ein Datum, kein Commit-Hash                        | Der Hash verschwindet beim Squash-Merge.                                                   |
-| Offene Punkte stehen auf der Seite, in der TODO-Sektion                  | Sie bleiben nach dem Merge bei ihrem Text. Eine Suche zeigt, was noch fehlt.               |
-| Screenshots nur in der deutschen Oberfläche                              | Ein Bildsatz statt einer pro Sprache. Bilder veralten schneller als Text.                  |
-| Übersetzungen zitieren Beschriftungen der Oberfläche in ihrer Sprache    | Leser:innen sehen ihre eigene Oberfläche. Die Wörterbücher passen 1:1 über die Keys.       |
-| Diagramme mit Mermaid                                                    | Lassen sich bearbeiten und übersetzen.                                                     |
-| „nur" steht nicht auf der Liste der Wörter, die Leser:innen klein machen | Meist heißt es „ausschließlich" und ist richtig.                                           |
-| Geschlechtergerecht zuerst neutral, sonst mit Doppelpunkt                | Neutrale Formen lesen sich am flüssigsten; der Doppelpunkt ist kürzer als Doppelnennungen. |
+| Entscheidung                                                             | Warum                                                                                                      |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Technische Tiefe in `<details>`, nicht auf eigenen Seiten                | GitLab und GitHub zeigen die Blöcke ohne Werkzeug an, und sie stehen beim Kontext.                         |
+| `Zuletzt geprüft` ist ein Datum, kein Commit-Hash                        | Der Hash verschwindet beim Squash-Merge.                                                                   |
+| Offene Punkte stehen auf der Seite, in der TODO-Sektion                  | Sie bleiben nach dem Merge bei ihrem Text. Eine Suche zeigt, was noch fehlt.                               |
+| Screenshots nur in der deutschen Oberfläche                              | Ein Bildsatz statt einer pro Sprache. Bilder veralten schneller als Text.                                  |
+| Übersetzungen zitieren Beschriftungen der Oberfläche in ihrer Sprache    | Leser:innen sehen ihre eigene Oberfläche. Die Wörterbücher passen 1:1 über die Keys.                       |
+| Diagramme mit Mermaid                                                    | Lassen sich bearbeiten und übersetzen.                                                                     |
+| „nur" steht nicht auf der Liste der Wörter, die Leser:innen klein machen | Meist heißt es „ausschließlich" und ist richtig.                                                           |
+| Geschlechtergerecht zuerst neutral, sonst mit Doppelpunkt                | Neutrale Formen lesen sich am flüssigsten; der Doppelpunkt ist kürzer als Doppelnennungen.                 |
+| Einladen zum Mitwirken/Nachnutzen ist ein „Kann", als Hinweis-Block      | Dezent statt aufdringlich; die fette Bezeichnung macht ihn überspringbar, eine Pflicht würde ihn abnutzen. |
 
 ---
 

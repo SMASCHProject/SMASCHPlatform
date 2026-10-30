@@ -24,9 +24,11 @@ Code steht daneben unter `code/web/` (Frontend) und `code/cms/` (Strapi-CMS) und
 beiden Arbeits-Repos dorthin gespiegelt; die Doku schreibst und änderst du hier.
 
 - **Pfade zeigen auf `code/web/…` und `code/cms/…`** — die Stelle im Code, die eine Seite meint.
-- **Noch nicht vorhanden:** `AGENTS.md`, `SECURITY.md`, die `make`-Befehle, `example-protopractice/`
-  und die `LICENSE`-Dateien. Du darfst sie erwähnen, aber noch nicht verlinken. Statt `make` nennst
-  du die heutigen Befehle (`npm run dev`, `./localUp.sh`).
+- **Noch nicht vorhanden:** `SECURITY.md`, `example-protopractice/` und die
+  `LICENSE`-Dateien. Du darfst sie erwähnen, aber es gibt noch nichts zu verlinken.
+- **`make`:** Die Dev-Ziele (`make all`, `make cms`, `make web`, `make logs`, `make down`,
+  `make install`) stehen im `Makefile`. `make demo` und `make backup` gibt es noch nicht, statt
+  ihrer nennst du die heutigen Befehle (`./localUp.sh`).
 - **Veröffentlicht wird auf GitHub.** Ein „Merge Request" heißt dort „Pull Request".
 
 ---
@@ -95,8 +97,8 @@ doppelt:
 
 - `01-schnellstart/` — die Demo mit einem Befehl und die erste Anmeldung. Keine Konfiguration.
 - `07-betreiben/` — die Plattform auf einem Server einrichten und konfigurieren.
-- `10-entwicklung/lokale-umgebung.md` — die Umgebung zum Entwickeln. Für den ersten Start
-  verlinkt sie auf `01`.
+- `10-entwicklung/cms-einrichten.md` und `10-entwicklung/web-app-einrichten.md` — die Umgebung zum
+  Entwickeln, getrennt nach CMS und Web-App. Für den ersten Start verlinken sie auf `01`.
 
 **Faustregel:** Ordne eine Seite nach der Frage ein, mit der jemand sie sucht. „Warum kann die
 Schülergruppe mein Post-it nicht löschen?" ist eine Rollenfrage (`05`), auch wenn die Antwort im
@@ -132,19 +134,21 @@ verlinken dann dorthin, statt ihn zu wiederholen.
 
 Startliste für `10-entwicklung/` (darf wachsen):
 
-| Datei                 | Inhalt                                                                                    |
-| --------------------- | ----------------------------------------------------------------------------------------- |
-| `README.md`           | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
-| `architektur.md`      | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
-| `lokale-umgebung.md`  | Repo klonen, `make up`, Ports, typische Probleme beim Einrichten                          |
-| `inhaltsmodell.md`    | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
-| `cms-kopplung.md`     | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
-| `mehrsprachigkeit.md` | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |
-| `testen.md`           | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
-| `barrierefreiheit.md` | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
-| `sicherheit.md`       | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
-| `berechtigungen.md`   | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens           |
-| `konventionen.md`     | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
+| Datei                       | Inhalt                                                                                    |
+| --------------------------- | ----------------------------------------------------------------------------------------- |
+| `README.md`                 | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
+| `architektur.md`            | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
+| `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows)                                |
+| `cms-einrichten.md`         | CMS lokal: Container starten, Ports, Admin-Account, Rolle `public`, API-Token, Grunddaten |
+| `web-app-einrichten.md`     | Web-App lokal: Repo klonen, `.env`, `make`-Befehle, typische Probleme beim Einrichten     |
+| `inhaltsmodell.md`          | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
+| `cms-kopplung.md`           | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
+| `mehrsprachigkeit.md`       | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |
+| `testen.md`                 | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
+| `barrierefreiheit.md`       | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
+| `sicherheit.md`             | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
+| `berechtigungen.md`         | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens           |
+| `konventionen.md`           | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
 [Entwicklungsseite](write_page.md#44-entwicklungsseite-10-entwicklung).
@@ -174,8 +178,8 @@ Steht etwas schon in einem Kapitel, verlinken die READMEs darauf, statt es zu wi
 
 ## 2. Zielgruppen
 
-Wir schreiben für 3 Gruppen. Die **Nutzer:innen** teilen sich in Rollen auf, weil die SMASCH-Plattform ihnen
-unterschiedliche Dinge erlaubt.
+Wir schreiben für 3 Gruppen. Die **Nutzer:innen** teilen sich in Rollen auf, weil die SMASCH-Plattform
+ihnen unterschiedliche Dinge erlaubt.
 
 | Gruppe               | Rolle                  | Wer ist das?                                                                                 | Anmeldung                      |
 | -------------------- | ---------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ |
@@ -292,6 +296,9 @@ das Issue verlinken. Ist der Bug behoben, verschwindet der Workaround.
 - Der Code hat seine eigene Lizenz (`LICENSE` in der Repo-Wurzel). Code-Beispiele in der Doku
   dürfen zusätzlich unter der Code-Lizenz genutzt werden.
 - Wer zur Doku beiträgt, stimmt zu, dass der Beitrag unter CC BY 4.0 steht.
+- **Zeig, dass beides erwünscht ist.** Die Doku darf dezent zum Weiterverwenden und Mitwirken einladen.
+  Call-to-actions an passender Stelle, nicht aufdringlich. Wie ein solcher Hinweis aussieht und wo er steht,
+  beschreibt [So ist eine Seite aufgebaut](write_page.md#24-einladen-zum-mitwirken-und-nachnutzen).
 - **Fremde Bilder nur unter CC0 oder CC BY** — im Zweifel weglassen. Quelle und Lizenz stehen
   direkt unter dem Bild.
 
@@ -362,8 +369,8 @@ zusätzlich:
 
 Wenn du fertige Doku reviewst, halte dich an diese Vorgaben:
 
-Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Schulpartnerschaften mit einem Strapi-CMS. Die Doku
-wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
+Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Schulpartnerschaften mit einem
+Strapi-CMS. Die Doku wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
 TODO-Sektion ist in diesem Stadium erwartet — melde das nicht als Befund.
 
 Schwerpunkt des Reviews: Ist das eine gute, lesbare, knappe und sauber aufgebaute Doku? **Kein**
@@ -392,6 +399,9 @@ Dimensionen des Reviews:
    oder Listen, Überschriftenebenen, Screenshot-Platzhalter, die später Alt-Text brauchen.
 8. Alles, was dem Projekt in einem öffentlichen Open-Source-Repo peinlich wäre (Ton, interner
    Jargon, durchgesickerte interne Details, allzu offene Beschreibungen von Bugs).
+9. Einladung zum Mitwirken und Nachnutzen: Nutzt die Seite, wo es sich anbietet, einen dezenten
+   Hinweis zum Weiterverwenden oder Mitwirken? Ist er ein „Kann", höchstens einer je Sektion, und
+   nicht aufdringlich? Verlinkt er keine noch fehlenden Dateien (`CONTRIBUTING.md`)?
 
 Ausgabeformat: eine nummerierte Liste von Befunden, die wichtigsten zuerst. Für jeden Befund: Datei
 
@@ -439,6 +449,9 @@ Mit ⚙ markierte Punkte prüft `npm run lint:docs` mit.
 - [ ] Neue Fachbegriffe im Glossar und beim ersten Vorkommen verlinkt
 - [ ] Bilder: Testdaten, ⚙ Alt-Text, richtiger Ordner, fremde Bilder mit Quelle und Lizenz
 - [ ] ⚙ Relative Links funktionieren; keine absoluten Links auf das eigene Repo
+- [ ] Wo es sich anbietet, lädt ein dezenter Hinweis zum Weiterverwenden (CC BY) oder Mitwirken ein —
+      höchstens einer je Sektion, als „Kann"; Links auf noch fehlende Dateien stehen in der
+      TODO-Sektion
 
 ---
 
@@ -462,6 +475,7 @@ Die Entscheidungen zum Format einer Seite stehen in
 | Sicherheitslücken und akzeptierte Risiken bleiben intern       | Die Doku ist öffentlich.                                                                          |
 | Seiten von einer KI beginnen als „noch nicht geprüft"          | Nur ein Mensch kann die Schritte in der laufenden App ausprobieren.                               |
 | Bekannte Bugs kommen in Issues, nicht in die Doku              | Die Doku beschreibt, wie es funktionieren soll. Nach dem Bugfix bliebe eine falsche Seite zurück. |
+| Doku lädt dezent zum Mitwirken und Nachnutzen ein              | Open Source lebt von Beiträgen und Nachnutzung; ein aufdringlicher Daueraufruf nutzt sich ab.     |
 
 ---
 
@@ -479,6 +493,8 @@ löscht den Punkt hier. Offene Entscheidungen zum Format einer Seite stehen in
       of Origin).
 - [ ] **`SECURITY.md` anlegen.** Ein öffentliches Repo braucht ab dem ersten Tag einen Weg, um
       Sicherheitslücken vertraulich zu melden. [Abschnitt 6](#6-sicherheit-und-vertrauliches)
-      verweist darauf.
-- [ ] **Die 3 `make`-Befehle festlegen:** Namen und was sie tun (Entwurf: `make demo`, `make up`,
-      `make backup`). `01-schnellstart`, `07-betreiben` und `10-entwicklung` beschreiben sie.
+      verweist darauf. (→ Milan)
+- [ ] **Die `make`-Befehle für Demo und Betrieb festlegen:** Die Dev-Ziele (`make all`, `make cms`,
+      `make web`, `make logs`, `make down`, `make install`) gibt es im `Makefile` und
+      `10-entwicklung` beschreibt sie. Offen bleiben `make demo` (01-schnellstart, braucht die
+      Web-App im Compose) und `make backup` (07-betreiben, Sichern/Wiederherstellen). (→ Birte/Milan)

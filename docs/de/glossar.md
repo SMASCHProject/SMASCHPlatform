@@ -2,7 +2,7 @@
 
 > **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-27
+> **Zuletzt geprüft:** 2026-10-29
 
 Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat einen Satz in einfacher Sprache.
 
