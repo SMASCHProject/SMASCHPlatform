@@ -72,9 +72,11 @@ _Folgt._
 
 ### 08 Fehlerbehebung
 
-Etwas klappt nicht: was nun? · **Für:** alle
+Etwas klappt nicht beim Betreiben, Befüllen oder Entwickeln: was nun? · **Für:** Admins & Redaktion, Betreiber:innen, Entwickler:innen
 
-_Folgt._
+- [Übersicht](de/08-fehlerbehebung/README.md)
+- [Inhalte anlegen und übersetzen](de/08-fehlerbehebung/inhalte.md)
+- [Fehlerbehebung für Entwickler:innen](de/08-fehlerbehebung/entwicklung.md)
 
 ### 09 Datenschutz
 

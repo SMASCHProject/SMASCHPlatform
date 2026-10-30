@@ -4,8 +4,8 @@
 >
 > **Zuletzt geprüft:** 2026-10-29
 
-Diese Seite zeigt dir, wie du die Web-App von SMASCH lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
-Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liege. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
+Diese Seite zeigt dir, wie du die Web-App der SMASCH-Plattform lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
+Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liegen. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
 Du klonst das Repository, installierst die Pakete, füllst die Werte in die `.env` und startest den Dev-Server.
 Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" gedacht.
 
