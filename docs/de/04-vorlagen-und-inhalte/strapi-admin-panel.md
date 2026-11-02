@@ -75,7 +75,8 @@ gewählt ist.
 2. Öffne den Eintrag oder klicke auf **Neuer Eintrag**.
 3. Stell oben rechts die Sprache ein.
 4. Ändere den Text und klicke auf **Speichern**.
-5. Wiederhole das für die anderen Sprachen.
+5. Wiederhole das für die anderen Sprachen. Für Vorlagen und Tabs gibt es einen eigenen Weg: siehe
+   [Eine Protopraktik-Vorlage übersetzen](vorlage-uebersetzen.md).
 
 Woran du merkst, dass es geklappt hat: Lade die Seite in der Web-App neu und stell sie auf die
 Sprache, die du geändert hast. Dein Text erscheint.
