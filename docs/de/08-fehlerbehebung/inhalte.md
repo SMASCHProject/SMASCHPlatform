@@ -1,11 +1,11 @@
 # Inhalte anlegen und übersetzen
 
-> **Für:** Admins & Redaktion · Entwickler:innen
+> **Für:** Admins & Redaktion
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Hier stehen bekannte Stolpersteine, wenn du eine SMASCH-Plattform-Instanz mit Inhalten füllst: das erste
-Konto, Schulen, Protopraktiken, Übersetzungen, etc.
+Hier stehen bekannte Stolpersteine, wenn du eine SMASCH-Plattform-Instanz mit Inhalten füllst: die
+Registrierung, Schulen, Übersetzungen usw.
 Sie sind nach dem Symptom geordnet, mit Ursache und Lösung.
 
 Findest du dein Problem nicht, hilf uns und anderen und liste es gern auf. Beschreibe den Hergang
@@ -22,8 +22,10 @@ Die Registrierung ist nicht in der Oberfläche verlinkt. Du erreichst sie, indem
 Adresse deiner Instanz anhängst (zum Beispiel `https://deine-smasch-adresse/signup`). Dort legst du
 ein Lehrkräfte-Konto an und wählst eine Schule aus. Die Schule muss also schon existieren (siehe unten).
 
-Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht beim ersten Start des CMS,
-nicht über `/signup` — siehe [CMS lokal einrichten](../10-entwicklung/cms-einrichten.md).
+Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht nicht über `/signup`. Die
+Betreiber:innen können es beim Start anlegen lassen. Sonst zeigt das Panel beim ersten Aufruf von
+`/admin` ein Formular. Mehr dazu in
+[Konten im Strapi-Admin-Panel](../05-nutzer-rollen-berechtigungen/strapi-konten.md#das-erste-konto-anlegen).
 
 ## Wie lege ich eine Schule an?
 
@@ -35,15 +37,16 @@ Schulen werden nicht in der Plattform erstellt, sondern im **Strapi-Admin-Panel*
 Die Web-App zeigt und verwaltet nur Schulen, die es schon gibt. Lege die Schule also im Strapi-Admin-Panel an,
 danach steht sie in der Web-App und bei der Registrierung zur Auswahl.
 
-## Einer Protopraktik oder einem Tab fehlt eine Sprachversion
+## Einem Tab fehlt eine Sprachversion
 
 _Für: Admins & Redaktion_
 
-> Ein Inhalt ist auf Deutsch da, aber die englische oder polnische Fassung fehlt oder weicht ab.
+> Ein Tab ist auf Deutsch da, aber die englische oder polnische Fassung fehlt oder weicht ab.
 
-Die Inhalte der Plattform werden **pro Sprache** gepflegt. Sprachversionen entstehen nicht von selbst, wenn du einen
-Inhalt auf Deutsch anlegst. Wie alle Sprachversionen im CMS erzeugt und abgeglichen werden, ist
-hier noch nicht beschrieben (siehe [TODO](#todo)).
+Viele Inhalte, zum Beispiel Tabs, Vorlagen oder die FAQ, werden **pro Sprache** gepflegt. Eine
+Protopraktik hat keine Sprachversionen, nur ihre Tabs. Sprachversionen entstehen nicht von selbst,
+wenn du einen Tab auf Deutsch anlegst. Wie du die Sprachen einer Vorlage anlegst, steht in
+[Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md).
 
 ## Siehe auch
 
@@ -56,7 +59,5 @@ hier noch nicht beschrieben (siehe [TODO](#todo)).
 
 - [ ] „Schule anlegen": die genaue Stelle und Beschriftung im Strapi-Admin-Panel ergänzen
       (Inhaltstyp, Menüpfad). (→ Birte/Milan)
-- [ ] „Fehlende Sprachversion": beschreiben, wie fehlende Sprachversionen im CMS entstehen und
-      abgeglichen werden (Tab-Kopie, Locale-Abgleich). (→ Birte/Milan)
 - [ ] Weitere Inhalts-Stolpersteine on the fly ergänzen, sobald sie auftreten (Schulen,
       Protopraktiken, Übersetzen). (→ Birte/Milan)

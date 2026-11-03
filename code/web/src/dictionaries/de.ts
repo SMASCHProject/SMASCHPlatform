@@ -502,7 +502,7 @@ export const de = {
         hide_introduction: 'Einführung ausblenden',
         close_dialog: 'Dialog schließen',
         comment_options: 'Optionen für den Kommentar von {name}',
-        protopractice_options: 'Optionen für diese Protopractice',
+        protopractice_options: 'Optionen für diese Protopraktik',
         language_menu: 'Sprache wählen',
         open_translation_options: 'Übersetzungsoptionen öffnen',
         send_comment: 'Kommentar senden',

@@ -60,7 +60,7 @@ Warum `user.find` freigeschaltet bleiben muss, steht unter den
 | `user.update`                                                      | Der Controller antwortet mit 403. Das Standard-`PUT /users/:id` hat keine Policy            |
 | `user.create`, `user.destroy`                                      | legen ein Konto mit beliebiger Rolle an oder löschen jedes Konto                            |
 | `user.count`                                                       | Der Controller antwortet mit 403. Die Web-App ruft `GET /users/count` nie auf               |
-| `school.create`, `school.delete`                                   | keine Policy; „eigene Schule" gibt es für eine Schule, die noch nicht existiert, nicht      |
+| `school.create`, `school.delete`                                   | keine Policy. Für eine Schule, die noch nicht existiert, gibt es keine „eigene Schule“.     |
 | `tab` create, update, delete; `pp-template` create, update, delete | keine Policies; Inhalte von Tabs schreiben nur die Routen der Bausteine                     |
 | `tab.findOne`                                                      | Der Controller antwortet mit 403. Die Web-App liest nie einen einzelnen Tab                 |
 
@@ -97,12 +97,15 @@ Für alle gilt:
 - `GET /users/:id` antwortet mit 404, wenn die `profileVisibility` des Kontos die Person nicht
   erreicht (eigene Schule, Tandemschule in beide Richtungen, alle). Gruppenkonten sehen keine
   Profile und haben keins.
-- Ein fremdes Konto enthält `email` nur, wenn `allowedToContact` die Kontaktaufnahme erlaubt, dazu
-  `canContact`. `schoolEditRights` gibt es nur innerhalb der eigenen Schule. Nie dabei sind
+- Ein fremdes Konto bekommt das Feld `canContact` (`true` oder `false`), außer es ist ein
+  Gruppenkonto. `email` ist nur dabei, wenn `canContact` `true` ist. `schoolEditRights` gibt es nur
+  innerhalb der eigenen Schule. Nie dabei sind
   `provider`, `confirmed`, `blocked`, `hasSeenWelcome`, `allowedToContact`, `profileVisibility` und
   `role`.
-- `filters`, `fields` und `sort` fallen weg. Strapi verknüpft die ID mit dem `where` der Anfrage.
-  Ohne diese Regel ließe sich über 200 oder 404 jede Spalte abfragen.
+- `filters`, `fields` und `sort` fallen weg. Strapi verknüpft die ID per UND mit dem `where` der
+  Anfrage. Ohne diese Regel antwortete die Route auf einen Filter wie
+  `filters[email][$startsWith]=a` je nach Treffer mit 200 oder 404 — so ließe sich jede Spalte
+  erraten.
 - `GET /users` und `GET /users/count` antworten mit 403.
 
 ### Protopraktiken lesen
@@ -139,7 +142,7 @@ Für alle gilt:
 
 ## API-Token
 
-> Das API-Token muss vom Typ **Custom** sein. Es darf genau die Aktionen, die Seiten ohne Anmeldung
+> Das API-Token muss vom Typ **Benutzerdefiniert** sein. Es darf genau die Aktionen, die Seiten ohne Anmeldung
 > brauchen — nicht mehr.
 
 Warum ein Token mit vollem Zugriff gefährlich ist, steht unter

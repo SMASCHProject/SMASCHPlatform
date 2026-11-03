@@ -11,8 +11,8 @@ hinzufügst und wie die Übersetzung mit [DeepL](../glossar.md#deepl) angebunden
 
 ## Drei Arten von Text
 
-> Die Plattform übersetzt 3 Arten von Text auf 3 verschiedenen Wegen. Bevor du etwas änderst,
-> kläre, zu welcher Art dein Text gehört.
+> Die Plattform zeigt 3 Arten von Text. Jede kommt auf einem anderen Weg zu ihrer Übersetzung.
+> Bevor du etwas änderst, kläre, zu welcher Art dein Text gehört.
 
 | Art                          | Beispiel                                     | Woher kommt die Übersetzung?                                                       |
 | ---------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -87,8 +87,9 @@ nächsten Neuladen. Bis dahin kann ein Pfad ohne Präfix noch auf die alte Sprac
 ## Der Namespace `a11y`
 
 > Im Namespace `a11y` stehen nur Texte, die nie sichtbar sind: Namen für Knöpfe, die nur ein Icon
-> zeigen, und Titel von Landmarks. Was man auf dem Bildschirm sieht, gehört in den Namespace des
-> Bildschirms.
+> zeigen, und Titel von Landmarks. Eine Ausnahme ist der Sprunglink `skip_to_content`: Er ist nur
+> sichtbar, solange er den Tastaturfokus hat. Was man auf dem Bildschirm sieht, gehört in den
+> Namespace des Bildschirms.
 
 - **Kein `aria-label` als festen Text in eine Komponente schreiben.** Der Text kommt aus
   `useTranslations('a11y')`, damit er in jeder Sprache stimmt. Beispiel in `MainAppHeader`:
@@ -148,8 +149,8 @@ speichert sie mit dem Text. Erst beim Klick auf **Übersetzen** geht der Text an
   `general.user-generated-content` mit `text` und `lang`. In der Web-App heißt der Typ
   `UserGeneratedContent`.
 - **Die Sprache erkennt die Web-App selbst, nicht DeepL.** `setLanguageForUGC` in
-  `code/web/src/utils/translate.ts` nutzt die Bibliothek `franc-min` und übersetzt deren Code mit
-  `mapFrancToDeepL` in einen `DeepLLanguageCode`. Kein `lang` bekommen Texte unter 10 Zeichen,
+  `code/web/src/utils/translate.ts` nutzt die Bibliothek `franc-min` und wandelt deren Code mit
+  `mapFrancToDeepL` in einen `DeepLLanguageCode` um. Kein `lang` bekommen Texte unter 10 Zeichen,
   Texte, deren Sprache `franc-min` nicht erkennt, und Texte in einer Sprache, die nicht in
   `francToDeepLMap` (`code/web/src/types/Language/mapping/mapLanguage.ts`) steht.
 - **Übersetzt wird nur auf Klick.** Die Hooks `useTranslateText` und `useTranslateTexts`
@@ -163,16 +164,18 @@ speichert sie mit dem Text. Erst beim Klick auf **Übersetzen** geht der Text an
   (`TranslateOptionsModal`) für 365 Tage und lädt danach die Seite neu.
 - **Die Liste der Zielsprachen** holt `fetchAndTranslateLanguages` von DeepL und lässt die Namen
   der Sprachen von DeepL in die Sprache der Oberfläche übersetzen. Das Ergebnis liegt im
-  Arbeitsspeicher des Servers, pro Zielsprache, bis der Server neu startet.
+  Arbeitsspeicher des Servers, pro Sprache der Oberfläche (`locale` in Großbuchstaben), bis der
+  Server neu startet.
 - **`translateText` und `fetchAndTranslateLanguages` verlangen eine Session.** Ohne Anmeldung
   lehnen sie ab, damit niemand ohne Konto das DeepL-Kontingent verbraucht (siehe
   [Rechte und Policies](sicherheit.md)). Die anderen beiden Actions in `translate.ts`,
   `setLanguageForUGC` und `getLanguageOfUGC`, erkennen nur die Sprache und rufen DeepL nicht auf.
 
 **Was an DeepL geht:** Den Knopf **Übersetzen** gibt es an Post-its, Beiträgen und Kommentaren,
-Antworten auf Reflexionsfragen, am Schulprofil (Interessen, Vision, Motivation) und am
-Nutzerprofil (Beruf, weitere Rolle, Interessen). Diese Texte schreiben auch Schüler:innen. Dazu
-kommen die Namen der Sprachen für den Dialog **Übersetzungsoptionen**.
+Antworten auf Reflexionsfragen, am Schulprofil (Interessen, Vision, Motivation), in der
+Schulübersicht (Vision der eigenen, der Tandem- und der öffentlichen Schulen) und am Profil einer
+anderen Person (Beruf, weitere Rolle, Interessen, Vision der Schule). Diese Texte schreiben auch
+Schüler:innen. Dazu kommen die Namen der Sprachen für den Dialog **Übersetzungsoptionen**.
 
 ## DeepL-Key und Tarif
 
@@ -196,7 +199,7 @@ Die Web-App liest 3 Umgebungsvariablen:
   du **DeepL API Growth**.
 - **Ohne Key** antworten `translateText` und `fetchAndTranslateLanguages` mit
   `DEEPL_API_KEY is not defined in environment variables.`. Die Oberfläche zeigt
-  **Übersetzung fehlgeschlagen. Bitte versuche es erneut.**, und der Dialog
+  **Übersetzung fehlgeschlagen. Bitte versuche es erneut.** Der Dialog
   **Übersetzungsoptionen** bleibt leer.
 - **Datenschutz:** DeepL ist ein externer Dienst. Die Texte, die beim Übersetzen an DeepL gehen,
   stammen auch von Schüler:innen. Wer die Plattform betreibt, muss das beim Datenschutz
@@ -217,8 +220,8 @@ Die Web-App liest 3 Umgebungsvariablen:
 
 ## Rezept: Ein neuer Text in der Oberfläche
 
-1. Wähle den Namespace: sichtbarer Text in den Namespace des Bildschirms, Text, der nie sichtbar
-   ist, nach `a11y`.
+1. Wähle den Namespace. Sichtbarer Text gehört in den Namespace des Bildschirms. Text, der nie
+   sichtbar ist, gehört in `a11y`.
 2. Trag den Key in `code/web/src/dictionaries/de.ts` ein. Platzhalter in geschweiften Klammern.
 3. Führe `npm run check` in `code/web/` aus. `tsc` meldet den fehlenden Key in `en.ts` und
    `pl.ts`.

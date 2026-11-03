@@ -581,8 +581,8 @@ describe('users-permissions extension', () => {
 
         describe('user.updateMe', () => {
             const FULL_PROFILE = {
-                firstname: 'Carina',
-                lastname: 'König',
+                firstname: 'Alex',
+                lastname: 'Beispiel',
                 pronouns: 'pronouns_she',
                 job: { text: 'Teacher' },
                 additionalRole: { text: 'Head of year' },
@@ -610,7 +610,7 @@ describe('users-permissions extension', () => {
                     populate: ['job', 'additionalRole', 'interests']
                 });
                 expect(ctx.send).toHaveBeenCalledWith(
-                    expect.objectContaining({ firstname: 'Carina', sanitized: true })
+                    expect.objectContaining({ firstname: 'Alex', sanitized: true })
                 );
             });
 

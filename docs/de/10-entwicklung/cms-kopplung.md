@@ -6,9 +6,10 @@
 
 Web-App und CMS teilen sich keinen Code. Trotzdem müssen an vielen Stellen beide Seiten
 zusammenpassen: Die Web-App fragt nach Feldern, die das CMS kennen muss, und schickt Daten, die
-das CMS annehmen muss. Diese Seite listet alle Stellen, die du in beiden Paketen gemeinsam ändern
-musst. Wie die beiden Programme grundsätzlich zusammenspielen, steht in
-[Architektur](architektur.md).
+das CMS annehmen muss. Diese Seite listet die wichtigsten Stellen, die du in beiden Paketen
+gemeinsam ändern musst. Die gespiegelten Rechteregeln der Web-App stehen auf
+[Zusammenspiel Web-App und CMS](sicherheit.md#zusammenspiel-web-app-und-cms). Wie die beiden
+Programme grundsätzlich zusammenspielen, steht in [Architektur](architektur.md).
 
 ## Kein geteilter Vertrag
 
@@ -52,10 +53,10 @@ schickt.
 
 </details>
 
-## Was das CMS still verwirft
+## Wo Felder still wegfallen oder abgelehnt werden
 
-> Viele Fehler zwischen Web-App und CMS erzeugen keine Fehlermeldung. Das CMS lässt dann nur ein
-> Feld weg.
+> Viele Fehler zwischen Web-App und CMS erzeugen keine Fehlermeldung: Dann fehlt nur ein Feld.
+> Ein unerlaubtes Feld in einer Schreibanfrage wird dagegen abgelehnt.
 
 - **`populate` ist eine Allowlist.** Lesezugriffe auf Protopraktiken, Schulen und Konten kürzen
   jedes `populate` auf ihre Liste. Ein neuer Pfad in der Web-App ohne Eintrag im CMS kommt nicht
@@ -93,8 +94,9 @@ schickt.
   innerhalb einer Komponente kommen mit, wenn du die Komponente populierst.
 - **Upload-Typ nur auf einer Seite erlaubt** — Was passiert: Die Web-App lässt die Datei zu, das
   CMS lehnt sie ab, oder umgekehrt. Warum: Die erlaubten Typen und die Deny-Liste stehen gespiegelt
-  in beiden Paketen. Was tun: `uploadPolicy.ts` und `upload-types.js` zusammen ändern. SVG, HTML,
-  XML und JS bleiben auf der Deny-Liste: Das CMS liefert Dateien von seiner eigenen Adresse aus.
+  in beiden Paketen. SVG, HTML, XML und JS stehen auf der Deny-Liste, weil das CMS Uploads von seiner
+  eigenen Adresse ausliefert. Was tun: `uploadPolicy.ts`, `upload-types.js` und die `allowedTypes` in
+  `src/components/building-block/*.json` zusammen ändern.
 - **Upload-Ordner nach einem Titel benannt** — Was passiert: Niemand darf die Datei später löschen
   oder verschieben. Warum: `upload-ownership.js` leitet die Rechte aus dem Namen des Unterordners
   ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`,

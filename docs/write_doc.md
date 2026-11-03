@@ -138,9 +138,9 @@ Startliste für `10-entwicklung/` (darf wachsen):
 | --------------------------- | ----------------------------------------------------------------------------------------- |
 | `README.md`                 | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
 | `architektur.md`            | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
-| `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows)                                |
+| `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows), Repo klonen                   |
 | `cms-einrichten.md`         | CMS lokal: Container starten, Ports, Admin-Account, Rolle `public`, API-Token, Grunddaten |
-| `web-app-einrichten.md`     | Web-App lokal: Repo klonen, `.env`, `make`-Befehle, typische Probleme beim Einrichten     |
+| `web-app-einrichten.md`     | Web-App lokal: `.env`, `make`-Befehle, typische Probleme beim Einrichten                  |
 | `inhaltsmodell.md`          | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
 | `cms-kopplung.md`           | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
 | `mehrsprachigkeit.md`       | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |

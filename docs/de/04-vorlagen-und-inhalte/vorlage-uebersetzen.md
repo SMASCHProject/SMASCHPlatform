@@ -55,9 +55,9 @@ Baustein in einer Sprache, fehlt dort der neue Eintrag.
 
 Die Untertabs eines Tabs kopiert die Aktion gleich mit. Du kannst sie aber auch einzeln kopieren.
 
-Die Aktion legt nur **fehlende** Sprachen an. Gibt es eine Sprache schon, lässt sie sie in Ruhe und
-meldet sie unter **Skipped**. Du kannst die Aktion also ohne Risiko noch einmal ausführen. Deine
-Übersetzungen bleiben erhalten.
+Die Aktion legt nur **fehlende** Sprachen an. Gibt es eine Sprache schon, lässt die Aktion sie in
+Ruhe und meldet sie unter **Skipped**. Du kannst die Aktion also ohne Risiko noch einmal ausführen.
+Deine Übersetzungen bleiben erhalten.
 
 Woran du merkst, dass es geklappt hat: Stell oben rechts die Sprache auf **English (en)**. Der Tab
 zeigt dieselben Bausteine wie auf Deutsch, mit den deutschen Texten.
@@ -154,9 +154,9 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
   Sprachversion trifft oder alle, ist offen: Strapi i18n führt Relationen je Sprachversion, der
   Kommentar in `copyTabToLocales` nennt `subtabs` eine gemeinsame Relation. Was tun: `subtabs`
   nur schreiben, wenn es etwas zu setzen gibt — wie `copyTabToLocales` es tut.
-- **Untertabs zweiter Ebene** — Was passiert: Sie bekommen keine neuen Sprachen. Warum:
-  `copyTabToLocales` lädt nur die direkten `subtabs` des Tabs. Was tun: Die Aktion auf dem Untertab
-  selbst ausführen, oder höchstens 2 Ebenen bauen.
+- **Untertab mit eigenen Untertabs (dritte Ebene)** — Was passiert: Seine Untertabs bekommen keine
+  neuen Sprachen. Warum: `copyTabToLocales` lädt nur die direkten `subtabs` des Tabs. Was tun
+  (ungetestet): Die Aktion auf dem Untertab selbst ausführen, oder höchstens 2 Ebenen bauen.
 - **Aktion ist ausgegraut** — Was passiert: **Copy structure to the other languages** lässt sich
   nicht anklicken. Warum: Der Tab ist noch nicht gespeichert, oder in der Adresse fehlt die
   gewählte Sprache. Was tun: Tab speichern und die Sprache oben rechts einmal auswählen.
@@ -177,7 +177,7 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 **Zu prüfen:**
 
-- [ ] „Fallen: Untertabs zweiter Ebene": Klappt die Aktion auf einem Untertab mit eigenen
+- [ ] „Fallen: Untertab mit eigenen Untertabs": Klappt die Aktion auf einem Untertab mit eigenen
       Untertabs? Nicht ausprobiert.
 - [ ] „Fallen: `subtabs: { set: [] }`": Sind `subtabs` je Sprachversion getrennt oder gemeinsam?
       Gelesen: Strapi i18n behandelt jede Relation als lokalisiert, `copyTabToLocales` schreibt

@@ -199,7 +199,10 @@ export const PostItBoardContainerContent = ({
     };
 
     const renderStickyNote = (postIt: PostIt, id: number) => {
-        const canApprove = canEdit && !postIt.isApproved && containerSettings.isAdminConfirm;
+        const canApprove =
+            (pov === ProtopracticePOV.Admin || pov === ProtopracticePOV.Member) &&
+            !postIt.isApproved &&
+            containerSettings.isAdminConfirm;
         return (
             <StickyNote
                 key={postIt.id}

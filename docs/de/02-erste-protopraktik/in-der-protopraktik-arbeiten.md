@@ -7,14 +7,15 @@
 Eine Protopraktik ist in [Tabs](../glossar.md#tab) aufgeteilt, so wie ein Buch in Kapitel. Jeder
 Tab enthält [Bausteine](../glossar.md#baustein): Texte, Videos und interaktive Boards. In den interaktiven Teilen arbeiten
 die Schüler:innen beider Schulen parallel. Diese Seite erklärt, wie du dich zurechtfindest und zeigt,
-wie Lehrkräfte einstellen können, wer ein Board sieht und bearbeitet.
+wie Lehrkräfte festlegen können, wer ein Board sieht und darauf schreibt.
 
 ## Für Nutzer:innen
 
 ### Zwischen Tabs wechseln
 
 Die Tabs stehen oben in der Protopraktik. Klicke auf einen Tab, um ihn zu öffnen. Manche Tabs haben
-Untertabs. Sie erscheinen innerhalb ihres Muttertabs. Manche Tabs sind nur für Lehrkräfte einsehbar, Schüler:innenkonten sehen diese Tabs dann nicht.
+Untertabs. Sie erscheinen innerhalb des übergeordneten Tabs. Manche Tabs sind nur für Lehrkräfte
+einsehbar, Schüler:innenkonten sehen diese Tabs dann nicht.
 
 Der erste Tab zeigt außerdem die Teilnehmenden beider Schulen. Mehr dazu steht unter
 [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md).
@@ -39,15 +40,15 @@ _Für: Lehrkräfte_
 2. Schalte die Einstellungen ein oder aus.
 3. Klicke auf **Speichern**.
 
-| Einstellung                                                                                 | Was sie bewirkt                                                                                         |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **Sichtbar für Schule 1** / **Sichtbar für Schule 2**                                       | Ist der Schalter aus, sehen die Schüler:innen dieser Schule **Verborgen** statt des Inhalts.            |
-| **Beiträge der Schule 1 sind möglich** / **Beiträge der Schule 2 sind möglich**             | Ist der Schalter aus, können die Schüler:innen dieser Schule nicht auf das Board schreiben.             |
-| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards: Eine Lehrkraft muss auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. |
+| Einstellung                                                                                 | Was sie bewirkt                                                                                                                                                                                         |
+| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sichtbar für Schule 1** / **Sichtbar für Schule 2**                                       | Ist der Schalter aus, sehen die Schüler:innen dieser Schule **Verborgen** statt des Inhalts.                                                                                                            |
+| **Beiträge der Schule 1 sind möglich** / **Beiträge der Schule 2 sind möglich**             | Ist der Schalter aus, können die Schüler:innen dieser Schule nicht auf das Board schreiben.                                                                                                             |
+| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards muss eine Lehrkraft auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. Bestätigen kann jede Lehrkraft der Protopraktik, auch wenn die Einstellung „Administrator“ sagt. |
 
-Am Anfang sehen und schreiben beide Schulen überall. Niemand muss etwas bestätigen. Schule 1 und
-Schule 2 sind die 2 Schulen aus der Liste der Teilnehmenden. Die Einstellungen gelten nur für
-Gruppenkonten. Lehrkräfte sehen und schreiben immer alles.
+Am Anfang sehen und schreiben beide Schulen überall. Niemand muss etwas bestätigen. Schule 1 ist die
+Schule, die die Protopraktik angelegt hat. Schule 2 ist die Tandemschule. Die Einstellungen gelten nur
+für Gruppenkonten. Lehrkräfte sehen und schreiben immer alles.
 
 ### Einen Baustein per QR-Code teilen
 
@@ -60,7 +61,7 @@ müssen sie sich mit ihrem Gruppenkonto anmelden.
 Die Sprache wählst du im Menü oben. Jede Person sieht die Protopraktik in ihrer eigenen Sprache. So
 lesen die Schüler:innen beider Schulen sie jeweils in ihrer Sprache. Texte, die Schüler:innen
 schreiben, bleiben in ihrer Originalsprache. Klicke darunter auf **Übersetzen**. Dann liest du sie
-in deiner Sprache.
+in deiner Sprache. Dafür geht der Text an den Übersetzungsdienst [DeepL](../glossar.md#deepl).
 
 ## Für Entwickler:innen
 
@@ -72,14 +73,14 @@ in deiner Sprache.
 
 ### Wo liegt der Code?
 
-| Was                                | Datei                                                                              | Symbol                                                                 |
-| ---------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Detailansicht                      | `code/web/src/screens/protopractice-details/ProtopracticeDetailScreen.tsx`         | `ProtopracticeDetailsScreen`                                           |
-| Ein Tab mit seinen Bausteinen      | `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`  | `ProtopracticeTab`                                                     |
-| Button und Modal für Einstellungen | `code/web/src/screens/protopractice-details/building-blocks/components/container/` | `BuildingBlockContainerContent`, `BuildingBlockContainerSettingsModal` |
-| POV und Rechte auf Boards          | `code/web/src/utils/protopractices.ts`                                             | `getProtopracticePOV`, `getUserContainerPermissions`                   |
-| Einstellungen schreiben (CMS)      | `code/cms/src/api/building-block/services/container-settings.js`                   | –                                                                      |
-| Baustein-Register (CMS)            | `code/cms/src/features/building-blocks/registry.js`                                | –                                                                      |
+| Was                                | Datei                                                                              | Symbol                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Detailansicht                      | `code/web/src/screens/protopractice-details/ProtopracticeDetailScreen.tsx`         | `ProtopracticeDetailsScreen`                              |
+| Ein Tab mit seinen Bausteinen      | `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`  | `ProtopracticeTab`                                        |
+| Button und Modal für Einstellungen | `code/web/src/screens/protopractice-details/building-blocks/components/container/` | `BuildingBlockContainerContent`, `ContainerSettingsModal` |
+| POV und Rechte auf Boards          | `code/web/src/utils/protopractices.ts`                                             | `getProtopracticePOV`, `getUserContainerPermissions`      |
+| Einstellungen schreiben (CMS)      | `code/cms/src/api/building-block/services/container-settings.js`                   | –                                                         |
+| Baustein-Register (CMS)            | `code/cms/src/features/building-blocks/registry.js`                                | –                                                         |
 
 ### Fallen
 

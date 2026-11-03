@@ -4,9 +4,10 @@
 >
 > **Zuletzt geprüft:** 2026-10-29
 
-Ist das Projekt vorbei, schließt du die Protopraktik ab. Alle können sie dann noch lesen, aber
-niemand kann mehr bearbeiten. Brauchst du sie noch einmal, kannst du sie wieder öffnen. Wenn
-du die Protopraktik löschst, ist sie für immer weg.
+Ist das Projekt vorbei, schließt du die Protopraktik ab. Die Lehrkräfte der Protopraktik können sie
+dann noch lesen, aber niemand kann mehr bearbeiten. Schüler:innen finden sie danach nicht mehr.
+Brauchst du sie noch einmal, kannst du sie wieder öffnen. Wenn du die Protopraktik löschst, ist sie
+für immer weg.
 
 ## Für Nutzer:innen
 
@@ -37,7 +38,7 @@ _Für: Lehrkräfte_
 
 _Für: Lehrkräfte_
 
-> Eine abgeschlossene Protopraktik können alle nur noch lesen. Auf der Seite **Meine
+> Eine abgeschlossene Protopraktik können die Lehrkräfte nur noch lesen. Auf der Seite **Meine
 > Protopraktiken** wandert sie von **Aktuelle Protopraktiken** zu **Abgeschlossene
 > Protopraktiken**.
 
@@ -69,7 +70,7 @@ Die Protopraktik steht wieder unter **Aktuelle Protopraktiken**. Alle können wi
 
 _Für: Lehrkräfte_
 
-> Löschst du die Protopraktik, entfernt die SMASCH-Plattform sie und die Gruppenkonten beider Schulen. Danach
+> Löschst du die Protopraktik, entfernt die SMASCH-Plattform sie und ihre Gruppenkonten. Danach
 > kann niemand sie mehr öffnen.
 
 > **Achtung:** Das kannst du nicht rückgängig machen.
@@ -80,7 +81,8 @@ _Für: Lehrkräfte_
 2. Lies den Text im Fenster.
 3. Klicke auf **Protopraxis löschen**.
 
-Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, wird es nicht gelöscht. Die Konten der Lehrkräfte löscht die SMASCH-Plattform nie.
+Nimmt ein Gruppenkonto auch an einer anderen Protopraktik teil, löscht die SMASCH-Plattform es
+nicht. Die Konten der Lehrkräfte löscht sie nie.
 
 ## Für Entwickler:innen
 

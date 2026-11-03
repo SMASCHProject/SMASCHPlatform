@@ -247,7 +247,7 @@ const MemberList = ({ protopractice, pov, user }: Props) => {
                             <Divider flexItem />
                             <H6 component='h2'>{t_reg('group_tile_title')}</H6>
                             <Stack>{groupAccountsOfSchool.map(renderGroupAccountRow)}</Stack>
-                            {user && !isPupilAccount(user) && (
+                            {canEditMembers && (
                                 <TextButton
                                     label={t_pp('edit_group_accounts')}
                                     onClick={() => setShowEditGroupAccountsModalForSchool(school)}

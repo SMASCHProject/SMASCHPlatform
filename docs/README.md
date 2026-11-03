@@ -1,9 +1,9 @@
 # Dokumentation der SMASCH-Plattform
 
 Dies ist das Inhaltsverzeichnis der Doku zur SMASCH-Plattform. Jedes Kapitel beantwortet eine
-Frage; eine Seite gehört zu der Frage, mit der jemand sie sucht.
+Frage. Jede Seite gehört zu der Frage, die man beim Suchen stellt.
 
-**Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhängen. Fehlt eine
+**Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhinken. Fehlt eine
 Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und wie
 wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
 [So ist eine Seite aufgebaut](write_page.md).

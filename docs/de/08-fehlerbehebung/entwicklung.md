@@ -37,10 +37,10 @@ CMS-Register); ändert sich ein Schema, müssen beide Seiten mitziehen.
 
 ### Wo liegt der Code?
 
-| Was                               | Datei                                                          |
-| --------------------------------- | -------------------------------------------------------------- |
-| Tab-`populate` (aus dem Register) | `code/cms/src/features/building-blocks/getFullPopulatedTab.js` |
-| Baustein-Register                 | `code/cms/src/features/building-blocks/registry.js`            |
+| Was                               | Datei                                                 |
+| --------------------------------- | ----------------------------------------------------- |
+| Tab-`populate` (aus dem Register) | `code/cms/src/api/tab/helpers/getFullPopulatedTab.js` |
+| Baustein-Register                 | `code/cms/src/features/building-blocks/registry.js`   |
 
 ## Jest: `Cannot use import statement outside a module`
 
@@ -56,7 +56,7 @@ next-intl).
 > Ein Komponententest bricht ab, weil `theme.colors` fehlt.
 
 Ursache: Die Komponente liest das Theme, wurde aber ohne Theme-Provider gerendert. Lösung: die
-Komponente über das Test-Kit rendern, das den `ThemeRegistry`-Provider mitbringt
+Komponente über das Test-Kit rendern. Es bringt das MUI- und Emotion-Theme mit
 (`code/web/src/tests/providers.tsx`). Mehr dazu in [Testen](../10-entwicklung/testen.md).
 
 ## Die Web-App erreicht das CMS nicht
@@ -77,9 +77,10 @@ Token nicht freigegeben, antwortet Strapi mit `403`.
 
 **So löst du es:**
 
-1. Für einen Zugriff mit **Nutzer-Session**: im Strapi-Admin-Panel unter **Settings → Users &
-   Permissions Plugin → Roles → Authenticated** (bzw. **Public**) die betroffene Aktion aktivieren.
-2. Für einen serverseitigen Zugriff über das **API-Token**: unter **Settings → API Tokens** das Token
+1. Für einen Zugriff mit **Nutzer-Session**: im Strapi-Admin-Panel unter **Einstellungen →
+   Nutzer- & Berechtigungen-Plugin → Rollen → Authenticated** (bzw. **Public**) die betroffene
+   Aktion aktivieren.
+2. Für einen serverseitigen Zugriff über das **API-Token**: unter **Einstellungen → API-Tokens** das Token
    öffnen und ihm die Berechtigung für die Route geben.
 3. Danach den Request wiederholen.
 
@@ -102,7 +103,8 @@ Das Limit liegt bei 1 GB und steht an mehreren Stellen, die **gemeinsam** geänd
 | Seite   | Stelle                                                                                |
 | ------- | ------------------------------------------------------------------------------------- |
 | Web-App | `code/web/next.config.js` (`serverActions.bodySizeLimit`) und `code/web/constants.ts` |
-| CMS     | `code/cms/config/middlewares.js` und `code/cms/config/plugins.js` (`sizeLimit`)       |
+| CMS     | `code/cms/config/plugins.js` (`sizeLimit`)                                            |
+| CMS     | `code/cms/config/middlewares.js` (`maxFileSize`)                                      |
 
 ## Siehe auch
 
@@ -113,8 +115,3 @@ Das Limit liegt bei 1 GB und steht an mehreren Stellen, die **gemeinsam** geänd
 ## TODO
 
 - [ ] Weitere Stolpersteine on the fly ergänzen, sobald sie auftreten. (→ Birte/Milan)
-
-**Zu prüfen:**
-
-- [ ] „403 Forbidden": die genauen Menü-Beschriftungen im Strapi-Admin-Panel gegenprüfen (die Pfade
-      sind in Strapi-Englisch; bei deutschem Panel abweichend). (→ Birte)a

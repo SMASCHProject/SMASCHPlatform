@@ -58,8 +58,8 @@ ihrer Schule, kannst du ihre Einstellung nicht ändern.
 
 _Für: Lehrkräfte_
 
-> Du kannst Gruppenkonten umbenennen, ein neues Passwort setzen, neue Konten anlegen und Konten
-> löschen. Speichern können die Änderungen nur Protopraktik-Inhaber:innen.
+> Protopraktik-Inhaber:innen können Gruppenkonten umbenennen, ein neues Passwort setzen, neue Konten
+> anlegen und Konten löschen. Nur sie sehen dafür den Button **Gruppenaccounts bearbeiten**.
 
 **So geht's:**
 
@@ -81,9 +81,9 @@ Gib den neuen Namen oder das neue Passwort an die Schüler:innen weiter. Wie das
 
 _Für: Lehrkräfte_
 
-Schüler:innen können ihr Passwort nicht selbst zurücksetzen. Auf der Anmeldeseite lesen sie **Fall
-du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter (Lehrer).** Setz für sie ein neues
-Passwort, wie unter [Gruppenkonten ändern](#gruppenkonten-ändern) beschrieben.
+Schüler:innen können ihr Passwort nicht selbst zurücksetzen. Auf der Anmeldeseite lesen sie
+**Falls du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter (Lehrer).** Setz für sie ein
+neues Passwort, wie unter [Gruppenkonten ändern](#gruppenkonten-ändern) beschrieben.
 
 ## Für Entwickler:innen
 

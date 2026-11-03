@@ -121,8 +121,8 @@ Dateien, die du selbst für eine Vorlage hochlädst, kannst du ablegen, wo du wi
   niemand angemeldet ist, z. B. das Impressum. Lösche das Token nicht und erzeuge es nicht neu.
   Sonst funktionieren Anmelden, Registrieren und viele Seiten nicht mehr.
 - **Nutzer- & Berechtigungen-Plugin → Rollen:** Hier steht, was Konten der Web-App dürfen. Schalte
-  hier nichts aus. Die SMASCH-Plattform schaltet fehlende Rechte beim nächsten Start wieder ein, entfernt aber
-  keine.
+  hier nichts aus. Die SMASCH-Plattform schaltet ausgeschaltete Rechte beim nächsten Start wieder ein,
+  entfernt aber keine.
 - **Nutzer- & Berechtigungen-Plugin → E-Mail-Templates:** die E-Mails zum Bestätigen der
   E-Mail-Adresse und zum Zurücksetzen des Passworts. Sie sind in HTML geschrieben. Lass die
   Platzhalter wie `<%= URL %>` stehen, sonst fehlt der Link in der E-Mail. Deine Änderungen bleiben
@@ -176,7 +176,7 @@ Was die Rollen der Web-App dürfen und warum, steht in
 - **Inhaltstyp-Editor im Entwicklungsmodus** — Was passiert: Eine Änderung im Inhaltstyp-Editor
   schreibt sofort die `schema.json` und ändert die lokale Datenbank. Warum: Strapi synchronisiert
   die Schemas im `develop`-Modus. Was tun: Schema-Änderungen bewusst machen und im Pull Request
-  zeigen. Es gibt keine Migrationsdateien.
+  zeigen. Es gibt keine Schema-Migrationen. Daten-Skripte liegen unter `code/cms/src/migrations/`.
 - **Standardsprache umgestellt** — Was passiert: Nach dem Neustart ist wieder Deutsch der Standard.
   Warum: `setupLocale` ruft bei jedem Start `setDefaultLocale({ code: 'de' })` auf. Was tun: Die
   Standardsprache in `setupLocale.js` ändern — und bedenken, dass `createProtopractice` die Tabs
@@ -199,3 +199,9 @@ Was die Rollen der Web-App dürfen und warum, steht in
 - [ ] „Inhalte von Nutzer:innen": auf eine Seite zum Moderieren verlinken, sobald es sie gibt.
 - [ ] „Sich zurechtfinden": den Screenshot `strapi-admin-panel-menue.png` machen — das Menü links
       mit **Content Manager**, **Medienbibliothek** und **Einstellungen**.
+
+**Zu prüfen:**
+
+- [ ] „Inhaltstyp User“: Sieht nur die Rolle **Super Admin** den Inhaltstyp **User**? Im Repo
+      gibt es dafür keine Einstellung (`user/schema.json` hat kein `pluginOptions`). Betrifft die
+      Tabelle unter „Inhalte von Nutzer:innen“. Nicht im Panel nachgesehen. (→ Milan)

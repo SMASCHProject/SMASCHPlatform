@@ -4,11 +4,10 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Wer auf der Plattform arbeiten will, loggt sich zuerst ein. Die Web-App prüft dann bei jeder Seite, ob du
-angemeldet bist. Dafür merkt sie sich deine Anmeldung in einem Cookie — einer kleinen Datei im
-Browser. Diese Seite zeigt, wie die Anmeldung zwischen Web-App und CMS abläuft, was im Cookie
-steht und welche Seiten ohne Anmeldung erreichbar sind. Was eine angemeldete Person danach sehen
-und ändern darf, steht auf der Seite [Rechte und Policies](sicherheit.md).
+Wer die Plattform nutzen will, meldet sich zuerst an. Die Web-App prüft dann bei jeder Seite,
+ob du angemeldet bist. Dafür merkt sie sich deine Anmeldung in einem Cookie, einer kleinen Datei
+im Browser. Diese Seite zeigt den Ablauf zwischen Web-App und CMS sowie die Seiten ohne Anmeldung.
+Was angemeldete Personen dürfen, steht auf der Seite [Rechte und Policies](sicherheit.md).
 
 ## Der Weg einer Anmeldung
 
@@ -82,8 +81,8 @@ Das fängt `useCurrentUser` ab: `fetchCurrentUser` bekommt von `GET /users/me` e
 ## Tokens im Server-Code holen
 
 > Jede Anfrage an das CMS braucht ein Token. Welches, hängt davon ab, ob die Anfrage auch ohne
-> Anmeldung funktionieren muss. Nimm immer einen der 4 Helfer — sie erzeugen einen Fehler, statt ein leeres Token
-> zu schicken.
+> Anmeldung funktionieren muss. Die Tabelle unten zeigt, welcher der 4 Helfer bei fehlender
+> Anmeldung einen Fehler wirft.
 
 | Helfer                      | Datei            | Wann                                                                                             |
 | --------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
@@ -152,9 +151,9 @@ Die Web-App meldet an 4 Stellen ab:
 | ------------------ | ------------------------------------------------------------------------------------------------- |
 | `SECRET`           | Verschlüsselt das Session-Cookie. Ändert sich der Wert, sind alle Sessions ungültig               |
 | `NEXTAUTH_URL`     | Die öffentliche Adresse der Web-App. Entscheidet über den Cookie-Namen (`https://` → `__Secure-`) |
-| `STRAPI_API_TOKEN` | Das API-Token für Anfragen ohne Session. Muss im CMS ein Token vom Typ **Custom** sein            |
+| `STRAPI_API_TOKEN` | Das API-Token für Anfragen ohne Session. Muss im CMS ein Token vom Typ **Benutzerdefiniert** sein |
 
-Warum das API-Token **Custom** sein muss, steht unter
+Warum das API-Token vom Typ **Benutzerdefiniert** sein muss, steht unter
 [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht). Die Vorlage für alle Variablen
 liegt in `code/web/.env.example`. Wie du sie lokal setzt und das API-Token anlegst, steht in
 [CMS lokal einrichten](cms-einrichten.md#api-token-für-die-web-app).

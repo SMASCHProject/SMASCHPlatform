@@ -117,7 +117,7 @@ Cards bekommen ihre Ebene als Pflicht-Prop `headingLevel`, weil dieselbe Card an
 ## Namen für Bedienelemente und Bilder
 
 > Ein Screenreader liest den Namen eines Buttons oder Feldes vor.
-> Fehlt der Name, hört die Person nur „Button". Das ist total unklar und die Person weiß gar nicht, was der Button tut.
+> Fehlt der Name, hört die Person nur „Button". Das ist total unklar, und die Person weiß gar nicht, was der Button tut.
 
 Diese Regeln gelten:
 
@@ -125,7 +125,7 @@ Diese Regeln gelten:
 - **Ein `aria-label` darf sichtbaren Text nie ersetzen.** Sonst hören Screenreader-Nutzer:innen etwas anderes, als sehende Menschen lesen.
   Verlangt durch die WCAG-Regel 2.5.3.
 - **Texte für `aria-label` stehen im Wörterbuch**, im Bereich `a11y` von `de.ts`, `en.ts` und `pl.ts`. Nutze `t()`, anstatt den Text da direkt reinzuschreiben.
-- **Controls, die ein Icon zeigen, brauchen einen Namen als Pflicht-Prop.** Beispiele sind `Dropdown.ariaLabel` und `IconMenu.ariaLabel`.
+- **Controls, die nur ein Icon zeigen, brauchen einen Namen als Pflicht-Prop.** Beispiele sind `Dropdown.ariaLabel` und `IconMenu.ariaLabel`.
 - **Radiogruppen bekommen ihren Namen über `aria-labelledby`** vom sichtbaren Text darüber.
 - **Bilder brauchen einen Alt-Text**, der beschreibt, was auf dem Bild wichtig ist. Bei
   hochgeladenen Bildern kommt er aus dem Feld `alternativeText` in Strapi, Ersatztexte stehen im
@@ -150,10 +150,10 @@ const t_a11y = useTranslations('a11y');
 
 Diese Regeln gelten:
 
-- **Nimm echte Bedienelemente.** `<button>` und `<a>` sind von selbst mit der Tastatur erreichbar.
+- **Nimm echte Bedienelemente.** `<button>` und `<a href="…">` sind von selbst mit der Tastatur erreichbar.
   Ein `<div onClick={…}>` ist es nicht — auch nicht mit ARIA.
-- **Der Fokus ist immer sichtbar.** Entferne nie die Fokus-Umrandung (`outline: none`), ohne
-  einen eigenen Fokus-Stil über `:focus-visible` zu setzen. Ein Beispiel steht in den Styles von
+- **Der Fokus ist immer sichtbar.** Entferne die Fokus-Umrandung (`outline: none`) nur, wenn du
+  einen eigenen Fokus-Stil über `:focus-visible` setzt. Ein Beispiel steht in den Styles von
   `SkipLink`.
 - **Die Reihenfolge folgt der Seite.** `Tab` springt von oben nach unten und von links nach
   rechts. Setz kein positives `tabIndex` — das bringt die Reihenfolge durcheinander.
@@ -179,8 +179,8 @@ zwischen denen Screenreader-Nutzer:innen direkt hin- und herspringen können.
 
 ## So prüfen wir Barrierefreiheit
 
-> Wir prüfen auf 2 Ebenen: Komponenten-Tests finden Fehler im HTML, Seiten-Tests im echten Browser
-> zusätzlich Fehler in Darstellung und Seitenstruktur.
+> Wir prüfen auf 2 Ebenen. Komponenten-Tests finden Fehler im HTML. Seiten-Tests im echten Browser
+> finden zusätzlich Fehler in Darstellung und Seitenstruktur.
 
 Jeder Komponenten-Test endet mit `expectNoViolations(container)`. Die Seiten-Tests startest du mit
 `npm run test:a11y`. Sie prüfen nur die Seiten, die man ohne Anmeldung erreicht. Wie

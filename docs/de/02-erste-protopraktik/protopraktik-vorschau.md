@@ -60,14 +60,14 @@ Du hast eine passende Vorlage gefunden? Klicke auf der Seite **Protopraxis Vorsc
 
 - **Interaktive Boards fehlen in der Vorschau** — Was passiert: Beitrags-Boards, Post-it-Boards und
   Reflexionsfragen erscheinen gar nicht. Warum: `ProtopracticeTab` rendert sie nur, wenn es einen
-  `user` bekommt, und `PPPreviewDetailScreen` übergibt keinen. Was tun: Das ist vorerst so gewollt.
-  Soll die Vorschau sie zeigen, den `user` übergeben und sich für den Schreibschutz auf den POV
-  `Preview` verlassen.
+  `user` bekommt, und `PPPreviewDetailScreen` übergibt keinen. Das ist vorerst so gewollt. Was tun:
+  Wenn die Vorschau Boards zeigen soll, reiche den `user` von `PPPreviewDetailScreen` an
+  `ProtopracticeTab` weiter. Der POV `Preview` sperrt das Schreiben.
 - **Eine Vorlage fehlt in einer Locale** — Was passiert: Sie fehlt in der Übersicht, und ihre URL
   antwortet mit 404. Gibt es die Vorlage, aber einige ihrer Tabs nicht, wirft die Detailseite einen
   Fehler und zeigt die Fehlerseite. Warum: Beide Abfragen filtern nach `locale`, und die Detailseite
-  vergleicht `ppTabs.length` mit `template.tabs.length`. Was tun: Jede Locale mit der Aktion im
-  Strapi-Admin-Panel anlegen, die die Struktur in die anderen Sprachen kopiert.
+  vergleicht `ppTabs.length` mit `template.tabs.length`. Was tun: Kopiere zuerst die Tabs und lege
+  dann die Sprache der Vorlage an, wie in [Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md) beschrieben.
 
 ## TODO
 

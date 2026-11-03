@@ -12,9 +12,9 @@ Bereich — in der Sektion „Für Entwickler:innen".
 
 | Seite                                               | Worum geht's?                                                            | Für              |
 | --------------------------------------------------- | ------------------------------------------------------------------------ | ---------------- |
-| [Werkzeuge installieren](werkzeuge-installieren.md) | Node, Git, Podman, Editor — macOS und Windows                            | Entwickler:innen |
+| [Werkzeuge installieren](werkzeuge-installieren.md) | Node, Git, Podman, Editor — macOS und Windows; Repo klonen               | Entwickler:innen |
 | [CMS lokal einrichten](cms-einrichten.md)           | CMS in Containern starten, Admin, API-Token, Grunddaten                  | Entwickler:innen |
-| [Web-App lokal einrichten](web-app-einrichten.md)   | Repo klonen, `.env`, starten, typische Probleme                          | Entwickler:innen |
+| [Web-App lokal einrichten](web-app-einrichten.md)   | `.env`, starten, typische Probleme                                       | Entwickler:innen |
 | [Architektur](architektur.md)                       | Wie Web-App und CMS zusammenspielen                                      | Entwickler:innen |
 | [Kopplung von Web-App und CMS](cms-kopplung.md)     | Die Stellen, die beide Pakete gemeinsam pflegen                          | Entwickler:innen |
 | [Anmeldung und Session](anmeldung-und-session.md)   | Login gegen das CMS, Session-Cookie, geschützte Seiten                   | Entwickler:innen |

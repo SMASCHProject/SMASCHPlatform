@@ -4,8 +4,10 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem 2 Partnerschulen gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
-Diese Seite zeigt dir, wie du eine Protopraktik startest und was vorher bereit sein muss.
+Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem 2 Partnerschulen gemeinsam
+arbeiten. Eine Lehrkraft startet sie in wenigen Schritten: Sie wählt eine [Vorlage](../glossar.md#vorlage),
+sucht die Lehrkräfte beider Schulen aus und legt Zugänge für die Schüler:innen an. Danach können alle
+loslegen. Diese Seite zeigt dir, wie das geht und was du vorher erledigen musst.
 
 ## Für Nutzer:innen
 
@@ -68,8 +70,9 @@ Vorlage später, bleibt deine Protopraktik, wie sie ist.
 
 _Für: Lehrkräfte_
 
-> Hier wählst du, welche Lehrkräfte von beiden Schulen mitmachen. Eine von ihnen wird zusammen mit
-> dir [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin).
+> Hier wählst du, welche Lehrkräfte von beiden Schulen mitmachen. Die erste Lehrkraft der
+> Tandemschule, die du auswählst, wird zusammen mit dir
+> [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin).
 
 Unter **Deine Schule** steht der Name deiner Schule. Du kannst ihn nicht ändern.
 
@@ -78,7 +81,8 @@ Unter **Deine Schule** steht der Name deiner Schule. Du kannst ihn nicht ändern
 1. Wähle unter **Füge Teilnehmende von der Schule 1 hinzu** mindestens eine Lehrkraft deiner Schule.
 2. Wähle unter **Tandemschule** die Partnerschule.
 3. Wähle unter **Füge Teilnehmende von der Schule 2 hinzu** mindestens eine Lehrkraft der
-   Tandemschule. **Die erste Person in der Liste erhält Administratorenrechte.**
+   Tandemschule. **Die erste Person in der Liste erhält Administratorenrechte.** Das ist die
+   Lehrkraft der Tandemschule, die du zuerst auswählst.
 4. Klicke auf **Weiter**.
 
 Du nimmst immer teil und bist immer Protopraktik-Inhaber:in. Das gilt auch, wenn du dich nicht
@@ -92,9 +96,11 @@ Die SMASCH-Plattform macht genau zwei Personen zu Protopraktik-Inhaber:innen: di
 von der Tandemschule gewählt hast. Protopraktik-Inhaber:innen können die Protopraktik ändern,
 abschließen und löschen.
 
-Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Sie gehört der Protopraktik-Inhaber:in
-seiner Schule: bei Schule 1 dir, bei Schule 2 der anderen Person. Will jemand das Passwort einer
-Gruppe zurücksetzen, geht die E-Mail an diese Adresse.
+Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Konten aus dem Anlege-Assistenten bekommen
+die E-Mail-Adresse der Protopraktik-Inhaber:in der jeweiligen Schule: bei Schule 1 die von dir, bei
+Schule 2 die der anderen Person. Konten, die später über **Gruppenaccount hinzufügen** dazukommen,
+bekommen die E-Mail-Adresse der Person, die sie hinzufügt. Will jemand das Passwort einer Gruppe
+zurücksetzen, geht die E-Mail an diese Adresse.
 
 </details>
 
@@ -139,9 +145,9 @@ Protopraktiken**, bringt die SMASCH-Plattform sie direkt zu ihrer Protopraktik.
 _Für: Admins & Redaktion_
 
 > Die Liste **Protopraxis Typ** zeigt jede [Vorlage](../glossar.md#vorlage), die im
-> [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) veröffentlicht ist. Die Vorlage muss es außerdem in
-> der Sprache der Lehrkraft geben. Und sie braucht mindestens einen Tab. Sonst lässt sich die
-> Protopraktik nicht starten.
+> [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) veröffentlicht ist. Eine Vorlage braucht eine
+> Fassung in der Sprache der Lehrkraft und mindestens einen Tab, sonst kannst du die Protopraktik nicht
+> starten.
 
 Wie das geht, steht in [Eine Protopraktik-Vorlage erstellen](../04-vorlagen-und-inhalte/vorlage-erstellen.md).
 
@@ -149,9 +155,9 @@ Wie das geht, steht in [Eine Protopraktik-Vorlage erstellen](../04-vorlagen-und-
 
 _Für: Admins & Redaktion_
 
-> Lehrkräfte können nur eine Tandemschule wählen, die im Strapi-Admin-Panel eingetragen ist. Sie steht
-> dort im Feld `tandemSchools` ihrer eigenen Schule. Die Verbindung gilt nur in eine Richtung. Trag
-> sie deshalb an beiden Schulen ein.
+> Lehrkräfte können nur eine Tandemschule wählen, die im Strapi-Admin-Panel im Feld `tandemSchools`
+> der eigenen Schule eingetragen ist. Die Verbindung wirkt nur in eine Richtung, deshalb trägst du sie
+> an beiden Schulen ein.
 
 Die vollständigen Schritte folgen in Kapitel 05 „Nutzer, Rollen und Berechtigungen".
 
@@ -177,8 +183,8 @@ flowchart LR
 Das Diagramm zeigt, welchen Weg das Formular beim Absenden nimmt: vom Modal in der Web-App über
 Mapper und Server Action bis zu Policy, Controller und Service im CMS.
 
-Der Service prüft alles, was an den Eingaben im Request scheitern kann — Teilnehmende, Vorlage,
-Gruppennamen —, bevor er zum ersten Mal schreibt. Scheitert danach noch etwas, bleiben Datensätze
+Der Service prüft Teilnehmende, Vorlage und Gruppennamen, bevor er zum ersten Mal schreibt. Ob die
+Vorlage Tabs hat, zeigt sich erst beim Kopieren. Scheitert danach noch etwas, bleiben Datensätze
 zurück, und die Antwort ist 500.
 
 Zwei Verträge zwischen Web-App und CMS sieht man dem Code einer Seite allein nicht an:
@@ -222,11 +228,11 @@ Protopraktik weiter, und `can-create` lehnt sie ebenfalls ab.
 
 ### Fallen
 
-- **`USERNAME_TAKEN` wird als String verglichen** — Was passiert: Vergibt jemand einen Namen
-  zwischen der Live-Prüfung und dem Absenden, zeigt der Assistent einen allgemeinen Fehler. Er
-  springt nicht zu Schritt 3 zurück. Warum: `isUsernameTakenError` vergleicht `error.details` mit
-  dem genauen Text `USERNAME_TAKEN`. Was tun: Die Meldung im CMS-Service, in `REQUEST_ERRORS` des
-  Controllers und in der Web-App gemeinsam ändern.
+- **`USERNAME_TAKEN` an 3 Stellen gleich halten** — Was passiert: Ändert jemand den Text nur an einer
+  Stelle, springt der Assistent bei einem vergebenen Namen nicht mehr zu Schritt 3 zurück. Warum:
+  `isUsernameTakenError` vergleicht `error.details` mit dem genauen Text `USERNAME_TAKEN`. Was tun: Den
+  Text im CMS-Service, in `REQUEST_ERRORS` des Controllers und in `isUsernameTakenError` gemeinsam
+  ändern.
 - **Vorlage ohne Tabs** — Was passiert: 500, und im CMS-Log steht
   `createProtopractice: copying tabs from template … failed`. Warum: Eine leere Tab-Liste zählt als
   gescheiterte Kopie. Zu diesem Zeitpunkt gibt es die Gruppenkonten schon, ihre Namen sind also
@@ -251,3 +257,11 @@ Lies zuerst docs/de/02-erste-protopraktik/protopraktik-starten.md (Sektion
 - [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald
       `05-nutzer-rollen-berechtigungen/` eine Seite zu Tandemschulen hat.
 - [ ] Eine Sektion `## Siehe auch` mit den 2 Seiten oben anlegen.
+
+**Zu prüfen:**
+
+- [ ] „Passwort zurücksetzen bei Gruppenkonten": Die Aussage „Will jemand das Passwort einer Gruppe
+      zurücksetzen, geht die E-Mail an diese Adresse.“ ist im UI nicht nachvollzogen. Gelesen in
+      `resolveRecoveryEmails` und in `createAccounts` (`pupil-group.js`); nicht mit einer echten E-Mail
+      ausprobiert. Die Gruppen-Kachel im Login zeigt keinen Reset-Link, unklar ist, wer den Reset
+      auslöst. (→ Birte/Milan)

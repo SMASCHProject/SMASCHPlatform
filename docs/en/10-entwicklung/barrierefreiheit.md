@@ -2,7 +2,7 @@
 
 > **For:** Developers
 >
-> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-29
+> **Translated from:** [de/10-entwicklung/barrierefreiheit.md](../../de/10-entwicklung/barrierefreiheit.md), as of 2026-10-30
 
 The SMASCH platform should be usable by everyone. That includes people who don't see well, who don't use a
 mouse, or who use a [screen reader](../glossar.md#screen-reader).
@@ -23,7 +23,7 @@ down to 3 things:
 
 > **Warning:** Testing with a real screen reader is hard. Everything on this page has only been
 > verified with tests and by reviewing the code.
-> Testing with a screen reader would be a good way to confirm it.
+> A test with a screen reader could confirm it once more.
 
 You can look up all the rules in the
 [WCAG 2.2 quick reference](https://www.w3.org/WAI/WCAG22/quickref/) (official W3C page). You can
@@ -55,7 +55,7 @@ only reads this tree. A `<button>` shows up there as "button" with its text. A
 `<div onClick={…}>` may look like a button to sighted people, but only with ARIA can a screen
 reader recognise it as one.
 
-The most important attributes we use on the platform:
+The most important attributes we use in the SMASCH platform:
 
 | Attribute         | What for?                                       | Example from the platform             |
 | ----------------- | ----------------------------------------------- | ------------------------------------- |
@@ -167,8 +167,8 @@ const t_a11y = useTranslations('a11y');
 
 These rules apply:
 
-- **Use real controls.** `<button>` and `<a>` can be reached with the keyboard out of the box. A
-  `<div onClick={…}>` can't — not even with ARIA.
+- **Use real controls.** `<button>` and `<a href="…">` can be reached with the keyboard out of the box.
+  A `<div onClick={…}>` can't — not even with ARIA.
 - **Focus is always visible.** Never remove the focus outline (`outline: none`) without setting
   your own focus style via `:focus-visible`. There's an example in the styles of `SkipLink`.
 - **The order follows the page.** `Tab` moves from top to bottom and from left to right. Don't set
@@ -196,41 +196,15 @@ screen reader users can jump between directly.
 
 ## How we test accessibility
 
-> We test on 2 levels.
+> We test on 2 levels. Component tests find errors in the HTML. Page tests in a real browser also
+> find errors in the rendering and the page structure.
 
-- Component tests find errors in the HTML.
-- Page tests in a real browser also find errors in the rendering and the page structure.
-
-```mermaid
-flowchart LR
-  K[Component] -->|jest-axe| J[HTML and ARIA checked]
-  S[Whole page] -->|Playwright + axe| P[Rendering and structure checked]
-```
-
-The diagram shows the 2 levels: jest-axe checks components without a browser, axe checks whole
-pages in a real browser.
-
-The jest-axe checks run with the unit tests:
-
-```bash
-npm run test
-```
-
-The page checks have to be started separately:
-
-```bash
-npm run test:a11y
-```
-
-To add an axe test to a component, render it with `renderWithProviders` from the test kit
-(`code/web/src/tests`) and call `expectNoViolations(container)`:
-
-```tsx
-const { container } = renderWithProviders(
-    <Dropdown ariaLabel={t('a11y.language_menu')} options={options} />
-);
-await expectNoViolations(container);
-```
+Every component test ends with `expectNoViolations(container)`. You start the page tests with
+`npm run test:a11y`. They only check the pages you can reach without signing in. How
+`expectNoViolations` works is described under
+[Testing: The test kit](testen.md#the-test-kit-codewebsrctests). Where the limits of
+the two levels lie is described under
+[Testing: Accessibility: two tiers](testen.md#accessibility-two-tiers).
 
 ## Where is the code?
 
@@ -255,32 +229,23 @@ await expectNoViolations(container);
    is? If the component opens a dialog: Does focus move into it, and back to the button after it
    closes?
 5. Write a component test with `expectNoViolations(container)`.
-6. Check: `npm run test` runs without errors. If the component appears on a page you can reach
+6. Check: `npm test` runs without errors. If the component appears on a page you can reach
    without signing in (login, registration, imprint …), `npm run test:a11y` also runs without
    errors.
 
 ## Pitfalls
 
 - **`aria-label` on a styled MUI component** — What happens: The name ends up on an outer `div`,
-  and the actual control stays unnamed.
-  Why: In composite MUI components, the root is not the control.
-  What to do: Set the name via the slot prop (e.g. `SelectDisplayProps`) and allow that prop in
-  `shouldForwardProps`.
-- **jest-axe on `document.body`** — What happens: axe reports the error `region`.
-  Why: A component rendered on its own isn't inside any landmark.
-  What to do: Always pass the `container`; for menus and dialogs, pass the portal element.
-- **Green jest-axe run** — What happens: Contrast errors go unnoticed.
-  Why: jsdom has no layout, so axe doesn't check colours there.
-  What to do: Check contrast with `npm run test:a11y`.
-- **Radio group without a name** — What happens: No test fails.
-  Why: axe has no rule for it.
-  What to do: Check the name explicitly in the test, as in
-  `code/web/src/screens/profile/edit-modal/sections/PrivacySection.test.tsx`.
+  and the actual control (e.g. the `combobox`) stays unnamed. Why: In composite MUI components,
+  the root is not the control. What to do: Set the name via the slot prop (e.g.
+  `SelectDisplayProps`) and allow that prop in `shouldForwardProps`. In the test, check that the
+  name sits on the control: `getByRole('combobox', { name })`.
 - **Fixed `tabIndex` on an MUI `Tab`** — What happens: Arrow-key navigation between the tabs
-  breaks.
-  Why: MUI manages the focus in the tab bar itself (roving tabindex). A fixed `tabIndex`
-  overrides that.
-  What to do: Leave `tabIndex` off tabs.
+  breaks. Why: MUI manages the focus in the tab bar itself (roving tabindex). A fixed `tabIndex`
+  overrides that. What to do: Leave `tabIndex` off tabs.
+
+Pitfalls when testing — axe on `document.body`, contrast under jsdom, radio groups without a
+name — are listed under [Testing: Pitfalls](testen.md#pitfalls).
 
 ## AI prompts
 
@@ -299,3 +264,9 @@ Read docs/en/10-entwicklung/barrierefreiheit.md first.
 Write a component test for <Component> with expectNoViolations(container).
 Also explicitly check the name of every control that only shows an icon.
 ```
+
+## See also
+
+- [Testing](testen.md) — the test kit, `expectNoViolations` and the 2 levels of checks.
+- [Architecture](../../de/10-entwicklung/architektur.md) (German) — where the layout and the
+  landmarks live.

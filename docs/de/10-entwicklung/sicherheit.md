@@ -4,8 +4,11 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
-Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
+Nicht jede Person darf auf der SMASCH-Plattform alles: Eine Schülergruppe darf Post-its schreiben,
+aber keine Protopraktik löschen. Eine Lehrkraft mit Schulrecht `editor` oder `admin` darf das eigene
+Schulprofil ändern. Das CMS prüft diese Regeln bei jeder Anfrage; die Web-App blendet nur aus, was
+eine Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue
+Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
 [Anmeldung und Session](anmeldung-und-session.md).
 
 ## Die Grenze ist das CMS
@@ -33,7 +36,7 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 | Aufrufer                                 | Wie er sich ausweist                                                    | Rechte                                                  |
 | ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
 | Angemeldete Person in der Web-App        | Strapi-JWT aus dem Login                                                | Rolle `authenticated` plus Policies und Controller      |
-| Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Custom**)                  |
+| Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Benutzerdefiniert**)       |
 | Admins & Redaktion im Strapi-Admin-Panel | eigenes Konto im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) | Rollen des Strapi-Admin-Panels, getrennt von allem oben |
 
 - **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Lehrkraft,
@@ -141,9 +144,10 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
 - **Kein Sonderrecht für den Kontotyp `admin`.** Er darf lesen, aber in fremden Protopraktiken
   nichts schreiben — wie in der Web-App (`ProtopracticePOV.GuestSuperAdmin`). Support läuft über
   das Strapi-Admin-Panel.
-- **Bei Konten zählt auch das Feld.** Es gibt genau 2 Schreibwege für Konten, jeder mit
-  Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
-  `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld.
+- **Bei Konten zählt auch das Feld.** Das eigene Profil und die Schulrechte ändern nur 2 Routen, jede
+  mit Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
+  `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld. Gruppenkonten laufen
+  über `/group-account` (siehe [Berechtigungen](berechtigungen.md#rolle-authenticated)).
 - **Die Person kommt aus `ctx.state.user`, nie aus dem Body.** `POST /group-account` setzt z. B. die
   E-Mail des neuen Kontos auf die der aufrufenden Lehrkraft.
 - **Ein Tab kennt seine Protopraktik nicht.** Die Baustein-Policies suchen sie über
@@ -184,9 +188,9 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
 
 Regeln für den Code der Web-App:
 
-- **Server Actions prüfen keine Rechte vorab.** Die Session kennt nur die User-ID. Eine Prüfung
-  kostete eine Anfrage an `GET /users/me`, um eine Anfrage zu sparen, die das CMS sowieso ablehnt —
-  und die Regel stünde doppelt da.
+- **Server Actions prüfen keine Rechte vorab.** Die Session kennt nur die User-ID. Eine
+  Vorab-Prüfung kostet eine zusätzliche Anfrage an `GET /users/me`. Das CMS lehnt die Anfrage ohnehin
+  ab, und die Regel stünde doppelt da. Deshalb prüft die Web-App vorab nichts.
 - **Server Actions, die schreiben, brauchen eine Session.** Sie holen das Token mit
   `requireCurrentUserToken()` (siehe [Tokens im Server-Code holen](anmeldung-und-session.md#tokens-im-server-code-holen)).
 - **Die Identität kommt aus der Session, nie aus dem Formular.** `sendEmail` nimmt z. B. die

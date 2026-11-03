@@ -6,8 +6,7 @@
 
 Diese Seite zeigt dir, wie du die Web-App der SMASCH-Plattform lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
 Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liegen. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
-Du klonst das Repository, installierst die Pakete, füllst die Werte in die `.env` und startest den Dev-Server.
-Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellstart" gedacht.
+Du installierst die Pakete, füllst die Werte in die `.env` und startest den Dev-Server.
 
 ## Voraussetzungen
 
@@ -22,10 +21,10 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 
 **So geht's:**
 
-1. Repository klonen. `<repo-url>` ist die Adresse dieses Repositorys.
+1. In das Verzeichnis der Web-App wechseln. Das Repository hast du schon geklont (siehe
+   [Werkzeuge installieren](werkzeuge-installieren.md#repository-klonen)).
 
     ```bash
-    git clone <repo-url>
     cd SMASCHPlatform/code/web
     ```
 
@@ -58,7 +57,7 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 | `APP_ENV`                 | Datei-URLs aus `STRAPI_BASE_URL` statt `STRAPI_PRODUCTION_URL`, Debug-Logs der Anmeldung           | Ja                            | `development`                             |
 | `SECRET`                  | Signiert die Session (NextAuth)                                                                    | Ja                            | `<zufaelliger-string>`                    |
 | `LOG_LEVEL`               | Wie viel geloggt wird (Pino)                                                                       | Nein (Standard reicht)        | `info`                                    |
-| `NEXTAUTH_URL`            | Basis-URL der App; daraus leitet sich Name und Schutz des Cookies ab                               | Ja                            | `http://localhost:3001`                   |
+| `NEXTAUTH_URL`            | Basis-URL der App; daraus leiten sich Cookie-Name und -Schutz ab, außerdem der Link in E-Mails.    | Ja                            | `http://localhost:3001`                   |
 | `STRAPI_BASE_URL`         | Adresse des CMS für alle API-Anfragen, in jeder Umgebung                                           | Ja                            | `http://localhost:1339`                   |
 | `STRAPI_API_TOKEN`        | Token für den Zugriff der Web-App auf das CMS                                                      | Ja                            | `<strapi-api-token>`                      |
 | `STRAPI_PRODUCTION_URL`   | Öffentliche CMS-Adresse für Datei-URLs (Bilder, Downloads), wenn `APP_ENV` nicht `development` ist | Nein (Betrieb → 07 Betreiben) | `https://cms.example.org`                 |
@@ -104,7 +103,8 @@ Woran du merkst, dass es läuft: Das Terminal meldet `Ready`, und der Browser le
 weiter. Dort erscheinen die Kacheln **Schulmitglied** und **Gruppenaccount**.
 
 > **Tipp:** Vom Repo-Root aus startet `make all` das CMS und die Web-App zusammen;
-> `make web` nur den Dev-Server. Die Ziele stehen im [Makefile](../../../Makefile).
+> `make web` nur den Dev-Server. Die Ziele stehen im [Makefile](../../../Makefile). Bei `make all`
+> stoppst du mit Strg + C nur die Web-App; das CMS läuft weiter, bis du `make down` ausführst.
 
 ## Nützliche Befehle
 
@@ -126,7 +126,9 @@ weiter. Dort erscheinen die Kacheln **Schulmitglied** und **Gruppenaccount**.
 
 - **Turbopack hängt nach einer Änderung an `next.config.js`** — Was passiert: Der Server meldet
   `Ready`, beantwortet aber keine Requests und reagiert nicht auf `SIGTERM`. Warum: Turbopack hält
-  einen veralteten Build-Cache. Was tun: Server stoppen, `.next` löschen oder `npm run clear`, neu starten.
+  einen veralteten Build-Cache. Was tun: Stoppe den Server mit Strg + C; reagiert er nicht, beende den
+  Prozess auf Port 3001 mit `kill -9 $(lsof -ti tcp:3001 -sTCP:LISTEN)`. Dann `.next` löschen oder
+  `npm run clear` ausführen und den Server neu starten.
 - **`Cannot find module '../../../../public/images/pattern_black.svg' or its corresponding type declarations.`**
   — Was passiert: `npm run check` bricht in einem frischen Checkout mit diesem Fehler ab. Warum:
   Die Typen für Importe von Bildern wie `*.svg` kommen aus `next-env.d.ts`. Next erzeugt die

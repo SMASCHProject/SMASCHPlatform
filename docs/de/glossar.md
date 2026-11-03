@@ -8,8 +8,9 @@ Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat ein
 
 ## API-Token
 
-Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand angemeldet ist. Zb. für öffentliche Inhalte wie Datenschutzerklärung, oder etwa bei der Registrierung oder für die Schulliste. Im Code:
-`STRAPI_API_TOKEN`.
+Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand
+angemeldet ist, z. B. für öffentliche Inhalte wie die Datenschutzerklärung, beim Login, bei der
+Registrierung oder für die Schulliste. Im Code: `STRAPI_API_TOKEN`.
 
 ## ARIA
 
@@ -51,7 +52,8 @@ Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer P
 
 ## JWT
 
-Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim [CMS](#cms) ausweist. Die SMASCH-Plattform hält ihn nur auf dem Server, nie im Browser.
+Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim
+[CMS](#cms) ausweist. Er steckt verschlüsselt im Session-Cookie. Nur der Server kann ihn lesen.
 
 ## Kontotyp
 
@@ -59,7 +61,9 @@ Der Grundtyp eines Kontos im Code (`accountType`): ein [Gruppenkonto](#gruppenko
 
 ## Permission
 
-Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen. Ob die Person die Aktion auf **diesem** Datensatz darf, prüft das Strapi-Plugin „Users & Permissions" und danach die [Policy](#policy).
+Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen — ein Haken pro Aktion
+im Nutzer- & Berechtigungen-Plugin von Strapi. Ob die Person die
+Aktion auf **diesem** Datensatz darf, prüft die [Policy](#policy), nicht die Permission.
 
 ## Policy
 
@@ -126,7 +130,8 @@ Ein verabredeter Termin in einer [Protopraktik](#protopraktik), den jemand mit D
 ## Vorlage
 
 Das Muster, das die SMASCH-Plattform kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
-Protopraktik-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
+Protopraktik-Vorlage. In der Web-App heißt sie **Protopraxis Typ**. Im Strapi-Admin-Panel
+erscheint sie als **-> PP Template**. Im Code: `pp-template`.
 
 ## WCAG
 

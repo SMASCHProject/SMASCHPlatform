@@ -53,14 +53,16 @@ oder mehrere Lehrkräfte. Und jede Lehrkraft gehört zu genau 1 Schule.
 
 _Für: Lehrkräfte, Schülergruppen_
 
-> Jede Protopraktik hat genau zwei Schulen: deine Schule und eine [Tandemschule](../glossar.md#tandemschule).
+> Die Web-App legt jede Protopraktik mit genau zwei Schulen an: deine Schule und eine
+> [Tandemschule](../glossar.md#tandemschule).
 
 - **Lehrkräfte** von beiden Schulen nehmen teil. Mindestens eine von ihnen ist
   [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin). Diese Person kann die
   Protopraktik ändern, abschließen und löschen.
 - **Gruppenkonten** entstehen zusammen mit der Protopraktik. Ein
   [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu einer Schule und zu einer Protopraktik. Löscht jemand
-  die Protopraktik, werden ihre Gruppenkonten mit gelöscht.
+  die Protopraktik, werden ihre Gruppenkonten mit gelöscht. Ein Gruppenkonto, das auch in einer
+  anderen Protopraktik mitmacht, bleibt erhalten.
 - Eine Lehrkraft kann an vielen Protopraktiken gleichzeitig teilnehmen.
 
 ### Woher kommt der Inhalt einer Protopraktik?

@@ -146,7 +146,7 @@ Post-its, Termine und Antworten in der Vorlage leer.
 ### Ein Board für beide Schulen oder eines pro Schule
 
 > Ein Board hat 1 oder 2 [Container](../glossar.md#container). Mit 1 Container teilen sich beide
-> Schulen ein Board. Mit 2 Containern stehen 2 Boards nebeneinander, eines pro Schule.
+> Schulen ein Board. Mit 2 Containern hat das Board zwei Bereiche nebeneinander, je einen pro Schule.
 
 Entscheide für jedes Board: Sollen die Schulen zusammen an einem Board arbeiten oder jede für sich?
 
@@ -225,8 +225,9 @@ aber.
 > Protopraktiken haben ihre eigene Kopie und bleiben, wie sie sind.
 
 Ändern sich die `tabs` der Vorlage, musst du die Vorlage neu veröffentlichen. Neue Protopraktiken
-bekommen die Tabs der veröffentlichten Fassung. Änderungen in einem Tab selbst gelten sofort, denn
-Tabs haben keinen Entwurf.
+bekommen die Tabs der veröffentlichten Fassung. Änderungen in einem Tab gelten sofort für neue
+Protopraktiken, denn Tabs haben keinen Entwurf. Laufende Protopraktiken haben eigene Kopien und
+bleiben unverändert.
 
 - **Texte ändern:** Öffne den Tab, ändere den Text und klicke auf **Speichern**. Mach das in jeder
   Sprache.
@@ -248,9 +249,9 @@ Den ganzen Ablauf beim Start einer Protopraktik beschreibt
 Für Vorlagen zählt daraus:
 
 - **Die veröffentlichte deutsche Fassung bestimmt die Tabs.** `resolveTemplate` lädt die
-  veröffentlichte Vorlage in der Standardsprache (`de`), nur wenn es sie dort nicht gibt, in `en`,
-  dann `pl`. Die Tabs kommen aus
-  `tabs` dieser Fassung, ihre Übersetzungen aus `localizations` jedes Tabs.
+  veröffentlichte Vorlage in der Standardsprache (`de`). Gibt es sie dort nicht, versucht es `en`,
+  danach `pl`. Die Tabs kommen aus `tabs` dieser Fassung, ihre Übersetzungen aus `localizations`
+  jedes Tabs.
 - **Die Kopie bereinigt.** `blueprintOf` aus dem Baustein-Register entfernt die `id`s, lässt leere
   Einträge von Nutzer:innen weg und setzt `isTogether` aus der Zahl der Container. Einträge mit
   Inhalt bleiben drin — sie landen in jeder neuen Protopraktik.

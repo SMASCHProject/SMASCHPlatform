@@ -18,6 +18,8 @@ Wie die Teile zusammenspielen, steht in [Architektur](architektur.md).
 - **Podman** mit **podman-compose** und **Git**. Wie du sie installierst, steht in
   [Werkzeuge installieren](werkzeuge-installieren.md). Das Start-Skript `./localUp.sh` ruft
   `podman-compose` auf — nicht `podman compose` (siehe [Fallen](#fallen)).
+- Das geklonte Repository (siehe
+  [Repository klonen](werkzeuge-installieren.md#repository-klonen)).
 
 ## CMS starten
 
@@ -41,8 +43,10 @@ Wie die Teile zusammenspielen, steht in [Architektur](architektur.md).
     ./localUp.sh
     ```
 
-    Das Skript fährt zuerst laufende Container herunter und startet sie neu, damit Änderungen greifen.
-    Danach zeigt es das Log. Strapi läuft auf <http://localhost:1339>, die MySQL-Datenbank auf Port `3307`.
+    Das Skript baut die Images neu, fährt danach die laufenden Container herunter und startet sie neu,
+    damit Änderungen greifen. Danach zeigt es das Log und bleibt offen. Mit Strg + C beendest du nur die
+    Anzeige; die Container laufen weiter. Strapi läuft auf <http://localhost:1339>, die MySQL-Datenbank
+    auf Port `3307`.
 
     > **Tipp:** Vom Repo-Root aus startet `make cms` die Container detached, `make logs` zeigt die
     > Logs und `make down` stoppt sie. Die Ziele stehen im `Makefile`.
@@ -66,7 +70,8 @@ committeten `schema.json`-Dateien sind die Versionierung.
 ## Umgebungsvariablen (.env)
 
 > Die meisten dieser Variablen musst du vor dem ersten Start setzen.
-> Alle Variablen stehen in `code/cms/.env.example`, die von Strapi selbst erklärt die [Strapi-Doku](https://docs.strapi.io/cms/configurations/environment).
+> Alle Variablen stehen in `code/cms/.env.example`. Was Strapi mit ihnen macht, erklärt die
+> [Strapi-Doku](https://docs.strapi.io/cms/configurations/environment).
 
 | Variable                                                                                                           | Zweck                                                                                                                                     | Beispiel / Platzhalter  |
 | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
@@ -107,22 +112,28 @@ zeigen auf sie.
 > Eine frische Datenbank bringt für die Rolle `public` die Standard-Haken von Strapi mit. Die
 > SMASCH-Plattform braucht dort keinen einzigen.
 
-Entferne sie im Strapi-Admin-Panel unter **Settings** → **Users & Permissions plugin** →
-**Roles** → **Public**. Welche das sind, steht unter
+Entferne sie im Strapi-Admin-Panel unter **Einstellungen** → **Nutzer- & Berechtigungen-Plugin** →
+**Rollen** → **Public**. Welche das sind, steht unter
 [Berechtigungen: Rolle `public`](berechtigungen.md#rolle-public).
 
 ## API-Token für die Web-App
 
-> Die Web-App braucht ein API-Token vom Typ **Custom** für alle Anfragen ohne Anmeldung: Login,
+> Die Web-App braucht ein API-Token vom Typ **Benutzerdefiniert** für alle Anfragen ohne Anmeldung: Login,
 > Registrierung, Impressum und ein paar mehr. Das legst du von Hand im Admin-Panel an.
 
 **So geht's:**
 
 1. Im Strapi-Admin-Panel unter **Einstellungen** → **API-Tokens** ein neues Token anlegen.
-2. Als Typ **Custom** wählen. ⚠️ Achtung: Ein Token mit **Full access** umgeht alle Rechte (siehe
-   [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht)).
+2. Als Typ **Benutzerdefiniert** wählen.
+
+    > **Achtung:** Ein Token mit **Voller Zugriff** umgeht alle Rechte (siehe
+    > [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht)).
+
 3. Genau die Aktionen aus der Tabelle [API-Token](berechtigungen.md#api-token) freischalten.
-4. Das Token kopieren. ⚠️ Achtung: Strapi zeigt es nur einmal an.
+4. Das Token kopieren.
+
+    > **Achtung:** Strapi zeigt es nur einmal an.
+
 5. In der `.env` der Web-App (`code/web`) eintragen:
 
     ```bash
@@ -193,9 +204,17 @@ Passwort `smasch-demo`.
   `3306` nicht. Warum: Die Container-Datei bildet MySQL auf den Host-Port `3307` ab. Was tun: Auf dem
   Host Port `3307` verwenden; im Container selbst bleibt es `3306`.
 - **Eine Änderung in der `.env` wirkt nicht** — Was passiert: Du änderst einen Wert, aber das CMS
-  verhält sich wie vorher. Warum: Manche Werte stecken schon im Daten-Volume (z. B. die Datenbank).
-  Was tun: `./localUp.sh` neu ausführen; hilft das nicht, das betroffene Volume entfernen
-  (`podman volume rm <name>`) und neu starten.
+  verhält sich wie vorher. Warum: Die Datenbank liegt im Volume `smasch-data`. Ein Volume ist ein
+  Speicherbereich, den Podman außerhalb des Containers behält. Ein Neustart ändert dessen Inhalt
+  nicht. Was tun: `./localUp.sh` neu ausführen. Hilft das nicht, stoppst du die Container mit
+  `podman-compose -f docker-compose.development.yml down`, suchst den Namen des Volumes mit
+  `podman volume ls` (in der Compose-Datei heißt es `smasch-data`) und entfernst es mit
+  `podman volume rm <name>`. Danach startest du das CMS mit `./localUp.sh` neu.
+
+    > **Achtung:** Das Entfernen des Volumes löscht die komplette lokale Datenbank, also auch alle
+    > Protopraktiken und Konten, die du angelegt hast. Beim nächsten Start legt das CMS die Grunddaten und
+    > den Admin-Account wieder an.
+
 - **Ein zweiter Super-Admin nach einer Änderung an `ADMIN_USER_*`** — Was passiert: Nach einer
   neuen `ADMIN_USER_MAIL` gibt es 2 Super-Admins; ein neues `ADMIN_USER_PASSWORD` greift dagegen
   nicht. Warum: Jeder Start sucht den Account über die E-Mail-Adresse. Findet er keinen, legt er
