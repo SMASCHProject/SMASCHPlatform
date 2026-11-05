@@ -238,6 +238,7 @@ erraten, gilt aber für jede Person, die sie kennt. Was das für den Betrieb hei
 | Bausteine für Policies                      | `code/cms/src/features/policies/protopractic-checks.js`              | `isProtopracticeOwner`, `isProtopracticeParticipant`                  |
 | Regel der Baustein-Policies                 | `code/cms/src/features/policies/block-content-access.js`             | `authorizeBlockWrite`                                                 |
 | Schreibwege für Konten                      | `code/cms/src/extensions/users-permissions/strapi-server.js`         | `USER_WRITE_ROUTES`                                                   |
+| v4-Antwortformat abschalten                 | `code/cms/src/middlewares/ignore-v4-response-format.js`              | –                                                                     |
 | Jede Aktion mit ihrer Absicherung           | [Berechtigungen](berechtigungen.md)                                  | –                                                                     |
 | Rollen in der Web-App                       | `code/web/src/utils/protopractices.ts`, `code/web/src/utils/user.ts` | `getProtopracticePOV`, `getUserContainerPermissions`, `hasEditRights` |
 | Kontotyp und Schulrecht (Web-App)           | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
