@@ -65,6 +65,7 @@ npm run dev              # http://localhost:3001
 
 # CMS (Podman)
 cd code/cms
+cp .env.example .env     # Werte eintragen
 ./localUp.sh             # Strapi-Admin unter http://localhost:1339
 ```
 
