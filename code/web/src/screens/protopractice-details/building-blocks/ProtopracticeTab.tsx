@@ -2,7 +2,7 @@ import { Stack } from '@mui/material';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo, type JSX } from 'react';
 import { TabBar } from '../../../components';
-import { useBreakpoint, useInitialize } from '../../../hooks';
+import { useBreakpoint } from '../../../hooks';
 import { getLogger } from '../../../logger/logger';
 import { H6 } from '../../../styles';
 import { User } from '../../../types';
@@ -11,6 +11,7 @@ import { Protopractice, ProtopracticePOV } from '../../../types/Protopractice';
 import { ProtopracticeTemplate } from '../../../types/ProtopracticeTemplate';
 import { School } from '../../../types/School';
 import { Tab } from '../../../types/Tab';
+import { resolveTabIndex } from '../../../utils';
 import { MemberList } from '../member-list/MemberList';
 import { TabContentContainer, TabContentWrapper } from '../styles';
 import { BuildingBlock360Video } from './BuildingBlock360Video';
@@ -51,7 +52,6 @@ export const ProtopracticeTab = ({
     const breakpoint = useBreakpoint();
     const { content, subtabs, subtabsTitle } = tab;
     const hasSubtabs = subtabs.length > 0;
-    const selectedSubtab = searchParams.get('subtab');
 
     const createQueryString = useCallback(
         (name: string, value: string) => {
@@ -63,14 +63,10 @@ export const ProtopracticeTab = ({
         [searchParams]
     );
 
-    useInitialize(() => {
-        if (hasSubtabs && (selectedSubtab === null || isNaN(Number(selectedSubtab))))
-            router.replace(pathname + '?' + createQueryString('subtab', '0'));
-    });
-
     const filteredSubtabs = hideTeacherTabs
         ? subtabs.filter((tab) => !tab.isTeachersOnly)
         : subtabs;
+    const selectedSubtab = resolveTabIndex(searchParams.get('subtab'), filteredSubtabs);
 
     const subTabBar = useMemo(
         () =>
@@ -194,9 +190,10 @@ export const ProtopracticeTab = ({
     };
 
     const onSwitchSubtab = (tabIndex: number) =>
-        router.replace(pathname + '?' + createQueryString('subtab', tabIndex.toString()), {
-            scroll: false
-        });
+        router.replace(
+            pathname + '?' + createQueryString('subtab', filteredSubtabs[tabIndex].documentId),
+            { scroll: false }
+        );
     return (
         <TabContentWrapper breakpoint={breakpoint}>
             <TabContentContainer breakpoint={breakpoint}>
@@ -206,7 +203,7 @@ export const ProtopracticeTab = ({
                         {subtabsTitle && <H6 component='h2'>{subtabsTitle}</H6>}
                         <TabBar
                             id='subtabs'
-                            preopenedTab={Number(selectedSubtab)}
+                            preopenedTab={selectedSubtab}
                             onSwitchTab={onSwitchSubtab}
                             tabHeadlines={subTabBar.headlines}
                             tabContents={subTabBar.contents}

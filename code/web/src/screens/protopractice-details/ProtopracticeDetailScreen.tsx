@@ -4,11 +4,11 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo, type JSX } from 'react';
 import { ROUTES } from '../../../constants';
 import { ContentHeader, TabBar } from '../../components';
-import { useBreakpoint, useInitialize, useNavigateTo } from '../../hooks';
+import { useBreakpoint, useNavigateTo } from '../../hooks';
 import { isCompact, User } from '../../types';
 import { Protopractice } from '../../types/Protopractice';
 import { ProtopracticeTab } from './building-blocks/ProtopracticeTab';
-import { getProtopracticePOV, isPupilAccount, userIsPPAdmin } from '../../utils';
+import { getProtopracticePOV, isPupilAccount, resolveTabIndex, userIsPPAdmin } from '../../utils';
 import { ProtopracticeEditMenu } from './edit-pp/ProtopracticeEditMenu';
 
 interface Props {
@@ -22,12 +22,9 @@ const ProtopracticeDetailsScreen = ({ protopractice, user }: Props) => {
     const pathname = usePathname();
     const navigateTo = useNavigateTo();
     const isPupilAcc = isPupilAccount(user);
-    const selectedTab = searchParams.get('tab');
 
     const canEdit = userIsPPAdmin(user, protopractice);
 
-    // Declared above useInitialize on purpose: the callback below reads it, and reading it before
-    // its declaration keeps the memoization from holding.
     const createQueryString = useCallback(
         (name: string, value: string) => {
             const params = new URLSearchParams(searchParams.toString());
@@ -38,17 +35,13 @@ const ProtopracticeDetailsScreen = ({ protopractice, user }: Props) => {
         [searchParams]
     );
 
-    useInitialize(() => {
-        if (selectedTab === null || isNaN(Number(selectedTab)))
-            navigateTo(pathname + '?' + createQueryString('tab', '0'));
-    });
-
     const pov = getProtopracticePOV(user, protopractice);
     const hideTeacherTabs = isPupilAccount(user);
 
     const filteredPPTabs = hideTeacherTabs
         ? protopractice.tabs.filter((tab) => !tab.isTeachersOnly)
         : protopractice.tabs;
+    const selectedTab = resolveTabIndex(searchParams.get('tab'), filteredPPTabs);
 
     const tabBar = useMemo(
         () =>
@@ -78,7 +71,7 @@ const ProtopracticeDetailsScreen = ({ protopractice, user }: Props) => {
     );
 
     const onSwitchTab = (tabIndex: number) =>
-        navigateTo(pathname + '?' + createQueryString('tab', tabIndex.toString()));
+        navigateTo(pathname + '?' + createQueryString('tab', filteredPPTabs[tabIndex].documentId));
 
     return (
         <Stack ml={isCompact(breakpoint) ? 2 : 3} mr={isCompact(breakpoint) ? 4 : 3} gap={2} mb={5}>
@@ -94,7 +87,7 @@ const ProtopracticeDetailsScreen = ({ protopractice, user }: Props) => {
             />
 
             <TabBar
-                preopenedTab={Number(selectedTab)}
+                preopenedTab={selectedTab}
                 onSwitchTab={onSwitchTab}
                 tabHeadlines={tabBar.headlines}
                 tabContents={tabBar.contents}

@@ -129,6 +129,12 @@ const makePlugin = ({ findOne, me }) => ({
                     path: '/users/:id',
                     handler: 'user.update',
                     config: { prefix: '' }
+                },
+                {
+                    method: 'POST',
+                    path: '/auth/change-password',
+                    handler: 'auth.changePassword',
+                    config: { middlewares: ['plugin::users-permissions.rateLimit'], prefix: '' }
                 }
             ]
         }
@@ -538,6 +544,25 @@ describe('users-permissions extension', () => {
 
             expect(route.handler).toBe('user.setSchoolEditRights');
             expect(route.config.policies).toEqual(['global::can-set-school-edit-rights']);
+        });
+
+        it('guards the stock change-password route, keeping its config', () => {
+            const route = routes()[indexOf('POST', '/auth/change-password')];
+
+            expect(route.config).toEqual({
+                middlewares: ['plugin::users-permissions.rateLimit'],
+                prefix: '',
+                policies: ['global::can-change-password']
+            });
+        });
+
+        it('refuses to boot when the change-password route is missing', () => {
+            const plugin = makePlugin({});
+            plugin.routes['content-api'].routes = plugin.routes['content-api'].routes.filter(
+                ({ handler }) => handler !== 'auth.changePassword'
+            );
+
+            expect(() => extendUsersPermissions(plugin)).toThrow(/change-password/);
         });
 
         // Stock update writes any field of any user and carries no policy.

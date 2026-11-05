@@ -57,11 +57,11 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
-| Wert           | Wer                                                                      | Wie entsteht das Konto                                                  |
-| -------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                            |
-| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraktik           | Eine Lehrkraft legt sie mit der Protopraktik an (`POST /group-account`) |
-| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                      |
+| Wert           | Wer                                                                      | Wie entsteht das Konto                                                                                     |
+| -------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                                                               |
+| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraktik           | Eine Lehrkraft legt sie mit der Protopraktik an (`POST /protopractics`), spätere mit `POST /group-account` |
+| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                                                         |
 
 Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
 `code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben. Den Kontotyp
@@ -89,21 +89,22 @@ mit Schulrecht `admin` sieht keine fremden Protopraktiken.
 ## Was welche Rolle darf
 
 > Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht auf der Seite
-> [Berechtigungen](berechtigungen.md).
+> [Berechtigungen](berechtigungen.md). Dieselben Regeln in Einfacher Sprache, pro Bereich und Rolle,
+> stehen unter [Rollen und Berechtigungen](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md).
 
-| Aktion                                                                           | Wer darf                                                                                                                                      |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Protopraktik ganz lesen                                                          | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs         |
-| Protopraktik anlegen                                                             | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                    |
-| Protopraktik ändern, löschen, Gruppenkonten verwalten                            | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                           |
-| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraktik. Gruppenkonten nicht in Tabs nur für Lehrkräfte |
-| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                         |
-| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene            |
-| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                            |
-| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                     |
-| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                             |
-| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                              |
-| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                   |
+| Aktion                                                                           | Wer darf                                                                                                                                                                                                                                                 |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Protopraktik ganz lesen                                                          | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs. Gruppenkonten bekommen keine Tabs nur für Lehrkräfte                                                              |
+| Protopraktik anlegen                                                             | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                                                                                                                               |
+| Protopraktik ändern, löschen, Gruppenkonten verwalten                            | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                                                                                                                                      |
+| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraktik. Gruppenkonten nicht in Tabs nur für Lehrkräfte, und sie löschen nur eigene Beiträge und Post-its. Ihre neuen Beiträge und Post-its sind immer unbestätigt |
+| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                                                                                                                                    |
+| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene                                                                                                                       |
+| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                                                                                                                                       |
+| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                                                                                                                                |
+| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                                                                                                                                        |
+| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                                                                                                                                         |
+| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                                                                                                                              |
 
 Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
 
@@ -181,6 +182,7 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
 | -------------------------------------------------------------- | --------------------------------------------------- |
 | `userIsPPAdmin` → `ProtopracticePOV.Admin`                     | `is-pp-owner`, `can-manage-group-account`           |
 | `getUserContainerPermissions` (Admin, Member dürfen schreiben) | `can-edit-block-content`                            |
+| `canRemoveEntry` (Gruppenkonten löschen nur eigene Einträge)   | `mayRemoveEntry` in `block-content-access.js`       |
 | Moderation nur für `Admin`- und `Member`-POV                   | `can-moderate-block-content`                        |
 | `ProtopracticePOV.Preview` bei `isFinished` und Vorlagen       | Baustein-Policies lehnen ab (`authorizeBlockWrite`) |
 | `hasEditRights` und eigene Schule                              | `can-edit-school`                                   |
@@ -218,6 +220,14 @@ Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<docum
 und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Titel.
 `code/cms/src/features/policies/upload-ownership.js` leitet daraus die Rechte ab. Hochladen prüft
 `global::can-upload-file`, Löschen `global::can-delete-file`, Verschieben `can-move-files`.
+
+**Lesen prüft niemand.** Die Policies regeln nur Hochladen, Löschen und Verschieben. Den Inhalt
+einer Datei liefert das Upload-Plugin von Strapi mit dem lokalen Provider unter `GET /uploads/…`
+ohne Anmeldung aus (`auth: false`). Die Web-App bindet diese Adressen direkt ein: Bilder über
+`next/image` (`/_next/image` läuft nicht durch `proxy.ts`), Videos und Dokumente als rohe
+CMS-Adresse. Die Adresse enthält den Dateinamen und 10 zufällige Hex-Zeichen. Sie lässt sich nicht
+erraten, gilt aber für jede Person, die sie kennt. Was das für den Betrieb heißt, steht unter
+[Hochgeladene Dateien sind öffentlich erreichbar](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar).
 
 ## Wo liegt der Code?
 
@@ -307,9 +317,6 @@ Server Action in der Web-App.
 
 **Vor dem Release:**
 
-- [ ] „Das Rollenmodell": Seite `05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md` mit
-      Sektionen für Lehrkräfte, Schülergruppen und Admins & Redaktion anlegen. Die Tabelle „Was
-      welche Rolle darf" in Einfacher Sprache dorthin übernehmen und hier verlinken.
 - [ ] „Uploads": nach `06-uploads-und-bilder/` umziehen, sobald es das Kapitel gibt, und hier nur
       einen Satz mit Link lassen.
 - [ ] Die alte Datei `docs/security.md` im Repo `smasch-fe` durch einen Link auf diese Seite

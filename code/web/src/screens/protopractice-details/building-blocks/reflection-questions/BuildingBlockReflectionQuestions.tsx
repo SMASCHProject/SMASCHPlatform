@@ -1,5 +1,5 @@
 import { StackProps } from '@mui/material';
-import { usePath, useToggle } from '../../../../hooks';
+import { useSectionLink, useToggle } from '../../../../hooks';
 import { BBReflectionQuestions } from '../../../../types/BuildingBlock/domain/bb-reflection-questions';
 import { QRCodeModal } from '../../qr-code-modal/QRCodeModal';
 import { BuildingBlockIntroduction } from '../components/BuildingBlockIntroduction';
@@ -19,7 +19,8 @@ interface Props extends StackProps {
 }
 
 export const BuildingBlockReflectionQuestions = ({ tabId, block, schools, pov, user }: Props) => {
-    const path = usePath();
+    const blockId = 'reflection_' + block.id;
+    const sectionLink = useSectionLink(blockId);
     const { questionsContainer } = block;
     const [showQrCodeModal, toggleQRCodeModal] = useToggle(false);
 
@@ -52,7 +53,7 @@ export const BuildingBlockReflectionQuestions = ({ tabId, block, schools, pov, u
 
     return (
         <>
-            <BuildingBlockWrapper id='bb-reflection-questions'>
+            <BuildingBlockWrapper id={blockId}>
                 <BuildingBlockIntroduction
                     {...block}
                     openQRCodeModal={() => toggleQRCodeModal(true)}
@@ -67,7 +68,7 @@ export const BuildingBlockReflectionQuestions = ({ tabId, block, schools, pov, u
             <QRCodeModal
                 isOpen={showQrCodeModal}
                 close={() => toggleQRCodeModal(false)}
-                sectionLink={path}
+                sectionLink={sectionLink}
             />
         </>
     );

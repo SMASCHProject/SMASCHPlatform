@@ -40,21 +40,29 @@ _Für: Lehrkräfte_
 2. Schalte die Einstellungen ein oder aus.
 3. Klicke auf **Speichern**.
 
-| Einstellung                                                                                 | Was sie bewirkt                                                                                                                                                                                         |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Sichtbar für Schule 1** / **Sichtbar für Schule 2**                                       | Ist der Schalter aus, sehen die Schüler:innen dieser Schule **Verborgen** statt des Inhalts.                                                                                                            |
-| **Beiträge der Schule 1 sind möglich** / **Beiträge der Schule 2 sind möglich**             | Ist der Schalter aus, können die Schüler:innen dieser Schule nicht auf das Board schreiben.                                                                                                             |
-| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards muss eine Lehrkraft auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. Bestätigen kann jede Lehrkraft der Protopraktik, auch wenn die Einstellung „Administrator“ sagt. |
+| Einstellung                                                                                 | Was sie bewirkt                                                                                                                                                                                                                                                                                             |
+| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sichtbar für Schule 1** / **Sichtbar für Schule 2**                                       | Ist der Schalter aus, sehen die Schüler:innen dieser Schule **Verborgen** statt des Inhalts.                                                                                                                                                                                                                |
+| **Beiträge der Schule 1 sind möglich** / **Beiträge der Schule 2 sind möglich**             | Ist der Schalter aus, können die Schüler:innen dieser Schule nicht auf das Board schreiben.                                                                                                                                                                                                                 |
+| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards muss eine Lehrkraft auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. Bestätigen kann jede Lehrkraft der Protopraktik, auch wenn die Einstellung „Administrator“ sagt. Beiträge von Gruppenkonten muss eine Lehrkraft immer bestätigen, auch wenn die Einstellung aus ist. |
 
-Am Anfang sehen und schreiben beide Schulen überall. Niemand muss etwas bestätigen. Schule 1 ist die
+Am Anfang sehen und schreiben beide Schulen überall. Nur Beiträge von Gruppenkonten muss eine
+Lehrkraft bestätigen. Schule 1 ist die
 Schule, die die Protopraktik angelegt hat. Schule 2 ist die Tandemschule. Die Einstellungen gelten nur
 für Gruppenkonten. Lehrkräfte sehen und schreiben immer alles.
 
 ### Einen Baustein per QR-Code teilen
 
 Manche Bausteine haben den Button **QR Code für diesen Abschnitt anzeigen**. Die Schüler:innen
-scannen den Code mit einem Tablet oder Handy. Dann landen sie direkt bei diesem Baustein. Vorher
-müssen sie sich mit ihrem Gruppenkonto anmelden.
+scannen den Code mit einem Tablet oder Handy.
+
+- **Sind sie schon angemeldet,** landen sie direkt bei diesem Baustein.
+- **Sind sie nicht angemeldet,** melden sie sich zuerst mit ihrem Gruppenkonto an. Danach öffnet
+  sich der richtige Tab. Den Baustein suchen sie dort selbst.
+
+Die Seite öffnet sich in der Sprache, in der du den QR-Code geöffnet hast. Die Schüler:innen
+können sie danach im Menü oben wechseln. Ein QR-Code umgeht keine Rechte: Wer den Tab nicht sehen
+darf, sieht ihn auch über den Code nicht.
 
 ### Die Sprache wechseln
 

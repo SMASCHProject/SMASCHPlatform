@@ -61,6 +61,8 @@ Wer darf was sehen und ändern, und wie entstehen Konten? · **Für:** alle
 
 - [Übersicht](de/05-nutzer-rollen-berechtigungen/README.md)
 - [Konten im Strapi-Admin-Panel](de/05-nutzer-rollen-berechtigungen/strapi-konten.md)
+- [Rollen und Berechtigungen](de/05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md)
+- [Gruppenkonten](de/05-nutzer-rollen-berechtigungen/gruppenkonten.md)
 
 ### 06 Uploads und Bilder
 

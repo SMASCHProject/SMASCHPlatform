@@ -18,7 +18,7 @@ import {
     PostItSection
 } from '../../../../types/BuildingBlock';
 import { ProtopracticePOV } from '../../../../types/Protopractice';
-import { getCookieValue, isPupilAccount } from '../../../../utils';
+import { canRemoveEntry, getCookieValue, isPupilAccount } from '../../../../utils';
 import { getUserContainerPermissions } from '../../../../utils/protopractices';
 import { getLanguageOfUGC } from '../../../../utils/translate';
 import { BuildingBlockContainerContent } from '../components/container/BuildingBlockContainerContent';
@@ -207,7 +207,11 @@ export const PostItBoardContainerContent = ({
             <StickyNote
                 key={postIt.id}
                 postIt={postIt}
-                onDeletePost={canEdit ? (value) => onDeletePostIt(id, value) : undefined}
+                onDeletePost={
+                    canRemoveEntry(pov, user.id, postIt.author)
+                        ? (value) => onDeletePostIt(id, value)
+                        : undefined
+                }
                 onApprovePostIt={canApprove ? (value) => onApprovePostIt(id, value) : undefined}
                 shouldTranslatePostIts={shouldTranslatePostIts}
                 translationLanguage={translateLang}

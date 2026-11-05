@@ -35,6 +35,49 @@ const USER_WRITE_ROUTES = [
 ];
 
 /**
+ * Stock routes that get a policy of ours. A plugin's routes cannot be given one from the api
+ * folder, so it is attached here (the same as in the upload extension).
+ */
+const ROUTE_POLICIES = [
+    {
+        method: 'POST',
+        path: '/auth/change-password',
+        handler: 'auth.changePassword',
+        policy: 'global::can-change-password'
+    }
+];
+
+const matchesRoute = (candidate, route) =>
+    candidate.method === route.method &&
+    candidate.path === route.path &&
+    candidate.handler === route.handler;
+
+const withRoutePolicies = (routes) => {
+    // An upgrade that renames a route would otherwise leave it enabled and unguarded.
+    const missing = ROUTE_POLICIES.filter(
+        (candidate) => !routes.some((route) => matchesRoute(candidate, route))
+    );
+    if (missing.length > 0) {
+        throw new Error(
+            `[users-permissions extension] No route for ${missing.map(({ method, path }) => `${method} ${path}`).join(', ')} -- refusing to boot without its policy.`
+        );
+    }
+
+    return routes.map((route) => {
+        const match = ROUTE_POLICIES.find((candidate) => matchesRoute(candidate, route));
+        return match
+            ? {
+                  ...route,
+                  config: {
+                      ...route.config,
+                      policies: [...(route.config?.policies ?? []), match.policy]
+                  }
+              }
+            : route;
+    });
+};
+
+/**
  * The own school as `/users/me` returns it. Its members are colleagues and its tandem schools are
  * tandems by definition; with the relation fixed, the rules only read the viewer's `id` and
  * `accountType`, both already on the authenticated user. A tandem school the viewer may not read
@@ -145,7 +188,10 @@ module.exports = (plugin) => {
     };
 
     // In front of the stock routes: `PUT /users/:id` would otherwise take `/users/me` as id `me`.
-    plugin.routes['content-api'].routes.unshift(...USER_WRITE_ROUTES);
+    plugin.routes['content-api'].routes = [
+        ...USER_WRITE_ROUTES,
+        ...withRoutePolicies(plugin.routes['content-api'].routes)
+    ];
 
     return plugin;
 };

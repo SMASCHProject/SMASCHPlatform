@@ -55,15 +55,27 @@ const approvePostItFromBoard = ({ locale, tabId, bbId, containerId, sectionId, p
         op: ops.patch({ isApproved: true })
     });
 
-/** DELETE /building-block/delete-postit — ids arrive from the query, so as strings. */
-const deletePostItFromBoard = ({ locale, tabId, bbId, containerId, sectionId, postItId }) =>
+/**
+ * DELETE /building-block/delete-postit — ids arrive from the query, so as strings.
+ * `authorize` is the controller's rule on the author (`mayRemoveEntry`).
+ */
+const deletePostItFromBoard = ({
+    locale,
+    tabId,
+    bbId,
+    containerId,
+    sectionId,
+    postItId,
+    authorize
+}) =>
     mutateBlock({
         tabId,
         locale,
         block: UID.POST_IT_BOARD,
         into: 'post_its',
         ids: { bbId, containerId, sectionId, postItId },
-        op: ops.remove()
+        op: ops.remove(),
+        authorize
     });
 
 module.exports = { addPostItToBoard, approvePostItFromBoard, deletePostItFromBoard };

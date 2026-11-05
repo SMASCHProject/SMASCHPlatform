@@ -19,9 +19,9 @@ const { isTeachersOnlyTab } = require('../../api/tab/services/readScope');
  *   video) refuses group accounts outright. The frontend offers those controls to the Admin and
  *   Member POVs only, never to `PupilsGroup`; container settings in particular hold the
  *   `isEditableSchool*`/`isVisibleSchool*` flags that lock a group out of a container.
- * - A group account never writes into a teachers-only tab (`isTeachersOnlyTab`). The tab read
- *   hides those tabs from it, but their documentIds still reach it through `protopractic.tabs`,
- *   and a write response would hand back the section it wrote into.
+ * - A group account never writes into a teachers-only tab (`isTeachersOnlyTab`). The reads
+ *   hide those tabs from it, but a documentId may still be known (an old response, a teacher's
+ *   link), and a write response would hand back the section it wrote into.
  *
  * Not mirrored: the per-container `isEditableSchool1/2` lock for group accounts. It needs the
  * container's position and the group's school, i.e. the frontend's container logic twice; the
@@ -78,4 +78,24 @@ async function authorizeBlockWrite(ctx, strapi, { policy, allowPupilGroups }) {
     return true;
 }
 
-module.exports = { authorizeBlockWrite };
+/**
+ * Who removes a post or post-it: teachers any (they moderate), a group account only its own.
+ * "Own" means the group account, not the pupil: the whole group shares the login. Checked on the
+ * addressed item (`authorize` in mutateBlock), which a policy does not see.
+ *
+ * @param {Object} user - `ctx.state.user`
+ * @param {Object|undefined} item - the post or post-it, with its `author` populated
+ * @returns {boolean}
+ */
+const mayRemoveEntry = (user, item) => !isPupilGroup(user) || item?.author?.id === user?.id;
+
+/**
+ * Whether a new post or post-it keeps the approval flag it was sent with. A group account never
+ * approves its own entries: approving is moderation, closed to it (`can-moderate-block-content`).
+ *
+ * @param {Object} user - `ctx.state.user`
+ * @returns {boolean}
+ */
+const mayApproveOwnEntry = (user) => !isPupilGroup(user);
+
+module.exports = { authorizeBlockWrite, mayApproveOwnEntry, mayRemoveEntry };

@@ -1,5 +1,5 @@
 import { getLogger } from '../logger/logger';
-import { User } from '../types';
+import { Author, User } from '../types';
 import { BBContainerSettings } from '../types/BuildingBlock';
 import { Protopractice, ProtopracticePOV } from '../types/Protopractice/domain/protopractice';
 import { ProtopracticeTemplate } from '../types/ProtopracticeTemplate';
@@ -99,4 +99,19 @@ export const getUserContainerPermissions = (
 
         return { canEdit, canView };
     } else return { canEdit: false, canView: true };
+};
+
+/**
+ * Whether the user may remove a post or post-it, mirroring the CMS (`mayRemoveEntry` in
+ * `block-content-access.js`): teachers of the protopractice moderate and remove any entry, a group
+ * account only its own. "Own" is the group account, not the pupil: the whole group shares the
+ * login.
+ */
+export const canRemoveEntry = (
+    pov: ProtopracticePOV,
+    userId: User['id'],
+    author: Pick<Author, 'id'> | undefined
+) => {
+    if (pov === ProtopracticePOV.Admin || pov === ProtopracticePOV.Member) return true;
+    return pov === ProtopracticePOV.PupilsGroup && author?.id === userId;
 };

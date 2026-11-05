@@ -26,9 +26,10 @@ const withAuthorization = async (request: NextRequest) => {
     const isSessionExpired = session?.expires && new Date(session.expires).getTime() < Date.now();
 
     if (!isPublicPage && (!session?.user?.id || isSessionExpired)) {
-        // We are logged out and want to open a main app screen
+        // We are logged out and want to open a main app screen. The query goes along: a QR code
+        // addresses its tab there (`?tab=…&subtab=…`). The hash never reaches the server.
         const url = new URL(ROUTES.Login, request.url);
-        url.searchParams.append('from', request.nextUrl.pathname);
+        url.searchParams.append('from', `${request.nextUrl.pathname}${request.nextUrl.search}`);
         return NextResponse.redirect(url);
     }
     return withI18n(request);

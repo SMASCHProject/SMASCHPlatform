@@ -7,7 +7,7 @@ import { getLogger } from '../../../../logger/logger';
 import { User } from '../../../../types';
 import { BBContainerSettings, PostContainer, PostSection } from '../../../../types/BuildingBlock';
 import { ProtopracticePOV } from '../../../../types/Protopractice';
-import { getCookieValue, getUserContainerPermissions } from '../../../../utils';
+import { canRemoveEntry, getCookieValue, getUserContainerPermissions } from '../../../../utils';
 import { BuildingBlockContainerContent } from '../components/container/BuildingBlockContainerContent';
 import { PostBoardCreatePost } from './post/PostBoardCreatePost';
 import { PostBoardPost } from './post/PostBoardPost';
@@ -155,10 +155,11 @@ export const PostBoardContainerContent = ({
                         post={post}
                         tabId={tabId}
                         bbId={bbId}
-                        pov={pov}
                         containerId={container.id}
                         sectionId={id}
-                        handleDeletePost={handleDeletePost}
+                        handleDeletePost={
+                            canRemoveEntry(pov, user.id, post.author) ? handleDeletePost : undefined
+                        }
                         isHidden={!canView}
                         onApprovePost={
                             canApprovePost && !post.isApproved ? handleApprovePost : undefined

@@ -124,6 +124,11 @@ Seiten lässt er durch, alle anderen brauchen eine gültige Session.
   ohne Sprachpräfix (`/login`, `/en/login`).
 - **Die Sprache** setzt `withI18n` (die Middleware von `next-intl`). Sie läuft erst, wenn die
   Anmeldung geprüft ist.
+- **Nach der Anmeldung zurück:** Der Proxy hängt Pfad und Query als `from` an `/login`. So öffnet
+  ein QR-Code (`?tab=<documentId>&subtab=<documentId>`) nach der Anmeldung den richtigen Tab. Den
+  Anker (`#…`) bekommt der Server nie zu sehen, er geht verloren. `LoginScreen` leitet nur auf ein
+  Ziel derselben Origin weiter (`toSafeRedirect` in `code/web/src/utils/redirect.ts`). Sonst wäre
+  `/login?from=https://…` ein Open Redirect.
 - **Der Proxy prüft nur, ob jemand angemeldet ist.** Ob die Person einen bestimmten Datensatz sehen
   oder ändern darf, entscheidet das CMS. Das steht auf der Seite
   [Rechte und Policies](sicherheit.md).

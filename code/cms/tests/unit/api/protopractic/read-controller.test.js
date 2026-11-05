@@ -19,7 +19,7 @@ jest.mock('../../../../src/api/protopractic/services/deleteGroupAccounts', () =>
 }));
 
 const controller = require('../../../../src/api/protopractic/controllers/protopractic');
-const { toSummary } = require('../../../../src/api/protopractic/services/readScope');
+const { stripTabs, toSummary } = require('../../../../src/api/protopractic/services/readScope');
 const { getModel } = require('../../../support/realModels');
 
 const TEACHER = { id: 1, accountType: 'teacher' };
@@ -252,6 +252,92 @@ describe('protopractic controller: findOne', () => {
     });
 });
 
+describe('protopractic controller: teachers-only tabs', () => {
+    /** tab-4 is open with one flagged subtab; tab-t is teachers-only with a subtab of its own. */
+    const ppWithTeachersTabs = () => ({
+        ...ppRow('own'),
+        tabs: [
+            {
+                id: 4,
+                documentId: 'tab-4',
+                subtabs: [{ documentId: 'sub-ok' }, { documentId: 'sub-flagged' }],
+                localizations: [
+                    {
+                        id: 40,
+                        documentId: 'tab-4',
+                        subtabs: [{ documentId: 'sub-ok' }, { documentId: 'sub-flagged' }]
+                    }
+                ]
+            },
+            {
+                id: 6,
+                documentId: 'tab-t',
+                isTeachersOnly: true,
+                subtabs: [{ documentId: 'sub-t' }],
+                localizations: []
+            }
+        ]
+    });
+
+    let tabFindMany;
+
+    beforeEach(() => {
+        participating = ['own'];
+        tabFindMany = jest.fn().mockResolvedValue([
+            { documentId: 'tab-t', subtabs: [{ documentId: 'sub-t' }] },
+            { documentId: 'sub-flagged', subtabs: [] }
+        ]);
+        const userQuery = global.strapi.db.query();
+        global.strapi.db.query = jest.fn((uid) =>
+            uid === 'api::tab.tab' ? { findMany: tabFindMany } : userQuery
+        );
+    });
+
+    /** What a pupil group should see of `ppWithTeachersTabs`. */
+    const OPEN_TABS = { tabs: ['tab-4'], subtabs: ['sub-ok'], localizedSubtabs: ['sub-ok'] };
+
+    const tabsOf = (row) => {
+        const ids = (tabs) => tabs.map(({ documentId }) => documentId);
+        return {
+            tabs: ids(row.tabs),
+            subtabs: ids(row.tabs[0].subtabs),
+            localizedSubtabs: ids(row.tabs[0].localizations[0].subtabs)
+        };
+    };
+
+    it('strips them from findOne for a pupil group', async () => {
+        mockCore.findOne.mockResolvedValue({ data: ppWithTeachersTabs(), meta: {} });
+
+        const response = await controller.findOne(makeCtx({ user: PUPIL, id: 'own' }));
+
+        expect(tabsOf(response.data)).toEqual(OPEN_TABS);
+        expect(tabFindMany.mock.calls[0][0].where.documentId.$in.sort()).toEqual([
+            'sub-flagged',
+            'sub-ok',
+            'sub-t',
+            'tab-4',
+            'tab-t'
+        ]);
+    });
+
+    it('strips them from find for a pupil group', async () => {
+        serviceFind.mockResolvedValue({ results: [ppWithTeachersTabs()], pagination: {} });
+
+        const response = await controller.find(makeCtx({ user: PUPIL }));
+
+        expect(tabsOf(response.data[0])).toEqual(OPEN_TABS);
+    });
+
+    it('keeps them for teachers', async () => {
+        mockCore.findOne.mockResolvedValue({ data: ppWithTeachersTabs(), meta: {} });
+
+        const response = await controller.findOne(makeCtx({ id: 'own' }));
+
+        expect(response.data.tabs).toHaveLength(2);
+        expect(tabFindMany).not.toHaveBeenCalled();
+    });
+});
+
 describe('protopractic controller: update', () => {
     it('drops the query string and delegates to the core controller', async () => {
         const ctx = makeCtx({
@@ -275,5 +361,24 @@ describe('toSummary', () => {
 
         expect(summary.base).toEqual({ id: 2, title: 'T' });
         expect(summary).not.toHaveProperty('tabs');
+    });
+});
+
+describe('stripTabs', () => {
+    it('leaves a row without populated tabs untouched', () => {
+        const { tabs, ...row } = ppRow('x');
+
+        expect(stripTabs(row, new Set(['tab-4']))).toEqual(row);
+    });
+
+    it('drops hidden subtabs of a tab without populated localizations', () => {
+        const row = {
+            ...ppRow('x'),
+            tabs: [{ documentId: 'tab-4', subtabs: [{ documentId: 'sub-x' }] }]
+        };
+
+        expect(stripTabs(row, new Set(['sub-x'])).tabs).toEqual([
+            { documentId: 'tab-4', subtabs: [] }
+        ]);
     });
 });

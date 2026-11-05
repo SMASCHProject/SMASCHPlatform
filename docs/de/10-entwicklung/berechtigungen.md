@@ -7,7 +7,8 @@
 Diese Seite ist das Nachschlagewerk zu den Rechten im CMS. Sie listet jede Aktion, die das CMS
 freischaltet, und sagt, was sie absichert: eine Policy, ein eigener Controller oder ein Grund,
 warum es keinen Schutz braucht. Wie Rollen, Permissions und Policies zusammenspielen, erklärt die
-Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst.
+Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst. Was die Regeln für die Nutzer:innen
+bedeuten, zeigt [Rollen und Berechtigungen](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md).
 
 ## Rolle `authenticated`
 
@@ -16,33 +17,34 @@ Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst.
 > neue Aktion braucht deshalb alle 4 Stellen im selben Merge Request: die Policy,
 > `REVIEWED_ACTIONS`, `setupPermissions.js` und diese Tabelle.
 
-| Inhaltstyp                               | Aktionen                                                                                                      | Absicherung                                                                                        |
-| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `api::protopractic`                      | find, findOne                                                                                                 | Controller, siehe [Protopraktiken lesen](#protopraktiken-lesen)                                    |
-|                                          | create                                                                                                        | `can-create`                                                                                       |
-|                                          | update                                                                                                        | `is-pp-owner` + `can-update`                                                                       |
-|                                          | delete                                                                                                        | `is-pp-owner`                                                                                      |
-| `api::tab`                               | find                                                                                                          | Controller, siehe [Tabs lesen](#tabs-lesen)                                                        |
-| `api::pp-template`                       | find, findOne                                                                                                 | keine: redaktionelle Inhalte ohne Personendaten                                                    |
-| `api::building-block`                    | postAnswer, postPostit, deletePostit, postPost, deletePost, postComment                                       | `can-edit-block-content`                                                                           |
-|                                          | approvePost, approvePostit, addMeeting, updateMeeting, deleteMeeting, upload360Video, die 3 Settings-Aktionen | `can-moderate-block-content`: keine Gruppenkonten                                                  |
-| `api::school`                            | find, findOne                                                                                                 | Controller, siehe [Schulen lesen](#schulen-lesen)                                                  |
-|                                          | update                                                                                                        | `can-edit-school`                                                                                  |
-| `api::pupil-group`                       | createAccounts                                                                                                | `can-create-group-accounts`                                                                        |
-|                                          | update, delete                                                                                                | `can-manage-group-account`                                                                         |
-|                                          | usernamesTaken                                                                                                | `can-check-usernames`                                                                              |
-| `api::filemover`                         | moveFilesToFolder                                                                                             | `can-move-files`                                                                                   |
-| `api::language`, `api::subject`          | find, findOne                                                                                                 | keine: Stammdaten                                                                                  |
-| `api::faq`, `api::contact`               | find, findOne                                                                                                 | keine: öffentliche Inhalte                                                                         |
-| `api::imprint-text`, `api::privacy-text` | find                                                                                                          | keine: öffentliche Inhalte                                                                         |
-| `plugin::upload`                         | upload                                                                                                        | `global::can-upload-file`                                                                          |
-|                                          | destroy                                                                                                       | `global::can-delete-file`                                                                          |
-| `plugin::users-permissions` auth         | changePassword, emailConfirmation, forgotPassword, resetPassword, sendEmailConfirmation                       | Standard von Strapi                                                                                |
-|                                          | getSessions, logout, revokeSession                                                                            | Standard von Strapi. Im JWT-Modus, in dem das CMS läuft, antworten sie mit 404                     |
-| `plugin::users-permissions` user         | find                                                                                                          | Die Route antwortet mit 403. Freigeschaltet, weil Strapi die Permission vor jedem Populieren prüft |
-|                                          | findOne, me                                                                                                   | Controller, siehe [Konten lesen](#konten-lesen)                                                    |
-|                                          | updateMe                                                                                                      | nur das eigene Konto (ID aus der Session), nur die Felder in `WRITABLE_FIELDS`, sonst 400          |
-|                                          | setSchoolEditRights                                                                                           | `global::can-set-school-edit-rights`; Body nur `{ schoolEditRights }`                              |
+| Inhaltstyp                               | Aktionen                                                                                                      | Absicherung                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `api::protopractic`                      | find, findOne                                                                                                 | Controller, siehe [Protopraktiken lesen](#protopraktiken-lesen)                                                 |
+|                                          | create                                                                                                        | `can-create`                                                                                                    |
+|                                          | update                                                                                                        | `is-pp-owner` + `can-update`                                                                                    |
+|                                          | delete                                                                                                        | `is-pp-owner`                                                                                                   |
+| `api::tab`                               | find                                                                                                          | Controller, siehe [Tabs lesen](#tabs-lesen)                                                                     |
+| `api::pp-template`                       | find, findOne                                                                                                 | keine: redaktionelle Inhalte ohne Personendaten                                                                 |
+| `api::building-block`                    | postAnswer, postPostit, deletePostit, postPost, deletePost, postComment                                       | `can-edit-block-content`; Gruppenkonten löschen nur eigene Beiträge und Post-its und speichern neue unbestätigt |
+|                                          | approvePost, approvePostit, addMeeting, updateMeeting, deleteMeeting, upload360Video, die 3 Settings-Aktionen | `can-moderate-block-content`: keine Gruppenkonten                                                               |
+| `api::school`                            | find, findOne                                                                                                 | Controller, siehe [Schulen lesen](#schulen-lesen)                                                               |
+|                                          | update                                                                                                        | `can-edit-school`                                                                                               |
+| `api::pupil-group`                       | createAccounts                                                                                                | `can-create-group-accounts`                                                                                     |
+|                                          | update, delete                                                                                                | `can-manage-group-account`                                                                                      |
+|                                          | usernamesTaken                                                                                                | `can-check-usernames`                                                                                           |
+| `api::filemover`                         | moveFilesToFolder                                                                                             | `can-move-files`                                                                                                |
+| `api::language`, `api::subject`          | find, findOne                                                                                                 | keine: Stammdaten                                                                                               |
+| `api::faq`, `api::contact`               | find, findOne                                                                                                 | keine: öffentliche Inhalte                                                                                      |
+| `api::imprint-text`, `api::privacy-text` | find                                                                                                          | keine: öffentliche Inhalte                                                                                      |
+| `plugin::upload`                         | upload                                                                                                        | `global::can-upload-file`                                                                                       |
+|                                          | destroy                                                                                                       | `global::can-delete-file`                                                                                       |
+| `plugin::users-permissions` auth         | changePassword                                                                                                | `global::can-change-password`: keine Gruppenkonten                                                              |
+|                                          | emailConfirmation, forgotPassword, resetPassword, sendEmailConfirmation                                       | Standard von Strapi                                                                                             |
+|                                          | getSessions, logout, revokeSession                                                                            | Standard von Strapi. Im JWT-Modus, in dem das CMS läuft, antworten sie mit 404                                  |
+| `plugin::users-permissions` user         | find                                                                                                          | Die Route antwortet mit 403. Freigeschaltet, weil Strapi die Permission vor jedem Populieren prüft              |
+|                                          | findOne, me                                                                                                   | Controller, siehe [Konten lesen](#konten-lesen)                                                                 |
+|                                          | updateMe                                                                                                      | nur das eigene Konto (ID aus der Session), nur die Felder in `WRITABLE_FIELDS`, sonst 400                       |
+|                                          | setSchoolEditRights                                                                                           | `global::can-set-school-edit-rights`; Body nur `{ schoolEditRights }`                                           |
 
 Warum `user.find` freigeschaltet bleiben muss, steht unter den
 [Fallen in Rechte und Policies](sicherheit.md#fallen) („400 beim Populieren von Personen").
@@ -88,6 +90,9 @@ Für alle gilt:
 - Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**.
 - Eine Anfrage ohne `ctx.state.user` (also mit dem API-Token) bekommt 403, außer es steht unten
   anders.
+- Den Header `Strapi-Response-Format: v4` verwirft die Middleware
+  `global::ignore-v4-response-format`. Im v4-Format liegen die Felder unter `attributes`, und die
+  Scopes der Controller fänden nichts zu kürzen.
 - `populate` ist eine Allowlist oder setzt der Controller selbst. `filters` und `sort` dürfen keine
   Spalte eines Kontos nennen außer `id` und `documentId` (sonst 400).
 - Jede Zeile eines Kontos in der Antwort läuft durch `stripUsersInResponse`.
@@ -114,6 +119,9 @@ Für alle gilt:
   Lehrkräfte bekommen sie nur in Listen, als Zusammenfassung (`isSummary: true`: Titel, Vorlage,
   Schulen ohne Mitglieder). `findOne` antwortet ihnen mit 404. Gruppenkonten bekommen nur ihre
   eigene.
+- Gruppenkonten bekommen in `tabs` keine Tabs nur für Lehrkräfte, keine Untertabs darunter und
+  keine Untertabs mit eigenem Flag — auf jeder Ebene, die `PROTOPRACTICE_POPULATE` erreicht
+  (`findTeachersOnlyTabIds`, `stripTabs`).
 - `PUT /protopractics/:id` ignoriert die Query. So kann das Standard-`update` nicht an der
   Allowlist vorbei populieren.
 
@@ -182,6 +190,7 @@ von Strapi mit: `auth.callback`, `auth.register`, `auth.connect`, `auth.refresh`
 | `policies/can-upload-file.test.js`, `config/plugins.test.js`        | Erlaubte Upload-Typen und die Deny-Liste für SVG, HTML, XML und JS                      |
 | `api/private-relations.test.js`                                     | Die privaten Rückwege von Relationen, gegen den echten Validator von Strapi             |
 | `api/building-block/routes.test.js`                                 | Welche Route der Bausteine welche der 2 Policies trägt                                  |
+| `api/building-block/pupil-group-entries.test.js`                    | Gruppenkonten löschen nur eigene Beiträge und Post-its und speichern neue unbestätigt   |
 | `register.test.js`                                                  | Die Admin-Routen sind als `admin` angemeldet und haben ihre Policies                    |
 
 ## Wo liegt der Code?
@@ -208,8 +217,6 @@ von Strapi mit: `auth.callback`, `auth.register`, `auth.connect`, `auth.refresh`
 
 - [ ] Die alte Datei `docs/permissions.md` im Repo `smasch-cms` durch einen Link auf diese Seite
       ersetzen.
-- [ ] „Rolle `authenticated`": auf `05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md`
-      verlinken, sobald die Seite existiert.
 
 **Zu prüfen:**
 

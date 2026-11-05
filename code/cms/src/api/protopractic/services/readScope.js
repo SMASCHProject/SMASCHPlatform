@@ -74,9 +74,58 @@ function toSummary(row) {
     return summary;
 }
 
+const selfAndSubtabs = (tab) => [tab, ...(tab.subtabs ?? [])];
+
+/**
+ * Every tab and subtab documentId in the populated `tabs` of a protopractice, across the
+ * populated locale rows.
+ *
+ * @param {Object} row - protopractice
+ * @returns {Array<string>}
+ */
+function tabDocumentIdsOf(row) {
+    return (row.tabs ?? [])
+        .flatMap((tab) => [
+            ...selfAndSubtabs(tab),
+            ...(tab.localizations ?? []).flatMap(selfAndSubtabs)
+        ])
+        .map(({ documentId }) => documentId)
+        .filter(Boolean);
+}
+
+/**
+ * A protopractice without the given tabs, at every level `PROTOPRACTICE_POPULATE` reaches. The
+ * locale rows of a kept tab share its documentId and stay; only their subtabs are filtered.
+ *
+ * @param {Object} row - protopractice
+ * @param {Set<string>} hiddenIds - tab documentIds
+ * @returns {Object}
+ */
+function stripTabs(row, hiddenIds) {
+    if (!Array.isArray(row.tabs)) {
+        return row;
+    }
+
+    const visible = (tabs) => tabs.filter(({ documentId }) => !hiddenIds.has(documentId));
+    const withVisibleSubtabs = (tab) =>
+        Array.isArray(tab.subtabs) ? { ...tab, subtabs: visible(tab.subtabs) } : tab;
+
+    return {
+        ...row,
+        tabs: visible(row.tabs).map((tab) => {
+            const stripped = withVisibleSubtabs(tab);
+            return Array.isArray(tab.localizations)
+                ? { ...stripped, localizations: tab.localizations.map(withVisibleSubtabs) }
+                : stripped;
+        })
+    };
+}
+
 module.exports = {
     PROTOPRACTICE_POPULATE,
     participantFilter,
     findParticipatingDocumentIds,
+    tabDocumentIdsOf,
+    stripTabs,
     toSummary
 };

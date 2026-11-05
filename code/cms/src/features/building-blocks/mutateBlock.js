@@ -25,15 +25,27 @@ const { documentsStore, responsePopulate } = require('./tabStore');
  * @param {string} args.into     The field being mutated ('posts', 'settings', 'video').
  * @param {Object} args.ids      Raw ids from the request. Normalised here exactly once.
  * @param {import('./ops').Op} args.op
+ * @param {(item: Object|undefined) => boolean} [args.authorize] Checks the addressed item of the
+ *                               main locale, for a rule a policy cannot see (the author of a post).
+ *                               Refusing throws FORBIDDEN before anything is written.
  * @param {import('./tabStore').TabStore} [args.store]
  *
  * @returns {Promise<Object>} The field's owner, read from the write result of the main locale.
  *
- * @throws {import('./errors').BlockError} IDS_INCOMPLETE, INVALID_ID (400); TAB_NOT_FOUND,
- *         NODE_NOT_FOUND (404); LOCALIZED_WRITE_FAILED, RESULT_MISSING (500). Every check of the
- *         request runs **before** the first write.
+ * @throws {import('./errors').BlockError} IDS_INCOMPLETE, INVALID_ID (400); FORBIDDEN (403);
+ *         TAB_NOT_FOUND, NODE_NOT_FOUND (404); LOCALIZED_WRITE_FAILED, RESULT_MISSING (500). Every
+ *         check of the request runs **before** the first write.
  */
-const mutateBlock = async ({ tabId, locale, block, into, ids, op, store = documentsStore }) => {
+const mutateBlock = async ({
+    tabId,
+    locale,
+    block,
+    into,
+    ids,
+    op,
+    authorize,
+    store = documentsStore
+}) => {
     const spec = specOf(block);
 
     if (!tabId) throw blockError('IDS_INCOMPLETE', 'MISSING_tabId');
@@ -43,6 +55,12 @@ const mutateBlock = async ({ tabId, locale, block, into, ids, op, store = docume
 
     // Throws while nothing has been written yet.
     const address = resolveAddress({ tab, block, into, ids, needsItem: op.needsItem });
+    if (authorize) {
+        const owner = descend(tab.content[address.blockIndex], address.hops);
+        if (!authorize(owner?.[into]?.[address.itemIndex])) {
+            throw blockError('FORBIDDEN', 'ITEM_NOT_ALLOWED_FOR_CALLER', { tabId, into });
+        }
+    }
     const { aligned, skipped } = alignLocalizations({ tab, address });
 
     if (skipped.length > 0) {

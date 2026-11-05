@@ -108,6 +108,16 @@ describe('withAuthorization', () => {
             expect(response).toBe(I18N_RESPONSE);
         });
 
+        it('keeps the query in from, so a QR code still opens its tab after the login', async () => {
+            authMock.mockResolvedValue(null);
+
+            const response = await withAuthorization(
+                buildRequest('/de/protopractices/3?tab=t1&subtab=s2')
+            );
+
+            expectRedirectToLogin(response, '/de/protopractices/3?tab=t1&subtab=s2');
+        });
+
         it('also guards paths without a locale prefix', async () => {
             authMock.mockResolvedValue(null);
 
