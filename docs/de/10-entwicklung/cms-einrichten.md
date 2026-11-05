@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-29
 
-Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Schulen, Accounts, Protopraktiken und ihre
+Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Partner, Accounts, Projekte und ihre
 Bausteine. Es ist ein [Strapi](https://strapi.io)-Projekt und liegt unter `code/cms`.
 Diese Seite zeigt dir, wie du das CMS lokal in Containern startest, einen Admin-Account bekommst und
 ein API-Token erzeugst, damit die Web-App mit dem CMS reden kann. Wie du die Web-App einrichtest,
@@ -102,7 +102,7 @@ Danach kann die Web-App das lokale CMS mit diesem Token erreichen (siehe [Web-Ap
 > Beim ersten Start spielt das CMS Demo-Daten ein.
 
 Das CMS legt die Demo-Inhalte beim Booten an (`code/cms/src/bootstrap/seedDB.js`). So siehst du im
-Admin-Panel und in der Web-App sofort Beispiel-Schulen und -Protopraktiken. Produktionsdaten brauchst
+Admin-Panel und in der Web-App sofort Beispiel-Partner und -Projekte. Produktionsdaten brauchst
 du dafür nicht — der normale Start (`./localUp.sh`) importiert keine.
 
 ## Nützliche Befehle

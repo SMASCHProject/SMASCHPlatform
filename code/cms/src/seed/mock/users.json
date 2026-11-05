@@ -1,0 +1,72 @@
+[
+    {
+        "id": "1",
+        "username": "stella.doe@example.com",
+        "email": "stella.doe@example.com",
+        "provider": "local",
+        "password": "ilovesmasch",
+        "confirmed": true,
+        "role": "1",
+        "accountType": "teacher",
+        "firstname": "Stella",
+        "lastname": "Doe",
+        "pronouns": "pronouns_she",
+        "job": {
+            "text": "Projektkoordinatorin",
+            "lang": "DE"
+        },
+        "additionalRole": {
+            "text": "I coordinate our projects and manage access to our internal communication tool.",
+            "lang": "EN"
+        },
+        "interests": {
+            "text": "I'm the youth officer at the sailing club and get young people excited about sailing.",
+            "lang": "EN"
+        },
+        "subjects": [],
+        "spokenLanguages": [],
+        "school": [1],
+        "schoolEditRights": "member"
+    },
+    {
+        "id": "2",
+        "username": "joao.leon@example.com",
+        "email": "joao.leon@example.com",
+        "provider": "local",
+        "password": "ilovesmasch",
+        "confirmed": true,
+        "role": "1",
+        "accountType": "teacher",
+        "firstname": "Joao",
+        "lastname": "Leon",
+        "pronouns": "pronouns_he",
+        "job": {
+            "text": "Project lead",
+            "lang": "EN"
+        },
+        "additionalRole": {
+            "text": "I coordinate our projects and manage access to our internal communication tool.",
+            "lang": "EN"
+        },
+        "interests": {
+            "text": "I'm the youth officer at the sailing club and get young people excited about sailing.",
+            "lang": "EN"
+        },
+        "subjects": [],
+        "spokenLanguages": [],
+        "school": [1],
+        "schoolEditRights": "admin"
+    },
+    {
+        "id": "3",
+        "username": "Gruppe 1",
+        "email": "stella.doe@example.com",
+        "provider": "local",
+        "password": "ilovesmasch",
+        "confirmed": true,
+        "role": "1",
+        "accountType": "pupils_group",
+        "school": [1],
+        "schoolEditRights": "member"
+    }
+]

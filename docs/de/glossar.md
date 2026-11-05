@@ -1,6 +1,6 @@
 # Glossar
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
+> **Für:** Alle Zielgruppen
 >
 > **Zuletzt geprüft:** 2026-10-29
 
@@ -8,8 +8,7 @@ Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat ein
 
 ## API-Token
 
-Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand angemeldet ist. Zb. für öffentliche Inhalte wie Datenschutzerklärung, oder etwa bei der Registrierung oder für die Schulliste. Im Code:
-`STRAPI_API_TOKEN`.
+Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand angemeldet ist. Zb. für öffentliche Inhalte wie Datenschutzerklärung, oder etwa bei der Registrierung. Im Code: `STRAPI_API_TOKEN`.
 
 ## ARIA
 
@@ -22,8 +21,7 @@ Ein Stück Inhalt in einem Tab, z. B. ein Text, ein Video oder ein Board für Be
 
 ## Board
 
-Ein Baustein, auf dem Schüler:innen und Lehrkräfte schreiben, z. B. Beiträge, Post-its oder
-Antworten auf Fragen.
+Ein Projektbaustein, auf dem innerhalb eines Projekts gearbeitet wird. Es gibt z.B. ein Postboard, ein Post-It-Board, Reflexionsfragen oder ein Board für Terminankündigungen.
 
 ## Board-Eintrag
 
@@ -31,11 +29,15 @@ Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine An
 
 ## CMS
 
-Das Content-Management-System, in dem alle Inhalte der SMASCH-Plattform liegen: Schulen, Konten, Protopraktiken und [Vorlagen](#vorlage). Die SMASCH-Plattform nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
+Das Content-Management-System, in dem alle Inhalte der SMASCH-Plattform liegen: Partner, Konten, Projekte und [Projektvorlagen](#projektvorlage). Die SMASCH-Plattform nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
+
+## Einzelmitglied
+
+Eine Person mit eigenem Konto bei einem [Partner](#partner): Sie arbeitet an [Projekten](#projekt) mit und darf je nach [Partnerrecht](#partnerrecht) die Partnerseite bearbeiten, Projekte anlegen und Konten verwalten — mehr als ein [Gruppenkonto](#gruppenkonto), weniger als ein Admin-Konto. Wo eine Verwechslung mit Gruppenkonten möglich ist, auch: **Mitglied**. Im Code: Kontotyp `teacher`; in einem Projekt `members` oder `owners`.
 
 ## Gruppenkonto
 
-Ein Zugang, den sich eine ganze Klasse oder Gruppe von Schüler:innen in einer Protopraktik teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
+Ein Zugang, den sich eine Gruppe von Teilnehmer:innen in einem Projekt teilt. In der Oberfläche: **Gruppenaccount**. Im Code: ein Konto vom Typ `pupils_group`.
 
 ## JWT
 
@@ -43,7 +45,15 @@ Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Pe
 
 ## Kontotyp
 
-Der Grundtyp eines Kontos im Code (`accountType`): ein [Gruppenkonto](#gruppenkonto) (`pupils_group`), ein Admin-Konto (`admin`) oder ein normales Konto einer Lehrkraft.
+Der Grundtyp eines Kontos im Code (`accountType`): ein [Gruppenkonto](#gruppenkonto) (`pupils_group`), ein Admin-Konto (`admin`) oder ein normales Konto eines Einzelmitglieds.
+
+## Partner
+
+Ein Partner, der auf der Plattform mitarbeitet: Er hat Einzelmitglieder, und zwei Partner bilden zusammen ein [Projekt](#projekt). Der kooperierende Gegenpart heißt [Tandempartner](#tandempartner); im Code: `school`.
+
+## Partnerrecht
+
+Das Recht eines Einzelmitglieds, die Seite seines eigenen Partners zu bearbeiten: `editor` oder `admin`. Im Code: `schoolEditRights`.
 
 ## Permission
 
@@ -52,24 +62,23 @@ Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen. Ob 
 ## Policy
 
 Eine Regel im [CMS](#cms), die prüft, ob **diese** Person eine Aktion auf **diesem** Datensatz
-ausführen darf. Sie greift, nachdem die [Permission](#permission) die Aktion grundsätzlich erlaubt
-hat.
+ausführen darf. Sie greift, nachdem die [Permission](#permission) die Aktion grundsätzlich erlaubt hat.
+
+## Projekt
+
+Der gemeinsame Arbeitsraum, in dem zwei Partner in der SMASCH-Plattform zusammenarbeiten. Englisch: project. Im Code: `protopractic` (früher „Protopraktik"/„Protopraxis").
+
+## Projekt-Inhaber:in
+
+Ein [Einzelmitglied](#mitglied), das ein Projekt ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
 
 ## Protopraktik
 
-Ein Projekt, an dem zwei Partnerschulen in der SMASCH-Plattform gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
-
-## Protopraktik-Inhaber:in
-
-Eine Lehrkraft, die eine Protopraktik ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
+Äquivalent/alter Begriff von "Projekt". Er wurde für die Plattform innerhalb des SMASCH-Forschungsprojekts verwendet. Es beschreibt ein gemeinsamen Projekt, an dem zwei Partnerschulen in der SMASCH-Plattform gemeinsam arbeiten. Auch: Protopraxis; englisch: protopractice. Im Code: `protopractic`.
 
 ## Schule
 
-Eine Schule, die auf der Plattform mitarbeitet: Sie hat Lehrkräfte, und zwei Schulen bilden zusammen eine [Protopraktik](#protopraktik). Die Partnerschule heißt [Tandemschule](#tandemschule); im Code: `school`.
-
-## Schulrecht
-
-Das Recht einer Lehrkraft, die Seite ihrer eigenen Schule zu bearbeiten: `editor` oder `admin`. Im Code: `schoolEditRights`.
+Äquivalent/alter Begriff von "Partner". Eine Schule(jetzt neutraler Begriff Partner), die auf der Plattform mitarbeitet: Sie hat Lehrkräfte, und zwei Schulen bilden zusammen eine [Protopraktik](#protopraktik). Die Partnerschule heißt Tandemschule. im Code: `school`.
 
 ## Screenreader
 
@@ -81,27 +90,27 @@ Die Anmeldung einer Person in der [Web-App](#web-app). Die SMASCH-Plattform spei
 
 ## Strapi-Admin-Panel
 
-Die zweite Anmeldung der SMASCH-Plattform: Hier verwalten Admins & Redaktion Vorlagen, Schulen und andere
+Die zweite Anmeldung der SMASCH-Plattform: Hier verwalten Admins & Redaktion Projektvorlagen, Partner und andere
 Inhalte. Das Strapi-Admin-Panel gehört zum Programm Strapi, das alle Inhalte der SMASCH-Plattform speichert.
 
 Auch: Admin-Bereich, Admin Panel.
 
 ## Tab
 
-Ein Teil einer Protopraktik zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine zweite Reihe von Tabs, die in einem Tab erscheint.
+Ein Teil eines Projekts zum Anklicken, so wie ein Kapitel. Ein Tab kann Untertabs haben: eine zweite Reihe von Tabs, die in einem Tab erscheint.
 
-## Tandemschule
+## Tandempartner
 
-Die Partnerschule, mit der deine Schule in einer Protopraktik zusammenarbeitet.
+Der kooperierende Partner, mit dem dein eigener Partner in einem Projekt zusammenarbeitet.
 
 ## Termin
 
-Ein verabredeter Termin in einer [Protopraktik](#protopraktik), den jemand mit Datum, Uhrzeit und Ort ankündigt. Technisch ist er eine Art [Board-Eintrag](#board-eintrag); im Code: `meeting`.
+Ein verabredeter Termin in einem [Projekt](#projekt), den jemand mit Datum, Uhrzeit und Ort ankündigt. Technisch ist er eine Art [Board-Eintrag](#board-eintrag); im Code: `meeting`.
 
-## Vorlage
+## Projektvorlage
 
-Das Muster, das die SMASCH-Plattform kopiert, wenn eine Lehrkraft eine Protopraktik startet. Auch:
-Protopraktik-Vorlage. In der Oberfläche: **Protopraxis Typ**. Im Code: `pp-template`.
+Das Muster, das die SMASCH-Plattform kopiert, wenn ein Einzelmitglied ein Projekt startet. In der
+Oberfläche: **Projekttyp**. Im Code: `pp-template`.
 
 ## WCAG
 

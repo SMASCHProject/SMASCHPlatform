@@ -97,12 +97,12 @@ element. That's exactly what a screen reader reads out. It's a quick way to chec
 > For screen reader users, the headings on a web page work like a table of contents.
 > That's why every page follows the same scheme.
 
-| Level | Overview page   | Detail page                               |
-| ----- | --------------- | ----------------------------------------- |
-| h1    | `ContentHeader` | `ContentHeader`                           |
-| h2    | Section         | Name of the content, e.g. the school name |
-| h3    | Card title      | Section                                   |
-| h4    | –               | Card title                                |
+| Level | Overview page   | Detail page                                |
+| ----- | --------------- | ------------------------------------------ |
+| h1    | `ContentHeader` | `ContentHeader`                            |
+| h2    | Section         | Name of the content, e.g. the partner name |
+| h3    | Card title      | Section                                    |
+| h4    | –               | Card title                                 |
 
 Our standard text components (`H2`, `H5`, `Body1Bold` …) render a `<p>` unless told otherwise.
 So they have no heading level of their own. You set the level where you use the component:

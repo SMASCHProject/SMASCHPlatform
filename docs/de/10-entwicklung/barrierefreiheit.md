@@ -87,12 +87,12 @@ Das ist genau das, was ein Screenreader vorliest. So prüfst du schnell, ob dein
 
 > Überschriften auf einer Webseite sind wie ein Inhaltsverzeichnis für Screenreader-Nutzer:innen. Deshalb folgt jede Seite demselben Schema.
 
-| Ebene | Übersichtsseite | Detailseite                            |
-| ----- | --------------- | -------------------------------------- |
-| h1    | `ContentHeader` | `ContentHeader`                        |
-| h2    | Abschnitt       | Inhaltsname, z. B. der Name der Schule |
-| h3    | Card-Titel      | Abschnitt                              |
-| h4    | –               | Card-Titel                             |
+| Ebene | Übersichtsseite | Detailseite                              |
+| ----- | --------------- | ---------------------------------------- |
+| h1    | `ContentHeader` | `ContentHeader`                          |
+| h2    | Abschnitt       | Inhaltsname, z. B. der Name des Partners |
+| h3    | Card-Titel      | Abschnitt                                |
+| h4    | –               | Card-Titel                               |
 
 Unsere Standard-Text-Komponenten (`H2`, `H5`, `Body1Bold` …) rendern ohne weitere Angabe ein `<p>`. Damit haben sie keine eigene Ebene. Die Ebene gibst du an der Stelle an, an der du die Komponente benutzt:
 

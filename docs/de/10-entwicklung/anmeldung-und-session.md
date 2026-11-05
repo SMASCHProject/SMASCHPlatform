@@ -34,7 +34,7 @@ Das Diagramm zeigt die Anmeldung: Der Browser ruft Auth.js auf, Auth.js meldet d
 - **Auth.js** ist das Paket `next-auth` in Version 5. Es läuft in der Web-App auf dem Server, die
   Routen dafür liegen unter `/api/auth/*`.
 - **2 Credentials-Provider**, die sich nur im Feldnamen unterscheiden: `email-login` für
-  Lehrkräfte (Kachel **Schulmitglied**) und `username-login` für
+  Einzelmitglieder (Kachel **Partnermitglied**) und `username-login` für
   [Gruppenkonten](../glossar.md#gruppenkonto) (Kachel **Gruppenaccount**). Strapi nimmt beides
   als `identifier` an.
 - **Der Login selbst läuft mit dem API-Token**, nicht anonym. Die Rolle `public` im CMS ist leer
@@ -43,7 +43,7 @@ Das Diagramm zeigt die Anmeldung: Der Browser ruft Auth.js auf, Auth.js meldet d
   den Fehler `UnconfirmedError`. Der `LoginScreen` erkennt den Fall am Code `LoginError.Unconfirmed` und zeigt
   einen eigenen Hinweis.
 - **Nach dem Login** leitet der `LoginScreen` auf die Seite im Parameter `from` weiter. Fehlt er,
-  landen Lehrkräfte auf der Startseite und Gruppenkonten auf **Protopraktiken**.
+  landen Einzelmitglieder auf der Startseite und Gruppenkonten auf **Projekte**.
 
 ## Zwei Tokens, ein Cookie
 
@@ -85,18 +85,18 @@ Das fängt `useCurrentUser` ab: `fetchCurrentUser` bekommt von `GET /users/me` e
 > Anmeldung funktionieren muss. Nimm immer einen der 4 Helfer — sie erzeugen einen Fehler, statt ein leeres Token
 > zu schicken.
 
-| Helfer                      | Datei            | Wann                                                                                             |
-| --------------------------- | ---------------- | ------------------------------------------------------------------------------------------------ |
-| `requireCurrentUserToken()` | `authSession.ts` | Server Actions, die nur angemeldet Sinn ergeben. Erzeugt den Fehler `NotAuthenticatedError`      |
-| `getCurrentUserToken()`     | `authSession.ts` | Wenn „nicht angemeldet" ein normaler Fall ist, z. B. `fetchCurrentUser`                          |
-| `getSessionOrApiToken()`    | `authSession.ts` | Seiten, die mit und ohne Anmeldung laufen (Impressum, Datenschutz, E-Mail-Bestätigung)           |
-| `requireApiToken()`         | `apiToken.ts`    | Anfragen ohne Session: Login, Registrierung, Passwort zurücksetzen, Schulliste der Registrierung |
+| Helfer                      | Datei            | Wann                                                                                               |
+| --------------------------- | ---------------- | -------------------------------------------------------------------------------------------------- |
+| `requireCurrentUserToken()` | `authSession.ts` | Server Actions, die nur angemeldet Sinn ergeben. Erzeugt den Fehler `NotAuthenticatedError`        |
+| `getCurrentUserToken()`     | `authSession.ts` | Wenn „nicht angemeldet" ein normaler Fall ist, z. B. `fetchCurrentUser`                            |
+| `getSessionOrApiToken()`    | `authSession.ts` | Seiten, die mit und ohne Anmeldung laufen (Impressum, Datenschutz, E-Mail-Bestätigung)             |
+| `requireApiToken()`         | `apiToken.ts`    | Anfragen ohne Session: Login, Registrierung, Passwort zurücksetzen, Partnerliste der Registrierung |
 
 Ein leeres Token (`Authorization: Bearer `) liefe im CMS als Rolle `public`. Die ist leer, und das
 CMS antwortet mit einem Fehler, der nicht auf die Ursache zeigt.
 
 Die User-ID der angemeldeten Person liefert `getCurrentUserId()` auf dem Server und `useUserId()`
-im Client. Alles Weitere über die Person (Name, Schule, Kontotyp) kommt aus dem CMS über
+im Client. Alles Weitere über die Person (Name, Partner, Kontotyp) kommt aus dem CMS über
 `useCurrentUser` bzw. `fetchCurrentUser` — die Session kennt es nicht.
 
 ## Geschützte Seiten: `proxy.ts`

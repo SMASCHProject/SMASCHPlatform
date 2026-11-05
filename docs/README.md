@@ -27,28 +27,27 @@ Wie fange ich an: erste Anmeldung, erste Demo? · **Für:** alle
 
 _Folgt._
 
-### 02 Erste Protopraktik
+### 02 Erstes Projekt
 
-Wie führe ich eine Protopraktik von Anfang bis Ende durch? · **Für:** Lehrkräfte,
-Schülergruppen
+Wie führe ich ein Projekt von Anfang bis Ende durch? · **Für:** Einzelmitglieder
 
-- [Übersicht](de/02-erste-protopraktik/README.md)
-- [Vorschau auf Protopraktiken](de/02-erste-protopraktik/protopraktik-vorschau.md)
-- [Eine Protopraktik starten](de/02-erste-protopraktik/protopraktik-starten.md)
-- [In der Protopraktik arbeiten](de/02-erste-protopraktik/in-der-protopraktik-arbeiten.md)
-- [Teilnehmende und Gruppenkonten](de/02-erste-protopraktik/teilnehmende-verwalten.md)
-- [Eine Protopraktik abschließen und löschen](de/02-erste-protopraktik/protopraktik-abschliessen.md)
+- [Übersicht](de/02-erstes-projekt/README.md)
+- [Vorschau auf Projekte](de/02-erstes-projekt/projekt-vorschau.md)
+- [Ein Projekt starten](de/02-erstes-projekt/projekt-starten.md)
+- [Im Projekt arbeiten](de/02-erstes-projekt/im-projekt-arbeiten.md)
+- [Teilnehmende und Gruppenkonten](de/02-erstes-projekt/teilnehmende-verwalten.md)
+- [Ein Projekt abschließen und löschen](de/02-erstes-projekt/projekt-abschliessen.md)
 
 ### 03 Bausteine
 
-Was kann jeder Baustein, und wie benutze ich ihn? · **Für:** Lehrkräfte, Admins &
+Was kann jeder Baustein, und wie benutze ich ihn? · **Für:** Einzelmitglieder, Admins &
 Redaktion
 
 _Folgt._
 
-### 04 Vorlagen und Inhalte
+### 04 Projektvorlagen und Inhalte
 
-Wie baue, übersetze und veröffentliche ich Vorlagen? · **Für:** Admins & Redaktion
+Wie baue, übersetze und veröffentliche ich Projektvorlagen? · **Für:** Admins & Redaktion
 
 _Folgt._
 
