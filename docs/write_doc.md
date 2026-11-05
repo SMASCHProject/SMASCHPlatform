@@ -287,10 +287,8 @@ das Issue verlinken. Ist der Bug behoben, verschwindet der Workaround.
 
 ## 7. Lizenz
 
-- Alles unter `docs/` steht unter
-  **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)** (Datei `docs/LICENSE`).
-  Schulen und Lehrkräfte dürfen die Texte und Bilder frei weiterverwenden und anpassen — sie müssen
-  SMASCH als Quelle nennen.
+- Alles unter `docs/` steht unter **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)** (Datei `docs/LICENSE`).
+  Dritte dürfen die Texte und Bilder frei weiterverwenden und anpassen — sie müssen SMASCH als Quelle nennen.
 - Der Code hat seine eigene Lizenz (`LICENSE` in der Repo-Wurzel). Code-Beispiele in der Doku
   dürfen zusätzlich unter der Code-Lizenz genutzt werden.
 - Wer zur Doku beiträgt, stimmt zu, dass der Beitrag unter CC BY 4.0 steht.
@@ -367,8 +365,8 @@ zusätzlich:
 
 Wenn du fertige Doku reviewst, halte dich an diese Vorgaben:
 
-Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Schulpartnerschaften mit einem
-Strapi-CMS. Die Doku wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
+Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Projektpartnerschaften über ein Strapi-CMS.
+Die Doku wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
 TODO-Sektion ist in diesem Stadium erwartet — melde das nicht als Befund.
 
 Schwerpunkt des Reviews: Ist das eine gute, lesbare, knappe und sauber aufgebaute Doku? **Kein**
@@ -461,14 +459,14 @@ Die Entscheidungen zum Format einer Seite stehen in
 
 | Entscheidung                                                   | Warum                                                                                             |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Schulen, die die SMASCH-Plattform zuerst nutzen, arbeiten auf Deutsch.       |
+| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Personen, die die SMASCH-Plattform zuerst nutzen, arbeiten auf Deutsch.      |
 | Ordner auf oberster Ebene englisch, Kapitel und Seiten deutsch | Die Struktur ist international lesbar, der Inhalt entsteht auf Deutsch.                           |
 | Alle Sprachen nutzen die Ordner- und Dateinamen von `de/`      | Übersetzungspaare sind leicht zu finden, Dateipfade bleiben gleich.                               |
 | Nach Themen ordnen, nicht nach Repos                           | Leser:innen suchen mit einer Frage, nicht nach Web-App oder CMS.                                  |
 | Eine Datei pro Thema für alle Zielgruppen                      | Ein Datum bei `Zuletzt geprüft` statt drei. Wer liest, sieht, dass es tiefer geht.                |
 | Jedes Kapitel ist ein Ordner                                   | Wächst ein Kapitel, brechen keine Links.                                                          |
 | Admins & Redaktion sind eine Nutzer:innen-Rolle                | Das Strapi-Admin-Panel ist eine Oberfläche, kein Code. Auch Menschen ohne Technik nutzen es.      |
-| Doku unter CC BY 4.0                                           | Schulen dürfen sie frei nachnutzen. Passt zu jeder Code-Lizenz.                                   |
+| Doku unter CC BY 4.0                                           | Alle dürfen sie frei nachnutzen. Passt zu jeder Code-Lizenz.                                      |
 | Die Prüfungen testen die Struktur, nicht alles                 | Sprache und Inhalt beurteilen Menschen besser. Zu strenge Regeln bremsen das Schreiben.           |
 | Sicherheitslücken und akzeptierte Risiken bleiben intern       | Die Doku ist öffentlich.                                                                          |
 | Seiten von einer KI beginnen als „noch nicht geprüft"          | Nur ein Mensch kann die Schritte in der laufenden App ausprobieren.                               |

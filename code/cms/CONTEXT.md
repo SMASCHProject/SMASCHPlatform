@@ -4,7 +4,7 @@ Begriffe, die im Code als Namen auftreten und deshalb einheitlich gemeint sein m
 
 ## Inhaltsmodell
 
-**Protopractice** — eine Schulpartnerschaft. Trägt ihre Metadaten in der Component
+**Protopractice** — eine Projektpartnerschaft. Trägt ihre Metadaten in der Component
 `base` (`protopractic.protopractic-base`) mit `owners`, `members` und `schools`; die zugrunde
 liegende Vorlage hängt als Relation `template` am Wurzelknoten (nicht in `base`).
 Autorisierung hängt ausschließlich an `base.owners`.

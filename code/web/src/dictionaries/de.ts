@@ -137,10 +137,10 @@ export const de = {
         start_button: 'Ergänze dein Profil',
         select_card_title: 'Wähle deine Rolle',
         select_card_text:
-            'Unterrichtest du oder arbeitest du an der Schule, dann melde dich als Schulmitglied an. Hast du einen Zugang über einen Gruppenaccount zu einer Protopraktik, dann melde dich mit deinem Gruppenaccount an.',
+            'Hast du einen eigenen Account, dann melde dich als Einzelmitglied an. Hast du einen Zugang über einen Gruppenaccount zu einem Projekt, dann melde dich mit deinem Gruppenaccount an.',
         select_card_hint:
             'Wenn Du zu keiner dieser Gruppen gehörst und Interesse an der SMASCH Plattform hast, melde Dich gerne direkt bei uns.',
-        teacher_tile_title: 'Schulmitglied',
+        teacher_tile_title: 'Einzelaccount',
         group_tile_title: 'Gruppenaccount',
         teacher_tile_description:
             'Loginbereich für deine persönliche Anmeldung mit deiner E-Mail Adresse',
@@ -187,7 +187,7 @@ export const de = {
         greeting: 'Schön, dass du dabei bist!',
         onboarding_section_title: 'Willkommen auf deinem Dashboard',
         onboarding_section_text:
-            'Hier findest du Neuigkeiten über deine Protopraktiken, Aktualisierungen auf deiner Schulseite, neue Mitglieder und du wirst über bevorstehende Treffen informiert. Oder du kannst die Plattform selbst erkunden, indem du das Menü auf der linken Seite verwendest.',
+            'Hier findest du Neuigkeiten über deine Projekte, Aktualisierungen auf deiner Schulseite, neue Mitglieder und du wirst über bevorstehende Treffen informiert. Oder du kannst die Plattform selbst erkunden, indem du das Menü auf der linken Seite verwendest.',
         no_pp_text: 'Nehme an einer Protopraxis teil um auf diese Plattform zu arbeiten.'
     },
     profile: {
@@ -317,9 +317,9 @@ export const de = {
     },
     pp: {
         create_pp_success_message: 'Protopraktik erfolgreich erstellt.',
-        protopractices_intro_title: 'Willkommen bei deinen Protopraktiken',
+        protopractices_intro_title: 'Willkommen bei deinen Projekten',
         protopractices_intro_text:
-            'Hier findest du deine aktuellen und abgeschlossenen Protopraktiken. Oder du kannst eine neue Protopraxis mit einer Tandemschule beginnen.',
+            'Hier findest du deine aktuellen und abgeschlossenen Projekte. Oder du kannst ein neues Projekt mit einem Tandempartner beginnen.',
         pp_step_1: 'Allgemein',
         pp_step_2: 'Teilnehmende',
         pp_step_3: 'Gruppenaccount',

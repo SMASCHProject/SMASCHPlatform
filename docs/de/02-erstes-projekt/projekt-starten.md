@@ -186,7 +186,7 @@ Zwei Verträge zwischen Web-App und CMS sieht man dem Code einer Seite allein ni
 | Feld           | Web-App sendet                                                                   | CMS verlässt sich darauf                                                                                                                    |
 | -------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `base.owners`  | `[caller, members2[0]]`, in dieser Reihenfolge                                   | `can-create`: Die aufrufende Person ist darunter. `resolveRecoveryEmails`: Die erste Person aus `owners` je Partner bekommt die Reset-Mails |
-| `base.schools` | `[user.school, Tandemschule]`, der Tandempartner aus `user.school.tandemSchools` | `can-create`: nur der Partner der aufrufenden Person und dessen `tandemSchools`                                                             |
+| `base.schools` | `[user.school, tandemschool]`, der Tandempartner aus `user.school.tandemSchools` | `can-create`: nur der Partner der aufrufenden Person und dessen `tandemSchools`                                                             |
 
 Gruppenkonten können kein Projekt anlegen. Die Übersichtsseite leitet sie zu ihrem
 Projekt weiter, und `can-create` lehnt sie ebenfalls ab.

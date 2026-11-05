@@ -70,7 +70,7 @@ Der gemeinsame Arbeitsraum, in dem zwei Partner in der SMASCH-Plattform zusammen
 
 ## Projekt-Inhaber:in
 
-Ein [Einzelmitglied](#mitglied), das ein Projekt ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
+Ein [Einzelmitglied](#einzelmitglied), das ein Projekt ändern, abschließen und löschen kann. In der Oberfläche: „Administratorenrechte". Im Code: `owners`.
 
 ## Protopraktik
 

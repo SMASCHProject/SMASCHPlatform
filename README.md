@@ -1,6 +1,6 @@
 # SMASCH
 
-> Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
+> Eine Forschungsprojekt, auf der zwei Partnerschulen gemeinsam an Projekten der
 > Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
 
 Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,

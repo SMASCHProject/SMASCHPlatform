@@ -310,11 +310,11 @@ und überspringbar. Es gibt zwei:
   Zielgruppen-Sektion (meist der für Entwickler:innen) oder als Block in `## Siehe auch`.
 
 ```markdown
-> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deine Schule
-> an. Nenne dieses Projekt als Quelle.
+> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deinen use case an.
+> Nenne dieses Projekt als Quelle.
 
-> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen. Der Leitfaden
-> dazu (`CONTRIBUTING.md`) folgt.
+> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen.
+> Der Leitfaden dazu (`CONTRIBUTING.md`) folgt.
 ```
 
 Regeln, damit es nicht aufdringlich wird:
@@ -801,7 +801,3 @@ Die Entscheidungen zur Doku als Ganzes stehen in
 
 Offene Entscheidungen. Wer eine davon klärt, trägt das Ergebnis in den passenden Abschnitt ein und
 löscht den Punkt hier.
-
-- [ ] **Gendern mit Doppelpunkt bestätigen.** Einige Bundesländer untersagen Genderzeichen an
-      Schulen, und für Screenreader ist das Zeichen umstritten. Da Schulen die Doku nachnutzen und
-      Deutsch die Quelle ist, betrifft das jede Seite — die Entscheidung bewusst treffen.
