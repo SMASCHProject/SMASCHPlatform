@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const TEMPLATE_DIR = path.join(__dirname, '..', '..', 'docs', 'templates');
+const TEMPLATE_DIR = path.join(__dirname, 'email-templates');
 
 // A template still carrying one of these Strapi stock phrases is an untouched default and may be
 // replaced. Anything else — an admin edit, or an already-seeded SMASCH template — is left alone,
@@ -23,8 +23,6 @@ const SUBJECT = {
 // baked in here from the env; the other placeholders (CODE, USER.email, URL, TOKEN) stay intact and
 // are resolved by Strapi when the mail is sent.
 const FRONTEND_PLACEHOLDER = /<%=\s*FRONTEND_BASE_URL\s*%>/g;
-// Drops the leading "replace FRONTEND_BASE_URL before using this" note from the template file.
-const LEADING_HTML_COMMENT = /^\s*<!--[\s\S]*?-->\s*/;
 
 const readTemplate = (fileName) => fs.readFileSync(path.join(TEMPLATE_DIR, fileName), 'utf8');
 
@@ -33,9 +31,9 @@ const isDefault = (template, marker) => (template?.options?.message || '').inclu
 module.exports = {
     /**
      * Seeds the users-permissions email templates (confirmation + reset password) with the SMASCH
-     * versions from docs/templates/. Only templates that still hold Strapi's defaults are replaced,
-     * so admin-panel customizations are never overwritten. Failures are logged and swallowed so a
-     * missing template file can never crash-loop the server.
+     * versions from ./email-templates/. Only templates that still hold Strapi's defaults are
+     * replaced, so admin-panel customizations are never overwritten. Failures are logged and
+     * swallowed so a missing template file can never crash-loop the server.
      *
      * The confirmation template needs FRONTEND_BASE_URL; without it that one template is left on the
      * Strapi default rather than written with a broken link.
@@ -76,9 +74,7 @@ module.exports = {
                 } else {
                     email.email_confirmation.options.message = readTemplate(
                         'email-confirmation-template.txt'
-                    )
-                        .replace(LEADING_HTML_COMMENT, '')
-                        .replace(FRONTEND_PLACEHOLDER, frontendBaseUrl);
+                    ).replace(FRONTEND_PLACEHOLDER, frontendBaseUrl);
                     email.email_confirmation.options.object = SUBJECT.email_confirmation;
                     changed = true;
                     strapi.log.info('Seeded SMASCH email-confirmation template');

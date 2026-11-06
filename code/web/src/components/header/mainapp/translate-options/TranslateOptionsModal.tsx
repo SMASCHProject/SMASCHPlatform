@@ -2,7 +2,7 @@
 
 import { MenuItem, Select, Stack } from '@mui/material';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { getLogger } from '../../../../logger/logger';
 import { Body1 } from '../../../../styles';
 import { getCookieValue, setCookie } from '../../../../utils';
@@ -20,6 +20,7 @@ const TranslateOptionsModal = ({ isOpen, close }: Props) => {
     const [languages, setLanguages] = useState<TranslatedLanguage[]>([]);
     const [selectedLanguage, setSelectedLanguage] = useState<TranslatedLanguage>();
     const t = useTranslations('general');
+    const labelId = useId();
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -69,10 +70,11 @@ const TranslateOptionsModal = ({ isOpen, close }: Props) => {
             onSubmit={handleSubmit}
         >
             <Stack gap={4} pb={4}>
-                <Body1>{t('translate_content')}</Body1>
+                {/* The visible instruction doubles as the select's label */}
+                <Body1 id={labelId}>{t('translate_content')}</Body1>
                 <Select
-                    labelId='translation-options-select-label'
-                    id='tranlation-options-select'
+                    labelId={labelId}
+                    id='translation-options-select'
                     value={selectedLanguage?.code ?? ''}
                     onChange={(e) =>
                         setSelectedLanguage(languages.find((l) => l.code === e.target.value))

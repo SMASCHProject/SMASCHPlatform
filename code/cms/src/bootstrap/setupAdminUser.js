@@ -6,15 +6,11 @@ module.exports = {
         const lastname = process.env.ADMIN_USER_LASTNAME;
         const email = process.env.ADMIN_USER_MAIL;
 
-        if (
-            username === undefined ||
-            password === undefined ||
-            firstname === undefined ||
-            lastname === undefined ||
-            email === undefined
-        ) {
+        // Empty counts as unset: .env.example ships the keys without values, and a copied but
+        // unfilled .env must not create a super admin with an empty password.
+        if (![username, password, firstname, lastname, email].every((value) => value?.trim())) {
             strapi.log.warn(
-                'At least one admin user environment variable is not set. Skipping user creation. If you want to create an admin user, please verify the environment variable section in the README.'
+                'At least one admin user environment variable is not set or empty. Skipping user creation. If you want to create an admin user, please verify the environment variable section in the README.'
             );
             return;
         }

@@ -14,7 +14,7 @@ import { IconMenu } from '../../icon-menu/IconMenu';
 import { AppIcon } from '../../svgs';
 import { ProfileMenu } from './profilemenu/ProfileMenu';
 import { HeaderContainer } from './styles';
-import TranslateOptionsModal from './tanslate-options/TranslateOptionsModal';
+import TranslateOptionsModal from './translate-options/TranslateOptionsModal';
 
 interface Props {
     isMinimal: boolean;

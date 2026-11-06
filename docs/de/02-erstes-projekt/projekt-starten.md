@@ -2,7 +2,7 @@
 
 > **Für:** Einzelmitglieder · Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 In einem [Projekt](../glossar.md#projekt) arbeiten zwei Partner in der SMASCH-Plattform gemeinsam. Ein Einzelmitglied startet es in wenigen Schritten. Es wählt aus den vorher definierten [Projektvorlagen](../glossar.md#projektvorlage), was für ein Projekt es wird. Es sucht die Einzelmitglieder beider Partner aus. Und es legt Zugänge für die Teilnehmer:innen an. Danach können alle loslegen.
 Diese Seite zeigt dir, wie du ein Projekt startest und was vorher bereit sein muss.
@@ -143,7 +143,7 @@ _Für: Admins & Redaktion_
 > der Sprache des Einzelmitglieds geben. Und sie braucht mindestens einen Tab. Sonst lässt sich das
 > Projekt nicht starten.
 
-Die vollständigen Schritte folgen in Kapitel 04 „Projektvorlagen und Inhalte".
+Wie das geht, steht in [Eine Projektvorlage erstellen](../04-vorlagen-und-inhalte/vorlage-erstellen.md).
 
 ### Tandempartner verbinden
 
@@ -253,7 +253,3 @@ Lies zuerst docs/de/02-erstes-projekt/projekt-starten.md (Sektion
 - [ ] „Tandempartner verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald
       `05-nutzer-rollen-berechtigungen/` eine Seite zu Tandempartnern hat.
 - [ ] Eine Sektion `## Siehe auch` mit den 2 Seiten oben anlegen.
-- [ ] „Für Entwickler:innen": `code/cms/docs/creating-a-protopractice-template.md` beschreibt in
-      Abschnitt 5 „What happens when a Protopractice is created" denselben Kopierschritt, aber
-      weniger genau. Wenn die Datei nach `04-vorlagen-und-inhalte/` umzieht, dort auf diese Seite
-      verlinken, statt den Inhalt zu wiederholen.

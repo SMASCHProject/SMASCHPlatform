@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Diese Seite zeigt dir, wie du die Web-App der SMASCH-Plattform lokal zum Laufen bringst. Die Web-App liegt im Monorepo unter `code/web`.
 Sie braucht ein laufendes **CMS**, das Programm, in dem alle Inhalte liegen. Wie man es startet, steht in [CMS lokal einrichten](cms-einrichten.md).
@@ -26,7 +26,7 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 
     ```bash
     git clone <repo-url>
-    cd smasch/code/web
+    cd SMASCHPlatform/code/web
     ```
 
 2. Pakete installieren.
@@ -34,9 +34,6 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
     ```bash
     npm install
     ```
-
-    Nach der Installation läuft `postinstall` automatisch (`patch-package`) und spielt lokale
-    Patches aus `patches/` ein.
 
 ## Umgebungsvariablen (.env)
 
@@ -53,23 +50,23 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 
 2. Die Werte in `.env` eintragen. Diese Tabelle erklärt jede Variable:
 
-| Variable                  | Zweck                                                                | Lokal nötig?                  | Beispiel / Platzhalter                    |
-| ------------------------- | -------------------------------------------------------------------- | ----------------------------- | ----------------------------------------- |
-| `APP_ENV`                 | Schaltet das Entwicklungs-Verhalten (dev-Pfade, Debug-Logs)          | Ja                            | `development`                             |
-| `SECRET`                  | Signiert die Session (NextAuth)                                      | Ja                            | `<zufaelliger-string>`                    |
-| `LOG_LEVEL`               | Wie viel geloggt wird (Pino)                                         | Nein (Standard reicht)        | `info`                                    |
-| `NEXTAUTH_URL`            | Basis-URL der App; daraus leitet sich Name und Schutz des Cookies ab | Ja                            | `http://localhost:3001`                   |
-| `STRAPI_BASE_URL`         | Adresse des lokalen CMS (im dev-Modus)                               | Ja                            | `http://localhost:1339`                   |
-| `STRAPI_API_TOKEN`        | Token für den Zugriff der Web-App auf das CMS                        | Ja                            | `<strapi-api-token>`                      |
-| `STRAPI_PRODUCTION_URL`   | CMS-Adresse im Produktivbetrieb                                      | Nein (Betrieb → 07 Betreiben) | `https://cms.example.org`                 |
-| `DEEPL_API_KEY`           | Schlüssel für die Übersetzung über DeepL                             | Nein (nur fürs Übersetzen)    | `<deepl-api-key>`                         |
-| `DEEPL_API_URL_TRANSLATE` | DeepL-Endpunkt zum Übersetzen                                        | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/translate` |
-| `DEEPL_API_URL_LANGUAGES` | DeepL-Endpunkt für die Sprachliste                                   | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/languages` |
-| `NODEMAILER_HOST`         | SMTP-Server für den E-Mail-Versand                                   | Nein (lokal nicht nötig)      | `smtp.example.org`                        |
-| `NODEMAILER_PORT`         | SMTP-Port (`465` verschlüsselt, sonst `587`)                         | Nein (lokal nicht nötig)      | `587`                                     |
-| `NODEMAILER_USER`         | SMTP-Benutzername                                                    | Nein (lokal nicht nötig)      | `<smtp-user>`                             |
-| `NODEMAILER_EMAIL`        | Absenderadresse der E-Mails                                          | Nein (lokal nicht nötig)      | `noreply@example.org`                     |
-| `NODEMAILER_PASSWORD`     | SMTP-Passwort                                                        | Nein (lokal nicht nötig)      | `<smtp-passwort>`                         |
+| Variable                  | Zweck                                                                                              | Lokal nötig?                  | Beispiel / Platzhalter                    |
+| ------------------------- | -------------------------------------------------------------------------------------------------- | ----------------------------- | ----------------------------------------- |
+| `APP_ENV`                 | Datei-URLs aus `STRAPI_BASE_URL` statt `STRAPI_PRODUCTION_URL`, Debug-Logs der Anmeldung           | Ja                            | `development`                             |
+| `SECRET`                  | Signiert die Session (NextAuth)                                                                    | Ja                            | `<zufaelliger-string>`                    |
+| `LOG_LEVEL`               | Wie viel geloggt wird (Pino)                                                                       | Nein (Standard reicht)        | `info`                                    |
+| `NEXTAUTH_URL`            | Basis-URL der App; daraus leitet sich Name und Schutz des Cookies ab                               | Ja                            | `http://localhost:3001`                   |
+| `STRAPI_BASE_URL`         | Adresse des CMS für alle API-Anfragen, in jeder Umgebung                                           | Ja                            | `http://localhost:1339`                   |
+| `STRAPI_API_TOKEN`        | Token für den Zugriff der Web-App auf das CMS                                                      | Ja                            | `<strapi-api-token>`                      |
+| `STRAPI_PRODUCTION_URL`   | Öffentliche CMS-Adresse für Datei-URLs (Bilder, Downloads), wenn `APP_ENV` nicht `development` ist | Nein (Betrieb → 07 Betreiben) | `https://cms.example.org`                 |
+| `DEEPL_API_KEY`           | Schlüssel für die Übersetzung über DeepL                                                           | Nein (nur fürs Übersetzen)    | `<deepl-api-key>`                         |
+| `DEEPL_API_URL_TRANSLATE` | DeepL-Endpunkt zum Übersetzen                                                                      | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/translate` |
+| `DEEPL_API_URL_LANGUAGES` | DeepL-Endpunkt für die Sprachliste                                                                 | Nein (nur fürs Übersetzen)    | `https://api-free.deepl.com/v2/languages` |
+| `NODEMAILER_HOST`         | SMTP-Server für den E-Mail-Versand                                                                 | Nein (lokal nicht nötig)      | `smtp.example.org`                        |
+| `NODEMAILER_PORT`         | SMTP-Port (`465` verschlüsselt, sonst `587`)                                                       | Nein (lokal nicht nötig)      | `587`                                     |
+| `NODEMAILER_USER`         | SMTP-Benutzername                                                                                  | Nein (lokal nicht nötig)      | `<smtp-user>`                             |
+| `NODEMAILER_EMAIL`        | Absenderadresse der E-Mails                                                                        | Nein (lokal nicht nötig)      | `noreply@example.org`                     |
+| `NODEMAILER_PASSWORD`     | SMTP-Passwort                                                                                      | Nein (lokal nicht nötig)      | `<smtp-passwort>`                         |
 
 > **Achtung:** Trag in `.env` keine echten Zugangsdaten eines Produktivsystems ein.
 > Für lokale Arbeit reichen die Werte des lokalen CMS.
@@ -77,13 +74,16 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
 Ein paar Hinweise zu den Werten:
 
 - **`SECRET`** ist ein beliebiger, zufälliger String. Du erzeugst einen mit
-  `openssl rand -base64 32`.
+  `openssl rand -base64 32`. Was `SECRET`, `NEXTAUTH_URL` und `STRAPI_API_TOKEN` für die Anmeldung
+  bedeuten, steht unter [Anmeldung und Session: Konfiguration](anmeldung-und-session.md#konfiguration).
 - **`STRAPI_BASE_URL`** und **`STRAPI_API_TOKEN`** kommen aus deinem lokalen CMS. Wie du das Token
-  anlegst, steht in [CMS lokal einrichten](cms-einrichten.md).
+  anlegst, steht in [CMS lokal einrichten](cms-einrichten.md#api-token-für-die-web-app).
 - **`DEEPL_API_KEY`** braucht die App erst, wenn du die Übersetzung benutzt. Ohne Schlüssel startet
   die App; sie wirft erst beim Übersetzen den Fehler
-  `DEEPL_API_KEY is not defined in environment variables.`. Woher du einen Schlüssel bekommst,
-  gehört zur Übersetzungs- und Betriebs-Doku (siehe [TODO](#todo)).
+  `DEEPL_API_KEY is not defined in environment variables.`. Schlüssel und URLs müssen zusammenpassen:
+  Schlüssel mit der Endung `:fx` (DeepL API Free) nutzen `api-free.deepl.com`, alle anderen
+  `api.deepl.com`. Woher du einen Schlüssel bekommst, steht unter
+  [DeepL-Key und Tarif](mehrsprachigkeit.md#deepl-key-und-tarif).
 
 ## App starten
 
@@ -97,7 +97,8 @@ Ein paar Hinweise zu den Werten:
 
 2. Die App im Browser öffnen: <http://localhost:3001>.
 
-Woran du merkst, dass es läuft: Der Browser zeigt die Startseite/Login, und das Terminal meldet `Ready`.
+Woran du merkst, dass es läuft: Das Terminal meldet `Ready`, und der Browser leitet auf den Login
+weiter. Dort erscheinen die Kacheln **Schulmitglied** und **Gruppenaccount**.
 
 > **Tipp:** Vom Repo-Root aus startet `make all` das CMS und die Web-App zusammen;
 > `make web` nur den Dev-Server. Die Ziele stehen im [Makefile](../../../Makefile).
@@ -107,31 +108,40 @@ Woran du merkst, dass es läuft: Der Browser zeigt die Startseite/Login, und das
 > Die Befehle aus `code/web/package.json`, die du beim Entwickeln am häufigsten brauchst.
 > Führe sie in `code/web` aus.
 
-| Befehl                 | Was er tut                                              |
-| ---------------------- | ------------------------------------------------------- |
-| `npm run dev`          | Dev-Server mit Turbopack auf Port 3001 starten          |
-| `npm run build`        | Produktions-Build — das belastbare Gate vor einem Merge |
-| `npm run check`        | `tsc --noEmit` und Lint zusammen                        |
-| `npm run test`         | Test durchlaufen lassen                                 |
-| `npm run lint`         | ESLint über den Code                                    |
-| `npm run prettier:fix` | Formatiert den Code mit Prettier                        |
-| `npm run clear`        | Löscht `node_modules` und `.next` und installiert neu   |
+| Befehl                 | Was er tut                                                |
+| ---------------------- | --------------------------------------------------------- |
+| `npm run dev`          | Dev-Server mit Turbopack auf Port 3001 starten            |
+| `npm run build`        | Produktions-Build — das belastbare Gate vor einem Merge   |
+| `npm run check`        | `tsc --noEmit` und Lint zusammen                          |
+| `npm run test`         | Unit-Tests durchlaufen lassen (siehe [Testen](testen.md)) |
+| `npm run test:a11y`    | Seiten-Audit mit Playwright und axe                       |
+| `npm run lint`         | ESLint über den Code                                      |
+| `npm run prettier:fix` | Formatiert den Code mit Prettier                          |
+| `npm run clear`        | Löscht `node_modules` und `.next` und installiert neu     |
 
 ## Fallen
 
 - **Turbopack hängt nach einer Änderung an `next.config.js`** — Was passiert: Der Server meldet
   `Ready`, beantwortet aber keine Requests und reagiert nicht auf `SIGTERM`. Warum: Turbopack hält
   einen veralteten Build-Cache. Was tun: Server stoppen, `.next` löschen oder `npm run clear`, neu starten.
+- **`Cannot find module '../../../../public/images/pattern_black.svg' or its corresponding type declarations.`**
+  — Was passiert: `npm run check` bricht in einem frischen Checkout mit diesem Fehler ab. Warum:
+  Die Typen für Importe von Bildern wie `*.svg` kommen aus `next-env.d.ts`. Next erzeugt die
+  Datei erst beim ersten `npm run dev` oder `npm run build`, und sie steht in `.gitignore`. Was
+  tun: Einmal `npm run dev` oder `npm run build` ausführen, danach `npm run check`.
 - **`JWTSessionError: no matching decryption secret`** — Was passiert: Du wirst beim Öffnen einer
-  geschützten Seite zur Anmeldung geleitet, im Log steht diese Meldung. Warum: Ein altes
-  Session-Cookie aus der Zeit vor einem Update von `@auth/core`. Was tun: Die Cookies im Browser für
-  `localhost` löschen und neu anmelden.
+  geschützten Seite zur Anmeldung geleitet, im Log steht diese Meldung. Warum: Das Cookie im Browser
+  wurde mit einem anderen Schlüssel verschlüsselt, etwa einem anderen `SECRET` oder einer älteren
+  Version von `@auth/core`. Was tun: Die Cookies im Browser für `localhost` löschen und neu anmelden
+  (Details unter [Anmeldung und Session: Fallen](anmeldung-und-session.md#fallen)).
 
 ## Siehe auch
 
 - [CMS lokal einrichten](cms-einrichten.md) — das CMS, das die Web-App mit Daten versorgt.
 - [Architektur](architektur.md) — wie Web-App und CMS zusammenspielen.
 - [Anmeldung und Session](anmeldung-und-session.md) — wie der Login gegen das CMS läuft.
+- [Testen](testen.md) — die Tests beider Pakete.
+- [Mehrsprachigkeit](mehrsprachigkeit.md#fallen) — was tun, wenn das Übersetzen mit DeepL scheitert.
 
 ## TODO
 
@@ -142,8 +152,6 @@ Woran du merkst, dass es läuft: Der Browser zeigt die Startseite/Login, und das
 - [ ] „Umgebungsvariablen": die Variablen für den Betrieb (`STRAPI_PRODUCTION_URL`, `NODEMAILER_*`,
       die DeepL-Werte) nach „07 Betreiben" umziehen, sobald das Kapitel existiert, und hier nur
       verlinken. (→ Birte/Milan)
-- [ ] „DEEPL_API_KEY": auf die Seite zur Übersetzung verlinken, die beschreibt, wie man einen
-      DeepL-Schlüssel bekommt. (→ Birte/Milan)
 
 **Zu prüfen:**
 

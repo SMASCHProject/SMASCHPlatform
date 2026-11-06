@@ -1,4 +1,4 @@
-const { boostrapPermissions } = require('../../../src/bootstrap/setupPermissions');
+const { bootstrapPermissions } = require('../../../src/bootstrap/setupPermissions');
 const {
     REVIEWED_ACTIONS,
     actionIds
@@ -6,7 +6,7 @@ const {
 
 /**
  * Builds a permissions tree shaped like the one users-permissions hands out, with every
- * action disabled, so the tests can assert what boostrapPermissions actually enables.
+ * action disabled, so the tests can assert what bootstrapPermissions actually enables.
  */
 const buildPermissions = () => ({
     'api::school': {
@@ -126,7 +126,7 @@ const runBootstrap = async (permissions = buildPermissions()) => {
         log: { warn }
     };
 
-    await boostrapPermissions({ strapi: global.strapi });
+    await bootstrapPermissions({ strapi: global.strapi });
     return { permissions, updateRole, warn };
 };
 
@@ -134,7 +134,7 @@ const enabled = (node) => node.enabled === true;
 
 const enabledActions = (permissions) => actionIds(permissions, enabled);
 
-describe('boostrapPermissions', () => {
+describe('bootstrapPermissions', () => {
     afterEach(() => {
         delete global.strapi;
     });

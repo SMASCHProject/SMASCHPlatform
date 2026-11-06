@@ -102,6 +102,19 @@ A program that reads out what's on the screen — for people who can't see well 
 A person's login in the [web app](#web-app). The SMASCH platform stores it in an encrypted cookie and extends it
 on every request.
 
+## SMASCH
+
+The research and development project "Smarte Schulen" (smart schools) and its idea: schools
+shape their organisation and teaching together in a culture of digitality. The
+[SMASCH platform](#smasch-platform) came out of the project. When we mean the software, we always
+write "SMASCH platform". German: SMASCH.
+
+## SMASCH platform
+
+The software this documentation is about: the [web app](#web-app) and the [CMS](#cms). Tandem
+schools use it to work on protopractices together. After the first mention, "the platform" is
+enough. German: SMASCH-Plattform. See also [SMASCH](#smasch).
+
 ## Tab
 
 A section of a project that you click through, like a chapter. A tab can have subtabs: a

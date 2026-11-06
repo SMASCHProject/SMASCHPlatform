@@ -2,11 +2,12 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
-Die SMASCH-Plattform hat zwei Arten automatischer Tests. Unit-Tests laufen mit Jest 30 über `next/jest` und sichern
-die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit Playwright und axe, ob die
-öffentlichen Seiten im echten Browser barrierefrei sind. Diese Seite zeigt, wie wir hier testen,
+Die SMASCH-Plattform hat automatische Tests in beiden Paketen. In der Web-App laufen Unit-Tests mit Jest 30 über
+`next/jest` und sichern die Logik ab, die still kaputtgehen könnte. Ein Seiten-Audit prüft mit
+Playwright und axe, ob die öffentlichen Seiten im echten Browser barrierefrei sind. Im CMS sichern
+Unit-Tests mit Jest 30 vor allem Rechte, Policies und das Baustein-Register ab. Diese Seite zeigt, wie wir hier testen,
 welche Bausteine es dafür gibt und welche Fallen auf dich warten. Wie du eine Komponente gegen die
 [WCAG](../glossar.md#wcag)-Regeln baust, steht auf der Seite
 [Barrierefreiheit](barrierefreiheit.md).
@@ -28,12 +29,17 @@ Kommentarblock über `requestToCMS.test.ts`, `deletePostit.test.ts`, `mapBBPostB
 die der Test festnagelt. Das ist die Vorlage: Ein neuer Test sagt, _was bräche_, wenn man ihn
 löschte.
 
-**Ein grüner Lauf sagt über einen beliebigen Teil des Repos wenig aus.** Abgedeckt sind die Hooks
-(`useUser`, `useTranslate`), die Schlüssel-Parität der drei Wörterbücher, die CMS-Mapping-Schicht,
+**Ein grüner Lauf sagt über einen beliebigen Teil des Repos wenig aus.** Abgedeckt sind die meisten Hooks
+in `code/web/src/hooks/` (u. a. `useUser`, `useTranslate`, `useLocale`), die Schlüssel-Parität der drei Wörterbücher, die CMS-Mapping-Schicht,
 `requestToCMS` und jede Fetch-Funktion auf `fetchFromCMS`, einige Server Actions (`deletePostit`,
 `approvePostit`, die Uploads), der Login-Pfad und die a11y-Zusagen einzelner Komponenten (siehe die
 [Exemplare](#exemplare-kopiere-das-nächste)). Der große Rest ist ungetestet, in `code/web/src/api`
 vor allem die schreibenden Server Actions.
+
+**Findet ein Test einen echten Bug,** reparier den Code nicht still nebenbei. Schreib einen roten
+Test, der das gewollte Verhalten prüft, und mach den Bug sichtbar (Issue oder Merge Request).
+So sind `Dropdown` (namenlose `combobox`), `deletePostit` (verlorene Sprache) und `TabBar`
+(kaputter Roving Tabindex) aufgefallen.
 
 ## Konventionen
 
@@ -95,6 +101,18 @@ einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` 
 `toHaveAttribute`) sind global über `src/tests/jest-dom.d.ts` typisiert; Tests importieren
 `@testing-library/jest-dom` nicht selbst.
 
+### Hooks testen
+
+Wie du einen Hook renderst, hängt davon ab, was er braucht:
+
+- **Reiner State, kein Kontext:** `renderHook` aus `@testing-library/react`, Änderungen in `act()`.
+  `useTranslate.test.ts` mockt dazu `translateText` an der Grenze.
+- **Liest Kontext** (Wörterbuch, Sprache, Theme): `renderHookWithProviders` aus dem Kit.
+- **Timer** (Ablauf der Session, Throttling): `jest.useFakeTimers()` und `jest.setSystemTime()` in
+  `beforeEach`, echte Timer in `afterEach` zurück (siehe `useUser.test.ts`).
+- **Die echte `useUser`-Familie:** `jest.unmock('./useUser')` und dann ihre eigenen Abhängigkeiten
+  mocken (`useSession` aus `next-auth/react`, `fetchCurrentUser`).
+
 ## Globale Mocks in `jest.setup.js`
 
 > Hier sind die echten Grenzen gemockt. Kenne die Rückgabeformen, bevor du pro Datei mockst oder auf
@@ -131,6 +149,15 @@ einem Unit-Test nichts verloren haben) und mountet **keinen** `SessionProvider` 
 (`http://cms.test`, siehe `requestToCMS.test.ts`), statt `process.env` zu lesen. Das
 `server-only`-Marker-Modul ist auf einen leeren Stub gemappt
 (`moduleNameMapper` in `code/web/jest.config.js`), weil sein Import außerhalb eines React-Server-Kontexts würfe.
+
+Weitere Einstellungen in `code/web/jest.config.js`, die du kennen solltest:
+
+- **`testPathIgnorePatterns` schließt `e2e/` aus.** Die Playwright-Specs heißen `*.spec.ts` und
+  passten sonst auf das Muster von Jest. Sie laufen nur über `playwright.config.ts`.
+- **`jest-canvas-mock`** steht als zweiter Eintrag in `setupFilesAfterEnv`. jsdom hat kein Canvas,
+  einige MUI- und Medien-Komponenten fassen es aber an.
+- **`maxWorkers: 2` mit `CI` gesetzt.** Der Container meldet alle Kerne des Hosts. Ohne Grenze
+  startet Jest zu viele jsdom-Worker, die sich gegenseitig ausbremsen.
 
 ## Fehlerpfad eines Mappers testen
 
@@ -205,22 +232,27 @@ Entitäten eingebettet sind, dann Einzel-Builder, wenn ihre Datei das nächste M
 ## Exemplare: kopiere das nächste
 
 > Für jedes Muster gibt es ein echtes smasch-Exemplar. Kopier das nächste, statt bei null
-> anzufangen. Die Pfade stehen relativ zur Monorepo-Wurzel (`code/web/…`).
+> anzufangen. Die Pfade stehen relativ zu `code/web/`.
 
 | Kategorie                    | Exemplar                                                             | Zeigt                                                                                                     |
 | ---------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | Mapper, Aggregat-`throw`     | `src/types/School/mapping/mapSchool.test.ts`                         | `throw` (mit Namen) bei fehlender Sichtbarkeit; fehlende Felder → `undefined`, fehlende Relationen → `[]` |
 | Mapper, defensiv gegen CMS   | `src/types/BuildingBlock/mapping/mapBBPostBoard.test.ts`             | Pflicht-Relation, die das CMS nicht populaten muss → nicht werfen, auf `[]` zurückfallen                  |
 | Mapper, Dynamiczone-Router   | `src/types/BuildingBlock/mapping/mapBuildingBlocks.test.ts`          | Jedes Enum-Element routet zu seinem Sub-Mapper, ein unbekannter Typ fällt weg (Sub-Mapper gestubbt)       |
-| Formular → Payload           | `src/types/Protopractice/mapping/mapCreateProtopracticeForm.test.ts` | Das Formular-Objekt zum CMS-Body                                                                          |
+| Formular → Payload           | `src/types/Protopractice/mapping/mapCreateProtopracticeForm.test.ts` | Das Formular-Objekt zum CMS-Body (dazu `mapEditSchoolForm.test.ts`)                                       |
 | API, Einzelabruf-Vertrag     | `src/api/schools/fetchSchools.test.ts`                               | notFound-vs-error-Split: nur 404/`data: null` ist „nicht gefunden", jeder andere Fehler wird `error`      |
 | API, Listen-Vertrag          | `src/api/protopractices/fetchProtopractices.test.ts`                 | Fehler → leere Liste **plus** `error`; kaputtes Element fällt weg und wird geloggt                        |
 | API, Fetch-Wrapper           | `src/api/requestToCMS.test.ts`                                       | Fehlerpfad des Wrappers, durch den jeder CMS-Aufruf läuft (inkl. Netzwerkfehler)                          |
 | API, Server Action           | `src/api/building-blocks/postit/deletePostit.test.ts`                | `'use server'`-Action (unter Jest inert); Nachbar-Helfer/Auth gemockt, geprüft, was die CMS-Query trägt   |
+| Auth, herausgelöster Kern    | `src/auth/loginWithCredentials.test.ts`                              | Logik aus dem ESM-only `auth.config.ts` in eine eigene Datei gezogen, damit sie testbar ist               |
 | Hook                         | `src/hooks/useUser.test.ts`                                          | `jest.unmock` für den **echten** Hook, Fake-Timer für den Session-Ablauf-Checker                          |
+| Hook mit Mock an der Grenze  | `src/hooks/useTranslate.test.ts`                                     | Übersetzen auf Anfrage, Fehler zurücksetzen; `translateText` gemockt                                      |
 | Komponente, a11y-Vertrag     | `src/components/dropdown/Dropdown.test.tsx`                          | Der Name landet auf der `combobox`, nicht auf dem Wrapper                                                 |
+| Komponente, Portal-Menü      | `src/components/icon-menu/IconMenu.test.tsx`                         | Menü im Portal, Pflicht-Prop `ariaLabel`, `aria-expanded`                                                 |
+| Komponente, Tastatur         | `src/components/tab-bar/TabBar.test.tsx`                             | Roving Tabindex und Verdrahtung der `tablist`                                                             |
 | Komponente, Portal-Dialog    | `src/components/modal-dialog/ModalDialog.test.tsx`                   | `role='dialog'` + `aria-modal`, Titel als h2 via `aria-labelledby`, axe auf das Dialog-Element gescopt    |
 | Komponente, klickbare Karte  | `src/components/school-card/SchoolCard.test.tsx`                     | `LinkOverlay` in der Überschrift → ein Tabstopp; `headingLevel` als Pflicht-Prop                          |
+| Styles und Typografie        | `src/styles/common-typography.test.tsx`, `common-styles.test.tsx`    | `LinkOverlay`, `ScreenReaderOnly`, die Prop `component` für Überschriften                                 |
 | Benannte Gruppen (axe-blind) | `src/screens/profile/edit-modal/sections/PrivacySection.test.tsx`    | Radiogruppe über `aria-labelledby` benannt, axe meldet eine namenlose Gruppe nicht, die Assertion schon   |
 | Wörterbuch-Parität           | `src/dictionaries/dictionary.test.ts`                                | Laufzeit-Parität der drei Locales, über dem `Dictionary = typeof de`-Typcheck                             |
 
@@ -255,7 +287,8 @@ liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet j
 Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
 Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Partner-, Projekt-, Tab- oder
 Profilseiten. Die bräuchten einen Ersatz fürs CMS: Ihre Daten holt der Server, außer Reichweite von
-Playwrights Request-Interception.
+Playwrights Request-Interception. Die Pfade in `e2e/routes.ts` stehen ohne Sprachpräfix: `/login`
+leitet auf `/de/login` weiter, und axe prüft die Seite nach der Weiterleitung.
 
 **Jeder Eintrag nennt einen `ready`-Locator**, und das Audit wartet darauf statt auf ein Load-Ereignis:
 Seiten streamen, und bei `domcontentloaded` kann `main` noch leer sein. Eine Route, die
@@ -265,8 +298,8 @@ sagt das (`rendered: "error-page"` in `summary.json`). `summary.json` und die Lo
 kommen aus `e2e/a11y-summary-reporter.ts`, nicht aus dem Spec: Playwright ersetzt nach jedem
 fehlgeschlagenen Test den Worker, was im Spec gehaltenen Zustand zurücksetzen würde.
 
-Wie du eine Komponente barrierefrei baust und wie `expectNoViolations` im Detail arbeitet, steht auf
-der Seite [Barrierefreiheit](barrierefreiheit.md).
+Wie `expectNoViolations` arbeitet, steht oben im [Test-Kit](#das-test-kit-codewebsrctests). Wie
+du eine Komponente barrierefrei baust, steht auf der Seite [Barrierefreiheit](barrierefreiheit.md).
 
 ## Was nicht Unit-getestet wird
 
@@ -288,8 +321,49 @@ der Seite [Barrierefreiheit](barrierefreiheit.md).
   Dass das CMS ein Element schickt, das `BuildingBlockType` kennt, prüft kein FE-Test (das
   **Routing** prüft `mapBuildingBlocks.test.ts`). Die `populate`-Pfade der Tabs leben nur in der
   CMS-Registry; hier pinnt `fetchTabs.test.ts` nur, dass keiner gesendet wird, und ein CMS-seitiger
-  Test sichert die Registry gegen die Component-Schemas ab. Wie die Rechte-Seite davon geprüft wird,
+  Test sichert die Registry gegen die Component-Schemas ab. Ein skalares Feld im `populate` fällt
+  erst zur Laufzeit als 400 auf. Alle Stellen, die beide Pakete gemeinsam pflegen, stehen in
+  [Kopplung von Web-App und CMS](cms-kopplung.md). Wie die Rechte-Seite davon geprüft wird,
   steht in [Rechte und Policies](sicherheit.md).
+
+## Tests im CMS
+
+> Die Tests im CMS laufen ohne Datenbank und ohne gestartetes Strapi. Sie prüfen Policies,
+> Lese-Scopes, das Baustein-Register und den Start — also die Regeln, die eine Lücke wären, wenn
+> sie still brechen.
+
+```bash
+cd code/cms
+npm install            # einmal vor dem ersten Lauf
+npm test               # alle Tests
+npm run test:coverage  # mit Abdeckung
+```
+
+- **Ort:** `code/cms/tests/unit/`, gegliedert wie `src/` (`api/<typ>/`, `features/…`,
+  `bootstrap/`, `policies/` für die globalen Policies). Anders als in der Web-App liegen Tests
+  nicht neben ihrer Quelle.
+- **Umgebung:** `testEnvironment: 'node'`, `@/` zeigt auf `src/` (`code/cms/jest.config.js`).
+- **Helfer** in `code/cms/tests/support/`:
+
+| Helfer              | Wofür                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------- |
+| `realModels.js`     | Die echten Schemas, wie `strapi.getModel` sie liefert. Eine Schema-Änderung erreicht so auch die Tests    |
+| `coreController.js` | Test-Doubles für Controller aus `createCoreController`, mit den Query-Optionen von Strapi (`arrayLimit`)  |
+| `fakeTabStore.js`   | Ein kleiner echter Speicher statt Mock. Der Test sieht, was jede Sprachversion nach dem Schreiben enthält |
+| `authStrategies.js` | Der Name der API-Token-Strategie, aus Strapi gelesen statt abgeschrieben                                  |
+
+Tests, die eine Regel über alle Dateien absichern, suchen ihre Fälle selbst. Ein neuer Fall ist
+damit automatisch dabei:
+
+- `policies/api-token.test.js` — jede Policy lehnt eine Anfrage ohne Person ab.
+- `features/building-blocks/registry.test.js` — das Register passt zu den Schemas der Bausteine.
+
+`api/building-block/response-contract.test.js` hält die Form der Antworten fest, die die Web-App
+erwartet. Seine Fälle stehen von Hand je Endpunkt: Ein neuer Baustein-Endpunkt braucht dort einen
+eigenen Fall.
+
+Was die Tests rund um Rechte absichern, listet
+[Berechtigungen: Was die Tests absichern](berechtigungen.md#was-die-tests-absichern).
 
 ## Wo liegt der Code?
 
@@ -303,6 +377,8 @@ der Seite [Barrierefreiheit](barrierefreiheit.md).
 | Seiten-Audit (Playwright)  | `code/web/e2e/a11y.spec.ts`, `code/web/e2e/routes.ts` | `AUDIT_ROUTES`                                            |
 | Playwright-Konfiguration   | `code/web/playwright.config.ts`                       | `webServer`                                               |
 | Report-Reporter des Audits | `code/web/e2e/a11y-summary-reporter.ts`               | `SummaryEntry`                                            |
+| Jest-Konfiguration (CMS)   | `code/cms/jest.config.js`                             | –                                                         |
+| Test-Helfer (CMS)          | `code/cms/tests/support/`                             | `makeFakeTabStore`, `createMockCore`                      |
 
 ## Rezept: Den ersten Test in einem neuen Bereich schreiben
 
@@ -321,43 +397,48 @@ der Seite [Barrierefreiheit](barrierefreiheit.md).
 
 ## Fallen
 
-- **jest-axe auf `document.body`**, Was passiert: axe meldet den Fehler `region`. Warum: Eine
+- **jest-axe auf `document.body`** — Was passiert: axe meldet den Fehler `region`. Warum: Eine
   einzeln gerenderte Komponente steht in keinem Landmark; in der App liefert das Layout sie. Was tun:
   Immer den `container` übergeben, bei Menüs und Dialogen das Portal-Element.
-- **Grüner jest-axe-Lauf**, Was passiert: Kontrastfehler bleiben unentdeckt. Warum: jsdom hat kein
+- **Grüner jest-axe-Lauf** — Was passiert: Kontrastfehler bleiben unentdeckt. Warum: jsdom hat kein
   Layout, axe prüft dort keine Farben, still, nicht einmal als `incomplete`. Was tun: Kontrast über
   `npm run test:a11y` prüfen.
-- **Radiogruppe ohne Namen**, Was passiert: Kein Test schlägt fehl, obwohl die Gruppe namenlos ist.
+- **Radiogruppe ohne Namen** — Was passiert: Kein Test schlägt fehl, obwohl die Gruppe namenlos ist.
   Warum: axe hat dafür keine Regel. Was tun: Den Namen im Test ausdrücklich prüfen
   (`getByRole('radiogroup', { name })`), wie in `PrivacySection.test.tsx`.
-- **`aria-label` an einer gestylten MUI-Komponente**, Was passiert: Der Name landet auf dem äußeren
-  `div`, das eigentliche Control (`combobox`) bleibt namenlos. Warum: Bei zusammengesetzten
-  MUI-Komponenten ist die Wurzel nicht das Control. Was tun: Den Namen über die Slot-Prop setzen und
-  prüfen, dass er auf dem Control sitzt (`getByRole('combobox', { name })`), siehe die
-  `Dropdown`-Regression.
-- **Breakpoint-versteckte Ansicht**, Was passiert: Ein nur ab einem Breakpoint sichtbares Element
+- **Inhalt eines Portals im `container` gesucht** — Was passiert: Der Test findet Menü oder Dialog
+  nicht, obwohl sie sichtbar sind. Warum: MUI rendert sie in ein Portal außerhalb des `container`.
+  `screen` sucht in `document.body` und findet sie. Was tun: Über `screen` abfragen, nie über
+  `container.innerHTML`.
+- **Breakpoint-versteckte Ansicht** — Was passiert: Ein nur ab einem Breakpoint sichtbares Element
   fehlt im Accessibility-Baum und im Test. Warum: jsdom wendet die Basis-Regel eines
   `display: none` + Media-Query-Paars an, nie die Query. Was tun: Mit
   `getByRole(role, { name, hidden: true })` abfragen; axe überspringt es ebenfalls.
-- **jsdom ohne `scrollIntoView`**, Was passiert: Die Komponente wirft beim Rendern. Warum: jsdom
+- **jsdom ohne `scrollIntoView`** — Was passiert: Die Komponente wirft beim Rendern. Warum: jsdom
   kennt die Methode nicht. Was tun: In der betroffenen Datei stubben:
   `beforeAll(() => { Element.prototype.scrollIntoView = jest.fn(); })`.
-- **`authSession` über `jest.requireActual` spreaden**, Was passiert: Die ganze Suite lädt nicht.
+- **`authSession` über `jest.requireActual` spreaden** — Was passiert: Die ganze Suite lädt nicht.
   Warum: Das echte Modul importiert `next-auth/jwt`, ESM-only und nicht auf der Allowlist. Was tun:
-  `code/web/src/auth/authSession` mit nackten `jest.fn()`s mocken.
-- **`Unexpected token 'export'` nach einem Upgrade**, Was passiert: Ein Test scheitert und **nennt**
+  `code/web/src/auth/authSession` mit nackten `jest.fn()`s mocken. Braucht der Test
+  `NotAuthenticatedError`, lehnt der Mock stattdessen mit einem einfachen `Error` ab.
+- **`Unexpected token 'export'` nach einem Upgrade** — Was passiert: Ein Test scheitert und **nennt**
   ein untransformiertes Paket. Warum: `next/jest` transformiert nichts in `node_modules`; nur die
-  ESM-Familien aus `esmPackages` sind ausgenommen. Was tun: Genau dieses Paket in die
-  `esmPackages`-Allowlist in `code/web/jest.config.js` aufnehmen.
-- **Rückgabewert nach `clearMocks` erwartet**, Was passiert: Ein Mock liefert `undefined`, obwohl
+  ESM-Familien aus `esmPackages` sind ausgenommen (`next-intl`, `react-markdown` und `franc-min`
+  mit ihren Abhängigkeiten). `next/jest` überschreibt `transformIgnorePatterns`, deshalb setzt die
+  Konfiguration die Liste erst danach, in einem asynchronen Export. Was tun: Genau dieses Paket in
+  die `esmPackages`-Allowlist in `code/web/jest.config.js` aufnehmen.
+- **Rückgabewert nach `clearMocks` erwartet** — Was passiert: Ein Mock liefert `undefined`, obwohl
   ein Test zuvor einen Rückgabewert gesetzt hat. Warum: `clearMocks` setzt die Aufruf-Historie
   zurück, **nicht** Implementierungen oder Rückgabewerte, die setzt jeder Test selbst, bei Bedarf in
   `beforeEach`. Was tun: `jest.clearAllMocks()` nicht von Hand ergänzen; einen gebrauchten
   Rückgabewert pro Test setzen.
-- **`playwright-core` passt nicht zum Image**, Was passiert: Die Browser im CI-Image passen nicht zu
+- **`playwright-core` passt nicht zum Image** — Was passiert: Die Browser im CI-Image passen nicht zu
   `@axe-core/playwright`. Warum: `@axe-core/playwright` fordert nur `playwright-core >= 1.0.0`, npm
   könnte eine zweite, neuere Version auflösen. Was tun: `overrides.playwright-core` in
   `package.json`, `@playwright/test` und das CI-Image gemeinsam anheben.
+
+Fallen beim Bauen einer Komponente — etwa ein `aria-label`, das auf dem falschen Element landet —
+stehen unter [Barrierefreiheit: Fallen](barrierefreiheit.md#fallen).
 
 ## KI-Prompts
 
@@ -379,5 +460,12 @@ expectNoViolations(container).
 
 **Vor dem Release:**
 
-- [ ] „Fixtures für eine neue Entität": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die
-      Seite existiert, dort stehen die paarweise gepflegten CMS-Listen.
+- [ ] Die CI beschreiben, sobald das Monorepo eine hat: Jobs für `npm run test:ci` in beiden
+      Paketen und für das Seiten-Audit (Playwright-Image passend zu `@playwright/test`).
+- [ ] Die alten Dateien `docs/testing.md` und `docs/testing_advanced.md` im Repo `smasch-fe`
+      durch einen Link auf diese Seite ersetzen.
+
+**Zu prüfen:**
+
+- [ ] „Tests im CMS": `npm test` in `code/cms` läuft ohne Datenbank und ohne gestartetes Strapi
+      durch. Gelesen in `jest.config.js` und den Helfern; nicht ausgeführt.

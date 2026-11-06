@@ -31,6 +31,17 @@ Etwas, das eine Person auf ein Board schreibt: ein Beitrag, ein Post-it, eine An
 
 Das Content-Management-System, in dem alle Inhalte der SMASCH-Plattform liegen: Partner, Konten, Projekte und [Projektvorlagen](#projektvorlage). Die SMASCH-Plattform nutzt dafür Strapi 5; die [Web-App](#web-app) holt die Inhalte über eine REST-Schnittstelle. Siehe auch [Strapi-Admin-Panel](#strapi-admin-panel).
 
+## Container
+
+Ein Bereich in einem [Board](#board). Ein Board hat 1 Container, den beide Partner teilen, oder 2
+Container, einen pro Partner. Im Code: `postContainer`, `postItContainer`, `meetingContainer`, `questionsContainer`.
+
+## DeepL
+
+Ein Dienst, der Texte automatisch übersetzt. Die [SMASCH-Plattform](#smasch-plattform) schickt ihm
+Texte von Nutzer:innen, wenn jemand auf **Übersetzen** klickt. Wer die Plattform betreibt, braucht
+dafür einen eigenen API-Key von [DeepL](https://www.deepl.com/).
+
 ## Einzelmitglied
 
 Eine Person mit eigenem Konto bei einem [Partner](#partner): Sie arbeitet an [Projekten](#projekt) mit und darf je nach [Partnerrecht](#partnerrecht) die Partnerseite bearbeiten, Projekte anlegen und Konten verwalten — mehr als ein [Gruppenkonto](#gruppenkonto), weniger als ein Admin-Konto. Wo eine Verwechslung mit Gruppenkonten möglich ist, auch: **Mitglied**. Im Code: Kontotyp `teacher`; in einem Projekt `members` oder `owners`.
@@ -88,6 +99,19 @@ Ein Programm, das vorliest, was auf dem Bildschirm steht. Ein Hilfsmittel für M
 
 Die Anmeldung einer Person in der [Web-App](#web-app). Die SMASCH-Plattform speichert sie in einem verschlüsselten Cookie und verlängert sie bei jedem Abruf.
 
+## SMASCH
+
+Das Forschungs- und Entwicklungsprojekt „Smarte Schulen" und seine Idee: Schulen gestalten ihre
+Organisation und ihren Unterricht in einer Kultur der Digitalität gemeinsam. Aus dem Projekt ist die
+[SMASCH-Plattform](#smasch-plattform) entstanden. Geht es um die Software, schreiben wir immer
+„SMASCH-Plattform". Mehr zum Projekt: [smasch.eu](https://smasch.eu/).
+
+## SMASCH-Plattform
+
+Die Software, um die es in dieser Doku geht: die [Web-App](#web-app) und das [CMS](#cms). Auf ihr
+arbeiten Tandemschulen gemeinsam an Protopraktiken. Nach der ersten Nennung genügt „die Plattform".
+Englisch: SMASCH platform. Siehe auch [SMASCH](#smasch).
+
 ## Strapi-Admin-Panel
 
 Die zweite Anmeldung der SMASCH-Plattform: Hier verwalten Admins & Redaktion Projektvorlagen, Partner und andere
@@ -119,3 +143,8 @@ Die „Web Content Accessibility Guidelines" — weltweite Regeln dafür, wie We
 ## Web-App
 
 Das Frontend der SMASCH-Plattform: die Next.js-Anwendung, die man im Browser bedient. Sie holt ihre Inhalte aus dem [CMS](#cms).
+
+## Wörterbuch
+
+Eine Datei mit allen Texten der Oberfläche in einer Sprache, z. B. Knöpfe und Fehlermeldungen. Es
+gibt eins pro Sprache. Im Code: `code/web/src/dictionaries/de.ts`, `en.ts`, `pl.ts`.

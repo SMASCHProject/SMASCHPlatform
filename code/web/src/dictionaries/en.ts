@@ -85,7 +85,7 @@ const en: Dictionary = {
         show_original: 'Show original',
         translate_options: 'Translate options',
         translate_into: 'Translate into',
-        translate_content: 'Select the translation language for user generad content.',
+        translate_content: 'Select the translation language for user generated content.',
         member: 'Member',
         wrong_pw_error: 'The entered password is incorrect',
         different_new_pw_error: 'The new passwords do not match',

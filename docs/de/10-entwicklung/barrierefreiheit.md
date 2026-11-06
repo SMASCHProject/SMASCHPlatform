@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform soll für alle Menschen nutzbar sein. Auch für Menschen, die schlecht sehen, keine Maus
 benutzen oder einen [Screenreader](../glossar.md#screenreader) verwenden.  
@@ -179,40 +179,14 @@ zwischen denen Screenreader-Nutzer:innen direkt hin- und herspringen können.
 
 ## So prüfen wir Barrierefreiheit
 
-> Wir prüfen auf 2 Ebenen.
+> Wir prüfen auf 2 Ebenen: Komponenten-Tests finden Fehler im HTML, Seiten-Tests im echten Browser
+> zusätzlich Fehler in Darstellung und Seitenstruktur.
 
-- Komponenten-Tests finden Fehler im HTML.
-- Seiten-Tests im echten Browser finden zusätzlich Fehler in Darstellung und Seitenstruktur.
-
-```mermaid
-flowchart LR
-  K[Komponente] -->|jest-axe| J[HTML und ARIA geprüft]
-  S[Ganze Seite] -->|Playwright + axe| P[Darstellung und Struktur geprüft]
-```
-
-Das Diagramm zeigt die 2 Ebenen: Komponenten prüft jest-axe ohne Browser, ganze Seiten prüft axe in einem echten Browser.
-
-Die jest-axe Prüfung läuft über die Unit-Tests:
-
-```bash
-npm run test
-```
-
-Die Seiten-Prüfung ist separat zu starten:
-
-```bash
-npm run test:a11y
-```
-
-Um einen axe-Test zu einer Komponente hinzuzufügen, rufst du `expectNoViolations(container)` auf:
-
-```tsx
-const { container } = render(<Dropdown ariaLabel={t('a11y.language_menu')} options={options} />);
-await expectNoViolations(container);
-```
-
-Mehr zur Teststrategie, zum Test-Kit und zu den beiden Testebenen steht auf der Seite
-[Testen](testen.md).
+Jeder Komponenten-Test endet mit `expectNoViolations(container)`. Die Seiten-Tests startest du mit
+`npm run test:a11y`. Sie prüfen nur die Seiten, die man ohne Anmeldung erreicht. Wie
+`expectNoViolations` arbeitet, steht unter [Testen: Das Test-Kit](testen.md#das-test-kit-codewebsrctests).
+Wo die Grenzen der beiden Ebenen liegen, steht unter
+[Testen: Barrierefreiheit: zwei Ebenen](testen.md#barrierefreiheit-zwei-ebenen).
 
 ## Wo liegt der Code?
 
@@ -235,25 +209,22 @@ Mehr zur Teststrategie, zum Test-Kit und zu den beiden Testebenen steht auf der 
    Öffnet die Komponente einen Dialog: Landet der Fokus darin und nach dem Schließen wieder auf
    dem Button?
 5. Schreib einen Komponenten-Test mit `expectNoViolations(container)`.
-6. Prüfen: `npm run test` und `npm run test:a11y` laufen ohne Fehler durch.
+6. Prüfen: `npm test` läuft ohne Fehler durch. Ist die Komponente auf einer Seite ohne Anmeldung
+   zu sehen (Login, Registrierung, Impressum …), läuft auch `npm run test:a11y` ohne Fehler.
 
 ## Fallen
 
-- **`aria-label` an einer gestylten MUI-Komponente** — Was passiert: Der Name landet auf einem äußeren `div`, das eigentliche Control bleibt namenlos.
-  Warum: Bei zusammengesetzten MUI-Komponenten ist die Wurzel nicht das Control.
-  Was tun: Den Namen über die Slot-Prop setzen (z. B. `SelectDisplayProps`) und die Prop in `shouldForwardProps` freischalten.
-- **jest-axe auf `document.body`** — Was passiert: axe meldet den Fehler `region`.
-  Warum: Eine einzeln gerenderte Komponente steht in keinem Landmark.
-  Was tun: Immer den `container` übergeben, bei Menüs und Dialogen das Portal-Element.
-- **Grüner jest-axe-Lauf** — Was passiert: Kontrastfehler bleiben unentdeckt.
-  Warum: jsdom hat kein Layout, axe prüft dort keine Farben.
-  Was tun: Kontrast mit `npm run test:a11y` prüfen.
-- **Radiogruppe ohne Namen** — Was passiert: Kein Test schlägt fehl.
-  Warum: axe hat dafür keine Regel.
-  Was tun: Den Namen im Test ausdrücklich prüfen, wie in `code/web/src/screens/profile/edit-modal/sections/PrivacySection.test.tsx`.
-- **Festes `tabIndex` an einem MUI-`Tab`** — Was passiert: Die Pfeiltasten-Navigation zwischen den Tabs geht kaputt.
-  Warum: MUI verwaltet den Fokus in der Tab-Leiste selbst (Roving Tabindex). Ein festes `tabIndex` überschreibt das.
-  Was tun: `tabIndex` an Tabs weglassen.
+- **`aria-label` an einer gestylten MUI-Komponente** — Was passiert: Der Name landet auf einem
+  äußeren `div`, das eigentliche Control (z. B. die `combobox`) bleibt namenlos. Warum: Bei
+  zusammengesetzten MUI-Komponenten ist die Wurzel nicht das Control. Was tun: Den Namen über die
+  Slot-Prop setzen (z. B. `SelectDisplayProps`) und die Prop in `shouldForwardProps` freischalten.
+  Im Test prüfen, dass der Name auf dem Control sitzt: `getByRole('combobox', { name })`.
+- **Festes `tabIndex` an einem MUI-`Tab`** — Was passiert: Die Pfeiltasten-Navigation zwischen
+  den Tabs geht kaputt. Warum: MUI verwaltet den Fokus in der Tab-Leiste selbst (Roving
+  Tabindex). Ein festes `tabIndex` überschreibt das. Was tun: `tabIndex` an Tabs weglassen.
+
+Fallen beim Testen — axe auf `document.body`, Kontrast unter jsdom, namenlose Radiogruppen —
+stehen unter [Testen: Fallen](testen.md#fallen).
 
 ## KI-Prompts
 
@@ -272,3 +243,8 @@ Lies zuerst docs/de/10-entwicklung/barrierefreiheit.md.
 Schreib für <Komponente> einen Komponenten-Test mit expectNoViolations(container).
 Prüfe zusätzlich ausdrücklich den Namen jedes Controls, das nur ein Icon zeigt.
 ```
+
+## Siehe auch
+
+- [Testen](testen.md) — Test-Kit, `expectNoViolations` und die 2 Ebenen der Prüfung.
+- [Architektur](architektur.md) — wo Layout und Landmarks sitzen.

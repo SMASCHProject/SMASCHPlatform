@@ -34,6 +34,18 @@ describe('resolveTemplate (createProtopractice)', () => {
         expect(findOne.mock.calls[0][0].populate).toContain('tabs');
     });
 
+    // The Document Service defaults to the draft; unpublished edits must not reach new PPs.
+    it('reads the published version in every locale', async () => {
+        const { findOne } = setupStrapi();
+        findOne.mockResolvedValue(null);
+
+        await resolveTemplate({ documentId: 'x' });
+
+        findOne.mock.calls.forEach(([query]) =>
+            expect(query).toMatchObject({ status: 'published' })
+        );
+    });
+
     // Default locale first, then en, then pl — a template may be authored in one locale only.
     // The first non-null hit wins.
     it('retries default -> en -> pl and returns the first hit', async () => {

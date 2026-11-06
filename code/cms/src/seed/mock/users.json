@@ -1,72 +1,91 @@
 [
     {
         "id": "1",
-        "username": "stella.doe@example.com",
-        "email": "stella.doe@example.com",
+        "username": "alex.beispiel@example.org",
+        "email": "alex.beispiel@example.org",
         "provider": "local",
-        "password": "ilovesmasch",
+        "password": "smasch-demo",
         "confirmed": true,
-        "role": "1",
+        "role": 1,
         "accountType": "teacher",
-        "firstname": "Stella",
-        "lastname": "Doe",
-        "pronouns": "pronouns_she",
+        "firstname": "Alex",
+        "lastname": "Beispiel",
+        "pronouns": "pronouns_they",
         "job": {
-            "text": "Projektkoordinatorin",
+            "text": "Fachkraft für Geografie und Informatik",
             "lang": "DE"
         },
         "additionalRole": {
-            "text": "I coordinate our projects and manage access to our internal communication tool.",
-            "lang": "EN"
+            "text": "Ich koordiniere die Partnerschaften unserer Organisation.",
+            "lang": "DE"
         },
         "interests": {
-            "text": "I'm the youth officer at the sailing club and get young people excited about sailing.",
-            "lang": "EN"
+            "text": "Wandern, Kartografie und alles, was mit Fahrrädern zu tun hat.",
+            "lang": "DE"
         },
-        "subjects": [],
-        "spokenLanguages": [],
-        "school": [1],
-        "schoolEditRights": "member"
-    },
-    {
-        "id": "2",
-        "username": "joao.leon@example.com",
-        "email": "joao.leon@example.com",
-        "provider": "local",
-        "password": "ilovesmasch",
-        "confirmed": true,
-        "role": "1",
-        "accountType": "teacher",
-        "firstname": "Joao",
-        "lastname": "Leon",
-        "pronouns": "pronouns_he",
-        "job": {
-            "text": "Project lead",
-            "lang": "EN"
-        },
-        "additionalRole": {
-            "text": "I coordinate our projects and manage access to our internal communication tool.",
-            "lang": "EN"
-        },
-        "interests": {
-            "text": "I'm the youth officer at the sailing club and get young people excited about sailing.",
-            "lang": "EN"
-        },
-        "subjects": [],
-        "spokenLanguages": [],
-        "school": [1],
+        "school": 1,
         "schoolEditRights": "admin"
     },
     {
-        "id": "3",
-        "username": "Gruppe 1",
-        "email": "stella.doe@example.com",
+        "id": "2",
+        "username": "sam.muster@example.org",
+        "email": "sam.muster@example.org",
         "provider": "local",
-        "password": "ilovesmasch",
+        "password": "smasch-demo",
         "confirmed": true,
-        "role": "1",
+        "role": 1,
+        "accountType": "teacher",
+        "firstname": "Sam",
+        "lastname": "Muster",
+        "pronouns": "pronouns_none",
+        "job": {
+            "text": "Fachkraft für Englisch und Kunst",
+            "lang": "DE"
+        },
+        "interests": {
+            "text": "Ich singe in einem Chor und fotografiere gern alte Gebäude.",
+            "lang": "DE"
+        },
+        "school": 1,
+        "schoolEditRights": "member"
+    },
+    {
+        "id": "3",
+        "username": "jan.kowalski@example.org",
+        "email": "jan.kowalski@example.org",
+        "provider": "local",
+        "password": "smasch-demo",
+        "confirmed": true,
+        "role": 1,
+        "accountType": "teacher",
+        "firstname": "Jan",
+        "lastname": "Kowalski",
+        "pronouns": "pronouns_he",
+        "job": {
+            "text": "Fachkraft für Biologie",
+            "lang": "DE"
+        },
+        "additionalRole": {
+            "text": "Ich kümmere mich um unseren Garten.",
+            "lang": "DE"
+        },
+        "interests": {
+            "text": "Vögel, Gärtnern und Brettspiele.",
+            "lang": "DE"
+        },
+        "school": 2,
+        "schoolEditRights": "admin"
+    },
+    {
+        "id": "4",
+        "username": "Arbeitsgruppe Alpha",
+        "email": "alex.beispiel@example.org",
+        "provider": "local",
+        "password": "smasch-demo",
+        "confirmed": true,
+        "role": 1,
         "accountType": "pupils_group",
-        "school": [1],
+        "school": 1,
         "schoolEditRights": "member"
     }
 ]

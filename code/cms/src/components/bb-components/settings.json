@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_bb_components_settings",
+  "info": {
+    "displayName": "Settings"
+  },
+  "options": {},
+  "attributes": {
+    "isVisibleSchool1": {
+      "type": "boolean",
+      "default": true
+    },
+    "isEditableSchool1": {
+      "type": "boolean",
+      "default": true
+    },
+    "isVisibleSchool2": {
+      "type": "boolean",
+      "default": true
+    },
+    "isEditableSchool2": {
+      "type": "boolean",
+      "default": true
+    },
+    "isAdminConfirm": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
