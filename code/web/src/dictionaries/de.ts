@@ -145,8 +145,7 @@ export const de = {
         teacher_tile_description:
             'Loginbereich für deine persönliche Anmeldung mit deiner E-Mail Adresse',
         group_tile_description: 'Loginbereich für Gruppenaccount',
-        forgot_pw_group:
-            'Falls du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter (Einzelaccount).',
+        forgot_pw_group: 'Falls du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter.',
         select_card_contact_button_label: 'Kontakt',
         login_failed_credentials_error:
             'Email-Adresse oder Passwort sind falsch. Bitte versuche es erneut.',
@@ -279,7 +278,8 @@ export const de = {
         school_privacy_tooltip: 'Wähle aus, wer das Partnerprofil sehen kann.',
         privacy_hint_info: 'Partnerprofil ist sichtbar für',
         privacy_hint_school: 'Mitglieder deines Partners',
-        privacy_hint_school_and_tandem: 'Mitglieder deines Partners und Mitglieder des Tandempartners',
+        privacy_hint_school_and_tandem:
+            'Mitglieder deines Partners und Mitglieder des Tandempartners',
         privacy_hint_everybody: 'jeden auf der Plattform',
         school_gallery_title: 'Fotogalerie',
         school_gallery_info: 'Stelle deinen Partner durch Bilder vor.',
@@ -418,7 +418,8 @@ export const de = {
         modal_meeting_information: 'Zusätzliche Informationen',
         meeting_add_button: 'Eine Terminankündigung hinzufügen',
         preview_not_available: 'In der Vorschau nicht verfügbar',
-        empty_board_hint: 'Dieses Board hat noch keinen Inhalt und ist für Teilnehmende nicht sichtbar.'
+        empty_board_hint:
+            'Dieses Board hat noch keinen Inhalt und ist für Teilnehmende nicht sichtbar.'
     },
     navigation_footer: {
         dashboard: 'Dashboard',

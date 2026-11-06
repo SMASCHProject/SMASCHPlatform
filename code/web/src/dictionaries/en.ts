@@ -142,7 +142,7 @@ const en: Dictionary = {
         group_tile_title: 'Group account',
         teacher_tile_description: 'Login area for your personal registration with e-mail address.',
         group_tile_description: 'Login area for a group account',
-        forgot_pw_group: 'If you forgot your password ask your SMASCH representative (individual account).',
+        forgot_pw_group: 'If you forgot your password ask your SMASCH representative.',
         select_card_contact_button_label: 'Contact',
         login_failed_credentials_error: 'Incorrect email address or password. Please try again',
         login_failed_confirmation_error_1:

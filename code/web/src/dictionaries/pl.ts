@@ -144,8 +144,7 @@ const pl: Dictionary = {
         teacher_tile_description:
             'Obszar logowania dla Twojej osobistej rejestracji za pomocą adresu e-mail.',
         group_tile_description: 'Obszar logowania dla konta grupowego',
-        forgot_pw_group:
-            'Jeśli nie pamiętasz hasła, zapytaj proszę przedstawiciela SMASCH (konto indywidualne).',
+        forgot_pw_group: 'Jeśli nie pamiętasz hasła, zapytaj proszę przedstawiciela SMASCH.',
         select_card_contact_button_label: 'Kontakt',
         login_failed_credentials_error:
             'Nieprawidłowy adres e-mail lub hasło. Proszę spróbować ponownie.',
@@ -218,7 +217,8 @@ const pl: Dictionary = {
             'Wybierz, kto może zobaczyć Twój profil i kto może skontaktować się z Tobą za pośrednictwem adresu e-mail.',
         privacy_profile: 'Twój profil jest widoczny dla',
         privacy_setting_school: 'członków Twojego partnera',
-        privacy_setting_school_and_tandem: 'członków Twojego partnera i członków partnera tandemowego',
+        privacy_setting_school_and_tandem:
+            'członków Twojego partnera i członków partnera tandemowego',
         privacy_setting_everybody: 'wszystkich w SMASCH',
         invisible_profile: 'Tryb niewidoczny',
         privacy_setting_nobody: 'Ustaw mój profil jako niewidoczny',
@@ -285,7 +285,8 @@ const pl: Dictionary = {
         school_vision_tooltip:
             'Być może Twój partner stworzył tekst wizji, a nawet obraz, wideo lub audio dotyczące wizji. Wizja pomaga innym partnerom rozpoznać podobieństwa lub różnice i uwzględnić je w rozwoju projektu.',
         motivation: 'Motywacja',
-        motivation_placeholder: 'Jaka jest motywacja Twojego partnera do udziału w platformie SMASCH?',
+        motivation_placeholder:
+            'Jaka jest motywacja Twojego partnera do udziału w platformie SMASCH?',
         school_motivation_tooltip:
             'Poinformuj proszę innych partnerów, dlaczego Twój partner jest częścią SMASCH. Interesujące może być znalezienie różnic i podobieństw.',
         pupil_count: '{count} uczestników',
