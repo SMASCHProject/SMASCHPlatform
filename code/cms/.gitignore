@@ -120,4 +120,4 @@ backup/*
 # VS Coe
 ############################
 
-settings.json
+.vscode/settings.json

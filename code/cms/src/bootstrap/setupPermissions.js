@@ -21,14 +21,15 @@ const warnAboutUnreviewedPermissions = (strapi, permissions) => {
             ...unreviewed.map((action) => `  - ${action}`),
             'Untick them in the admin panel (Settings > Users & Permissions plugin > Roles >',
             'Authenticated), or guard them and add them to REVIEWED_ACTIONS',
-            '(src/features/permissions/reviewedActions.js, reasons in docs/permissions.md).',
+            '(src/features/permissions/reviewedActions.js,',
+            'reasons in docs/de/10-entwicklung/berechtigungen.md).',
             rule
         ].join('\n')
     );
 };
 
 module.exports = {
-    async boostrapPermissions({ strapi }) {
+    async bootstrapPermissions({ strapi }) {
         const roles = await strapi.service('plugin::users-permissions.role').find();
 
         const authenticated = await strapi

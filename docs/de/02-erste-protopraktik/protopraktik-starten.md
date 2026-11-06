@@ -2,9 +2,9 @@
 
 > **Für:** Lehrkräfte · Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
-Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem zwei Partnerschulen in gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
+Eine [Protopraktik](../glossar.md#protopraktik) ist ein Projekt, an dem 2 Partnerschulen gemeinsam arbeiten. Eine Lehrkraft startet sie in wenigen Schritten. Sie wählt aus den vorher definierten [Vorlagen](../glossar.md#vorlage), was für ein Projekt es wird. Sie sucht die Lehrkräfte beider Schulen aus. Und sie legt Zugänge für die Schüler:innen an. Danach können alle loslegen.
 Diese Seite zeigt dir, wie du eine Protopraktik startest und was vorher bereit sein muss.
 
 ## Für Nutzer:innen
@@ -143,7 +143,7 @@ _Für: Admins & Redaktion_
 > der Sprache der Lehrkraft geben. Und sie braucht mindestens einen Tab. Sonst lässt sich die
 > Protopraktik nicht starten.
 
-Die vollständigen Schritte folgen in Kapitel 04 „Vorlagen und Inhalte".
+Wie das geht, steht in [Eine Protopraktik-Vorlage erstellen](../04-vorlagen-und-inhalte/vorlage-erstellen.md).
 
 ### Tandemschulen verbinden
 
@@ -248,12 +248,6 @@ Lies zuerst docs/de/02-erste-protopraktik/protopraktik-starten.md (Sektion
 
 - [ ] „Das Fenster zum Anlegen öffnen": den Screenshot `protopraktik-anlegen-schritte.png` machen
       (Platzhalter im Text).
-- [ ] „Eine Protopraktik-Vorlage bereitstellen": den Satz zu Kapitel 04 durch einen Link ersetzen,
-      sobald `04-vorlagen-und-inhalte/` eine Seite zum Veröffentlichen von Vorlagen hat.
 - [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald
       `05-nutzer-rollen-berechtigungen/` eine Seite zu Tandemschulen hat.
 - [ ] Eine Sektion `## Siehe auch` mit den 2 Seiten oben anlegen.
-- [ ] „Für Entwickler:innen": `code/cms/docs/creating-a-protopractice-template.md` beschreibt in
-      Abschnitt 5 „What happens when a Protopractice is created" denselben Kopierschritt, aber
-      weniger genau. Wenn die Datei nach `04-vorlagen-und-inhalte/` umzieht, dort auf diese Seite
-      verlinken, statt den Inhalt zu wiederholen.

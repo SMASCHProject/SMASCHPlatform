@@ -33,33 +33,34 @@ Learn more in "Booting Up STRAPI" section below.
 In order to run and configure the SMASCH CMS (Strapi) application properly the following environment variables have to
 defined.
 
-| Name                 | Description                                                                                             |     Type     | Custom |
-| -------------------- |---------------------------------------------------------------------------------------------------------| :----------: | :----: |
-| HOST                 | The address/url at which the application should be reachable                                            |    string    |   ❌   |
-| PORT                 | The port the application should run on                                                                  |   integer    |   ❌   |
-| APP_KEYS             | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/configurations/server                      | string array |   ❌   |
-| API_TOKEN_SALT       | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/configurations/api-tokens                  |    string    |   ❌   |
-| ADMIN_JWT_SECRET     | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| TRANSFER_TOKEN_SALT  | See Strapi Documentation: https://docs-v5.strapi.io/user-docs/settings/transfer-tokens                  |    string    |   ❌   |
-| JWT_SECRET           | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_CLIENT      | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_FILENAME    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_HOST        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_PORT        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |   integer    |   ❌   |
-| DATABASE_NAME        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_USERNAME    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| DATABASE_PASSWORD    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| NODE_ENV             | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile |    string    |   ❌   |
-| BASE_PATH            | The actual base url where the service is publicly available.                                            |    string    |   ✅   |
-| ADMIN_USER_MAIL      | Initial Admin user email. ℹ️ (**Optional**) User creation skipped if missing.                           |    string    |   ✅   |
-| ADMIN_USER_PASSWORD  | Initial Admin user password. ℹ️ (**Optional**) User creation skipped if missing.                        |    string    |   ✅   |
-| ADMIN_USER_FIRSTNAME | Initial Admin user name. ℹ️ (**Optional**) User creation skipped if missing.                            |    string    |   ✅   |
-| ADMIN_USER_LASTNAME  | Initial Admin user lastname. ℹ️ (**Optional**) User creation skipped if missing.                        |    string    |   ✅   |
-| ADMIN_USER_USERNAME  | Initial Admin user username. ℹ️ (**Optional**) User creation skipped if missing.                        |    string    |   ✅   |
-| NODEMAILER_USER      | Username for the email account used in Nodemailer provider                                              |    string    |   ✅   |
-| NODEMAILER_EMAIL     | Email for the email account used in Nodemailer provider                                                 |    string    |   ✅   |
-| NODEMAILER_PASSWORD  | Password for the email account used in Nodemailer provider                                              |    string    |   ✅   |
-| FRONTEND_BASE_URL    | Public base URL of the frontend (no trailing slash); used in the confirmation email link                |    string    |   ✅   |
+| Name                 | Description                                                                                                      |     Type     | Custom |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------- | :----------: | :----: |
+| HOST                 | The address/url at which the application should be reachable                                                     |    string    |   ❌   |
+| PORT                 | The port the application should run on                                                                           |   integer    |   ❌   |
+| APP_KEYS             | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/configurations/server                               | string array |   ❌   |
+| API_TOKEN_SALT       | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/configurations/api-tokens                           |    string    |   ❌   |
+| ADMIN_JWT_SECRET     | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| TRANSFER_TOKEN_SALT  | See Strapi Documentation: https://docs-v5.strapi.io/user-docs/settings/transfer-tokens                           |    string    |   ❌   |
+| JWT_SECRET           | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_CLIENT      | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_FILENAME    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_HOST        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_PORT        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |   integer    |   ❌   |
+| DATABASE_NAME        | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_USERNAME    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| DATABASE_PASSWORD    | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| NODE_ENV             | See Strapi Documentation: https://docs-v5.strapi.io/dev-docs/installation/docker#development-dockerfile          |    string    |   ❌   |
+| BASE_PATH            | The actual base url where the service is publicly available.                                                     |    string    |   ✅   |
+| ADMIN_USER_MAIL      | Initial Admin user email. ℹ️ (**Optional**) User creation skipped if any `ADMIN_USER_*` is missing or empty.      |    string    |   ✅   |
+| ADMIN_USER_PASSWORD  | Initial Admin user password. ℹ️ (**Optional**) User creation skipped if any `ADMIN_USER_*` is missing or empty.   |    string    |   ✅   |
+| ADMIN_USER_FIRSTNAME | Initial Admin user name. ℹ️ (**Optional**) User creation skipped if any `ADMIN_USER_*` is missing or empty.       |    string    |   ✅   |
+| ADMIN_USER_LASTNAME  | Initial Admin user lastname. ℹ️ (**Optional**) User creation skipped if any `ADMIN_USER_*` is missing or empty.   |    string    |   ✅   |
+| ADMIN_USER_USERNAME  | Initial Admin user username. ℹ️ (**Optional**) User creation skipped if any `ADMIN_USER_*` is missing or empty.   |    string    |   ✅   |
+| NODEMAILER_USER      | Username for the email account used in Nodemailer provider                                                       |    string    |   ✅   |
+| NODEMAILER_EMAIL     | Email for the email account used in Nodemailer provider                                                          |    string    |   ✅   |
+| NODEMAILER_PASSWORD  | Password for the email account used in Nodemailer provider                                                       |    string    |   ✅   |
+| FRONTEND_BASE_URL    | Public base URL of the frontend (no trailing slash); used in the confirmation email link                         |    string    |   ✅   |
+| ADD_MOCK_DATA        | `true` seeds demo FAQs, 2 schools and test accounts (`src/seed/mock/`) into empty tables. Local development only |   boolean    |   ✅   |
 
 |
 

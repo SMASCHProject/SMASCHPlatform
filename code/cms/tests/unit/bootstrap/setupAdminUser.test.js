@@ -54,6 +54,29 @@ describe('setupAdminUser', () => {
         expect(userCreate).not.toHaveBeenCalled();
     });
 
+    // .env.example ships the keys without values; a copied but unfilled .env must not create a
+    // super admin with an empty password.
+    it.each(['', '   '])('skips creation when a variable is empty (%j)', async (value) => {
+        process.env.ADMIN_USER_PASSWORD = value;
+        const { strapi, userFindOne, userCreate } = mockStrapi();
+
+        await setupAdminUser({ strapi });
+
+        expect(strapi.log.warn).toHaveBeenCalled();
+        expect(userFindOne).not.toHaveBeenCalled();
+        expect(userCreate).not.toHaveBeenCalled();
+    });
+
+    it('skips creation when a variable is missing', async () => {
+        delete process.env.ADMIN_USER_MAIL;
+        const { strapi, userCreate } = mockStrapi();
+
+        await setupAdminUser({ strapi });
+
+        expect(strapi.log.warn).toHaveBeenCalled();
+        expect(userCreate).not.toHaveBeenCalled();
+    });
+
     it('creates the admin with a hashed password when none exists', async () => {
         const { strapi, userCreate } = mockStrapi();
 

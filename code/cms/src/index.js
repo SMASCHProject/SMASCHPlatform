@@ -10,7 +10,7 @@ const {
     setupPPImageFolder
 } = require('./bootstrap/setupFolders.js');
 const { setupLocale } = require('./bootstrap/setupLocale.js');
-const { boostrapPermissions } = require('./bootstrap/setupPermissions.js');
+const { bootstrapPermissions } = require('./bootstrap/setupPermissions.js');
 const { commentsLifecycles } = require('./features/comments/commentsLifecycles.js');
 const { usersLifecycles } = require('./features/users/usersLifecycles.js');
 const { renameProtopracticeFolders } = require('./migrations/renameProtopracticeFolders.js');
@@ -106,7 +106,7 @@ module.exports = {
         await setupPPImageFolder({ strapi });
         await commentsLifecycles({ strapi });
         await usersLifecycles({ strapi });
-        await boostrapPermissions({ strapi });
+        await bootstrapPermissions({ strapi });
         // After the users-permissions plugin has seeded its default email store; only overwrites
         // templates still on the Strapi default, so it is safe to run on every boot.
         await setupEmailTemplates({ strapi });

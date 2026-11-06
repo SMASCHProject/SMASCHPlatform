@@ -1,6 +1,6 @@
 # So schreiben wir die Doku
 
-Diese Datei legt fest, wie die SMASCH-Doku unter `docs/` organisiert ist und wie wir daran
+Diese Datei legt fest, wie die Doku zur SMASCH-Plattform unter `docs/` organisiert ist und wie wir daran
 arbeiten: Kapitel, Zielgruppen, Sprachen, Pflege und Prüfungen. Sie gilt für alle, die an der Doku
 schreiben — Menschen und KI-Assistenten.
 
@@ -92,13 +92,13 @@ Jedes Kapitel beantwortet eine Leitfrage:
 Manche Kapitel haben Seiten mit eigenem Aufbau — Bausteine, Fehlerbehebung, Datenschutz,
 Entwicklung und das Glossar. Sie stehen unter [Sonderformen](write_page.md#4-sonderformen).
 
-**Wer startet die SMASCH-Plattform wo?** 3 Kapitel beschreiben, wie man die SMASCH-Plattform
-startet. Damit sich nichts doppelt:
+**Wer startet die SMASCH-Plattform wo?** 3 Kapitel beschreiben, wie man die Plattform startet. Damit sich nichts
+doppelt:
 
 - `01-schnellstart/` — die Demo mit einem Befehl und die erste Anmeldung. Keine Konfiguration.
-- `07-betreiben/` — die SMASCH-Plattform auf einem Server einrichten und konfigurieren.
-- `10-entwicklung/web-app-einrichten.md` und `10-entwicklung/cms-einrichten.md` — die Umgebung zum
-  Entwickeln, getrennt nach Web-App und CMS. Für den ersten Start verlinken sie auf `01`.
+- `07-betreiben/` — die Plattform auf einem Server einrichten und konfigurieren.
+- `10-entwicklung/cms-einrichten.md` und `10-entwicklung/web-app-einrichten.md` — die Umgebung zum
+  Entwickeln, getrennt nach CMS und Web-App. Für den ersten Start verlinken sie auf `01`.
 
 **Faustregel:** Ordne eine Seite nach der Frage ein, mit der jemand sie sucht. „Warum kann die
 Schülergruppe mein Post-it nicht löschen?" ist eine Rollenfrage (`05`), auch wenn die Antwort im
@@ -139,13 +139,15 @@ Startliste für `10-entwicklung/` (darf wachsen):
 | `README.md`                 | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
 | `architektur.md`            | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
 | `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows)                                |
-| `web-app-einrichten.md`     | Web-App lokal: Repo klonen, `.env`, Ports, typische Probleme beim Einrichten              |
-| `cms-einrichten.md`         | CMS lokal: Container starten, Admin-Account, API-Token, Demo-Daten                        |
+| `cms-einrichten.md`         | CMS lokal: Container starten, Ports, Admin-Account, Rolle `public`, API-Token, Grunddaten |
+| `web-app-einrichten.md`     | Web-App lokal: Repo klonen, `.env`, `make`-Befehle, typische Probleme beim Einrichten     |
 | `inhaltsmodell.md`          | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
 | `cms-kopplung.md`           | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
+| `mehrsprachigkeit.md`       | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |
 | `testen.md`                 | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
 | `barrierefreiheit.md`       | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
 | `sicherheit.md`             | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
+| `berechtigungen.md`         | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens           |
 | `konventionen.md`           | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
@@ -165,10 +167,10 @@ Wie eine `10`-Seite aufgebaut ist, steht unter
 
 ### Die 2 READMEs außerhalb der Kapitel
 
-| Datei                     | Inhalt                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| `README.md` (Repo-Wurzel) | Was ist SMASCH (3–5 Sätze), die 3 `make`-Befehle, je ein Link „Hier anfangen" pro Zielgruppe |
-| `docs/README.md`          | Inhaltsverzeichnis aller Kapitel und Seiten, alle Sprachen                                   |
+| Datei                     | Inhalt                                                                                                     |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `README.md` (Repo-Wurzel) | Was ist die SMASCH-Plattform (3–5 Sätze), die 3 `make`-Befehle, je ein Link „Hier anfangen" pro Zielgruppe |
+| `docs/README.md`          | Inhaltsverzeichnis aller Kapitel und Seiten, alle Sprachen                                                 |
 
 Steht etwas schon in einem Kapitel, verlinken die READMEs darauf, statt es zu wiederholen.
 
@@ -200,7 +202,7 @@ Jede Seite bedient die Gruppen in einer eigenen Sektion, in fester Reihenfolge (
   (eigenes Konto, eigene Rollen), wo sie Vorlagen bauen und Inhalte pflegen, und die Web-App (ein
   Konto mit Kontotyp „Admin"), wo sie alle Protopraktiken und Schulen sehen. Den Großteil ihrer
   Arbeit erledigen sie im Strapi-Admin-Panel. Die Schritte eines Themas machen klar, wo sie passieren,
-  z. B. „Öffne im Strapi-Admin-Panel den **Inhalts-Manager**".
+  z. B. „Öffne im Strapi-Admin-Panel den **Content Manager**".
 - **Nicht diese Rolle:** Lehrkräfte mit Bearbeitungsrechten auf der Seite ihrer Schule (`editor` /
   `admin`) und Lehrkräfte, denen eine Protopraktik gehört. Sie fallen unter die Rolle Lehrkräfte.
 - Faustregel: Wer nach der Nutzer:innen-Sektion aufhört zu lesen, hat trotzdem alles, was es für
@@ -243,7 +245,7 @@ niemand mehr die alte Stelle braucht. So gibt es nie 2 Wahrheiten, und KI-Agente
 | web: `docs/testing.md`, `docs/testing_advanced.md`           | `10-entwicklung/testen.md`                                                                                                             |
 | web: `docs/security.md`                                      | `10-entwicklung/sicherheit.md` — **ohne Schwachstellen und akzeptierte Risiken**, siehe [Abschnitt 6](#6-sicherheit-und-vertrauliches) |
 | cms: `docs/creating-a-protopractice-template.md`             | `04-vorlagen-und-inhalte/`                                                                                                             |
-| cms: `docs/permissions.md`                                   | Entwickler:innen-Sektion von `05-…/rollen-und-berechtigungen.md` + `10-entwicklung/sicherheit.md`                                      |
+| cms: `docs/permissions.md`                                   | `10-entwicklung/berechtigungen.md`                                                                                                     |
 | cms: `CONTEXT.md`                                            | `glossar.md` (einfach) + `10-entwicklung/inhaltsmodell.md` (technisch)                                                                 |
 | cms: `docs/strapi_doku.md`                                   | **Erst prüfen** — stammt aus „Project Marketplace". Nur Geprüftes nach `04` und `05`.                                                  |
 | cms: `docs/locale-drift-audit.md`, `docs/refactor_batch2.md` | **Keine Doku.** Interne Audits und Tickets — als Issues anlegen, nicht veröffentlichen.                                                |

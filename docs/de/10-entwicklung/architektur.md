@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Die SMASCH-Plattform besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
 Protopraktiken und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
@@ -42,50 +42,23 @@ Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter de
   `code/cms/config/plugins.js` und `code/cms/config/middlewares.js`.
 - **E-Mails** verschicken beide Seiten über denselben SMTP-Server: das CMS z. B. für Bestätigung
   und Passwort, die Web-App für Kontaktanfragen und Einladungen (`sendEmail`).
-- **DeepL** übersetzt Inhalte, die Nutzer:innen geschrieben haben, und erkennt ihre Sprache
-  (`code/web/src/utils/translate.ts`).
+- **DeepL** übersetzt Inhalte, die Nutzer:innen geschrieben haben
+  (`code/web/src/utils/translate.ts`). Ihre Sprache erkennt die Web-App vorher selbst.
 
-<details>
-<summary>Technische Details: Warum die Tokens nie im Browser landen</summary>
-
-Jede Anfrage an das CMS trägt entweder das API-Token der Web-App (`STRAPI_API_TOKEN`) oder das
-JWT der angemeldeten Person. `requestToCMS.ts` und `authSession.ts` importieren `server-only` —
-ein Import aus einer Client-Komponente bricht den Build. Das JWT liegt im verschlüsselten
-Session-Cookie. Die Session, die der Browser über `/api/auth/session` sieht, enthält nur die
-User-ID (`sessionCallback`).
-
-</details>
+Wie die Tokens auf dem Server bleiben, steht unter
+[Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie). Wie du beide Programme
+auf deinem Rechner startest, steht in [CMS lokal einrichten](cms-einrichten.md) und
+[Web-App lokal einrichten](web-app-einrichten.md).
 
 ## Der Weg einer Anfrage
 
 > Jede Seitenanfrage läuft zuerst durch `proxy.ts`. Dort entscheidet die Web-App, ob die Person
-> die Seite sehen darf und in welcher Sprache sie erscheint.
+> die Seite ohne Anmeldung sehen darf und in welcher Sprache sie erscheint.
 
-```mermaid
-flowchart LR
-  A[Anfrage] --> P[proxy.ts]
-  P --> Q{Öffentliche Seite<br/>oder gültige Session?}
-  Q -->|nein| L[Weiterleitung zum Login]
-  Q -->|ja| I[withI18n]
-  I --> S[page.tsx]
-```
-
-Das Diagramm zeigt die 2 Prüfungen, die vor jeder Seite laufen: erst die Anmeldung, dann die
-Sprache.
-
-- `proxy.ts` ist die Middleware. Next 16 hat die Datei-Konvention von `middleware.ts` umbenannt.
-- `withAuthorization` lässt öffentliche Seiten (Login, Registrierung, Impressum …) durch. Für alle
-  anderen braucht es eine gültige Session, sonst leitet es zum Login weiter und merkt sich die
-  Zielseite im Parameter `from`.
-- Die Anmeldung läuft über Auth.js (`next-auth`) mit 2 Credentials-Providern: E-Mail für
-  Lehrkräfte, Benutzername für [Gruppenkonten](../glossar.md#gruppenkonto). Beide melden sich am
-  CMS an.
-- Pfade unter `/api` und statische Dateien überspringt der Proxy (`config.matcher`).
-
-Ob eine Person einen bestimmten Datensatz sehen oder ändern darf, entscheidet nicht der Proxy.
-Das prüfen die Seite selbst (z. B. `userCanViewSchool`) und vor allem die Policies im CMS.
-
-Wie Anmeldung, Session, API-Token, Policies und Upload-Rechte im Detail funktionieren, steht in [Rechte und Policies](sicherheit.md).
+Der Proxy prüft nur, ob jemand angemeldet ist. Ob eine Person einen bestimmten Datensatz sehen oder
+ändern darf, prüfen die Seite selbst (z. B. `userCanViewSchool`) und vor allem die Policies im CMS.
+Den Ablauf im Proxy zeigt [Geschützte Seiten](anmeldung-und-session.md#geschützte-seiten-proxyts),
+die Regeln im CMS [Rechte und Policies](sicherheit.md).
 
 ## Layouts und Provider
 
@@ -190,10 +163,12 @@ wichtig:
   eine Logzeile `Missing component for building block type` verrät es.
 - **Board-Einträge schreibt das CMS über eigene Routen** unter
   `code/cms/src/api/building-block/`, jede mit einer Policy. `mutateBlock` ändert dabei den
-  Baustein in **jeder Sprachversion** des Tabs, nicht nur in der aufgerufenen.
+  Baustein in **jeder Sprachversion** des Tabs, die ihn hat, nicht nur in der aufgerufenen
+  (siehe [Mehrsprachigkeit](mehrsprachigkeit.md#inhalte-aus-dem-cms)).
 
 Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.** Ein neuer Baustein braucht
-Änderungen in beiden Repos, zuerst im CMS.
+Änderungen in beiden Paketen, zuerst im CMS. Alle Stellen, die Web-App und CMS gemeinsam pflegen,
+stehen in [Kopplung von Web-App und CMS](cms-kopplung.md).
 
 ## Mehrsprachigkeit
 
@@ -209,6 +184,9 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.** Ein neuer Ba
   (Strapi-Plugin i18n). Die 3 Sprachen legt das CMS beim Start an (`setupLocale.js`).
 - **Inhalte von Nutzer:innen** (Post-its, Beiträge) haben keine Sprachversionen. Sie lassen sich
   über DeepL übersetzen.
+
+Wie du einen Text oder eine Sprache hinzufügst und wie DeepL angebunden ist, steht in
+[Mehrsprachigkeit](mehrsprachigkeit.md).
 
 ## Die Ordner der Web-App
 
@@ -269,27 +247,24 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 
 **Vor dem Release:**
 
-- [ ] „Tabs und Bausteine": auf `10-entwicklung/cms-kopplung.md` verlinken, sobald die Seite
-      existiert. Sie listet alle Stellen, die Web-App und CMS gemeinsam pflegen (Baustein-UIDs,
-      `populate` der Protopraktik, Endpunkte, Profilfelder, Upload-Typen und -Ordner).
 - [ ] „Tabs und Bausteine": auf `10-entwicklung/inhaltsmodell.md` verlinken, sobald die Seite
       existiert — Vorlage, Blueprint und Abgleich der Sprachversionen technisch.
 - [ ] „Tabs und Bausteine": auf das Rezept „Neuen Baustein anlegen" in `03-bausteine/README.md`
       verlinken, sobald es existiert.
-- [ ] „Mehrsprachigkeit": `10-entwicklung/mehrsprachigkeit.md` anlegen und hier verlinken —
-      Wörterbücher, Typprüfung der Keys, Sprachversionen im CMS, Übersetzung mit DeepL. Die Seite
-      in die Startliste in `docs/write_doc.md` aufnehmen.
 - [ ] „Remote-, Domänen- und Mapping-Typen": auf `10-entwicklung/konventionen.md` verlinken,
       sobald die Seite existiert — dort steht die Fehlerregel der Mapping-Schicht mit Logging.
-- [ ] „Das System im Überblick": auf `10-entwicklung/lokale-umgebung.md` (Ports, Start) und auf
-      `07-betreiben/` (Server, Konfiguration) verlinken, sobald die Seiten existieren.
+- [ ] „Das System im Überblick": auf `07-betreiben/` (Server, Konfiguration) verlinken, sobald es
+      existiert.
 - [ ] „Das System im Überblick": auf `06-uploads-und-bilder/` verlinken, sobald es existiert —
       Upload-Weg, erlaubte Typen, Upload-Ordner und wer Dateien löschen darf.
 - [ ] „Tabs und Bausteine": `10-entwicklung/inhaltsmodell.md` soll erklären, wie `mutateBlock`
-      Board-Einträge über den Index in alle Sprachversionen schreibt (`ops.js`, `locate.js`).
-- [ ] „Das System im Überblick": die Konfiguration in `lokale-umgebung.md` und `07-betreiben/`
-      beschreiben — `APP_ENV` als Schalter zwischen `STRAPI_BASE_URL` und
-      `STRAPI_PRODUCTION_URL`, die übrigen Variablen aus `code/web/.env.example`. Hier dann einen
+      Board-Einträge in alle Sprachversionen schreibt: Bausteine über ihre Position unter
+      Bausteinen desselben Typs, Container und Einträge darin über den Index (`ops.js`,
+      `locate.js`).
+- [ ] „Das System im Überblick": die Konfiguration für Server in `07-betreiben/`
+      beschreiben — `APP_ENV` als Schalter für die Datei-URLs zwischen `STRAPI_BASE_URL` und
+      `STRAPI_PRODUCTION_URL` (API-Anfragen gehen immer an `STRAPI_BASE_URL`), die übrigen
+      Variablen aus `code/web/.env.example`. Hier dann einen
       Satz mit Link ergänzen.
 - [ ] „Die Ordner der Web-App": den Start des CMS (`code/cms/src/index.js`: Sprachen, Rechte,
       Upload-Ordner, Admin-Nutzer, Startdaten, Migrationen, Lifecycles, Admin-Routen) in

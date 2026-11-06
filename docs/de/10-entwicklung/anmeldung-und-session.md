@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-10-26
+> **Zuletzt geprüft:** 2026-10-30
 
 Wer auf der Plattform arbeiten will, loggt sich zuerst ein. Die Web-App prüft dann bei jeder Seite, ob du
 angemeldet bist. Dafür merkt sie sich deine Anmeldung in einem Cookie — einer kleinen Datei im
@@ -156,7 +156,8 @@ Die Web-App meldet an 4 Stellen ab:
 
 Warum das API-Token **Custom** sein muss, steht unter
 [Wer mit dem CMS spricht](sicherheit.md#wer-mit-dem-cms-spricht). Die Vorlage für alle Variablen
-liegt in `code/web/.env.example`.
+liegt in `code/web/.env.example`. Wie du sie lokal setzt und das API-Token anlegst, steht in
+[CMS lokal einrichten](cms-einrichten.md#api-token-für-die-web-app).
 
 ## Wo liegt der Code?
 
@@ -180,7 +181,7 @@ liegt in `code/web/.env.example`.
    `getSessionOrApiToken()`.
 5. Schalte die Aktion im CMS für das API-Token frei: im Strapi-Admin-Panel unter **Einstellungen** →
    **API-Tokens** → das Token der Web-App.
-6. Trag die Aktion in die Tabelle „API token" in `code/cms/docs/permissions.md` ein.
+6. Trag die Aktion in die Tabelle [API-Token](berechtigungen.md#api-token) ein.
 7. Prüfen: Öffne die Seite in einem privaten Browserfenster. Sie lädt ohne Weiterleitung zum Login
    und zeigt die Daten.
 
@@ -229,9 +230,8 @@ freischalten muss.
 
 **Vor dem Release:**
 
-- [ ] „Konfiguration": auf `10-entwicklung/lokale-umgebung.md` und `07-betreiben/` verlinken,
-      sobald die Seiten existieren — dort stehen alle Umgebungsvariablen und wie man das API-Token
-      im CMS anlegt.
+- [ ] „Konfiguration": auf `07-betreiben/` verlinken, sobald das Kapitel existiert — dort stehen
+      die Umgebungsvariablen für den Server.
 - [ ] „Der Weg einer Anmeldung": Registrierung, E-Mail-Bestätigung und Passwort zurücksetzen auf
       einer Seite `05-nutzer-rollen-berechtigungen/konten.md` beschreiben und hier verlinken.
 - [ ] „Fallen": `JWTSessionError` auch in `08-fehlerbehebung/anmelden.md` aufnehmen (Problem aus

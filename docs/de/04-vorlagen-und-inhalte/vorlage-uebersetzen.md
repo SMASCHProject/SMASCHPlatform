@@ -1,0 +1,190 @@
+# Eine Protopraktik-Vorlage übersetzen
+
+> **Für:** Admins & Redaktion · Entwickler:innen
+>
+> **Zuletzt geprüft:** 2026-10-30
+
+Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Jede [Vorlage](../glossar.md#vorlage) braucht
+deshalb alle 3 Sprachen. Du baust sie nicht 3-mal von Hand. Du baust die deutsche Fassung fertig.
+Dann kopiert eine Aktion im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) die Struktur in
+die anderen Sprachen. Danach übersetzt du nur noch die Texte. Diese Seite zeigt dir, wie das geht.
+
+## Für Nutzer:innen
+
+### Die wichtigste Regel: gleiche Bausteine in allen Sprachen
+
+> Jede Sprache hat dieselben [Bausteine](../glossar.md#baustein) in derselben Reihenfolge. Sonst
+> fehlen in einer Sprache Einträge, die in einer anderen stehen.
+
+Schreibt eine Schülergruppe ein Post-it, speichert die SMASCH-Plattform es in allen 3 Sprachen der Protopraktik.
+Dafür sucht sie in jeder Sprache den passenden Baustein. Das klappt nur, wenn alle Sprachen
+gleich aufgebaut sind. Deshalb gilt:
+
+- **Übersetze nur.** Füge in einer einzelnen Sprache keine Bausteine hinzu, lösche keine und
+  verschiebe keine.
+- **Das gilt auch innerhalb eines Bausteins:** gleich viele [Container](../glossar.md#container),
+  Abschnitte und Fragen, in derselben Reihenfolge.
+- **Bau zuerst die deutsche Fassung ganz fertig.** Dann starten die anderen Sprachen mit der
+  vollständigen Struktur.
+
+<details>
+<summary>Technische Details: Wie die SMASCH-Plattform die Sprachen zuordnet</summary>
+
+Die Plattform sucht in jeder Sprache den n-ten Baustein derselben Art: das 2. **BB PostItBoard** im Tab
+gehört zum 2. **BB PostItBoard** in den anderen Sprachen. Innerhalb eines Bausteins zählt die
+Position — der 1. Container zum 1. Container, die 2. Frage zur 2. Frage. Fehlt der passende
+Baustein in einer Sprache, fehlt dort der neue Eintrag.
+
+</details>
+
+### Schritt 1: Die Struktur jedes Tabs kopieren
+
+> Die Aktion **Copy structure to the other languages** legt die fehlenden Sprachen eines Tabs an.
+> Sie übernimmt alle Bausteine und die deutschen Texte. Die Texte übersetzt du später.
+
+**So geht's:**
+
+1. Öffne im **Content Manager** unter **-> Tab** einen Tab deiner Vorlage mit der Sprache
+   **German (de)**.
+2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch in der Liste der Tabs im Menü jeder Zeile.
+3. Ein Fenster geht auf. Oben steht **Copy structure**. Bestätige.
+4. Oben erscheint eine Meldung. Unter **Created** steht jeder neu angelegte Tab mit seiner
+   Sprache, z. B. `co-design-1-start:en`. Unter **Skipped** stehen die Tabs und Sprachen, die es
+   schon gab. Klappt etwas nicht, steht es unter **Errors**.
+5. Wiederhole das für jeden Tab, der oben in der Vorlage steht.
+
+Die Untertabs eines Tabs kopiert die Aktion gleich mit. Du kannst sie aber auch einzeln kopieren.
+
+Die Aktion legt nur **fehlende** Sprachen an. Gibt es eine Sprache schon, lässt sie sie in Ruhe und
+meldet sie unter **Skipped**. Du kannst die Aktion also ohne Risiko noch einmal ausführen. Deine
+Übersetzungen bleiben erhalten.
+
+Woran du merkst, dass es geklappt hat: Stell oben rechts die Sprache auf **English (en)**. Der Tab
+zeigt dieselben Bausteine wie auf Deutsch, mit den deutschen Texten.
+
+### Schritt 2: Die Vorlage in den anderen Sprachen anlegen
+
+> Die Vorlage braucht in jeder Sprache einen übersetzten Namen und ihre Tabs. Eine neue Sprache
+> der Vorlage hat noch keine Tabs. Du verbindest sie von Hand — deshalb kopierst du die Tabs vorher
+> in Schritt 1.
+
+**So geht's:**
+
+1. Öffne im **Content Manager** unter **-> PP Template** deine Vorlage.
+2. Klicke oben rechts auf **Sprache English (en) erstellen**.
+3. Übersetze den `name`. Den `identifier` musst du nicht noch einmal eintragen.
+4. Füge unter `tabs` dieselben Tabs hinzu wie auf Deutsch, in derselben Reihenfolge. Füge keine
+   Untertabs hinzu.
+5. Klicke auf **Speichern**.
+6. Wiederhole die Schritte für **Polish (pl)**.
+
+Fehlt ein Tab in der Auswahl unter `tabs`, gibt es ihn in dieser Sprache noch nicht. Kopiere ihn
+dann zuerst wie in Schritt 1.
+
+### Schritt 3: Die Texte übersetzen
+
+> Jetzt übersetzt du jeden Tab in jeder Sprache. Du änderst nur Texte, nie die Struktur.
+
+**So geht's:**
+
+1. Öffne einen Tab und stell die Sprache auf **English (en)**.
+2. Übersetze alle Texte, z. B. `tabLabel`, `subtabsTitle`, `blockTitle`, `blockDescription`,
+   `containerTitle`, `sectionTitle` und `question`.
+3. Tausche Bilder oder Dateien aus, wenn es sie in dieser Sprache anders gibt.
+4. Klicke auf **Speichern**.
+5. Wiederhole das für alle Tabs und danach für **Polish (pl)**.
+
+Zum Schluss veröffentlichst du die Vorlage in jeder Sprache, wie in
+[Die Vorlage veröffentlichen](vorlage-erstellen.md#schritt-6-die-vorlage-veröffentlichen)
+beschrieben.
+
+Prüf danach, dass die Vorlage in allen 3 Sprachen vollständig und gleich aufgebaut ist: Starte in
+der Web-App eine Protopraktik aus deiner Vorlage und wechsle dort die Sprache. Tabs, Bausteine und
+Texte erscheinen dann in jeder Sprache — so, wie Lehrkräfte und Schülergruppen sie sehen.
+
+### Später einen Baustein hinzufügen
+
+> Die Aktion zum Kopieren hilft dir nur beim ersten Mal. Kommt später ein Baustein dazu, fügst du
+> ihn in jeder Sprache von Hand hinzu.
+
+**So geht's:**
+
+1. Füge den Baustein auf Deutsch an der richtigen Stelle hinzu und klicke auf **Speichern**.
+2. Stell die Sprache auf **English (en)**. Füge denselben Baustein an **derselben Stelle** hinzu,
+   fülle ihn auf Englisch aus und klicke auf **Speichern**.
+3. Mach dasselbe für **Polish (pl)**.
+4. Prüf in allen 3 Sprachen, dass die Bausteine in derselben Reihenfolge stehen.
+
+Beim Löschen gilt dasselbe: Lösch den Baustein in allen 3 Sprachen.
+
+**Einen neuen Untertab anhängen:** Lege den Untertab auf Deutsch an und kopiere ihn wie in
+Schritt 1. Verbinde ihn dann in jeder Sprache unter `subtabs` des übergeordneten Tabs.
+
+## Für Entwickler:innen
+
+> Die Aktion ist eine eigene Erweiterung des Strapi-Admin-Panels. Sie ruft eine Admin-Route im CMS
+> auf. Diese legt für einen Tab und seine direkten Untertabs die fehlenden Sprachversionen an. Die
+> Bausteine laufen dabei durch dasselbe Register wie beim Start einer Protopraktik.
+
+Der Ablauf:
+
+1. `CopyToLocalesAction` hängt sich als Document Action in den Content Manager. Sie erscheint nur
+   bei `api::tab.tab` und nimmt die gerade gewählte Sprache als Quelle.
+2. `POST /tab-copy/to-locales` ist eine Admin-Route, keine Content-API. Sie verlangt eine
+   Anmeldung im Strapi-Admin-Panel und das Recht `explorer.update` auf `api::tab.tab`.
+3. `copyTabToLocales` holt die Zielsprachen aus dem i18n-Plugin, kopiert zuerst die Untertabs und
+   dann den Tab selbst. Die Bausteine bereinigt `blueprintOf` aus dem Baustein-Register. Antwort:
+   `{ created, skipped, failed }`.
+
+Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art) steckt im
+`code/cms/src/features/building-blocks/locate.js` und `mutateBlock.js`. Mehr dazu in
+[Kopplung von Web-App und CMS](../10-entwicklung/cms-kopplung.md).
+
+### Wo liegt der Code?
+
+| Was                           | Datei                                                   | Symbol                       |
+| ----------------------------- | ------------------------------------------------------- | ---------------------------- |
+| Aktion im Strapi-Admin-Panel  | `code/cms/src/admin/extensions/CopyToLocalesAction.jsx` | `CopyToLocalesAction`        |
+| Aktion registrieren           | `code/cms/src/admin/app.js`                             | `bootstrap`                  |
+| Admin-Route und ihre Policies | `code/cms/src/index.js`                                 | Route `/tab-copy/to-locales` |
+| Controller                    | `code/cms/src/api/tab/controllers/tab-copy.js`          | `copyToLocales`              |
+| Kopierlogik                   | `code/cms/src/api/tab/helpers/copyTabToLocales.js`      | `copyTabToLocales`           |
+| Sprachen des CMS              | `code/cms/src/bootstrap/setupLocale.js`                 | `setupLocale`                |
+
+### Fallen
+
+- **`subtabs: { set: [] }` beim Schreiben eines Tabs** — Was passiert: Der Tab verliert seine
+  Untertabs. Warum: `set: []` löst alle verbundenen Untertabs. Ob das nur die geschriebene
+  Sprachversion trifft oder alle, ist offen: Strapi i18n führt Relationen je Sprachversion, der
+  Kommentar in `copyTabToLocales` nennt `subtabs` eine gemeinsame Relation. Was tun: `subtabs`
+  nur schreiben, wenn es etwas zu setzen gibt — wie `copyTabToLocales` es tut.
+- **Untertabs zweiter Ebene** — Was passiert: Sie bekommen keine neuen Sprachen. Warum:
+  `copyTabToLocales` lädt nur die direkten `subtabs` des Tabs. Was tun: Die Aktion auf dem Untertab
+  selbst ausführen, oder höchstens 2 Ebenen bauen.
+- **Aktion ist ausgegraut** — Was passiert: **Copy structure to the other languages** lässt sich
+  nicht anklicken. Warum: Der Tab ist noch nicht gespeichert, oder in der Adresse fehlt die
+  gewählte Sprache. Was tun: Tab speichern und die Sprache oben rechts einmal auswählen.
+
+## Siehe auch
+
+- [Eine Protopraktik-Vorlage erstellen](vorlage-erstellen.md) — die deutsche Fassung bauen und
+  veröffentlichen.
+- [In der Protopraktik arbeiten: Die Sprache wechseln](../02-erste-protopraktik/in-der-protopraktik-arbeiten.md#die-sprache-wechseln)
+  — so sehen Lehrkräfte und Schülergruppen die Sprachen.
+
+## TODO
+
+**Vor dem Release:**
+
+- [ ] „Schritt 1": den Screenshot `tab-struktur-kopieren.png` machen — das Menü mit der Aktion
+      **Copy structure to the other languages**.
+
+**Zu prüfen:**
+
+- [ ] „Fallen: Untertabs zweiter Ebene": Klappt die Aktion auf einem Untertab mit eigenen
+      Untertabs? Nicht ausprobiert.
+- [ ] „Fallen: `subtabs: { set: [] }`": Sind `subtabs` je Sprachversion getrennt oder gemeinsam?
+      Gelesen: Strapi i18n behandelt jede Relation als lokalisiert, `copyTabToLocales` schreibt
+      `subtabs` je Zielsprache; nur der Code-Kommentar und ein Unit-Test mit Mocks sagen
+      „gemeinsam". In einer laufenden Instanz einen Untertab auf Deutsch lösen und auf Englisch
+      nachsehen. Ist die Relation je Sprache getrennt, Falle und Code-Kommentar anpassen. (→ Milan)

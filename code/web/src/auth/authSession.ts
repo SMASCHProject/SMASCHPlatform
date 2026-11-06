@@ -52,7 +52,7 @@ export async function requireCurrentUserToken(): Promise<string> {
  * For requests that also run without a session (imprint, privacy, email confirmation): the user
  * jwt when there is one, otherwise the API token. Never an empty token -- the CMS keeps the
  * public role empty, so every request without a session has to go through the API token and its
- * scope (smasch-cms `docs/permissions.md`, "API token").
+ * scope (`docs/de/10-entwicklung/berechtigungen.md`, "API-Token").
  */
 export async function getSessionOrApiToken(): Promise<string> {
     return (await getCurrentUserToken()) || requireApiToken();

@@ -1,6 +1,6 @@
-# SMASCH-Dokumentation
+# Dokumentation der SMASCH-Plattform
 
-Dies ist das Inhaltsverzeichnis der SMASCH-Doku. Jedes Kapitel beantwortet eine
+Dies ist das Inhaltsverzeichnis der Doku zur SMASCH-Plattform. Jedes Kapitel beantwortet eine
 Frage; eine Seite gehört zu der Frage, mit der jemand sie sucht.
 
 **Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhängen. Fehlt eine
@@ -50,13 +50,17 @@ _Folgt._
 
 Wie baue, übersetze und veröffentliche ich Vorlagen? · **Für:** Admins & Redaktion
 
-_Folgt._
+- [Übersicht](de/04-vorlagen-und-inhalte/README.md)
+- [Das Strapi-Admin-Panel](de/04-vorlagen-und-inhalte/strapi-admin-panel.md)
+- [Eine Protopraktik-Vorlage erstellen](de/04-vorlagen-und-inhalte/vorlage-erstellen.md)
+- [Eine Protopraktik-Vorlage übersetzen](de/04-vorlagen-und-inhalte/vorlage-uebersetzen.md)
 
 ### 05 Nutzer, Rollen, Berechtigungen
 
 Wer darf was sehen und ändern, und wie entstehen Konten? · **Für:** alle
 
-_Folgt._
+- [Übersicht](de/05-nutzer-rollen-berechtigungen/README.md)
+- [Konten im Strapi-Admin-Panel](de/05-nutzer-rollen-berechtigungen/strapi-konten.md)
 
 ### 06 Uploads und Bilder
 
@@ -90,13 +94,16 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 
 - [Übersicht](de/10-entwicklung/README.md) · [Overview (en)](en/10-entwicklung/README.md)
 - [Werkzeuge installieren](de/10-entwicklung/werkzeuge-installieren.md)
-- [Web-App lokal einrichten](de/10-entwicklung/web-app-einrichten.md)
 - [CMS lokal einrichten](de/10-entwicklung/cms-einrichten.md)
+- [Web-App lokal einrichten](de/10-entwicklung/web-app-einrichten.md)
 - [Architektur](de/10-entwicklung/architektur.md)
+- [Kopplung von Web-App und CMS](de/10-entwicklung/cms-kopplung.md)
 - [Anmeldung und Session](de/10-entwicklung/anmeldung-und-session.md)
 - [Rechte und Policies](de/10-entwicklung/sicherheit.md)
+- [Berechtigungen](de/10-entwicklung/berechtigungen.md)
+- [Mehrsprachigkeit](de/10-entwicklung/mehrsprachigkeit.md)
 - [Barrierefreiheit](de/10-entwicklung/barrierefreiheit.md) · [Accessibility (en)](en/10-entwicklung/barrierefreiheit.md)
-- [Testen](de/10-entwicklung/testen.md)
+- [Testen](de/10-entwicklung/testen.md) · [Testing (en)](en/10-entwicklung/testen.md)
 
 ## Glossar
 
@@ -107,4 +114,4 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 **Vor dem Release:**
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
-- [ ] Die Kapitel 01, 03–09 eintragen, sobald ihre `README.md` angelegt ist.
+- [ ] Die Kapitel 01, 03, 06, 07 und 09 eintragen, sobald ihre `README.md` angelegt ist.
