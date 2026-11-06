@@ -72,8 +72,8 @@ mit Partnerrecht `admin` sieht keine fremden Projekte.
 
 **3. Teilnahme an einem Projekt** — Listen `base.owners` und `base.members` des [Projekts](../glossar.md#projekt):
 
-- **Inhaber:innen** (`owners`, siehe [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin)) verwalten das Projekt.
-- **Einzelmitglieder** (`members`) arbeiten im Projekt. Auch die Gruppenkonten des Projekts sind Einzelmitglieder.
+- **Inhaber:innen** (`owners`, siehe [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin)) verwalten das Projekt. Es handelt sich immer um Einzelaccounts.
+- **Teilnehmer:innen** (`members`) arbeiten im Projekt. Teilnehmer:innen sind entweder Einzelaccounts oder Gruppenaccounts.
 
 ## Was welche Rolle darf
 
