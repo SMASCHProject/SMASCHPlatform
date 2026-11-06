@@ -61,7 +61,7 @@ function prepareRead(ctx) {
  * - Participants (owners and members) and platform admins read a protopractice in full.
  * - Other teachers get the protopractices on the school and profile pages as a summary without
  *   people and tabs (`toSummary`); the detail page stays closed to them.
- * - Pupil groups get their own protopractices only, without teachers-only tabs.
+ * - Group accounts get their own protopractices only, without teachers-only tabs.
  *
  * User rows anywhere in the response are reduced to what the caller may see.
  *

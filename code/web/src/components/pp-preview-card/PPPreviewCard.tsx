@@ -3,7 +3,7 @@
 import { CardMedia, CardProps, Stack } from '@mui/material';
 import { ROUTES } from '../../../constants';
 import { H6, LinkOverlay } from '../../styles';
-import { getTemplatePattern } from '../svgs/templatePattern';
+import { PPTemplateDefault } from '../svgs/PPTemplateDefault';
 import { TemplateCardContainer } from './styles';
 
 interface Props extends CardProps {
@@ -16,7 +16,9 @@ interface Props extends CardProps {
 export const PPPreviewCard = ({ identifier, name, headingLevel, ...cardProps }: Props) => {
     return (
         <TemplateCardContainer component='article' {...cardProps}>
-            <CardMedia>{getTemplatePattern(identifier)}</CardMedia>
+            <CardMedia>
+                <PPTemplateDefault />
+            </CardMedia>
             <Stack p={2} gap={2} flex={1}>
                 <H6 component={`h${headingLevel}`}>
                     <LinkOverlay href={ROUTES.Previews + '/' + identifier}>{name}</LinkOverlay>

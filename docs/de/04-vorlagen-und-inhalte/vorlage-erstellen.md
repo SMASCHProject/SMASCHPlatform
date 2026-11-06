@@ -44,7 +44,7 @@ fertig. Wie du sie danach übersetzt, steht in
    [Das Strapi-Admin-Panel](strapi-admin-panel.md).
 3. **Du hast einen Plan.** Schreib auf, welche Tabs es gibt, in welcher Reihenfolge, und welche
    Bausteine in jedem Tab stehen.
-4. **Du hast einen Code für die Projektvorlage.** Sprich ihn mit deinem Team ab, z. B. `co-design`.
+4. **Du hast einen Code für die Projektvorlage.** Sprich ihn mit deinem Team ab, z. B. `das-gartenprojekt`.
 
 > **Achtung:** In **-> Tab** stehen auch die Tabs aller laufenden Projekte. Ihr `identifier`
 > beginnt mit dem Titel des Projekts. Ändere nur die Tabs deiner Projektvorlage.
@@ -56,21 +56,18 @@ fertig. Wie du sie danach übersetzt, steht in
 **So geht's:**
 
 1. Öffne im Strapi-Admin-Panel den **Content Manager**.
-2. Klicke unter **Sammlungen** auf **-> PP Template**.
+2. Klicke unter **Sammlungen** auf **Projektvorlagen**.
 3. Klicke oben rechts auf **Neuer Eintrag**.
 4. Stell oben rechts die Sprache auf **German (de)**.
-5. Gib unter `identifier` den Code der Projektvorlage ein, z. B. `co-design`. Nimm kleine Buchstaben und
-   Bindestriche. Den Code gibt es nur einmal, er gilt für alle Sprachen.
-6. Gib unter `name` den Titel ein, den Einzelmitglieder sehen.
+5. Gib unter `identifier` den Code der Projektvorlage ein, z. B. `das-gartenprojekt`. Nimm kleine Buchstaben und Bindestriche. Den Code gibt es nur einmal, er gilt für alle Sprachen.
+6. Gib unter `name` den Titel ein, den Einzelmitglieder sehen, z. B. „Das Gartenprojekt".
 7. Klicke auf **Speichern**. Veröffentliche die Projektvorlage noch nicht.
 
 <details>
 <summary>Technische Details: Wofür die Web-App den Code nutzt</summary>
 
-Der `identifier` steht in der Adresse der Vorschau, z. B. `/de/previews/co-design`. Außerdem wählt die
-Web-App damit das Bild auf der Karte der Projektvorlage. Die Codes `ai`, `co-design`, `sound` und
-`vr-plus` haben ein eigenes Bild. Jeder andere Code bekommt ein neutrales Muster. Eine Projektvorlage ohne
-Code zeigt die Web-App gar nicht an.
+Der `identifier` steht in der Adresse der Vorschau, z. B. `/de/previews/das-gartenprojekt`. Eine
+Projektvorlage ohne Code zeigt die Web-App nicht an.
 
 </details>
 
@@ -81,16 +78,16 @@ Code zeigt die Web-App gar nicht an.
 
 **So geht's:**
 
-1. Klicke im **Content Manager** unter **Sammlungen** auf **-> Tab**.
+1. Klicke im **Content Manager** unter **Sammlungen** auf **Tabs**.
 2. Klicke auf **Neuer Eintrag** und stell die Sprache auf **German (de)**.
 3. Fülle die Felder aus:
 
-    | Feld             | Was du einträgst                                                                                                                          |
-    | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-    | `identifier`     | Ein Code für den Tab. Pflichtfeld, jeden Code gibt es nur einmal. Beginne ihn mit dem Code der Projektvorlage, z. B. `co-design-1-start`. |
-    | `tabLabel`       | Der Name des Tabs, den alle sehen.                                                                                                        |
-    | `isTeachersOnly` | Schalte das ein, wenn nur Einzelmitglieder den Tab sehen sollen. Gilt auch für seine Untertabs.                                           |
-    | `subtabsTitle`   | Eine Überschrift über den Untertabs. Nur nötig, wenn der Tab Untertabs hat.                                                               |
+    | Feld             | Was du einträgst                                                                                                                                  |
+    | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+    | `identifier`     | Ein Code für den Tab. Pflichtfeld, jeden Code gibt es nur einmal. Beginne ihn mit dem Code der Projektvorlage, z. B. `das-gartenprojekt-1-start`. |
+    | `tabLabel`       | Der Name des Tabs, den alle sehen.                                                                                                                |
+    | `isTeachersOnly` | Schalte das ein, wenn nur Einzelmitglieder den Tab sehen sollen. Gilt auch für seine Untertabs.                                                   |
+    | `subtabsTitle`   | Eine Überschrift über den Untertabs. Nur nötig, wenn der Tab Untertabs hat.                                                                       |
 
 4. Klicke auf **Speichern**.
 5. Wiederhole die Schritte für jeden Tab und jeden Untertab.
@@ -271,14 +268,6 @@ Für Projektvorlagen zählt daraus:
 | Tabs verschachteln und kopieren        | `code/cms/src/api/tab/helpers/makeBlueprint.js`, `createCopyTab.js`       | `makeBlueprint`, `createTabCopy`         |
 | Regeln je Baustein beim Kopieren       | `code/cms/src/features/building-blocks/registry.js`                       | `blueprintOf`                            |
 | Projektvorlagen lesen (Web-App)        | `code/web/src/api/protopractice-templates/fetchProtopracticeTemplates.ts` | `fetchProtopracticeTemplate(s)`          |
-| Bild je Projektvorlagen-Code (Web-App) | `code/web/src/components/svgs/templatePattern.tsx`                        | `getTemplatePattern`                     |
-
-### Rezept: Eigenes Bild für eine neue Projektvorlage
-
-1. Web-App: Lege unter `code/web/src/components/svgs/` eine Komponente `PPTemplate<Kürzel>.tsx` an.
-   Vorbild: `PPTemplateCD.tsx`.
-2. Web-App: Ergänze in `getTemplatePattern` einen `case` mit dem `identifier` der Projektvorlage.
-3. Prüfen: Öffne in der Web-App **Projektvorschau**. Die Karte der Projektvorlage zeigt das neue Bild.
 
 ### Fallen
 
@@ -294,14 +283,6 @@ Für Projektvorlagen zählt daraus:
 - **Inhalt in einem Board der Projektvorlage** — Was passiert: Ein Post-it oder Beitrag aus der Projektvorlage
   steht in jedem neuen Projekt. Warum: `dropEmptyOnCopy` lässt nur leere
   Einträge weg. Was tun: Boards in der Projektvorlage leer lassen.
-
-### KI-Prompts
-
-```text
-Lies zuerst docs/de/04-vorlagen-und-inhalte/vorlage-erstellen.md (Sektion
-„Für Entwickler:innen"). Gib der Projektvorlage mit dem identifier <identifier> ein eigenes Bild.
-Folge dem Rezept „Eigenes Bild für eine neue Projektvorlage". Das Bild liegt als SVG unter <pfad>.
-```
 
 ## Siehe auch
 

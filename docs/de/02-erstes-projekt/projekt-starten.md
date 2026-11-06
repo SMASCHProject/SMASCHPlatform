@@ -97,8 +97,7 @@ abschließen und löschen.
 Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Konten aus dem Anlege-Assistenten bekommen
 die E-Mail-Adresse der Projekt-Inhaber:in des jeweiligen Partners: bei Partner 1 die von dir, bei
 Partner 2 die der anderen Person. Konten, die später über **Gruppenaccount hinzufügen** dazukommen,
-bekommen die E-Mail-Adresse der Person, die sie hinzufügt. Will jemand das Passwort einer Gruppe
-zurücksetzen, geht die E-Mail an diese Adresse.
+bekommen die E-Mail-Adresse der Person, die sie hinzufügt.
 
 </details>
 
@@ -258,11 +257,3 @@ Lies zuerst docs/de/02-erstes-projekt/projekt-starten.md (Sektion
 - [ ] „Tandempartner verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald
       `05-nutzer-rollen-berechtigungen/` eine Seite zu Tandempartnern hat.
 - [ ] Eine Sektion `## Siehe auch` mit den 2 Seiten oben anlegen.
-
-**Zu prüfen:**
-
-- [ ] „Passwort zurücksetzen bei Gruppenkonten": Die Aussage „Will jemand das Passwort einer Gruppe
-      zurücksetzen, geht die E-Mail an diese Adresse.“ ist im UI nicht nachvollzogen. Gelesen in
-      `resolveRecoveryEmails` und in `createAccounts` (`pupil-group.js`); nicht mit einer echten E-Mail
-      ausprobiert. Die Gruppen-Kachel im Login zeigt keinen Reset-Link, unklar ist, wer den Reset
-      auslöst. (→ Birte/Milan)

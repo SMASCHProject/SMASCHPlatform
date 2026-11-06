@@ -37,8 +37,6 @@ Du hast noch kein Konto? Dann lies
 2. Wähle unter **Bedienung** bei **Sprache der Oberfläche** die Sprache **Deutsch**.
 3. Klicke auf **Speichern**.
 
-Die Namen der Inhaltstypen und Bausteine bleiben auf englisch, z. B. **-> PP Template** oder **BB Text**.
-
 ### Sich zurechtfinden
 
 > Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Content Manager**.
@@ -59,15 +57,15 @@ gewählt ist.
 > Manche Inhalte schreibt die Redaktion, und alle Nutzer:innen lesen sie. Die meisten gibt es in
 > 3 Sprachen. Was du speicherst, sehen alle sofort — außer bei Projektvorlagen.
 
-| Inhaltstyp                     | Wo er in der Web-App erscheint                                                            | Sprachen      |
-| ------------------------------ | ----------------------------------------------------------------------------------------- | ------------- |
-| **-> PP Template**, **-> Tab** | Projektvorlagen für Projekte, siehe [Eine Projektvorlage erstellen](vorlage-erstellen.md) | 3             |
-| **FAQ**                        | Seite **Hilfe**, Bereich **FAQ**                                                          | 3             |
-| **Contact**                    | Seite **Hilfe**, Bereich **Kontakt**                                                      | eine für alle |
-| **Imprint**                    | Seite **Impressum**                                                                       | 3             |
-| **Privacy**                    | Seite **Datenschutz**                                                                     | 3             |
-| **Languages**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
-| **Subject**                    | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
+| Inhaltstyp                    | Wo er in der Web-App erscheint                                                            | Sprachen      |
+| ----------------------------- | ----------------------------------------------------------------------------------------- | ------------- |
+| **Projektvorlagen**, **Tabs** | Projektvorlagen für Projekte, siehe [Eine Projektvorlage erstellen](vorlage-erstellen.md) | 3             |
+| **FAQ**                       | Seite **Hilfe**, Bereich **FAQ**                                                          | 3             |
+| **Kontakt**                   | Seite **Hilfe**, Bereich **Kontakt**                                                      | eine für alle |
+| **Impressum**                 | Seite **Impressum**                                                                       | 3             |
+| **Datenschutzerklärung**      | Seite **Datenschutz**                                                                     | 3             |
+| **Sprachen**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
+| **Fachgebiete**               | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
 
 **So geht's:**
 
@@ -86,12 +84,12 @@ Sprache, die du geändert hast. Dein Text erscheint.
 > Projekte, Partner und Konten legen Nutzer:innen in der Web-App an. Ändere sie im
 > Strapi-Admin-Panel nur in Ausnahmefällen, z. B. um einen unpassenden Beitrag zu entfernen.
 
-| Inhaltstyp        | Was darin steht                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Protopractice** | Die Projekte mit Titel, Partnern und Teilnehmenden.                                                                                        |
-| **-> Tab**        | Auch die Tabs jedes Projekts — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel des Projekts. |
-| **School**        | Die Partner und ihre [Tandempartner](../glossar.md#tandempartner).                                                                         |
-| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.      |
+| Inhaltstyp   | Was darin steht                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Projekte** | Die Projekte mit Titel, Partnern und Teilnehmenden.                                                                                        |
+| **Tabs**     | Auch die Tabs jedes Projekts — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel des Projekts. |
+| **Partner**  | Die Partner und ihre [Tandempartner](../glossar.md#tandempartner).                                                                         |
+| **User**     | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.      |
 
 > **Achtung:** Was du hier löschst, ist weg. Es gibt keinen Papierkorb.
 

@@ -145,7 +145,8 @@ export const de = {
         teacher_tile_description:
             'Loginbereich für deine persönliche Anmeldung mit deiner E-Mail Adresse',
         group_tile_description: 'Loginbereich für Gruppenaccount',
-        forgot_pw_group: 'Falls du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter.',
+        forgot_pw_group:
+            'Falls du dein Passwort vergessen hast, frage deine Projektleitung nach den Zugangsdaten.',
         select_card_contact_button_label: 'Kontakt',
         login_failed_credentials_error:
             'Email-Adresse oder Passwort sind falsch. Bitte versuche es erneut.',

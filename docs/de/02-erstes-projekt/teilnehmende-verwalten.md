@@ -82,7 +82,7 @@ Gib den neuen Namen oder das neue Passwort an die Teilnehmer:innen weiter. Wie d
 _Für: Einzelmitglieder_
 
 Teilnehmer:innen können ihr Passwort nicht selbst zurücksetzen. Auf der Anmeldeseite lesen sie
-**Falls du dein Passwort vergessen hast, frage deinen SMASCH-Vertreter (Einzelmitglied).** Setz für sie
+**Falls du dein Passwort vergessen hast, frage deine Projektleitung (Einzelmitglied).** Setz für sie
 ein neues Passwort, wie unter [Gruppenkonten ändern](#gruppenkonten-ändern) beschrieben.
 
 ## Für Entwickler:innen

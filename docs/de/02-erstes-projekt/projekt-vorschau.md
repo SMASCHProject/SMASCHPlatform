@@ -57,12 +57,7 @@ Dann geht dasselbe Fenster auf wie auf **Meine Projekte** — siehe [Ein Projekt
 
 ### Fallen
 
-- **Interaktive Boards fehlen in der Vorschau** — Was passiert: Beitrags-Boards, Post-it-Boards und
-  Reflexionsfragen erscheinen gar nicht. Warum: `ProtopracticeTab` rendert sie nur, wenn es einen
-  `user` bekommt, und `PPPreviewDetailScreen` übergibt keinen. Das ist vorerst so gewollt. Was tun:
-  Wenn die Vorschau Boards zeigen soll, reiche den `user` von `PPPreviewDetailScreen` an
-  `ProtopracticeTab` weiter. Der POV `Preview` sperrt das Schreiben.
-- **Eine Projektvorlage fehlt in einer Locale** — Was passiert: Sie fehlt in der Übersicht, und ihre URL
+- **Eine Projektvorlage fehlt in einer Sprache** — Was passiert: Sie fehlt in der Übersicht, und ihre URL
   antwortet mit 404. Gibt es die Projektvorlage, aber einige ihrer Tabs nicht, wirft die Detailseite einen
   Fehler und zeigt die Fehlerseite. Warum: Beide Abfragen filtern nach `locale`, und die Detailseite
   vergleicht `ppTabs.length` mit `template.tabs.length`. Was tun: Kopiere zuerst die Tabs und lege

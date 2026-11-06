@@ -68,7 +68,7 @@ Das Projekt steht wieder unter **Aktuelle Projekte**. Alle können wieder schrei
 
 _Für: Einzelmitglieder_
 
-> Löschst du das Projekt, entfernt die SMASCH-Plattform es und seine Gruppenkonten. Danach
+> Löschst du das Projekt, entfernt die SMASCH-Plattform das Projekt und seine Gruppenkonten. Danach
 > kann niemand es mehr öffnen.
 
 > **Achtung:** Das kannst du nicht rückgängig machen.

@@ -155,7 +155,7 @@ The partner your own partner works with in a project.
 ## Project template
 
 The model that the SMASCH platform copies when a member starts a project. In the web app it is
-called **Project type**; in the Strapi admin panel it appears as **-> PP Template**. In the code:
+called **Project type**; in the Strapi admin panel it appears as **Projektvorlagen**. In the code:
 `pp-template`.
 
 ## WCAG

@@ -20,7 +20,7 @@ entstehen und welche Rechte sie haben.
 ## Hier anfangen
 
 - **Einzelmitglieder:** [Rollen und Berechtigungen](rollen-und-berechtigungen.md)
-- **Teilnehmer:innen:** [Mit vielen Geräten gleichzeitig arbeiten](gruppenkonten.md#mit-vielen-geräten-gleichzeitig-arbeiten)
+  md#mit-vielen-geräten-gleichzeitig-arbeiten)
 - **Admins & Redaktion:** [Eine Person einladen](strapi-konten.md#eine-person-einladen)
 - **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen),
   [Hochgeladene Dateien sind öffentlich erreichbar](rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar)

@@ -139,7 +139,7 @@ Ein verabredeter Termin in einem [Projekt](#projekt), den jemand mit Datum, Uhrz
 ## Projektvorlage
 
 Das Muster, das die SMASCH-Plattform kopiert, wenn ein Einzelmitglied ein Projekt startet. In der
-Web-App heißt sie **Projekttyp**; im Strapi-Admin-Panel erscheint sie als **-> PP Template**. Im
+Web-App heißt sie **Projekttyp**; im Strapi-Admin-Panel findest du sie unter **Projektvorlagen**. Im
 Code: `pp-template`.
 
 ## WCAG

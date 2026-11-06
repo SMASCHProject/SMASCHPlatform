@@ -36,9 +36,8 @@ und Konten wieder löschst.
 Du kannst die Rechte jeder Rolle sehr genau einstellen, z. B. pro Inhaltstyp. Bleib möglichst bei
 den 3 Rollen. Feine Regeln sind schwer zu überblicken.
 
-Wer Projektvorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Template** und
-**-> Tab** und zum Veröffentlichen von **-> PP Template**. Die Rolle **Editor** hat diese Rechte.
-Ob sie für alle 3 Sprachen gelten, ist noch offen.
+Wer Projektvorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **Projektvorlagen** und
+**Tabs** und zum Veröffentlichen von **Projektvorlagen**. Die Rolle **Editor** hat diese Rechte.
 
 Die Konten der Web-App (**User**) sehen und ändern nur Personen mit der Rolle **Super Admin**.
 

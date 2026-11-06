@@ -47,7 +47,7 @@ _Für: Einzelmitglieder_
 | **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards muss ein Einzelmitglied auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. Bestätigen kann jedes Einzelmitglied des Projekts, auch wenn die Einstellung „Administrator“ sagt. Beiträge von Gruppenkonten muss ein Einzelmitglied immer bestätigen, auch wenn die Einstellung aus ist. |
 
 Am Anfang sehen und schreiben beide Partner überall. Nur Beiträge von Gruppenkonten muss ein
-Einzelmitglied bestätigen. Partner 1 ist der Partner, der das Projekt angelegt hat. Partner 2 ist der
+Einzelmitglied bestätigen. Partner 1 ist der Partner, der das Projekt angelegt hat. Partner 2 ist der gewählte
 Tandempartner. Die Einstellungen gelten nur für Gruppenkonten. Einzelmitglieder sehen und schreiben
 immer alles.
 

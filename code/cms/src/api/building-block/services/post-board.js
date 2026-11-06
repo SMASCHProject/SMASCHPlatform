@@ -31,7 +31,6 @@ const addPostToBoard = ({ locale, tabId, bbId, containerId, sectionId, authorId,
         author: { set: [{ id: authorId }] },
         media: post.media,
         links: post.links,
-        // Comments come through add-comment only, which sets the caller as author.
         comments: [],
         isApproved: post.isApproved,
         date: new Date(),

@@ -44,12 +44,12 @@ Baustein in einer Sprache, fehlt dort der neue Eintrag.
 
 **So geht's:**
 
-1. Öffne im **Content Manager** unter **-> Tab** einen Tab deiner Projektvorlage mit der Sprache
+1. Öffne im **Content Manager** unter **Tabs** einen Tab deiner Projektvorlage mit der Sprache
    **German (de)**.
 2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch in der Liste der Tabs im Menü jeder Zeile.
 3. Ein Fenster geht auf. Oben steht **Copy structure**. Bestätige.
 4. Oben erscheint eine Meldung. Unter **Created** steht jeder neu angelegte Tab mit seiner
-   Sprache, z. B. `co-design-1-start:en`. Unter **Skipped** stehen die Tabs und Sprachen, die es
+   Sprache, z. B. `das-gartenprojekt-1-start:en`. Unter **Skipped** stehen die Tabs und Sprachen, die es
    schon gab. Klappt etwas nicht, steht es unter **Errors**.
 5. Wiederhole das für jeden Tab, der oben in der Projektvorlage steht.
 
@@ -70,7 +70,7 @@ zeigt dieselben Bausteine wie auf Deutsch, mit den deutschen Texten.
 
 **So geht's:**
 
-1. Öffne im **Content Manager** unter **-> PP Template** deine Projektvorlage.
+1. Öffne im **Content Manager** unter **Projektvorlagen** deine Projektvorlage.
 2. Klicke oben rechts auf **Sprache English (en) erstellen**.
 3. Übersetze den `name`. Den `identifier` musst du nicht noch einmal eintragen.
 4. Füge unter `tabs` dieselben Tabs hinzu wie auf Deutsch, in derselben Reihenfolge. Füge keine
@@ -153,11 +153,9 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 ### Fallen
 
-- **`subtabs: { set: [] }` beim Schreiben eines Tabs** — Was passiert: Der Tab verliert seine
-  Untertabs. Warum: `set: []` löst alle verbundenen Untertabs. Ob das nur die geschriebene
-  Sprachversion trifft oder alle, ist offen: Strapi i18n führt Relationen je Sprachversion, der
-  Kommentar in `copyTabToLocales` nennt `subtabs` eine gemeinsame Relation. Was tun: `subtabs`
-  nur schreiben, wenn es etwas zu setzen gibt — wie `copyTabToLocales` es tut.
+- **`Die Übersetzung eine Tabs wird geskippt, obwohl er aktualisiert werden soll** — Was passiert: Der Tab bekommt einen neuen Baustein und dieser soll nun per Klick auf "Copy structure to the other languages" auf alle Sprachen übernommen werden. Die anderen Sprachen werden aber als "Skipped" gemeldet und der Baustein nicht übernommen.
+  Warum: Das automatische kopieren in andere Sprachen funktioniert nur, wenn der Tab in diesesn Sprachen noch gar nicht angelegt wurde. Ansonsten würden bereits übersetzte Texte oder gepostet Inhalte von Mitgliedern überschrieben werden.
+  Was tun: Nachdem ein Tab auf einer Sprache angelegt wurde, müssen alle späteren Änderungen manuell gepflegt werden. Also wechselt man oben rechts die Sprache, in die übersetzt werdenn soll, und führt die gleiche Änderung auf allen Sprachversionen des Tabs aus. Dier Schritt ist EXTREM WICHTIG!
 - **Untertab mit eigenen Untertabs (dritte Ebene)** — Was passiert: Seine Untertabs bekommen keine
   neuen Sprachen. Warum: `copyTabToLocales` lädt nur die direkten `subtabs` des Tabs. Was tun
   (ungetestet): Die Aktion auf dem Untertab selbst ausführen, oder höchstens 2 Ebenen bauen.
