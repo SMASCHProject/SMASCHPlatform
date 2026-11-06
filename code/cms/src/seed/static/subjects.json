@@ -11,81 +11,81 @@
     },
     {
         "de": {
-            "name": "Deutsch (Fremdspr.)",
+            "name": "Deutsch",
             "category": "languages"
         },
         "en": {
-            "name": "German (Foreign Language)",
+            "name": "German",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Englisch (Fremdspr.)",
+            "name": "Englisch",
             "category": "languages"
         },
         "en": {
-            "name": "English (Foreign Language)",
+            "name": "English",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Dänisch (Fremdspr.)",
+            "name": "Dänisch",
             "category": "languages"
         },
         "en": {
-            "name": "Danish (Foreign Language)",
+            "name": "Danish",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Französisch (Fremdspr.)",
+            "name": "Französisch",
             "category": "languages"
         },
         "en": {
-            "name": "French (Foreign Language)",
+            "name": "French",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Italienisch (Fremdspr.)",
+            "name": "Italienisch",
             "category": "languages"
         },
         "en": {
-            "name": "Italian (Foreign Language)",
+            "name": "Italian",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Latein (Fremdspr.)",
+            "name": "Latein",
             "category": "languages"
         },
         "en": {
-            "name": "Latin (Foreign Language)",
+            "name": "Latin",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Griechisch (Fremdspr.)",
+            "name": "Griechisch",
             "category": "languages"
         },
         "en": {
-            "name": "Greek (Foreign Language)",
+            "name": "Greek",
             "category": "languages"
         }
     },
     {
         "de": {
-            "name": "Spanisch (Fremdspr.)",
+            "name": "Spanisch",
             "category": "languages"
         },
         "en": {
-            "name": "Spanish (Foreign Language)",
+            "name": "Spanish",
             "category": "languages"
         }
     },
@@ -141,7 +141,7 @@
     },
     {
         "de": {
-            "name": "Geographie / Erdkunde",
+            "name": "Geographie",
             "category": "natural_sciences"
         },
         "en": {
@@ -151,11 +151,11 @@
     },
     {
         "de": {
-            "name": "Informatik / Digitale Bildung / Medienkunde",
+            "name": "Informatik & digitale Medien",
             "category": "natural_sciences"
         },
         "en": {
-            "name": "Computer Science / Digital Education / Media Studies",
+            "name": "Computer Science & Digital Media",
             "category": "natural_sciences"
         }
     },
@@ -171,11 +171,11 @@
     },
     {
         "de": {
-            "name": "Sozialkunde / Politische Bildung",
+            "name": "Gesellschaft & Politik",
             "category": "society_politics"
         },
         "en": {
-            "name": "Social Studies / Political Education",
+            "name": "Society & Politics",
             "category": "society_politics"
         }
     },
@@ -221,21 +221,21 @@
     },
     {
         "de": {
-            "name": "Lebenskunde / Berufsorientierung",
+            "name": "Lebensgestaltung & Beruf",
             "category": "society_politics"
         },
         "en": {
-            "name": "Life Skills / Career Orientation",
+            "name": "Life & Career",
             "category": "society_politics"
         }
     },
     {
         "de": {
-            "name": "Kunst / Werken / Handarbeit",
+            "name": "Kunst & Gestaltung",
             "category": "art"
         },
         "en": {
-            "name": "Art / Crafts / Needlework",
+            "name": "Art & Design",
             "category": "art"
         }
     },
@@ -261,21 +261,21 @@
     },
     {
         "de": {
-            "name": "Sport / Turnen",
+            "name": "Sport",
             "category": "sports_health"
         },
         "en": {
-            "name": "Sports / Gymnastics",
+            "name": "Sports",
             "category": "sports_health"
         }
     },
     {
         "de": {
-            "name": "Ernährung und Hauswirtschaft",
+            "name": "Ernährung",
             "category": "sports_health"
         },
         "en": {
-            "name": "Nutrition and Home Economics",
+            "name": "Nutrition",
             "category": "sports_health"
         }
     },
@@ -291,21 +291,21 @@
     },
     {
         "de": {
-            "name": "NMG (Natur Mensch Gesellschaft)",
+            "name": "Natur, Mensch & Gesellschaft",
             "category": "combined"
         },
         "en": {
-            "name": "Science – Nature, Humans, Society",
+            "name": "Nature, Humans & Society",
             "category": "combined"
         }
     },
     {
         "de": {
-            "name": "Heimat- /Sachunterricht",
+            "name": "Alltag & Umwelt",
             "category": "combined"
         },
         "en": {
-            "name": "Local / General Studies",
+            "name": "Everyday Life & Environment",
             "category": "combined"
         }
     }

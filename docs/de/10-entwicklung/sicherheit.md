@@ -4,17 +4,13 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Nicht jede Person darf auf der SMASCH-Plattform alles. Eine Schülergruppe darf Post-its schreiben, aber keine Protopraktik löschen. Eine Lehrkraft darf das Profil ihrer eigenen Schule ändern, aber nicht das einer anderen. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was eine
-Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
-[Anmeldung und Session](anmeldung-und-session.md).
+Nicht jeder User darf auf der SMASCH-Plattform alles. Eine Arbeitsgruppe darf Post-its schreiben, aber kein Projekt löschen. Einige User dürfen das Profil ihre Partnerseite bearbeiten, aber nicht die ihrer Tandempartner. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was ein User nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite [Anmeldung und Session](anmeldung-und-session.md).
 
 ## Die Grenze ist das CMS
 
 > Jede Regel, wer was darf, gilt im CMS. Die Prüfungen in der Web-App sind nur für die Oberfläche da.
 
-Die Web-App schickt das Strapi-JWT nie an den Browser (siehe
-[Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie)). Einen direkten Aufruf
-des CMS mit dem eigenen JWT sieht die SMASCH-Plattform nicht vor und unterstützt ihn nicht. Möglich ist er
+Die Web-App schickt das Strapi-JWT nie an den Browser (siehe [Zwei Tokens, ein Cookie](anmeldung-und-session.md#zwei-tokens-ein-cookie)). Einen direkten Aufruf des CMS mit dem eigenen JWT sieht die SMASCH-Plattform nicht vor und unterstützt ihn nicht. Möglich ist er
 trotzdem: Wer an ein gültiges JWT kommt, kann das CMS ohne die Web-App aufrufen. Dazu kommt, dass jede Server Action ein eigener Endpunkt ist, den man auch ohne die Oberfläche auslösen kann. Eine Regel, die nur in der Web-App gilt, schützt deshalb nichts.
 
 Im CMS entscheiden zwei Ebenen nacheinander:
@@ -36,8 +32,8 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 | Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Custom**)                  |
 | Admins & Redaktion im Strapi-Admin-Panel | eigenes Konto im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) | Rollen des Strapi-Admin-Panels, getrennt von allem oben |
 
-- **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Lehrkraft,
-  Schülergruppe und [Kontotyp](../glossar.md#kontotyp) Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
+- **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Einzelmitglied,
+  Gruppe und [Kontotyp](../glossar.md#kontotyp) Admin unterscheiden sich nicht in der Rolle, sondern in Feldern am
   Konto (siehe [Das Rollenmodell](#das-rollenmodell)).
 - **Die Rolle `public` ist leer.** Alles, was ohne Anmeldung laufen muss (Login, Registrierung,
   Impressum …), geht über das API-Token. Welche Aktionen das Token braucht, steht unter
@@ -50,64 +46,60 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 
 ## Das Rollenmodell
 
-> Eine Rolle auf der SMASCH-Plattform ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten an der eigenen Schule und der Teilnahme an einer Protopraktik.
+> Eine Rolle auf der SMASCH-Plattform ist kein einzelnes Feld. Sie ergibt sich aus drei Dingen: dem Kontotyp, den Rechten am eigenen Partner und der Teilnahme an einem Projekt.
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
-| Wert           | Wer                                                                      | Wie entsteht das Konto                                                  |
-| -------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
-| `teacher`      | Lehrkräfte (Standardwert)                                                | Registrierung in der Web-App                                            |
-| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) einer Protopraktik           | Eine Lehrkraft legt sie mit der Protopraktik an (`POST /group-account`) |
-| `admin`        | Admins & Redaktion in der Web-App: sehen alle Protopraktiken und Schulen | wird im Strapi-Admin-Panel gesetzt                                      |
+| Wert           | Wer                                                                | Wie entsteht das Konto                                               |
+| -------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `teacher`      | Standarduser                                                       | Registrierung in der Web-App                                         |
+| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) eines Projekts         | Ein Standarduser legt sie mit dem Projekt an (`POST /group-account`) |
+| `admin`        | Admins & Redaktion in der Web-App: sehen alle Projekte und Partner | wird im Strapi-Admin-Panel gesetzt/ernannt                           |
 
-Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in
-`code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben. Den Kontotyp
-`admin` gibt es also nur über das Strapi-Admin-Panel.
+Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in `code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben.
+Den Kontotyp `admin` gibt es also nur über das Strapi-Admin-Panel.
 
-**2. [Schulrecht](../glossar.md#schulrecht)** — Feld `schoolEditRights`, gilt nur für die eigene Schule:
+**2. [Partnerrecht](../glossar.md#partnerrecht)** — Feld `schoolEditRights`, gilt nur für den eigenen Partner:
 
-| Wert     | In der Oberfläche  | Darf                                               |
-| -------- | ------------------ | -------------------------------------------------- |
-| `member` | **kann lesen**     | die eigene Schule sehen (Standardwert)             |
-| `editor` | **kann editieren** | zusätzlich das Schulprofil ändern                  |
-| `admin`  | **Admin**          | zusätzlich die Schulrechte der Kolleg:innen ändern |
+| Wert     | In der Oberfläche  | Darf                                                 |
+| -------- | ------------------ | ---------------------------------------------------- |
+| `member` | **kann lesen**     | den eigenen Partner sehen (Standardwert)             |
+| `editor` | **kann editieren** | zusätzlich das Partnerprofil ändern                  |
+| `admin`  | **Admin**          | zusätzlich die Partnerrechte der Kolleg:innen ändern |
 
-Achtung: Das Schulrecht `admin` und der Kontotyp `admin` sind 2 verschiedene Dinge. Eine Lehrkraft
-mit Schulrecht `admin` sieht keine fremden Protopraktiken.
+Achtung: Das Partnerrecht `admin` und der Kontotyp `admin` sind 2 verschiedene Dinge. Ein Einzelmitglied
+mit Partnerrecht `admin` sieht keine fremden Projekte.
 
-**3. Teilnahme an einer Protopraktik** — Listen `base.owners` und `base.members` der
-[Protopraktik](../glossar.md#protopraktik):
+**3. Teilnahme an einem Projekt** — Listen `base.owners` und `base.members` des [Projekts](../glossar.md#projekt):
 
-- **Inhaber:innen** (`owners`, siehe [Protopraktik-Inhaber:in](../glossar.md#protopraktik-inhaberin))
-  verwalten die Protopraktik.
-- **Mitglieder** (`members`) arbeiten in ihr. Auch die Gruppenkonten der Protopraktik sind
-  Mitglieder — ein Gruppenkonto hat keine eigene Relation zu seiner Protopraktik.
+- **Inhaber:innen** (`owners`, siehe [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin)) verwalten das Projekt. Es handelt sich immer um Einzelaccounts.
+- **Teilnehmer:innen** (`members`) arbeiten im Projekt. Teilnehmer:innen sind entweder Einzelaccounts oder Gruppenaccounts.
 
 ## Was welche Rolle darf
 
 > Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht auf der Seite
 > [Berechtigungen](berechtigungen.md).
 
-| Aktion                                                                           | Wer darf                                                                                                                                      |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Protopraktik ganz lesen                                                          | Inhaber:innen, Mitglieder und Kontotyp `admin`. Andere Lehrkräfte sehen sie nur in Listen, als Zusammenfassung ohne Personen und Tabs         |
-| Protopraktik anlegen                                                             | Lehrkräfte; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                    |
-| Protopraktik ändern, löschen, Gruppenkonten verwalten                            | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                           |
-| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Mitglieder, auch Gruppenkonten. Nicht in einer abgeschlossenen Protopraktik. Gruppenkonten nicht in Tabs nur für Lehrkräfte |
-| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Mitglieder, **keine** Gruppenkonten                                                                                         |
-| Schule lesen                                                                     | eigene Schule; Tandemschulen und alle anderen je nach Sichtbarkeit der Schule; Kontotyp `admin` alle; Gruppenkonten nur die eigene            |
-| Schulprofil ändern                                                               | eigene Schule mit Schulrecht `editor` oder `admin`                                                                                            |
-| Schulrechte ändern                                                               | Schulrecht `admin` der Schule; der letzte Admin einer Schule lässt sich nicht herabstufen                                                     |
-| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigene Schule, Tandemschulen oder alle. Gruppenkonten sehen keine Profile                             |
-| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                              |
-| Vorlagen lesen                                                                   | jedes Konto                                                                                                                                   |
+| Aktion                                                                           | Wer darf                                                                                                                                             |
+| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Projekt ganz lesen                                                               | Inhaber:innen, Einzelmitglieder und Kontotyp `admin`. Andere Einzelmitglieder sehen es nur in Listen, als Zusammenfassung ohne Personen und Tabs     |
+| Projekt anlegen                                                                  | Einzelmitglieder; wer anlegt, wird Inhaber:in. Gruppenkonten nie.                                                                                    |
+| Projekt ändern, löschen, Gruppenkonten verwalten                                 | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                                  |
+| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Einzelmitglieder, auch Gruppenkonten. Nicht in einem abgeschlossenen Projekt. Gruppenkonten nicht in Tabs nur für Einzelmitglieder |
+| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Einzelmitglieder, **keine** Gruppenkonten                                                                                          |
+| Partner lesen                                                                    | eigener Partner; Tandempartner und alle anderen je nach Sichtbarkeit des Partners; Kontotyp `admin` alle; Gruppenkonten nur den eigenen              |
+| Partnerprofil ändern                                                             | eigener Partner mit Partnerrecht `editor` oder `admin`                                                                                               |
+| Partnerrechte ändern                                                             | Partnerrecht `admin` des Partners; der letzte Admin eines Partners lässt sich nicht herabstufen                                                      |
+| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigener Partner, Tandempartner oder alle. Gruppenkonten sehen keine Profile                                  |
+| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                                     |
+| Projektvorlagen lesen                                                            | jedes Konto                                                                                                                                          |
 
-Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
+Projektvorlagen ([Projektvorlage](../glossar.md#projektvorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
 
-## Permissions: was der Start freischaltet
+## Permissions: Was der Start freischaltet
 
-> Beim Start schaltet das CMS für die Rolle `authenticated` genau die Aktionen frei, die geprüft
-> sind. Es schaltet nie etwas ab.
+> Beim Start schaltet das CMS für die Rolle `authenticated` genau die Aktionen frei, die geprüft sind.
+> Es schaltet nie etwas ab.
 
 - `code/cms/src/bootstrap/setupPermissions.js` setzt bei jedem Start `enabled = true` für eine
   eigene, fest eingetragene Liste von Aktionen. Welche Aktionen geprüft sind, steht ein zweites
@@ -136,35 +128,35 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
   `protopractic-checks.js` kennt 2 verschiedene Regeln, und der Unterschied zählt:
     - **Verwalten** (ändern, löschen, Gruppenkonten): nur `base.owners` (`isProtopracticeOwner`).
     - **Inhalte schreiben** (Boards): `base.owners` **oder** `base.members`
-      (`isProtopracticeParticipant`). Eine Regel nur für Inhaber:innen würde Schülergruppen von den
+      (`isProtopracticeParticipant`). Eine Regel nur für Inhaber:innen würde Gruppen von den
       Boards aussperren.
-- **Kein Sonderrecht für den Kontotyp `admin`.** Er darf lesen, aber in fremden Protopraktiken
+- **Kein Sonderrecht für den Kontotyp `admin`.** Er darf lesen, aber in fremden Projekten
   nichts schreiben — wie in der Web-App (`ProtopracticePOV.GuestSuperAdmin`). Support läuft über
   das Strapi-Admin-Panel.
 - **Bei Konten zählt auch das Feld.** Es gibt genau 2 Schreibwege für Konten, jeder mit
   Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
   `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld.
 - **Die Person kommt aus `ctx.state.user`, nie aus dem Body.** `POST /group-account` setzt z. B. die
-  E-Mail des neuen Kontos auf die der aufrufenden Lehrkraft.
-- **Ein Tab kennt seine Protopraktik nicht.** Die Baustein-Policies suchen sie über
-  `findProtopracticeForTab` (Tabs und Untertabs). Ein Tab einer Vorlage findet keine Protopraktik
+  E-Mail des neuen Kontos auf die des aufrufenden Einzelmitglieds.
+- **Ein Tab kennt sein Projekt nicht.** Die Baustein-Policies suchen es über
+  `findProtopracticeForTab` (Tabs und Untertabs). Ein Tab einer Projektvorlage findet kein Projekt
   und ist damit gesperrt.
 
 ## Lesen: Scopes in den Controllern
 
 > Lesende Routen haben keine Policy, sondern einen eigenen Controller. Er filtert, was die Person sehen darf, und kürzt, welche Felder sie bekommt.
 
-- Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Protopraktik, Schule, Tab) und für
+- Die Regeln stehen pro Inhaltstyp in `services/readScope.js` (Projekt, Partner, Tab) und für
   Konten in `code/cms/src/features/policies/user-visibility.js`.
 - **`populate` ist eine Allowlist** oder setzt der Controller selbst. Was nicht auf der Liste steht,
-  fällt still weg. Für Protopraktiken muss deshalb jeder neue Pfad in `fullProtopracticePopulate`
+  fällt still weg. Für Projekte muss deshalb jeder neue Pfad in `fullProtopracticePopulate`
   (Web-App) auch in `PROTOPRACTICE_POPULATE` (CMS) stehen. Alle Listen dieser Art stehen in
   [Kopplung von Web-App und CMS](cms-kopplung.md).
 - **Fremde Konten kommen gekürzt.** Jede Nutzerzeile einer Antwort läuft durch
   `stripUsersInResponse`: `email` nur mit Kontaktrecht (dazu `canContact`), keine
   Privatsphäre-Einstellungen.
-- **Fremde Protopraktiken in Listen** kommen als Zusammenfassung mit `isSummary: true`.
-  `mapProtopractice` macht daraus leere Listen für Inhaber:innen, Mitglieder und Tabs.
+- **Fremde Projekte in Listen** kommen als Zusammenfassung mit `isSummary: true`.
+  `mapProtopractice` macht daraus leere Listen für Inhaber:innen, Einzelmitglieder und Tabs.
 - Eine neue Relation von einem Inhaltstyp ohne Scope (z. B. `pp-template`, `language`) zu einem mit
   Scope braucht `"private": true` am Rückweg oder einen eigenen Controller. Sonst liefert Strapi die
   Daten über die Relation mit — am Scope vorbei.
@@ -173,14 +165,14 @@ Vorlagen ([Vorlage](../glossar.md#vorlage)) und alle Inhalte darin ändern nur A
 
 > Die Web-App spiegelt die Regeln des CMS, um Knöpfe und Menüs auszublenden. Gilt eine Regel nur in der Web-App, gilt sie nicht.
 
-| Regel in der Web-App                                           | Gegenstück im CMS                                   |
-| -------------------------------------------------------------- | --------------------------------------------------- |
-| `userIsPPAdmin` → `ProtopracticePOV.Admin`                     | `is-pp-owner`, `can-manage-group-account`           |
-| `getUserContainerPermissions` (Admin, Member dürfen schreiben) | `can-edit-block-content`                            |
-| Moderation nur für `Admin`- und `Member`-POV                   | `can-moderate-block-content`                        |
-| `ProtopracticePOV.Preview` bei `isFinished` und Vorlagen       | Baustein-Policies lehnen ab (`authorizeBlockWrite`) |
-| `hasEditRights` und eigene Schule                              | `can-edit-school`                                   |
-| `userCanViewSchool`                                            | `services/readScope.js` der Schule                  |
+| Regel in der Web-App                                            | Gegenstück im CMS                                   |
+| --------------------------------------------------------------- | --------------------------------------------------- |
+| `userIsPPAdmin` → `ProtopracticePOV.Admin`                      | `is-pp-owner`, `can-manage-group-account`           |
+| `getUserContainerPermissions` (Admin, Member dürfen schreiben)  | `can-edit-block-content`                            |
+| Moderation nur für `Admin`- und `Member`-POV                    | `can-moderate-block-content`                        |
+| `ProtopracticePOV.Preview` bei `isFinished` und Projektvorlagen | Baustein-Policies lehnen ab (`authorizeBlockWrite`) |
+| `hasEditRights` und eigener Partner                             | `can-edit-school`                                   |
+| `userCanViewSchool`                                             | `services/readScope.js` des Partners                |
 
 Regeln für den Code der Web-App:
 
@@ -210,8 +202,8 @@ Regeln für den Code der Web-App:
 
 > Wer eine Datei löschen oder verschieben darf, hängt am Ordner, in dem sie liegt. Der Name des Unterordners ist die Zuordnung.
 
-Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`
-und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Titel.
+Die Ordner heißen `profilePictures/<numerische userId>`, `schoolPictures/<documentId des Partnereintrags>`
+und `protopracticesImages/<documentId des Projekts>` — nie nach einem Titel.
 `code/cms/src/features/policies/upload-ownership.js` leitet daraus die Rechte ab. Hochladen prüft
 `global::can-upload-file`, Löschen `global::can-delete-file`, Verschieben `can-move-files`.
 
@@ -226,7 +218,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 | Schreibwege für Konten                      | `code/cms/src/extensions/users-permissions/strapi-server.js`         | `USER_WRITE_ROUTES`                                                   |
 | Jede Aktion mit ihrer Absicherung           | [Berechtigungen](berechtigungen.md)                                  | –                                                                     |
 | Rollen in der Web-App                       | `code/web/src/utils/protopractices.ts`, `code/web/src/utils/user.ts` | `getProtopracticePOV`, `getUserContainerPermissions`, `hasEditRights` |
-| Kontotyp und Schulrecht (Web-App)           | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
+| Kontotyp und Partnerrecht (Web-App)         | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
 
 ## Rezept: Neuer Endpunkt im CMS
 
@@ -269,7 +261,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
   Route `GET /users` selbst antwortet trotzdem mit 403.
 - **Stock-`update` nimmt `populate` aus der Query** — Was passiert: Die Antwort enthält Daten am
   Scope vorbei. Warum: Der Core-Controller wertet die Query auch beim Schreiben aus. Was tun: Wie in
-  den Controllern von Protopraktik und Schule `ctx.query = {}` setzen, bevor `super.update` läuft.
+  den Controllern von Projekt und Partner `ctx.query = {}` setzen, bevor `super.update` läuft.
 - **Filter über `ctx.query` setzen** — Was passiert: Eine Liste mit mehr als 100 Einträgen oder eine
   leere Liste fällt weg, der Read läuft ohne Scope. Warum: Strapi parst die Query mit
   `arrayLimit: 100`. Was tun: Scopes über `findWithScope`
@@ -287,7 +279,7 @@ und `protopracticesImages/<documentId der Protopraktik>` — nie nach einem Tite
 ```text
 Lies zuerst docs/de/10-entwicklung/sicherheit.md und docs/de/10-entwicklung/berechtigungen.md.
 Lege im CMS den Endpunkt <METHOD> <pfad> für <zweck> an. Erlaubt ist er für <regel, z. B.
-Mitglieder der Protopraktik ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
+Einzelmitglieder des Projekts ohne Gruppenkonten>. Folge dem Rezept „Neuer Endpunkt im CMS":
 Policy mit Test, REVIEWED_ACTIONS, setupPermissions.js, berechtigungen.md, dann Endpoint und
 Server Action in der Web-App.
 ```
@@ -296,7 +288,7 @@ Server Action in der Web-App.
 
 - [Anmeldung und Session](anmeldung-und-session.md) — wie das JWT entsteht, das das CMS hier prüft.
 - [Architektur](architektur.md) — wie Anfragen von der Web-App ins CMS laufen.
-- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — Protopraktik, Schule, Tab und ihre
+- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — Projekt, Partner, Tab und ihre
   Relationen.
 
 ## TODO
@@ -304,7 +296,7 @@ Server Action in der Web-App.
 **Vor dem Release:**
 
 - [ ] „Das Rollenmodell": Seite `05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md` mit
-      Sektionen für Lehrkräfte, Schülergruppen und Admins & Redaktion anlegen. Die Tabelle „Was
+      Sektionen für Einzelmitglieder, Gruppen und Admins & Redaktion anlegen. Die Tabelle „Was
       welche Rolle darf" in Einfacher Sprache dorthin übernehmen und hier verlinken.
 - [ ] „Uploads": nach `06-uploads-und-bilder/` umziehen, sobald es das Kapitel gibt, und hier nur
       einen Satz mit Link lassen.

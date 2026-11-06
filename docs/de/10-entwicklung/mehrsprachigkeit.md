@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Schulen aus verschiedenen Ländern
+Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Partner aus verschiedenen Ländern
 arbeiten zusammen, deshalb muss jede Person die Plattform in ihrer Sprache lesen können. Diese Seite
 erklärt, woher die Texte in jeder Sprache kommen, wie du einen neuen Text oder eine neue Sprache
 hinzufügst und wie die Übersetzung mit [DeepL](../glossar.md#deepl) angebunden ist.
@@ -14,11 +14,11 @@ hinzufügst und wie die Übersetzung mit [DeepL](../glossar.md#deepl) angebunden
 > Die Plattform übersetzt 3 Arten von Text auf 3 verschiedenen Wegen. Bevor du etwas änderst,
 > kläre, zu welcher Art dein Text gehört.
 
-| Art                          | Beispiel                                     | Woher kommt die Übersetzung?                                                       |
-| ---------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------- |
-| **Texte der Oberfläche**     | Knöpfe, Menüs, Fehlermeldungen               | Aus den [Wörterbüchern](../glossar.md#wörterbuch) der Web-App, von Hand übersetzt  |
-| **Inhalte aus dem CMS**      | Vorlagen, Tabs, Fächer, Datenschutzerklärung | Aus den Sprachversionen im CMS, die Admins & Redaktion pflegen                     |
-| **Inhalte von Nutzer:innen** | Post-its, Beiträge, Schulprofil              | Keine gespeicherte Übersetzung: Sie bleiben im Original, DeepL übersetzt auf Klick |
+| Art                          | Beispiel                                                       | Woher kommt die Übersetzung?                                                       |
+| ---------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **Texte der Oberfläche**     | Knöpfe, Menüs, Fehlermeldungen                                 | Aus den [Wörterbüchern](../glossar.md#wörterbuch) der Web-App, von Hand übersetzt  |
+| **Inhalte aus dem CMS**      | Projektvorlagen, Tabs, Interessengebiete, Datenschutzerklärung | Aus den Sprachversionen im CMS, die Admins & Redaktion pflegen                     |
+| **Inhalte von Nutzer:innen** | Post-its, Beiträge, Partnerprofil                              | Keine gespeicherte Übersetzung: Sie bleiben im Original, DeepL übersetzt auf Klick |
 
 Die 3 Sprachen der Oberfläche und die 3 Sprachversionen im CMS sind dieselben: `de`, `en`, `pl`.
 Deutsch ist überall die Standardsprache.
@@ -110,7 +110,7 @@ Die übrigen Regeln für zugängliche Namen stehen in [Barrierefreiheit](barrier
   `de`, `en` und `pl`, falls sie fehlen, und macht `de` zur Standardsprache. Die Liste muss zu den
   Wörterbüchern der Web-App passen. Die Startdaten (`seedDB.js`) legen nur deutsche und englische
   Fassungen an — auf einer frischen Datenbank gibt es also noch keine polnischen Inhalte.
-- **Sprachversionen haben** Vorlagen (`pp-template`), Tabs, Fächer (`subject`), Sprachen
+- **Sprachversionen haben** Projektvorlagen (`pp-template`), Tabs, Interessengebiete (`subject`), Sprachen
   (`language`), FAQ, Datenschutzerklärung und Impressum. In der `schema.json` des Typs schaltet
   `pluginOptions.i18n.localized` auf oberster Ebene die Sprachversionen ein. Ob ein einzelnes Feld
   je Sprache verschieden ist, sagt dasselbe Flag am Attribut, z. B. `identifier` in `pp-template`
@@ -126,8 +126,8 @@ Die übrigen Regeln für zugängliche Namen stehen in [Barrierefreiheit](barrier
   (`mutateBlock`). Halte die Bausteine aller Sprachversionen eines Tabs deshalb gleich, sonst
   fehlen Einträge in einer Sprache.
 
-Wie Admins & Redaktion eine Vorlage übersetzen, steht in
-[Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md).
+Wie Admins & Redaktion eine Projektvorlage übersetzen, steht in
+[Eine Projektvorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md).
 
 ## Inhalte von Nutzer:innen übersetzen (DeepL)
 
@@ -170,8 +170,8 @@ speichert sie mit dem Text. Erst beim Klick auf **Übersetzen** geht der Text an
   `setLanguageForUGC` und `getLanguageOfUGC`, erkennen nur die Sprache und rufen DeepL nicht auf.
 
 **Was an DeepL geht:** Den Knopf **Übersetzen** gibt es an Post-its, Beiträgen und Kommentaren,
-Antworten auf Reflexionsfragen, am Schulprofil (Interessen, Vision, Motivation) und am
-Nutzerprofil (Beruf, weitere Rolle, Interessen). Diese Texte schreiben auch Schüler:innen. Dazu
+Antworten auf Reflexionsfragen, am Partnerprofil (Interessen, Vision, Motivation) und am
+Nutzerprofil (Beruf, weitere Rolle, Interessen). Diese Texte schreiben auch Teilnehmer:innen. Dazu
 kommen die Namen der Sprachen für den Dialog **Übersetzungsoptionen**.
 
 ## DeepL-Key und Tarif
@@ -199,7 +199,7 @@ Die Web-App liest 3 Umgebungsvariablen:
   **Übersetzung fehlgeschlagen. Bitte versuche es erneut.**, und der Dialog
   **Übersetzungsoptionen** bleibt leer.
 - **Datenschutz:** DeepL ist ein externer Dienst. Die Texte, die beim Übersetzen an DeepL gehen,
-  stammen auch von Schüler:innen. Wer die Plattform betreibt, muss das beim Datenschutz
+  stammen auch von Teilnehmer:innen. Wer die Plattform betreibt, muss das beim Datenschutz
   berücksichtigen.
 
 ## Wo liegt der Code?
@@ -258,9 +258,9 @@ Die Web-App liest 3 Umgebungsvariablen:
 12. DeepL: Prüfe, dass der Code der Sprache in Großbuchstaben eine Zielsprache von DeepL ist. Die
     Web-App nutzt ihn als Standard-Zielsprache und für die Namen im Dialog
     **Übersetzungsoptionen**.
-13. Strapi-Admin-Panel: Lass Admins & Redaktion Vorlagen, Fächer, Sprachen, FAQ,
+13. Strapi-Admin-Panel: Lass Admins & Redaktion Projektvorlagen, Interessengebiete, Sprachen, FAQ,
     Datenschutzerklärung und Impressum in der neuen Sprache anlegen (siehe
-    [Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md)).
+    [Eine Projektvorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md)).
 14. Prüfen: `npm run check` und `npm test` in `code/web/`, `npm test` in `code/cms/`. Nach dem
     Neustart des CMS zeigt das Strapi-Admin-Panel die neue Sprache, und `/<code>/login` erscheint
     in der neuen Sprache.
@@ -307,7 +307,7 @@ user-generated-content.json im CMS, dann Sprachcodes, Wörterbuch, Typen und Tes
 
 - [Architektur](architektur.md#mehrsprachigkeit) — wo die Mehrsprachigkeit im Gesamtbild steht.
 - [Barrierefreiheit](barrierefreiheit.md) — Regeln für zugängliche Namen und `aria-label`.
-- [Eine Protopraktik-Vorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md) — wie
+- [Eine Projektvorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md) — wie
   Admins & Redaktion Sprachversionen im Strapi-Admin-Panel anlegen.
 - [Web-App lokal einrichten](web-app-einrichten.md#umgebungsvariablen-env) — alle
   Umgebungsvariablen der Web-App.
@@ -319,7 +319,7 @@ user-generated-content.json im CMS, dann Sprachcodes, Wörterbuch, Typen und Tes
 - [ ] „DeepL-Key und Tarif": Key, Tarif und URLs nach `07-betreiben/` umziehen und hier nur
       verlinken, sobald das Kapitel existiert.
 - [ ] „DeepL-Key und Tarif", Datenschutz: in `09-datenschutz/` beschreiben, welche Texte an DeepL
-      gehen (auch von Schüler:innen) und was Betreiber:innen dafür regeln müssen. Hier dann
+      gehen (auch von Teilnehmer:innen) und was Betreiber:innen dafür regeln müssen. Hier dann
       verlinken.
 - [ ] „Inhalte aus dem CMS": auf `10-entwicklung/inhaltsmodell.md` verlinken, sobald die Seite
       existiert — dort steht der Abgleich der Sprachversionen im Detail.

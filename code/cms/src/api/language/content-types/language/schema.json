@@ -1,37 +1,37 @@
 {
-  "kind": "collectionType",
-  "collectionName": "languages",
-  "info": {
-    "singularName": "language",
-    "pluralName": "languages",
-    "displayName": "Languages",
-    "description": ""
-  },
-  "options": {
-    "draftAndPublish": false
-  },
-  "pluginOptions": {
-    "i18n": {
-      "localized": true
-    }
-  },
-  "attributes": {
-    "name": {
-      "type": "string",
-      "required": true,
-      "unique": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": true
-        }
-      }
+    "kind": "collectionType",
+    "collectionName": "languages",
+    "info": {
+        "singularName": "language",
+        "pluralName": "languages",
+        "displayName": "Sprachen",
+        "description": ""
     },
-    "school": {
-      "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::school.school",
-      "inversedBy": "spokenLanguages",
-      "private": true
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "required": true,
+            "unique": true,
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "school": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::school.school",
+            "inversedBy": "spokenLanguages",
+            "private": true
+        }
     }
-  }
 }

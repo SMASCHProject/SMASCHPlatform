@@ -63,7 +63,11 @@ const rule = {
         return {
             root(root) {
                 const { fields } = readHeader(context.sourceCode, root);
-                const headerRoles = splitRoles(fields.get(labels.for) ?? '');
+                // "Alle Zielgruppen"/"All audiences" stands for every role, so a page with that
+                // header puts no restriction on the roles its topic role lines may name.
+                const forValue = (fields.get(labels.for) ?? '').trim();
+                if (forValue === labels.allAudiences) return;
+                const headerRoles = splitRoles(forValue);
                 let section = -1;
 
                 root.children.forEach((node, i) => {

@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Wer Vorlagen baut oder Texte pflegt, arbeitet im
+Wer Projektvorlagen baut oder Texte pflegt, arbeitet im
 [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dafür braucht man ein eigenes Konto. Es ist
 ein anderes Konto als das in der Web-App. Jedes Konto hat eine Rolle. Die Rolle legt fest, was die
 Person im Strapi-Admin-Panel darf. Diese Seite zeigt dir, wie du Personen einlädst, Rollen vergibst
@@ -17,10 +17,10 @@ und Konten wieder löschst.
 > Admins & Redaktion haben meist 2 Konten: eines für das Strapi-Admin-Panel und eines für die
 > Web-App. Die beiden haben nichts miteinander zu tun, auch nicht das Passwort.
 
-| Konto                       | Wo du dich anmeldest         | Wofür                                           | Wer es anlegt                                     |
-| --------------------------- | ---------------------------- | ----------------------------------------------- | ------------------------------------------------- |
-| Konto im Strapi-Admin-Panel | Adresse des CMS mit `/admin` | Vorlagen bauen, Texte pflegen, Konten verwalten | eine Person mit der Rolle **Super Admin**         |
-| Admin-Konto der Web-App     | Web-App                      | alle Protopraktiken und Schulen ansehen         | du selbst, dann eine Person im Strapi-Admin-Panel |
+| Konto                       | Wo du dich anmeldest         | Wofür                                                  | Wer es anlegt                                     |
+| --------------------------- | ---------------------------- | ------------------------------------------------------ | ------------------------------------------------- |
+| Konto im Strapi-Admin-Panel | Adresse des CMS mit `/admin` | Projektvorlagen bauen, Texte pflegen, Konten verwalten | eine Person mit der Rolle **Super Admin**         |
+| Admin-Konto der Web-App     | Web-App                      | alle Projekte und Partner ansehen                      | du selbst, dann eine Person im Strapi-Admin-Panel |
 
 ### Rollen im Strapi-Admin-Panel
 
@@ -36,7 +36,7 @@ und Konten wieder löschst.
 Du kannst die Rechte jeder Rolle sehr genau einstellen, z. B. pro Inhaltstyp. Bleib möglichst bei
 den 3 Rollen. Feine Regeln sind schwer zu überblicken.
 
-Wer Vorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Template** und
+Wer Projektvorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Template** und
 **-> Tab** und zum Veröffentlichen von **-> PP Template**. Die Rolle **Editor** hat diese Rechte.
 Prüf einmal in der Rolle **Editor**, dass die Rechte für alle 3 Sprachen gelten.
 
@@ -78,7 +78,7 @@ Löschst du ein Konto, bleiben die Inhalte erhalten, die die Person angelegt hat
 
 ### Ein Admin-Konto für die Web-App bekommen
 
-> Mit einem Admin-Konto siehst du in der Web-App alle Protopraktiken und Schulen. Auf Boards
+> Mit einem Admin-Konto siehst du in der Web-App alle Projekte und Partner. Auf Boards
 > schreiben kannst du damit nicht. Den [Kontotyp](../glossar.md#kontotyp) „Admin" kann sich niemand
 > selbst geben. Das macht eine Person mit der Rolle **Super Admin** im Strapi-Admin-Panel.
 
@@ -140,7 +140,7 @@ der Rolle **Super Admin**. Das alte bleibt bestehen.
 
 Der Kontotyp `admin` der Web-App ist ein Wert im Feld `accountType` des Users. Die Web-App macht
 daraus eine Sicht mit Leserecht auf alles. Schreiben auf Boards erlauben die Policies auch dann
-nur Inhaber:innen und Teilnehmenden einer Protopraktik — siehe
+nur Inhaber:innen und Teilnehmenden eines Projekts — siehe
 [Rechte und Policies](../10-entwicklung/sicherheit.md).
 
 ### Wo liegt der Code?

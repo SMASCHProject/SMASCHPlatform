@@ -31,8 +31,8 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
 | --------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | UIDs der Bausteine          | `src/types/BuildingBlock/domain/building-block.ts` (`BuildingBlockType`)                                | `src/api/tab/content-types/tab/schema.json` (Dynamische Zone `content`)                                                                                                                                                                        |
 | `populate` der Tabs         | nichts: `src/api/tabs/fetchTabs.ts` schickt kein `populate`. Das Mapping in `src/types/Tab` muss passen | `src/features/building-blocks/registry.js`                                                                                                                                                                                                     |
-| `populate` der Protopraktik | `src/api/protopractices/fetchProtopractices.ts` (`fullProtopracticePopulate`), `usePPMembers.ts`        | `src/api/protopractic/services/readScope.js` (`PROTOPRACTICE_POPULATE`)                                                                                                                                                                        |
-| `populate` der Schule       | `src/api/schools/fetchSchools.ts`, `PPStepParticipants.tsx`                                             | `src/api/school/services/readScope.js` (`SCHOOL_POPULATE`)                                                                                                                                                                                     |
+| `populate` des Projekts     | `src/api/protopractices/fetchProtopractices.ts` (`fullProtopracticePopulate`), `usePPMembers.ts`        | `src/api/protopractic/services/readScope.js` (`PROTOPRACTICE_POPULATE`)                                                                                                                                                                        |
+| `populate` des Partners     | `src/api/schools/fetchSchools.ts`, `PPStepParticipants.tsx`                                             | `src/api/school/services/readScope.js` (`SCHOOL_POPULATE`)                                                                                                                                                                                     |
 | `populate` der Konten       | `src/api/users/fetchUsers.ts` und jeder Aufruf von `fetchCurrentUser`                                   | `src/features/users/restrictUserQuery.js` (`USER_POPULATE`, `ME_POPULATE`)                                                                                                                                                                     |
 | Endpunkte                   | `constants.ts` (`enum Endpoint`, `getStrapiEndpoint`)                                                   | `src/api/building-block/routes/building-block.js`, `src/api/pupil-group/routes/pupil-group.js`, `src/api/filemover/routes/filemover.js`; Schreibrouten für Konten in `src/extensions/users-permissions/strapi-server.js` (`USER_WRITE_ROUTES`) |
 | Felder des eigenen Profils  | `src/types/User/remote/user.ts` (`ROwnProfileBody`), `mapEditUserForm.ts`, `WelcomeModal.tsx`           | `src/features/users/updateOwnProfile.js` (`WRITABLE_FIELDS`)                                                                                                                                                                                   |
@@ -46,7 +46,7 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
 <summary>Technische Details: Warum das CMS das <code>populate</code> der Tabs allein festlegt</summary>
 
 Das Register `registry.js` speist jeden Lesezugriff auf Tabs, alle Endpunkte der Bausteine und das
-Kopieren von Vorlagen. Der Tab-Controller ignoriert das `populate` der Anfrage. So gibt es für die
+Kopieren von Projektvorlagen. Der Tab-Controller ignoriert das `populate` der Anfrage. So gibt es für die
 Form eines Tabs nur eine Quelle. `fetchTabs.test.ts` prüft, dass die Web-App wirklich keins
 schickt.
 
@@ -68,8 +68,8 @@ schickt.
    `code/web/src/types/BuildingBlock/mapping/mapBuildingBlocks.ts`.
 6. Ergänze den Fall in `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`.
 7. Prüfen: `npm test` im CMS (`registry.test.js` prüft das Register gegen die Schemas) und in der
-   Web-App (`mapBuildingBlocks.test.ts`). Leg den Baustein in einer Vorlage an und öffne eine
-   Protopraktik daraus.
+   Web-App (`mapBuildingBlocks.test.ts`). Leg den Baustein in einer Projektvorlage an und öffne ein
+   Projekt daraus.
 
 ## Fallen
 
@@ -78,7 +78,7 @@ schickt.
 
 - **`populate` ist eine Allowlist** — Was passiert: Ein `populate`-Pfad der Web-App, der im CMS
   nicht auf der Liste steht, kommt ohne Fehler nicht an; das Feld fehlt still. Warum: Lesezugriffe
-  auf Protopraktiken, Schulen und Konten kürzen jedes `populate` auf ihre Allowlist. Mit `populate`
+  auf Projekte, Partner und Konten kürzen jedes `populate` auf ihre Allowlist. Mit `populate`
   sagt die Web-App dem CMS, welche Relationen und Komponenten es mitliefern soll — ohne `populate`
   liefert Strapi sie nicht mit
   ([Strapi-Doku: Populate & Select](https://docs.strapi.io/cms/api/rest/populate-select)). Was tun:
@@ -93,8 +93,8 @@ schickt.
   stillen Allowlists ist dieser Fall also laut. Warum: Das CMS nimmt über `PUT /users/me` nur
   Felder aus der Allowlist `WRITABLE_FIELDS` an. Was tun: Das Feld im CMS zu `WRITABLE_FIELDS`
   hinzufügen.
-- **Unbekannter Baustein** — Was passiert: Der Baustein erscheint ohne Fehler nicht in der
-  Protopraktik. Warum: Kennt `BuildingBlockType` den Baustein nicht, lässt `mapBuildingBlocks` ihn
+- **Unbekannter Baustein** — Was passiert: Der Baustein erscheint ohne Fehler nicht im
+  Projekt. Warum: Kennt `BuildingBlockType` den Baustein nicht, lässt `mapBuildingBlocks` ihn
   weg; fehlt nur der Fall in `ProtopracticeTab.tsx`, ist er gemappt, erscheint aber trotzdem nicht.
   Was tun: Den Baustein überall ergänzen — siehe Rezept „Neuer Baustein".
 - **Upload-Typ nur auf einer Seite erlaubt** — Was passiert: Die Web-App lässt die Datei zu, das
@@ -103,8 +103,8 @@ schickt.
   XML und JS bleiben auf der Deny-Liste: Das CMS liefert Dateien von seiner eigenen Adresse aus.
 - **Upload-Ordner nach einem Titel benannt** — Was passiert: Niemand darf die Datei später löschen
   oder verschieben. Warum: `upload-ownership.js` leitet die Rechte aus dem Namen des Unterordners
-  ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`,
-  `protopracticesImages/<documentId der Protopraktik>`. Was tun: Unterordner immer nach der ID
+  ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId des Partners>`,
+  `protopracticesImages/<documentId des Projekts>`. Was tun: Unterordner immer nach der ID
   benennen.
 
 ## KI-Prompts

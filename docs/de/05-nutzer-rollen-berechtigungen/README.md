@@ -26,5 +26,5 @@ entstehen und welche Rechte sie haben.
 **Vor dem Release:**
 
 - [ ] Die übrigen Seiten des Kapitels anlegen: Konten der Web-App, Gruppenkonten, Rollen und
-      Berechtigungen, Tandemschulen verbinden. Danach „Für" und „Hier anfangen" um Lehrkräfte und
-      Schülergruppen ergänzen.
+      Berechtigungen, Tandempartner verbinden. Danach „Für" und „Hier anfangen" um Einzelmitglieder und
+      Teilnehmergruppen ergänzen.

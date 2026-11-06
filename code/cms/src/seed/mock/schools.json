@@ -1,7 +1,7 @@
 [
     {
         "id": "1",
-        "name": "Gesamtschule Musterstadt",
+        "name": "Partner aus Musterstadt",
         "city": "Musterstadt",
         "country": "Deutschland",
         "website": "https://www.example.org",
@@ -9,39 +9,39 @@
         "pupilMinAge": 10,
         "pupilMaxAge": 19,
         "interests": {
-            "text": "Nachhaltigkeit im Schulalltag, Medienbildung, Projektunterricht, Austausch mit Partnerschulen in Europa",
+            "text": "Nachhaltigkeit im Alltag, Medienbildung, projektbasiertes Arbeiten, Austausch mit Partnern in Europa",
             "lang": "DE"
         },
         "motivation": {
-            "text": "Wir möchten mit einer Partnerschule herausfinden, wie digitale Werkzeuge unseren Unterricht verändern, und dabei voneinander lernen. Unsere Schüler:innen sollen erleben, dass sie Schule mitgestalten können.",
+            "text": "Wir möchten mit einem Partner herausfinden, wie digitale Werkzeuge unsere Zusammenarbeit verändern, und dabei voneinander lernen. Unsere Teilnehmer:innen sollen erleben, dass sie etwas mitgestalten können.",
             "lang": "DE"
         },
         "vision": {
-            "text": "Eine Schule, in der Lernende und Lehrende gemeinsam ausprobieren, reflektieren und Neues wagen, über Sprach- und Landesgrenzen hinweg.",
+            "text": "Ein Ort, an dem alle Beteiligten gemeinsam ausprobieren, reflektieren und Neues wagen, über Sprach- und Landesgrenzen hinweg.",
             "lang": "DE"
         },
         "profileVisibility": "school_and_tandem"
     },
     {
         "id": "2",
-        "name": "Szkoła Podstawowa Przykładowo",
-        "city": "Przykładowo",
-        "country": "Polska",
+        "name": "Partner aus Beispielstadt",
+        "city": "Beispielstadt",
+        "country": "Deutschland",
         "website": "https://www.example.com",
         "pupilCount": "p_300-400",
         "pupilMinAge": 7,
         "pupilMaxAge": 15,
         "interests": {
-            "text": "Edukacja medialna, ekologia, języki obce, współpraca ze szkołami partnerskimi",
-            "lang": "PL"
+            "text": "Medienbildung, Ökologie, Fremdsprachen, Zusammenarbeit mit Partnern",
+            "lang": "DE"
         },
         "motivation": {
-            "text": "Chcemy razem ze szkołą partnerską sprawdzić, jak narzędzia cyfrowe zmieniają naszą codzienność w szkole, i uczyć się od siebie nawzajem.",
-            "lang": "PL"
+            "text": "Wir möchten gemeinsam mit einem Partner herausfinden, wie digitale Werkzeuge unseren Alltag verändern, und voneinander lernen.",
+            "lang": "DE"
         },
         "vision": {
-            "text": "Szkoła, w której uczniowie i nauczyciele wspólnie próbują nowych rzeczy, rozmawiają o swoich doświadczeniach i współtworzą swoją szkołę.",
-            "lang": "PL"
+            "text": "Ein Ort, an dem Teilnehmer:innen und Einzelmitglieder gemeinsam Neues ausprobieren, sich austauschen und ihre Zusammenarbeit mitgestalten.",
+            "lang": "DE"
         },
         "profileVisibility": "school_and_tandem",
         "tandemSchools": [1]

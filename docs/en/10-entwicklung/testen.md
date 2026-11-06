@@ -157,8 +157,8 @@ Other settings in `code/web/jest.config.js` worth knowing:
 
 ## Testing a mapper's error path
 
-> The mapping layer follows one rule: **`throw` for the aggregate** a whole page is about (school,
-> [protopractice](../glossar.md#protopractice), [tab](../glossar.md#tab)), **silently omit — and
+> The mapping layer follows one rule: **`throw` for the aggregate** a whole page is about (partner,
+> [project](../glossar.md#project), [tab](../glossar.md#tab)), **silently omit — and
 > log — a broken element of a collection** (one [building block](../glossar.md#building-block),
 > one member). Each case has its own test pattern.
 
@@ -190,7 +190,7 @@ Other settings in `code/web/jest.config.js` worth knowing:
 
 - **List mapper** — the omission lives in the list mapper (`mapSchools`, `mapProtopractices`,
   `mapBuildingBlocks`). Assert it there, and for a nested collection on the parent: a broken tandem
-  school drops out of `mapSchool` instead of taking the school down with it (`mapSchool.test.ts`).
+  partner drops out of `mapSchool` instead of taking the partner down with it (`mapSchool.test.ts`).
 - **Once more at the fetch layer** — the fetch test feeds one broken record next to a good one
   through the mocked `fetchFromCMS` and asserts what the page receives: for a single-object fetch
   `error` (never `notFound`), for a list the good element and **no** `error` (tabs excepted).
@@ -277,7 +277,7 @@ and its failure, a weak new password). Each state is its own entry, because axe 
 rendered when it runs; a `setup` drives the screen there and waits for the result. Almost all of
 the platform sits behind login (`code/web/src/middlewares/withAuthorization.ts` redirects every
 non-public route to `/login`), so this is honestly a **form-labelling, landmark and contrast check
-on the auth and legal pages** — it does **not** audit the school, protopractice, tab or profile
+on the auth and legal pages** — it does **not** audit the partner, project, tab or profile
 screens. Auditing those needs a stand-in for the CMS: its data is fetched server-side, out of reach
 of Playwright's request interception. The paths in `e2e/routes.ts` are kept prefix-free: `/login`
 redirects to `/de/login`, and axe audits the page after the redirect.

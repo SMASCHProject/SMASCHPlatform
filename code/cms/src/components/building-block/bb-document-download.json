@@ -1,29 +1,26 @@
 {
-  "collectionName": "components_building_block_bb_document_downloads",
-  "info": {
-    "displayName": "BB DocumentDownload",
-    "description": ""
-  },
-  "options": {},
-  "attributes": {
-    "media": {
-      "type": "media",
-      "multiple": true,
-      "required": false,
-      "allowedTypes": [
-        "images",
-        "files"
-      ]
+    "collectionName": "components_building_block_bb_document_downloads",
+    "info": {
+        "displayName": "Baustein: DocumentDownload",
+        "description": ""
     },
-    "blockTitle": {
-      "type": "string"
-    },
-    "showQrCode": {
-      "type": "boolean",
-      "default": false
-    },
-    "blockDescription": {
-      "type": "richtext"
+    "options": {},
+    "attributes": {
+        "media": {
+            "type": "media",
+            "multiple": true,
+            "required": false,
+            "allowedTypes": ["images", "files"]
+        },
+        "blockTitle": {
+            "type": "string"
+        },
+        "showQrCode": {
+            "type": "boolean",
+            "default": false
+        },
+        "blockDescription": {
+            "type": "richtext"
+        }
     }
-  }
 }

@@ -4,8 +4,8 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Die SMASCH-Plattform besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Lehrkräfte und Schüler:innengruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Schulen, Konten,
-Protopraktiken und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
+Die SMASCH-Plattform besteht aus zwei Programmen. Die **[Web-App](../glossar.md#web-app)** ist die Webseite, die Einzelmitglieder und Gruppen im Browser sehen. Das **[CMS](../glossar.md#cms)** speichert alle Inhalte: Partner, Konten,
+Projekte und ihre Bausteine. Die Web-App fragt das CMS nach Daten und zeigt sie an. Diese
 Seite zeigt dir, wie die Teile zusammenhängen. Jedes Thema bleibt kurz. Tiefere Informationen findest du auf den verlinkten Detailseiten.
 
 ## Das System im Überblick
@@ -31,7 +31,7 @@ Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter de
 - **Web-App** (`code/web/`): Next.js 16 mit App Router, React 19, MUI. Sie rendert die Seiten auf
   dem Server und führt dort auch alle Anfragen an das CMS aus.
 - **CMS** (`code/cms/`): Strapi 5 mit MySQL. Es hält das Datenmodell, die Rechte und die
-  hochgeladenen Dateien. Admins & Redaktion bauen dort im Strapi-Admin-Panel Vorlagen und pflegen
+  hochgeladenen Dateien. Admins & Redaktion bauen dort im Strapi-Admin-Panel Projektvorlagen und pflegen
   Inhalte.
 - **Bilder und Dateien** lädt der Browser direkt vom CMS. Die Web-App baut dafür beim Mapping die
   vollständige URL (`mapRFile`).
@@ -98,8 +98,8 @@ sequenceDiagram
   A->>C: PUT mit Token
 ```
 
-Das Diagramm zeigt eine Schul-Detailseite: Die Seite lädt die Schule auf dem Server, die
-Mapping-Schicht macht daraus einen Domänentyp, der Screen zeigt ihn an. Ändert jemand die Schule,
+Das Diagramm zeigt eine Partner-Detailseite: Die Seite lädt den Partner auf dem Server, die
+Mapping-Schicht macht daraus einen Domänentyp, der Screen zeigt ihn an. Ändert jemand den Partner,
 ruft der Screen eine Server Action auf, die ins CMS schreibt.
 
 **Lesen:** Eine `page.tsx` ist eine Server Component. Sie ruft eine Funktion aus `src/api` auf.
@@ -112,14 +112,14 @@ Aufruf läuft auf dem Server und schreibt über `putToCMS`, `postToCMS` oder `de
 CMS. Dateien in `src/api`, die nur Server Components aufrufen, brauchen `'use server'` nicht.
 
 **Neue Daten nach dem Schreiben:** Es gibt zwei Muster. Die Boards übernehmen die Antwort der Server Action in ihren lokalen State, z. B. `PostItBoardContainerContent`. Die Formulare für Profil und
-Schule rufen danach `router.refresh()` auf. Die Seite lädt dann ihre Daten auf dem Server neu.
+Partner rufen danach `router.refresh()` auf. Die Seite lädt dann ihre Daten auf dem Server neu.
 
 **Kein Cache:** `requestToCMS` fragt standardmäßig mit `cache: 'no-cache'`. Es gibt kein
 `revalidate` und kein `'use cache'`. Jede Seite lädt ihre Daten bei jedem Aufruf frisch aus dem
 CMS.
 
 **Fehler:** Die meisten Funktionen in `src/api` fangen Fehler ab und geben `{ error }` zurück.
-Die Seite entscheidet, was dann passiert — die Schul-Detailseite z. B. unterscheidet „nicht
+Die Seite entscheidet, was dann passiert — die Partner-Detailseite z. B. unterscheidet „nicht
 gefunden" von „konnte nicht geladen werden".
 
 ## Remote-, Domänen- und Mapping-Typen
@@ -137,17 +137,17 @@ gefunden" von „konnte nicht geladen werden".
 geschrieben. Ändert sich ein Schema im CMS, merkt TypeScript das nicht — du musst Remote-Typ und
 Mapper selbst nachziehen.
 
-Fehlen im CMS Daten, gilt eine feste Regel: Fehlt das Ganze, um das es auf einer Seite geht (eine
-Schule, eine Protopraktik), wirft der Mapper. Fehlt ein Element in einer Liste (ein Baustein, ein
-Mitglied), lässt er es weg und schreibt eine Logzeile.
+Fehlen im CMS Daten, gilt eine feste Regel: Fehlt das Ganze, um das es auf einer Seite geht (ein
+Partner, ein Projekt), wirft der Mapper. Fehlt ein Element in einer Liste (ein Baustein, ein
+Einzelmitglied), lässt er es weg und schreibt eine Logzeile.
 
 ## Tabs und Bausteine: der geteilte Vertrag
 
-> Eine Protopraktik besteht aus [Tabs](../glossar.md#tab), ein Tab aus
+> Ein Projekt besteht aus [Tabs](../glossar.md#tab), ein Tab aus
 > [Bausteinen](../glossar.md#baustein). Wie die Bausteine aussehen, legen Web-App und CMS
 > gemeinsam fest — das ist die wichtigste Kopplung zwischen den beiden.
 
-Wie Protopraktik, Vorlage, Tab und Baustein zusammenhängen, zeigt das
+Wie Projekt, Projektvorlage, Tab und Baustein zusammenhängen, zeigt das
 [Domänenmodell](../00-ueberblick/domaenenmodell.md#für-entwicklerinnen). Für die Architektur ist
 wichtig:
 
@@ -180,7 +180,7 @@ stehen in [Kopplung von Web-App und CMS](cms-kopplung.md).
 - **Texte der Oberfläche:** Sie stehen in den Wörterbüchern `src/dictionaries/de.ts`, `en.ts`
   und `pl.ts`. `src/i18n.ts` lädt das passende Wörterbuch. `de.ts` ist die Quelle: Fehlt ein Key
   in `en.ts` oder `pl.ts`, schlägt `tsc` fehl.
-- **Inhalte aus dem CMS:** Tabs, Vorlagen und andere Inhalte haben im CMS eigene Sprachversionen
+- **Inhalte aus dem CMS:** Tabs, Projektvorlagen und andere Inhalte haben im CMS eigene Sprachversionen
   (Strapi-Plugin i18n). Die 3 Sprachen legt das CMS beim Start an (`setupLocale.js`).
 - **Inhalte von Nutzer:innen** (Post-its, Beiträge) haben keine Sprachversionen. Sie lassen sich
   über DeepL übersetzen.
@@ -239,7 +239,7 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 
 ## Siehe auch
 
-- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — wie Schulen, Protopraktiken, Tabs und
+- [Domänenmodell](../00-ueberblick/domaenenmodell.md) — wie Partner, Projekte, Tabs und
   Bausteine im CMS verbunden sind.
 - [Barrierefreiheit](barrierefreiheit.md) — die Regeln, die für jede neue Komponente gelten.
 
@@ -248,7 +248,7 @@ Im CMS (`code/cms/src/`) sind die wichtigsten Ordner:
 **Vor dem Release:**
 
 - [ ] „Tabs und Bausteine": auf `10-entwicklung/inhaltsmodell.md` verlinken, sobald die Seite
-      existiert — Vorlage, Blueprint und Abgleich der Sprachversionen technisch.
+      existiert — Projektvorlage, Blueprint und Abgleich der Sprachversionen technisch.
 - [ ] „Tabs und Bausteine": auf das Rezept „Neuen Baustein anlegen" in `03-bausteine/README.md`
       verlinken, sobald es existiert.
 - [ ] „Remote-, Domänen- und Mapping-Typen": auf `10-entwicklung/konventionen.md` verlinken,

@@ -27,7 +27,7 @@ alle:
 ```markdown
 # Konten
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Entwickler:innen
+> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-14
 
@@ -101,7 +101,7 @@ geklappt hat**: „Dein Post-it erscheint mit deinem Namen auf dem Board." Das i
 keine Pflicht.
 
 **Gilt ein Thema nicht für alle Nutzer:innen-Rollen** im Seitenkopf, steht direkt unter der
-Überschrift eine Rollenzeile: `_Für: Lehrkräfte_`. Ohne Rollenzeile gilt das Thema für alle
+Überschrift eine Rollenzeile: `_Für: Einzelmitglieder_`. Ohne Rollenzeile gilt das Thema für alle
 Nutzer:innen-Rollen der Seite.
 
 **Admins & Redaktion arbeiten an 2 Orten.** Ihre Schritte machen klar, ob sie im Strapi-Admin-Panel
@@ -111,9 +111,9 @@ oder in der Web-App passieren, z. B. „Öffne im Strapi-Admin-Panel den **Conte
 ```markdown
 ### Ein Konto anlegen
 
-_Für: Lehrkräfte_
+_Für: Einzelmitglieder_
 
-> Mit einem Konto kannst du dich anmelden und an Protopraktiken mitarbeiten.
+> Mit einem Konto kannst du dich anmelden und an Projekten mitarbeiten.
 
 **So geht's:**
 
@@ -255,16 +255,10 @@ eine E-Mail verschickt. Jede Seite sammelt diese offenen Punkte in einer Sektion
 
 **Vor dem Release:**
 
-- [ ] „Tandemschulen verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald die Seite
-      zu Tandemschulen existiert. (→ Birte/Milan)
-- [ ] „Den Assistenten öffnen": den Screenshot `protopraktik-anlegen-schritte.png` machen
+- [ ] „Tandempartner verbinden": den Satz zu Kapitel 05 durch einen Link ersetzen, sobald die Seite
+      zu Tandempartnern existiert. (→ Birte/Milan)
+- [ ] „Den Assistenten öffnen": den Screenshot `projekt-anlegen-schritte.png` machen
       (Platzhalter im Text). (→ Birte/Milan)
-
-**Zu prüfen:**
-
-- [ ] „Passwort zurücksetzen bei Gruppenkonten": Die E-Mail zum Zurücksetzen geht an eine Person,
-      der die Protopraktik gehört. Gelesen in `resolveRecoveryEmails`; nicht mit einer echten
-      E-Mail ausprobiert. (→ Aliena/Testperson)
 ```
 
 - **Position:** immer die letzte Sektion einer Seite — Themenseite, Kapitel-README oder
@@ -316,11 +310,11 @@ und überspringbar. Es gibt zwei:
   Zielgruppen-Sektion (meist der für Entwickler:innen) oder als Block in `## Siehe auch`.
 
 ```markdown
-> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deine Schule
-> an. Nenne dieses Projekt als Quelle.
+> **Weiterverwenden:** Diese Anleitung steht unter CC BY 4.0. Kopiere und passe sie für deinen use case an.
+> Nenne dieses Projekt als Quelle.
 
-> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen. Der Leitfaden
-> dazu (`CONTRIBUTING.md`) folgt.
+> **Mitwirken:** Fehlt etwas oder stimmt etwas nicht mehr? Beiträge sind willkommen.
+> Der Leitfaden dazu (`CONTRIBUTING.md`) folgt.
 ```
 
 Regeln, damit es nicht aufdringlich wird:
@@ -340,7 +334,7 @@ für das ganze Kapitel gilt, darf auch hier stehen — z. B. das Rezept „Neuen
 ```markdown
 # 05 Nutzer, Rollen und Berechtigungen
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
+> **Für:** Alle Zielgruppen
 >
 > **Zuletzt geprüft:** 2026-10-14
 
@@ -348,15 +342,15 @@ Worum geht's? 3–5 Sätze für alle.
 
 ## Seiten in diesem Kapitel
 
-| Seite                                                     | Worum geht's?                          | Für                            |
-| --------------------------------------------------------- | -------------------------------------- | ------------------------------ |
-| [Konten](konten.md)                                       | Konto anlegen, ändern, löschen         | Lehrkräfte, Admins & Redaktion |
-| [Gruppenkonten](gruppenkonten.md)                         | Ein Konto für eine ganze Schülergruppe | Lehrkräfte, Schülergruppen     |
-| [Rollen und Berechtigungen](rollen-und-berechtigungen.md) | Wer darf was sehen und ändern?         | alle                           |
+| Seite                                                     | Worum geht's?                   | Für                                  |
+| --------------------------------------------------------- | ------------------------------- | ------------------------------------ |
+| [Konten](konten.md)                                       | Konto anlegen, ändern, löschen  | Einzelmitglieder, Admins & Redaktion |
+| [Gruppenkonten](gruppenkonten.md)                         | Ein Konto für eine ganze Gruppe | Einzelmitglieder, Teilnehmer:innen   |
+| [Rollen und Berechtigungen](rollen-und-berechtigungen.md) | Wer darf was sehen und ändern?  | alle                                 |
 
 ## Hier anfangen
 
-- **Lehrkräfte:** [Ein Konto anlegen](konten.md#ein-konto-anlegen)
+- **Einzelmitglieder:** [Ein Konto anlegen](konten.md#ein-konto-anlegen)
 - **Admins & Redaktion:** [Rollen vergeben](rollen-und-berechtigungen.md#rollen-vergeben)
 - **Entwickler:innen:** [Wo liegt der Code?](rollen-und-berechtigungen.md#wo-liegt-der-code)
 ```
@@ -375,7 +369,7 @@ Baustein-Seiten folgen diesem Aufbau, damit man Bausteine leicht vergleichen kan
 ```markdown
 # Post-it-Board
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Entwickler:innen
+> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-14
 
@@ -389,13 +383,13 @@ Worum geht's? 2–3 Sätze: Was macht dieser Baustein?
 
 Kurzeinleitung + typische Einsätze im Unterricht.
 
-### So legst du ihn in einer Vorlage an
+### So legst du ihn in einer Projektvorlage an
 
 _Für: Admins & Redaktion_ — Kurzeinleitung / So geht's / `<details>`-Block „Technische Details"
 
 ### So arbeitest du damit
 
-_Für: Lehrkräfte, Schülergruppen_ — Kurzeinleitung / So geht's
+_Für: Einzelmitglieder, Teilnehmer:innen_ — Kurzeinleitung / So geht's
 
 ### Einstellungen
 
@@ -424,7 +418,7 @@ Thema ein **Problem**:
 ```markdown
 ### Ich bekomme keine Bestätigungs-E-Mail
 
-_Für: Lehrkräfte_
+_Für: Einzelmitglieder_
 
 > Meistens liegt die E-Mail im Spam-Ordner.
 
@@ -471,19 +465,19 @@ Entwickler:innen. Deshalb gibt es keine Zielgruppen-Sektionen:
 ### 4.5 Glossar (`de/glossar.md`)
 
 - Ein Eintrag pro Begriff, alphabetisch, jeder als `##`-Überschrift — so ist er per Anker
-  verlinkbar (`glossar.md#protopraktik`).
+  verlinkbar (`glossar.md#projekt`).
 - Jeder Eintrag: **ein Satz in Einfacher Sprache**, danach optional ein Beispiel.
 - Heißt der Begriff **in der Oberfläche** anders, steht das im Eintrag:
   „Gruppenkonto — in der Oberfläche: **Gruppenaccount**".
 - Heißt der Begriff **im Code** anders, steht auch das im Eintrag:
-  „Schülergruppe — im Code: `pupils_group`".
+  „Gruppenkonto — im Code: `pupils_group`".
 - **Synonyme und Übersetzungen der Produktbegriffe** stehen im Eintrag, damit man den Begriff unter
-  jedem Wort findet: „Protopraktik — auch: Protopraxis; englisch: protopractice". Das übersetzte
-  Glossar nennt umgekehrt das deutsche Wort: "Protopractice — German: Protopraktik".
+  jedem Wort findet: „Projekt — englisch: project; früher Protopraktik". Das übersetzte
+  Glossar nennt umgekehrt das deutsche Wort: "Project — German: Projekt".
 - Kommt ein neuer Begriff in eine Seite, kommt er im selben Merge Request ins Glossar.
 - **Bevor du einen Begriff prägst, prüf das Glossar und die Rollennamen**
   ([Zielgruppen](write_doc.md#2-zielgruppen)). Ein neuer Begriff darf mit keinem bestehenden
-  kollidieren — „Protopraktik-Admin" neben der Rolle „Admins & Redaktion" lässt „Admin" zwei Dinge
+  kollidieren — „Projekt-Admin" neben der Rolle „Admins & Redaktion" lässt „Admin" zwei Dinge
   bedeuten. Nimm lieber das Wort, das die Oberfläche verwendet.
 
 ---
@@ -515,26 +509,26 @@ Fachwissen, nicht nach dem Regelwerk der Leichten Sprache.
   Post-its zeigen".
 - **Keine doppelte Verneinung:** „Du kannst das ändern", nicht „Das ist nicht unmöglich".
 - **Lange Wörter gliedern.** Hat ein zusammengesetztes Wort mehr als 3 Teile, setz einen
-  Bindestrich: „Protopraktik-Vorlage", „Upload-Berechtigung".
+  Bindestrich: „Gruppenaccount-Verwaltung", „Upload-Berechtigung".
 - **Zahlen als Ziffern:** „3 Schritte", nicht „drei Schritte".
 
 Beispiele für Einfache Sprache:
 
-| Statt                                                                    | Besser                                                                      |
-| ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| „Nachdem du das Board angelegt hast, das auch die Tandemschule sieht, …" | „Lege das Board an. Die Tandemschule sieht es auch. Dann …"                 |
-| „Das Post-it wird gespeichert."                                          | „Die SMASCH-Plattform speichert dein Post-it."                              |
-| „Es stehen verschiedene Sichtbarkeitsoptionen zur Verfügung."            | „Du kannst wählen, wer dein Profil sieht: niemand, deine Schule oder alle." |
-| „Nach erfolgter Freigabe durch die Redaktion …"                          | „Die Redaktion gibt die Vorlage frei. Danach …"                             |
-| „Vergiss nicht, vorher zu speichern."                                    | „Speichere zuerst. Dann …"                                                  |
-| „Der Dialog erscheint."                                                  | „Ein Fenster geht auf. Oben steht **Neues Post-it**."                       |
+| Statt                                                                     | Besser                                                                      |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| „Nachdem du das Board angelegt hast, das auch der Tandempartner sieht, …" | „Lege das Board an. Der Tandempartner sieht es auch. Dann …"                |
+| „Das Post-it wird gespeichert."                                           | „Die SMASCH-Plattform speichert dein Post-it."                              |
+| „Es stehen verschiedene Sichtbarkeitsoptionen zur Verfügung."             | „Du kannst wählen, wer dein Profil sieht: niemand, dein Partner oder alle." |
+| „Nach erfolgter Freigabe durch die Redaktion …"                           | „Die Redaktion gibt die Projektvorlage frei. Danach …"                      |
+| „Vergiss nicht, vorher zu speichern."                                     | „Speichere zuerst. Dann …"                                                  |
+| „Der Dialog erscheint."                                                   | „Ein Fenster geht auf. Oben steht **Neues Post-it**."                       |
 
 **Test:** Lies den Absatz laut. Wenn du stolperst, stolpern Leser:innen auch.
 
 ### Ansprache
 
 - Wir sprechen Leser:innen mit **du** an, kleingeschrieben: „du", „dein".
-- **Geschlechtergerecht:** Nimm zuerst eine neutrale Form, wenn es eine gibt: „Lehrkräfte",
+- **Geschlechtergerecht:** Nimm zuerst eine neutrale Form, wenn es eine gibt: „Einzelmitglieder",
   „alle, die …", „wer …". Sonst gendern wir mit **Doppelpunkt**: Nutzer:innen, Entwickler:innen
   (siehe [TODO](#todo)).
 - Keine Wörter, die Leser:innen klein machen: **„einfach", „natürlich", „offensichtlich",
@@ -547,8 +541,8 @@ Beispiele für Einfache Sprache:
 
 ### Begriffe
 
-- **Ein Wort pro Sache.** Was im Glossar „Protopraktik" heißt, heißt in der Doku überall so — nicht
-  mal „Projekt", mal „Praxis". Das Glossar nennt Synonyme, z. B. „Protopraxis" für Protopraktik —
+- **Ein Wort pro Sache.** Was im Glossar „Projekt" heißt, heißt in der Doku überall so — nicht
+  mal „Protopraktik", mal „Praxis". Das Glossar nennt frühere Begriffe, z. B. „Protopraxis" für Projekt —
   benutzt wird in der Doku trotzdem nur ein Wort.
 - **SMASCH oder SMASCH-Plattform?** „SMASCH" ist das Projekt und seine Idee, die
   „SMASCH-Plattform" die Software. Geht es um die Software, schreib immer „SMASCH-Plattform",
@@ -566,7 +560,7 @@ Beispiele für Einfache Sprache:
     - **Strapi-Admin-Panel:** Menüs und Knöpfe übersetzt Strapi selbst — stell die Sprache des
       Strapi-Admin-Panels auf Deutsch. Namen von Inhaltstypen und Bausteinen kommen aus dem Feld
       `displayName` der Schema-Dateien in `code/cms/src/` und sind **englisch**, z. B.
-      **BB PostBoard**. Du übernimmst sie unverändert.
+      **Baustein: PostBoard**. Du übernimmst sie unverändert.
 - **Nennt die Oberfläche etwas anders als die Doku**, gilt in Klick-Anleitungen die Beschriftung
   der Oberfläche. Der Glossar-Eintrag nennt beide Wörter (siehe
   [Abschnitt 4.5](#45-glossar-deglossarmd)).
@@ -577,7 +571,7 @@ Beispiele für Einfache Sprache:
 - Abläufe als **nummerierte Liste**, Aufzählungen ohne Reihenfolge als Punkte.
 - Tabellen nur, wenn wirklich verglichen wird.
 - Hinweise, die man nicht verpassen darf, als Zitatblock mit fetter Bezeichnung:
-  `> **Achtung:** Gelöschte Protopraktiken lassen sich nicht wiederherstellen.` Ein Zitat ohne
+  `> **Achtung:** Gelöschte Projekte lassen sich nicht wiederherstellen.` Ein Zitat ohne
   Bezeichnung ist die Kurzeinleitung eines Themas.
 - Jeder Code-Block hat eine Sprachangabe (` ```bash `, ` ```ts `, ` ```text `).
 - **Deutsche Anführungszeichen** im Fließtext: „so". In Code, Pfaden und Befehlen gelten die
@@ -609,8 +603,8 @@ Beispiele für Einfache Sprache:
 - Ablage: `docs/images/<kapitelordner>/<name>.png`, Name in kebab-case nach den Regeln für
   Dateinamen, z. B. `images/05-nutzer-rollen-berechtigungen/registrieren.png`.
 - **Nur Testdaten**, am besten aus `example-protopractice/`. **Keine echten Namen, Gesichter,
-  E-Mail-Adressen oder Schulnamen** — siehe Kapitel 09 Datenschutz. Erfundene Namen sollen als
-  erfunden erkennbar sein („Musterschule Nord").
+  E-Mail-Adressen oder Partnernamen** — siehe Kapitel 09 Datenschutz. Erfundene Namen sollen als
+  erfunden erkennbar sein („Musterpartner Nord").
 - Heller Modus, Browser-Zoom 100 %, ohne Browser-Rahmen, Fensterbreite 1440 px — so sehen alle
   Bilder gleich aus. Speichere als PNG und komprimiere die Datei: Bilder bleiben für immer in der
   Git-Geschichte.
@@ -658,10 +652,9 @@ Die englische Übersetzung folgt denselben [Sprachregeln](#5-sprachregeln), ange
 - **Plain language** an denselben Stellen, an denen Deutsch Einfache Sprache verwendet. Richtwert
   15–20 Wörter pro Satz.
 - Leser:innen werden mit **you** angesprochen.
-- Geschlechtergerecht: "they" für eine einzelne Person, "teachers" statt "he or she".
-- Der Produktbegriff ist **protopractice** (Plural: protopractices).
-- Die Software heißt **SMASCH platform** (klein geschrieben), das Projekt **SMASCH** — wie im
-  Deutschen.
+- Geschlechtergerecht: "they" für eine einzelne Person, "members" statt "he or she".
+- Der Produktbegriff ist **project** (Plural: projects).
+- Die Software heißt **SMASCH platform** (klein geschrieben), das Projekt **SMASCH**
 - Lass **"simply", "just", "obviously", "of course"** weg.
 - Beschriftungen der Oberfläche kommen aus `code/web/src/dictionaries/en.ts`; im Strapi-Admin-Panel
   stellst du die Sprache auf Englisch. Die `displayName`s von Inhaltstypen und Bausteinen bleiben
@@ -686,11 +679,12 @@ Spalte.
 | `## Für Nutzer:innen`     | `## For users`                    |
 | `## Für Betreiber:innen`  | `## For operators`                |
 | `## Für Entwickler:innen` | `## For developers`               |
-| Lehrkräfte                | Teachers                          |
-| Schülergruppen            | Pupil groups                      |
+| Einzelmitglieder          | Members                           |
+| Teilnehmer:innen          | Participants                      |
 | Admins & Redaktion        | Admins & editors                  |
 | Betreiber:innen           | Operators                         |
 | Entwickler:innen          | Developers                        |
+| Alle Zielgruppen          | All audiences                     |
 | `**So geht's:**`          | `**How to:**`                     |
 | `**So löst du es:**`      | `**How to fix it:**`              |
 | Technische Details        | Technical details                 |
@@ -716,7 +710,7 @@ dieser Tabelle etwas ändert, prüft, ob die Datei mitgeändert werden muss.
 ````markdown
 # <Titel>
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
+> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
 > **Zuletzt geprüft:** noch nicht geprüft
 
@@ -813,7 +807,3 @@ Die Entscheidungen zur Doku als Ganzes stehen in
 
 Offene Entscheidungen. Wer eine davon klärt, trägt das Ergebnis in den passenden Abschnitt ein und
 löscht den Punkt hier.
-
-- [ ] **Gendern mit Doppelpunkt bestätigen.** Einige Bundesländer untersagen Genderzeichen an
-      Schulen, und für Screenreader ist das Zeichen umstritten. Da Schulen die Doku nachnutzen und
-      Deutsch die Quelle ist, betrifft das jede Seite — die Entscheidung bewusst treffen.

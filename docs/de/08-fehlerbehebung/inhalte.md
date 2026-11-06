@@ -5,7 +5,7 @@
 > **Zuletzt geprüft:** 2026-10-30
 
 Hier stehen bekannte Stolpersteine, wenn du eine SMASCH-Plattform-Instanz mit Inhalten füllst: das erste
-Konto, Schulen, Protopraktiken, Übersetzungen, etc.
+Konto, Partner, Projekte, Übersetzungen, etc.
 Sie sind nach dem Symptom geordnet, mit Ursache und Lösung.
 
 Findest du dein Problem nicht, hilf uns und anderen und liste es gern auf. Beschreibe den Hergang
@@ -20,22 +20,22 @@ _Für: Admins & Redaktion_
 
 Die Registrierung ist nicht in der Oberfläche verlinkt. Du erreichst sie, indem du `/signup` an die
 Adresse deiner Instanz anhängst (zum Beispiel `https://deine-smasch-adresse/signup`). Dort legst du
-ein Lehrkräfte-Konto an und wählst eine Schule aus. Die Schule muss also schon existieren (siehe unten).
+ein Einzelmitglieds-Konto an und wählst einen Partner aus. Der Partner muss also schon existieren (siehe unten).
 
 Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht beim ersten Start des CMS,
 nicht über `/signup` — siehe [CMS lokal einrichten](../10-entwicklung/cms-einrichten.md).
 
-## Wie lege ich eine Schule an?
+## Wie lege ich einen Partner an?
 
 _Für: Admins & Redaktion_
 
-> Du findest keine Schaltfläche, um eine neue Schule zu erstellen.
+> Du findest keine Schaltfläche, um einen neuen Partner zu erstellen.
 
-Schulen werden nicht in der Plattform erstellt, sondern im **Strapi-Admin-Panel** gepflegt.
-Die Web-App zeigt und verwaltet nur Schulen, die es schon gibt. Lege die Schule also im Strapi-Admin-Panel an,
-danach steht sie in der Web-App und bei der Registrierung zur Auswahl.
+Partner werden nicht in der Plattform erstellt, sondern im **Strapi-Admin-Panel** gepflegt.
+Die Web-App zeigt und verwaltet nur Partner, die es schon gibt. Lege den Partner also im Strapi-Admin-Panel an,
+danach steht er in der Web-App und bei der Registrierung zur Auswahl.
 
-## Einer Protopraktik oder einem Tab fehlt eine Sprachversion
+## Einem Projekt oder einem Tab fehlt eine Sprachversion
 
 _Für: Admins & Redaktion_
 
@@ -54,9 +54,9 @@ hier noch nicht beschrieben (siehe [TODO](#todo)).
 
 ## TODO
 
-- [ ] „Schule anlegen": die genaue Stelle und Beschriftung im Strapi-Admin-Panel ergänzen
+- [ ] „Partner anlegen": die genaue Stelle und Beschriftung im Strapi-Admin-Panel ergänzen
       (Inhaltstyp, Menüpfad). (→ Birte/Milan)
 - [ ] „Fehlende Sprachversion": beschreiben, wie fehlende Sprachversionen im CMS entstehen und
       abgeglichen werden (Tab-Kopie, Locale-Abgleich). (→ Birte/Milan)
-- [ ] Weitere Inhalts-Stolpersteine on the fly ergänzen, sobald sie auftreten (Schulen,
-      Protopraktiken, Übersetzen). (→ Birte/Milan)
+- [ ] Weitere Inhalts-Stolpersteine on the fly ergänzen, sobald sie auftreten (Partner,
+      Projekte, Übersetzen). (→ Birte/Milan)

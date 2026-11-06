@@ -1,6 +1,6 @@
 # Die Plattform auf einen Blick
 
-> **Für:** Lehrkräfte · Schülergruppen · Admins & Redaktion · Betreiber:innen
+> **Für:** Alle Zielgruppen
 >
 > **Zuletzt geprüft:** 2026-10-29
 
@@ -60,7 +60,7 @@ mitgestalten können.
 
 _Welche Funktionen gibt es tatsächlich? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
 
-Die Plattform ermöglicht Schulen, aber auch anderen Gruppen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
+Die Plattform ermöglicht Partnern, aber auch anderen Gruppen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
 Schulentwicklung zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Sie
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und
 Übersetzung.
@@ -69,31 +69,31 @@ verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur
 
 Die folgende Übersicht der Funktionen (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
 
-| Funktion                                     | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Persönliche und gemeinsame Zugänge           | Erwachsene melden sich mit einem persönlichen Konto an. Schüler:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                      | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Schülergruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede:r Schüler:in muss sich ein eigenes Passwort merken.                                                                                  |
-| Persönliche Profile                          | Erwachsene stellen sich und ihre Schule über Interessen, Unterrichtsfächer und ihren Schulalltag vor. Als Profilbild ist beispielsweise ein Gegenstand vorgesehen.                                                                   | Ein Profil, das gegenseitiges Kennenlernen und fachlichen Austausch unterstützt. Personen werden nicht, wie es klassischerweise der Fall ist, mit ihrem Gesicht sichtbar, sondern geben durch das Profilbild auf kreative Weise etwas von ihrer Persönlichkeit preis (z.B. Lieblingskaffeetasse). |
-| Schulseiten                                  | Schulen stellen sich mit Informationen und Bildern vor und legen fest, für wen ihre Seite sichtbar ist.                                                                                                                              | Eine Schulpräsentation, die anderen Einblick in den jeweiligen Kontext gibt. Statt Zahlen und Fakten in den Vordergrund zu stellen, geht es darum die Motivation, Vision und Kultur einer Schule sichtbar zu machen.                                                                              |
-| Protopraktiken-Räume                         | Zwei Tandemschulen arbeiten in einem gemeinsamen Raum an einem Thema. Die Screenshots zeigen eine Einführung, mehrere Arbeitsphasen und eine Übersicht der Beteiligten.                                                              | Ein gemeinsamer, strukturierter Arbeitsbereich für einen Entwicklungsprozess. Nur Mitglieder der Tandemschulen haben Einblick in die gemeinsame Arbeit und können die Teilnehmenden sehen.                                                                                                        |
-| Schulbezogene und gemeinsame Arbeitsbereiche | Schulen bearbeiten dieselbe Aufgabe entweder in getrennten Bereichen nebeneinander oder in einem gemeinsamen Bereich.                                                                                                                | Vergleichbare Beiträge beider Schulen oder gemeinsam erarbeitete Inhalte.                                                                                                                                                                                                                         |
-| Beiträge und Kommentare                      | Nutzende halten Ergebnisse und Erfahrungen in Beiträgen beziehungsweise Karten / Post-Its fest. Die Screenshots zeigen Texte, Bilder und Kommentare.                                                                                 | Eine nachvollziehbare Sammlung von Arbeitsergebnissen sowie bezugnehmende Rückmeldungen.                                                                                                                                                                                                          |
-| Reflexionsfragen                             | Nutzende (Lehrkräfte, aber auch Schüler:innen) beantworten Fragen zu ihrem Vorgehen und ihrem Schulkontext und können auf Antworten anderer reagieren.                                                                               | Dokumentierte Reflexionen, die Erfahrungen und unterschiedliche Perspektiven sichtbar machen. Nutzende werden aufgefordert bewusst innezuhalten und den Prozess zu reflektieren.                                                                                                                  |
-| Sichtbarkeitseinstellungen                   | Jede Schule legt innerhalb des Protopraktiken-Raums fest, welche Arbeitsbereiche für die Tandemschule sichtbar sind.                                                                                                                 | Schulinterne und schulübergreifend geteilte Inhalte innerhalb eines gemeinsamen Prozesses. Schulen können frei entscheiden, welche Arbeitsschritte geteilt werden dürfen und wo die Privatsphäre der SuS geschützt werden soll oder Informationen bei der Schule bleiben sollen.                  |
-| QR-Codes                                     | Nutzende rufen einzelne Arbeitsbereiche über einen QR-Code auf.                                                                                                                                                                      | Ein direkter Zugang zu einer bestimmten Aufgabe oder einem Arbeitsbereich. Insbesondere für SuS erleichtert dies die Orientierung auf der Plattform und LuL können direkt Zugang zu den Inhalten geben, die relevant sind.                                                                        |
-| Ankündigung von Treffen                      | Schulen kündigen Tandemtreffen auf der Plattform an. Der Screenshot zeigt Titel, Beschreibung, Datum und Uhrzeit. Ein Videokonferenztool ist nicht direkt eingebettet; ein Link kann aber als Sprungpunkt zum Tool eingefügt werden. | Eine für die Beteiligten zugängliche Terminankündigung. Terminabsprachen können direkt auf der Plattform getroffen/festgehalten werden und müssen nicht durch externe Kommunikationsdienste verwaltet werden.                                                                                     |
-| Mehrsprachige Oberfläche                     | Nutzende wählen zwischen (aktuell) Englisch, Deutsch und Polnisch für die statischen Plattforminhalte.                                                                                                                               | Zugang zur Plattform in drei Sprachen.                                                                                                                                                                                                                                                            |
-| Übersetzung eigener Inhalte                  | Nutzende wählen eine Zielsprache und lösen über „Translate" die Übersetzung nutzergenerierter Inhalte aus.                                                                                                                           | Übersetzte Beiträge, die den Austausch über Sprachgrenzen hinweg erleichtern. Gleichzeitig muss die Übersetzungsfunktion bewusst eingeschaltet werden, sodass Mehrsprachigkeit sichtbar wird und nicht von vornherein geglättet wird.                                                             |
+| Funktion                                       | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Persönliche und gemeinsame Zugänge             | Erwachsene melden sich mit einem persönlichen Konto an. Teilnehmer:innen nutzen einen Gruppenaccount mit Gruppenname und Passwort.                                                                                                   | Individuelle Beteiligung von Erwachsenen und gemeinsame Beteiligung von Gruppen. Durch den Gruppenaccount bleiben Minderjährige anonym und nicht jede:r Teilnehmer:in muss sich ein eigenes Passwort merken.                                                                                      |
+| Persönliche Profile                            | Erwachsene stellen sich und ihren Partner über Interessen, Unterrichtsfächer und ihren Schulalltag vor. Als Profilbild ist beispielsweise ein Gegenstand vorgesehen.                                                                 | Ein Profil, das gegenseitiges Kennenlernen und fachlichen Austausch unterstützt. Personen werden nicht, wie es klassischerweise der Fall ist, mit ihrem Gesicht sichtbar, sondern geben durch das Profilbild auf kreative Weise etwas von ihrer Persönlichkeit preis (z.B. Lieblingskaffeetasse). |
+| Partnerseiten                                  | Partner stellen sich mit Informationen und Bildern vor und legen fest, für wen ihre Seite sichtbar ist.                                                                                                                              | Eine Partnerpräsentation, die anderen Einblick in den jeweiligen Kontext gibt. Statt Zahlen und Fakten in den Vordergrund zu stellen, geht es darum die Motivation, Vision und Kultur eines Partners sichtbar zu machen.                                                                          |
+| Projekträume                                   | Zwei Tandempartner arbeiten in einem gemeinsamen Raum an einem Thema. Die Screenshots zeigen eine Einführung, mehrere Arbeitsphasen und eine Übersicht der Beteiligten.                                                              | Ein gemeinsamer, strukturierter Arbeitsbereich für einen Entwicklungsprozess. Nur Einzelmitglieder der Tandempartner haben Einblick in die gemeinsame Arbeit und können die Teilnehmenden sehen.                                                                                                  |
+| Partnerbezogene und gemeinsame Arbeitsbereiche | Partner bearbeiten dieselbe Aufgabe entweder in getrennten Bereichen nebeneinander oder in einem gemeinsamen Bereich.                                                                                                                | Vergleichbare Beiträge beider Partner oder gemeinsam erarbeitete Inhalte.                                                                                                                                                                                                                         |
+| Beiträge und Kommentare                        | Nutzende halten Ergebnisse und Erfahrungen in Beiträgen beziehungsweise Karten / Post-Its fest. Die Screenshots zeigen Texte, Bilder und Kommentare.                                                                                 | Eine nachvollziehbare Sammlung von Arbeitsergebnissen sowie bezugnehmende Rückmeldungen.                                                                                                                                                                                                          |
+| Reflexionsfragen                               | Nutzende (Einzelmitglieder, aber auch Teilnehmer:innen) beantworten Fragen zu ihrem Vorgehen und ihrem Schulkontext und können auf Antworten anderer reagieren.                                                                      | Dokumentierte Reflexionen, die Erfahrungen und unterschiedliche Perspektiven sichtbar machen. Nutzende werden aufgefordert bewusst innezuhalten und den Prozess zu reflektieren.                                                                                                                  |
+| Sichtbarkeitseinstellungen                     | Jeder Partner legt innerhalb des Projektraums fest, welche Arbeitsbereiche für den Tandempartner sichtbar sind.                                                                                                                      | Partnerinterne und partnerübergreifend geteilte Inhalte innerhalb eines gemeinsamen Prozesses. Partner können frei entscheiden, welche Arbeitsschritte geteilt werden dürfen und wo die Privatsphäre der Teilnehmer:innen geschützt werden soll oder Informationen beim Partner bleiben sollen.   |
+| QR-Codes                                       | Nutzende rufen einzelne Arbeitsbereiche über einen QR-Code auf.                                                                                                                                                                      | Ein direkter Zugang zu einer bestimmten Aufgabe oder einem Arbeitsbereich. Insbesondere für Teilnehmer:innen erleichtert dies die Orientierung auf der Plattform und Einzelmitglieder können direkt Zugang zu den Inhalten geben, die relevant sind.                                              |
+| Ankündigung von Treffen                        | Partner kündigen Tandemtreffen auf der Plattform an. Der Screenshot zeigt Titel, Beschreibung, Datum und Uhrzeit. Ein Videokonferenztool ist nicht direkt eingebettet; ein Link kann aber als Sprungpunkt zum Tool eingefügt werden. | Eine für die Beteiligten zugängliche Terminankündigung. Terminabsprachen können direkt auf der Plattform getroffen/festgehalten werden und müssen nicht durch externe Kommunikationsdienste verwaltet werden.                                                                                     |
+| Mehrsprachige Oberfläche                       | Nutzende wählen zwischen (aktuell) Englisch, Deutsch und Polnisch für die statischen Plattforminhalte.                                                                                                                               | Zugang zur Plattform in drei Sprachen.                                                                                                                                                                                                                                                            |
+| Übersetzung eigener Inhalte                    | Nutzende wählen eine Zielsprache und lösen über „Translate" die Übersetzung nutzergenerierter Inhalte aus.                                                                                                                           | Übersetzte Beiträge, die den Austausch über Sprachgrenzen hinweg erleichtern. Gleichzeitig muss die Übersetzungsfunktion bewusst eingeschaltet werden, sodass Mehrsprachigkeit sichtbar wird und nicht von vornherein geglättet wird.                                                             |
 
 **Pädagogisch ermöglicht die Plattform damit vor allem vier Dinge:**
 
-- **Gemeinsam entwickeln:** Schulen bearbeiten ein Thema über mehrere Arbeitsphasen hinweg und
+- **Gemeinsam entwickeln:** Partner bearbeiten ein Thema über mehrere Arbeitsphasen hinweg und
   bringen unterschiedliche Beteiligte zusammen.
 - **Erfahrungen gegenüberstellen:** Getrennte, aber nebeneinander
-  aufgeführte Arbeitsbereiche machen sichtbar, wie zwei Schulen dieselbe Aufgabe in ihrem jeweiligen
+  aufgeführte Arbeitsbereiche machen sichtbar, wie zwei Partner dieselbe Aufgabe in ihrem jeweiligen
   Kontext bearbeiten und ermöglichen eine einfache Gegenüberstellung.
 - **Praxis reflektieren:** Fragen und Kommentare verbinden die Dokumentation des Handelns mit der
   Auseinandersetzung über dessen Bedeutung.
-- **Voneinander lernen:** Schulprofile, geteilte Ergebnisse und Übersetzungen erleichtern den
+- **Voneinander lernen:** Partnerprofile, geteilte Ergebnisse und Übersetzungen erleichtern den
   Austausch zwischen unterschiedlichen Schulkontexten und können zu gegenseitiger Inspiration
   führen.
 
@@ -106,59 +106,59 @@ Inhalten.
 
 _Wer beteiligt sich? Wer kann Inhalte ansehen, erstellen, bearbeiten, freigeben oder verwalten?_
 
-An der SMASCH-Plattform können erwachsene Schulmitglieder, beispielsweise Lehrkräfte und
-ICT-Koordinatorinnen, sowie Schüler:innen mitwirken. Erwachsene nutzen persönliche Konten und können
+An der SMASCH-Plattform können Erwachsene, beispielsweise Einzelmitglieder und
+ICT-Koordinatorinnen, sowie Teilnehmer:innen mitwirken. Erwachsene nutzen persönliche Konten und können
 sich über ein eigenes Profil vorstellen.
 
-Schüler:innen beteiligen sich über gemeinsame Gruppenaccounts. In den Protopraktiken-Räumen arbeiten
-die Beteiligten zweier Tandemschulen an Aufgaben, dokumentieren Erfahrungen und Ergebnisse und
+Teilnehmer:innen beteiligen sich über gemeinsame Gruppenaccounts. In den Projekträumen arbeiten
+die Beteiligten zweier Tandempartner an Aufgaben, dokumentieren Erfahrungen und Ergebnisse und
 tauschen sich über Kommentare und Reflexionsfragen aus.
 
 Welche Inhalte sie ansehen können, hängt von ihrer Zugehörigkeit und den Sichtbarkeitseinstellungen
-ab: Schulen bestimmen, für wen ihre Schulseite sichtbar ist und welche Arbeitsbereiche sie mit ihrer
-Tandemschule teilen. Die konkreten Rechte zum Erstellen, Bearbeiten, Löschen, Freigeben und
+ab: Partner bestimmen, für wen ihre Partnerseite sichtbar ist und welche Arbeitsbereiche sie mit ihrem
+Tandempartner teilen. Die konkreten Rechte zum Erstellen, Bearbeiten, Löschen, Freigeben und
 Verwalten müssen ergänzend anhand der technischen Rollen und Berechtigungen dokumentiert werden.
 
-| Rolle oder Ebene                   | Belegte Möglichkeiten                                                                                                                                                       | Im jew. Bedarfsfall zu klären                                                           |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| Erwachsene Schulmitglieder         | Persönlicher Zugang, eigenes Profil, Beteiligung an der Arbeit in Protopraktiken-Räumen                                                                                     | Wer darf welche Beiträge erstellen, bearbeiten oder löschen?                            |
-| Schüler:innen über Gruppenaccounts | Gemeinsamer Zugang und Beteiligung als Gruppe                                                                                                                               | Welche Funktionen stehen Gruppenaccounts zur Verfügung? Wer verwaltet die Zugangsdaten? |
-| Schule als Organisation            | Eigene Schulseite; Festlegung ihrer Sichtbarkeit und der mit der Tandemschule geteilten Arbeitsbereiche. Wird durch Profile der Erwachsenen Schulmitglieder ausgeführt (?). | Welche Personen dürfen diese Einstellungen ändern?                                      |
-| Tandemschule                       | Einsicht in geteilte Bereiche; parallele oder gemeinsame Aufgabenbearbeitung                                                                                                | Darf sie Inhalte der Partnerschule bearbeiten oder ausschließlich kommentieren?         |
-| Administration                     | In der Präsentation nicht näher beschrieben                                                                                                                                 | Wer verwaltet Konten, Schulen, Räume, Aufgaben und Berechtigungen?                      |
+| Rolle oder Ebene                      | Belegte Möglichkeiten                                                                                                                                                           | Im jew. Bedarfsfall zu klären                                                           |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| Erwachsene Einzelmitglieder           | Persönlicher Zugang, eigenes Profil, Beteiligung an der Arbeit in Projekträumen                                                                                                 | Wer darf welche Beiträge erstellen, bearbeiten oder löschen?                            |
+| Teilnehmer:innen über Gruppenaccounts | Gemeinsamer Zugang und Beteiligung als Gruppe                                                                                                                                   | Welche Funktionen stehen Gruppenaccounts zur Verfügung? Wer verwaltet die Zugangsdaten? |
+| Partner als Organisation              | Eigene Partnerseite; Festlegung ihrer Sichtbarkeit und der mit dem Tandempartner geteilten Arbeitsbereiche. Wird durch Profile der erwachsenen Einzelmitglieder ausgeführt (?). | Welche Personen dürfen diese Einstellungen ändern?                                      |
+| Tandempartner                         | Einsicht in geteilte Bereiche; parallele oder gemeinsame Aufgabenbearbeitung                                                                                                    | Darf er Inhalte des Partners bearbeiten oder ausschließlich kommentieren?               |
+| Administration                        | In der Präsentation nicht näher beschrieben                                                                                                                                     | Wer verwaltet Konten, Partner, Räume, Aufgaben und Berechtigungen?                      |
 
 ### Typische Anwendungsszenarien
 
 _Wie sieht die Nutzung im Bildungsalltag aus – vom Anlass bis zum Ergebnis?_
 
-Die Plattform begleitet gemeinsame Prozesse im Bildungsalltag: Schulen greifen eine konkrete Frage
+Die Plattform begleitet gemeinsame Prozesse im Bildungsalltag: Partner greifen eine konkrete Frage
 oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. Aufgaben und
-Reflexionsfragen in den Protopraktiken-Räumen strukturieren diesen Prozess. Diese sind selbst im CMS
+Reflexionsfragen in den Projekträumen strukturieren diesen Prozess. Diese sind selbst im CMS
 (Content-Management-System) zu steuern und einzufügen.
 
-Zwei Tandemschulen können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
+Zwei Tandempartner können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
 teilen und gemeinsam weiterdenken.
 
 Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases.
 
-1. **Eine Unterrichtsidee erproben und weiterentwickeln** – Zwei Schulen möchten beispielsweise
+1. **Eine Unterrichtsidee erproben und weiterentwickeln** – Zwei Partner möchten beispielsweise
    erkunden, wie sich Audioformate im Unterricht einsetzen lassen. Sie erarbeiten einen gemeinsamen
    Projektverlauf, halten diesen auf der Plattform fest, erproben die Idee vor Ort und halten
    Erfahrungen und Ergebnisse auf der Plattform fest. Über Reflexionsfragen und Kommentare
    vergleichen sie, was gelungen ist und welche Schwierigkeiten aufgetreten sind. Daraus entstehen
    dokumentierte Unterrichtserfahrungen und Ideen für die nächste Erprobung.
-2. **Schüler:innen an Schulentwicklung beteiligen** – Eine Schule möchte gemeinsam mit
-   Schüler:innen untersuchen, wie digitale Technologien ihren Schulalltag prägen.
-   Schüler:innengruppen bringen über Gruppenaccounts Beobachtungen und Vorschläge in die
-   vorgesehenen Arbeitsbereiche ein. Erwachsene Schulmitglieder ergänzen ihre Perspektiven. Die
+2. **Teilnehmer:innen an Schulentwicklung beteiligen** – Ein Partner möchte gemeinsam mit
+   Teilnehmer:innen untersuchen, wie digitale Technologien ihren Schulalltag prägen.
+   Gruppen bringen über Gruppenaccounts Beobachtungen und Vorschläge in die
+   vorgesehenen Arbeitsbereiche ein. Erwachsene Einzelmitglieder ergänzen ihre Perspektiven. Die
    Beiträge können anschließend als Grundlage für ein gemeinsames Gespräch und die Auswahl konkreter
    Veränderungen dienen. Es entsteht eine dokumentierte Sammlung unterschiedlicher Sichtweisen und
    Gestaltungsideen.
-3. **Unterschiedliche Schulkontexte kennenlernen** – Zwei Tandemschulen bearbeiten dieselbe Frage,
-   etwa zur Beteiligung an schulischen Entscheidungen. Zunächst dokumentiert jede Schule ihre
+3. **Unterschiedliche Schulkontexte kennenlernen** – Zwei Tandempartner bearbeiten dieselbe Frage,
+   etwa zur Beteiligung an schulischen Entscheidungen. Zunächst dokumentiert jeder Partner seine
    Erfahrungen im eigenen Bereich. Anschließend teilen sie ausgewählte Inhalte und tauschen sich
    darüber aus; die Übersetzungsfunktion unterstützt das gegenseitige Verstehen. So werden
-   Gemeinsamkeiten, Unterschiede und Anregungen für die eigene Schule sichtbar.
+   Gemeinsamkeiten, Unterschiede und Anregungen für die eigene Einrichtung sichtbar.
 4. **Einen Entwicklungsprozess über mehrere Treffen hinweg begleiten** – Ein Tandem arbeitet über
    einen längeren Zeitraum an einem Thema. Zwischen den Treffen bearbeiten die Beteiligten Aufgaben
    vor Ort, dokumentieren Ergebnisse und beantworten Reflexionsfragen. Treffen werden auf der
@@ -180,7 +180,7 @@ Die folgenden Einsatzmöglichkeiten sind denkbare Übertragungen:
 | Einsatzkontext                                             | Übertragbare Funktionen und Nutzung                                                                                                            | Notwendige Anpassungen                                                                                                       |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
 | Fortbildung und berufliche Weiterbildung                   | Teilnehmende erproben zwischen Veranstaltungen neue Ansätze, dokumentieren Erfahrungen und reflektieren diese gemeinsam.                       | Aufgaben, Reflexionsfragen und Arbeitsphasen auf das Fortbildungsziel abstimmen; Rollen und Gruppenzuordnung prüfen.         |
-| Hochschullehre und Praxisprojekte                          | Zwei Seminar- oder Projektgruppen bearbeiten ein Thema getrennt oder gemeinsam und vergleichen ihre Ergebnisse.                                | Schulbezogene Begriffe, Profile und Inhalte an Hochschulen und Studierende anpassen.                                         |
+| Hochschullehre und Praxisprojekte                          | Zwei Seminar- oder Projektgruppen bearbeiten ein Thema getrennt oder gemeinsam und vergleichen ihre Ergebnisse.                                | Begriffe, Profile und Inhalte an Hochschulen und Studierende anpassen.                                                       |
 | Außerschulische Bildung und internationale Partnerschaften | Jugendgruppen, NGOs oder Bildungseinrichtungen teilen Erfahrungen und entwickeln gemeinsam Projekte. Übersetzungen unterstützen den Austausch. | Organisationsprofile, Themen, Sprache und Zugänge an die Beteiligten anpassen.                                               |
 | Organisations- und Teamentwicklung                         | Zwei Teams erproben Veränderungen in ihrem Arbeitsalltag und nutzen Beiträge und Reflexionsfragen zur gemeinsamen Auswertung.                  | Pädagogische Aufgaben durch passende Entwicklungsfragen ersetzen; Sichtbarkeit und Verantwortlichkeiten festlegen.           |
 | Praxisbegleitende Forschung                                | Beteiligte dokumentieren Erprobungen und reflektieren Erfahrungen in strukturierten Arbeitsbereichen.                                          | Forschungsfragen und Dokumentationsabläufe abstimmen; Eignung für Datenerhebung, Einwilligungen und Export gesondert prüfen. |
@@ -189,7 +189,7 @@ Für jede Übertragung sind drei Ebenen zu berücksichtigen: inhaltlich müssen 
 Reflexionsfragen zum neuen Vorhaben passen; organisatorisch müssen Beteiligung, Begleitung und
 Verantwortlichkeiten geklärt sein; technisch müssen Bezeichnungen, Konten, Rechte und die Zuordnung
 der beteiligten Einrichtungen geprüft werden. Die Plattform ist in der Präsentation auf zwei
-Tandemschulen ausgerichtet. Eine Nutzung durch einzelne Einrichtungen, größere Netzwerke oder mehr
+Tandempartner ausgerichtet. Eine Nutzung durch einzelne Einrichtungen, größere Netzwerke oder mehr
 als zwei Partner kann deshalb Änderungen an der Software erfordern.
 
 <img width="1536" height="1024" alt="Gemeinsam erproben, lernen und reflektieren" src="https://github.com/user-attachments/assets/b26975cd-ebcf-4b8f-8aee-873cb13a09bb" />
@@ -246,7 +246,7 @@ Vor der Installation sollte geklärt sein:
 
 - Wofür wird die Plattform eingesetzt?
 - Wer arbeitet mit wem zusammen?
-- Welche Protopraktiken, Projekte, Aufgaben und Materialien werden benötigt?
+- Welche Projekte, Aufgaben und Materialien werden benötigt?
 - Wer erhält Zugang und welche Inhalte sollen für wen sichtbar sein?
 
 Ebenso müssen Hosting, laufende Kosten, Datenschutz sowie Zuständigkeiten für Wartung, Updates,
@@ -275,9 +275,9 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 ## Siehe auch
 
-- [Domänenmodell](domaenenmodell.md) – wie Schulen, Protopraktiken, Tabs und Bausteine technisch
+- [Domänenmodell](domaenenmodell.md) – wie Partner, Projekte, Tabs und Bausteine technisch
   zusammenhängen.
-- [02 Erste Protopraktik](../02-erste-protopraktik/README.md) – eine Protopraktik Schritt für
+- [02 Erstes Projekt](../02-erstes-projekt/README.md) – ein Projekt Schritt für
   Schritt durchführen.
 
 ## TODO
@@ -286,7 +286,7 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 - [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen stehen jetzt sichtbar unter den Überschriften — bewusst abweichend von `write_page.md`, das stattdessen eine Kurzeinleitung je Thema vorsieht. Text
       anschließend an [So ist eine Seite aufgebaut](../../write_page.md) anpassen (Einführung für
-      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Schülergruppen", „Gruppenkonto"). (→ Aliena) done.
+      Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Teilnehmer:innen", „Gruppenkonto"). (→ Aliena) done.
 - [ ] Einführung: Mit „Transnationale" auch Kollaboration im Allgemeinen nennen, damit Leser:innen
       ohne transnationalen Kontext nicht abgeschreckt werden ([Kommentar Nina/Aliena](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=jjCi5t&nav=eyJjIjoxNDk4NjA2NzQ1fQ%3D%3D): bisher
       Originalzitat der Website). (→ Aliena) done.
@@ -305,7 +305,7 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 - [ ] „Was die Plattform ermöglicht": Bei „Übersetzung eigener Inhalte" auf
       Übersetzung/DeepL-API-Key in 07 Betreiben verlinken, sobald die Seite existiert.[siehe hier](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=ecOTAS&nav=eyJjIjozMDY4MzQ2MDB9) (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Erklären, dass es das Gerüst der Plattform und ein CMS zum
-      Einpflegen der Inhalte gibt; auf 04 Vorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
+      Einpflegen der Inhalte gibt; auf 04 Projektvorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen - Raum für eure Ideen: Birte, Milan, Nina.
       oder streichen.(→ Aliena)[Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=6bi4fn&nav=eyJjIjoxNTMzOTA2MDY3fQ%3D%3D)
 - [ ] „Voraussetzungen und Grenzen", „Eine eigene Plattform starten": „07 Betreiben, folgt" durch

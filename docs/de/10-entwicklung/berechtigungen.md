@@ -18,7 +18,7 @@ Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst.
 
 | Inhaltstyp                               | Aktionen                                                                                                      | Absicherung                                                                                        |
 | ---------------------------------------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `api::protopractic`                      | find, findOne                                                                                                 | Controller, siehe [Protopraktiken lesen](#protopraktiken-lesen)                                    |
+| `api::protopractic`                      | find, findOne                                                                                                 | Controller, siehe [Projekte lesen](#projekte-lesen)                                                |
 |                                          | create                                                                                                        | `can-create`                                                                                       |
 |                                          | update                                                                                                        | `is-pp-owner` + `can-update`                                                                       |
 |                                          | delete                                                                                                        | `is-pp-owner`                                                                                      |
@@ -26,7 +26,7 @@ Seite [Rechte und Policies](sicherheit.md). Lies sie zuerst.
 | `api::pp-template`                       | find, findOne                                                                                                 | keine: redaktionelle Inhalte ohne Personendaten                                                    |
 | `api::building-block`                    | postAnswer, postPostit, deletePostit, postPost, deletePost, postComment                                       | `can-edit-block-content`                                                                           |
 |                                          | approvePost, approvePostit, addMeeting, updateMeeting, deleteMeeting, upload360Video, die 3 Settings-Aktionen | `can-moderate-block-content`: keine Gruppenkonten                                                  |
-| `api::school`                            | find, findOne                                                                                                 | Controller, siehe [Schulen lesen](#schulen-lesen)                                                  |
+| `api::school`                            | find, findOne                                                                                                 | Controller, siehe [Partner lesen](#partner-lesen)                                                  |
 |                                          | update                                                                                                        | `can-edit-school`                                                                                  |
 | `api::pupil-group`                       | createAccounts                                                                                                | `can-create-group-accounts`                                                                        |
 |                                          | update, delete                                                                                                | `can-manage-group-account`                                                                         |
@@ -60,7 +60,7 @@ Warum `user.find` freigeschaltet bleiben muss, steht unter den
 | `user.update`                                                      | Der Controller antwortet mit 403. Das Standard-`PUT /users/:id` hat keine Policy            |
 | `user.create`, `user.destroy`                                      | legen ein Konto mit beliebiger Rolle an oder löschen jedes Konto                            |
 | `user.count`                                                       | Der Controller antwortet mit 403. Die Web-App ruft `GET /users/count` nie auf               |
-| `school.create`, `school.delete`                                   | keine Policy; „eigene Schule" gibt es für eine Schule, die noch nicht existiert, nicht      |
+| `school.create`, `school.delete`                                   | keine Policy; „eigener Partner" gibt es für einen Partner, der noch nicht existiert, nicht  |
 | `tab` create, update, delete; `pp-template` create, update, delete | keine Policies; Inhalte von Tabs schreiben nur die Routen der Bausteine                     |
 | `tab.findOne`                                                      | Der Controller antwortet mit 403. Die Web-App liest nie einen einzelnen Tab                 |
 
@@ -95,29 +95,29 @@ Für alle gilt:
 ### Konten lesen
 
 - `GET /users/:id` antwortet mit 404, wenn die `profileVisibility` des Kontos die Person nicht
-  erreicht (eigene Schule, Tandemschule in beide Richtungen, alle). Gruppenkonten sehen keine
+  erreicht (eigener Partner, Tandempartner in beide Richtungen, alle). Gruppenkonten sehen keine
   Profile und haben keins.
 - Ein fremdes Konto enthält `email` nur, wenn `allowedToContact` die Kontaktaufnahme erlaubt, dazu
-  `canContact`. `schoolEditRights` gibt es nur innerhalb der eigenen Schule. Nie dabei sind
+  `canContact`. `schoolEditRights` gibt es nur innerhalb des eigenen Partners. Nie dabei sind
   `provider`, `confirmed`, `blocked`, `hasSeenWelcome`, `allowedToContact`, `profileVisibility` und
   `role`.
 - `filters`, `fields` und `sort` fallen weg. Strapi verknüpft die ID mit dem `where` der Anfrage.
   Ohne diese Regel ließe sich über 200 oder 404 jede Spalte abfragen.
 - `GET /users` und `GET /users/count` antworten mit 403.
 
-### Protopraktiken lesen
+### Projekte lesen
 
-- Inhaber:innen, Mitglieder und der Kontotyp `admin` lesen eine Protopraktik ganz. Andere
-  Lehrkräfte bekommen sie nur in Listen, als Zusammenfassung (`isSummary: true`: Titel, Vorlage,
-  Schulen ohne Mitglieder). `findOne` antwortet ihnen mit 404. Gruppenkonten bekommen nur ihre
-  eigene.
+- Inhaber:innen, Mitglieder und der Kontotyp `admin` lesen ein Projekt ganz. Andere
+  Einzelmitglieder bekommen es nur in Listen, als Zusammenfassung (`isSummary: true`: Titel, Projektvorlage,
+  Partner ohne Mitglieder). `findOne` antwortet ihnen mit 404. Gruppenkonten bekommen nur ihr
+  eigenes.
 - `PUT /protopractics/:id` ignoriert die Query. So kann das Standard-`update` nicht an der
   Allowlist vorbei populieren.
 
 ### Tabs lesen
 
-- `find` liefert die Tabs der Protopraktiken, an denen die Person teilnimmt, und alle Tabs von
-  Vorlagen. Für den Kontotyp `admin` gilt kein Scope.
+- `find` liefert die Tabs der Projekte, an denen die Person teilnimmt, und alle Tabs von
+  Projektvorlagen. Für den Kontotyp `admin` gilt kein Scope.
 - Gruppenkonten bekommen keine Tabs mit `isTeachersOnly` und keine Untertabs darunter. Ist das
   Flag in irgendeiner Sprachversion gesetzt, gilt es für alle.
 - `populate` kommt immer aus dem Baustein-Register. Was die Anfrage schickt, ignoriert der
@@ -126,15 +126,15 @@ Für alle gilt:
   in `code/cms/src/api/tab/services/readScope.js`). Ihre Antworten laufen auch durch
   `stripUsersInResponse` (`code/cms/src/features/building-blocks/tabStore.js`).
 
-### Schulen lesen
+### Partner lesen
 
-- Lehrkräfte lesen ihre eigene Schule, Tandemschulen (in beide Richtungen) mit
-  `profileVisibility` `school_and_tandem` oder `everybody` und jede Schule mit `everybody`. Der
-  Kontotyp `admin` liest alle, Gruppenkonten nur die eigene.
-- Das API-Token darf nur `find` und bekommt nur `documentId` und `name` — für die Schulliste der
+- Einzelmitglieder lesen ihren eigenen Partner, Tandempartner (in beide Richtungen) mit
+  `profileVisibility` `school_and_tandem` oder `everybody` und jeden Partner mit `everybody`. Der
+  Kontotyp `admin` liest alle, Gruppenkonten nur den eigenen.
+- Das API-Token darf nur `find` und bekommt nur `documentId` und `name` — für die Partnerliste der
   Registrierung.
 - `PUT /schools/:id` ignoriert die Query, wie `PUT /protopractics/:id`.
-- Eine Schule in der Antwort auf ein Konto (`school`, `school.tandemSchools`), die die Person
+- Ein Partner in der Antwort auf ein Konto (`school`, `school.tandemSchools`), den die Person
   nicht lesen darf, kommt gekürzt: nur `id`, `documentId`, `name` und `profileVisibility`.
 
 ## API-Token

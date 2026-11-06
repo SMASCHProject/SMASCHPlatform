@@ -5,7 +5,7 @@
 > **Zuletzt geprüft:** 2026-10-30
 
 Alle Inhalte der SMASCH-Plattform liegen im [CMS](../glossar.md#cms). Das CMS heißt Strapi. Seine Oberfläche
-ist das [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dort baust du Vorlagen und pflegst
+ist das [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel). Dort baust du Projektvorlagen und pflegst
 Texte wie das Impressum oder die FAQ. Diese Seite zeigt dir, wie du dich anmeldest, wo du was
 findest und wovon du besser die Finger lässt.
 
@@ -57,17 +57,17 @@ gewählt ist.
 ### Welche Inhalte du pflegst
 
 > Manche Inhalte schreibt die Redaktion, und alle Nutzer:innen lesen sie. Die meisten gibt es in
-> 3 Sprachen. Was du speicherst, sehen alle sofort — außer bei Vorlagen.
+> 3 Sprachen. Was du speicherst, sehen alle sofort — außer bei Projektvorlagen.
 
-| Inhaltstyp                     | Wo er in der Web-App erscheint                                                                 | Sprachen      |
-| ------------------------------ | ---------------------------------------------------------------------------------------------- | ------------- |
-| **-> PP Template**, **-> Tab** | Vorlagen für Protopraktiken, siehe [Eine Protopraktik-Vorlage erstellen](vorlage-erstellen.md) | 3             |
-| **FAQ**                        | Seite **Hilfe**, Bereich **FAQ**                                                               | 3             |
-| **Contact**                    | Seite **Hilfe**, Bereich **Kontakt**                                                           | eine für alle |
-| **Imprint**                    | Seite **Impressum**                                                                            | 3             |
-| **Privacy**                    | Seite **Datenschutz**                                                                          | 3             |
-| **Languages**                  | Auswahl **Sprachen** im eigenen Profil und im Schulprofil                                      | 3             |
-| **Subject**                    | Auswahl **Fächer** im eigenen Profil                                                           | 3             |
+| Inhaltstyp                     | Wo er in der Web-App erscheint                                                            | Sprachen      |
+| ------------------------------ | ----------------------------------------------------------------------------------------- | ------------- |
+| **-> PP Template**, **-> Tab** | Projektvorlagen für Projekte, siehe [Eine Projektvorlage erstellen](vorlage-erstellen.md) | 3             |
+| **FAQ**                        | Seite **Hilfe**, Bereich **FAQ**                                                          | 3             |
+| **Contact**                    | Seite **Hilfe**, Bereich **Kontakt**                                                      | eine für alle |
+| **Imprint**                    | Seite **Impressum**                                                                       | 3             |
+| **Privacy**                    | Seite **Datenschutz**                                                                     | 3             |
+| **Languages**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
+| **Subject**                    | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
 
 **So geht's:**
 
@@ -75,23 +75,23 @@ gewählt ist.
 2. Öffne den Eintrag oder klicke auf **Neuer Eintrag**.
 3. Stell oben rechts die Sprache ein.
 4. Ändere den Text und klicke auf **Speichern**.
-5. Wiederhole das für die anderen Sprachen. Für Vorlagen und Tabs gibt es einen eigenen Weg: siehe
-   [Eine Protopraktik-Vorlage übersetzen](vorlage-uebersetzen.md).
+5. Wiederhole das für die anderen Sprachen. Für Projektvorlagen und Tabs gibt es einen eigenen Weg: siehe
+   [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md).
 
 Woran du merkst, dass es geklappt hat: Lade die Seite in der Web-App neu und stell sie auf die
 Sprache, die du geändert hast. Dein Text erscheint.
 
 ### Inhalte von Nutzer:innen
 
-> Protopraktiken, Schulen und Konten legen Nutzer:innen in der Web-App an. Ändere sie im
+> Projekte, Partner und Konten legen Nutzer:innen in der Web-App an. Ändere sie im
 > Strapi-Admin-Panel nur in Ausnahmefällen, z. B. um einen unpassenden Beitrag zu entfernen.
 
-| Inhaltstyp        | Was darin steht                                                                                                                                    |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Protopractice** | Die Protopraktiken mit Titel, Schulen und Teilnehmenden.                                                                                           |
-| **-> Tab**        | Auch die Tabs jeder Protopraktik — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel der Protopraktik. |
-| **School**        | Die Schulen und ihre [Tandemschulen](../glossar.md#tandemschule).                                                                                  |
-| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.              |
+| Inhaltstyp        | Was darin steht                                                                                                                            |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Protopractice** | Die Projekte mit Titel, Partnern und Teilnehmenden.                                                                                        |
+| **-> Tab**        | Auch die Tabs jedes Projekts — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel des Projekts. |
+| **School**        | Die Partner und ihre [Tandempartner](../glossar.md#tandempartner).                                                                         |
+| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.      |
 
 > **Achtung:** Was du hier löschst, ist weg. Es gibt keinen Papierkorb.
 
@@ -103,14 +103,14 @@ Sprache, die du geändert hast. Dein Text erscheint.
 | Ordner                      | Was darin liegt                                                                |
 | --------------------------- | ------------------------------------------------------------------------------ |
 | `profilePictures/<Nummer>`  | das Profilbild eines Kontos; der Unterordner heißt wie die Nummer des Kontos   |
-| `schoolPictures/<ID>`       | die Bilder einer Schule                                                        |
-| `protopracticesImages/<ID>` | die Bilder einer Protopraktik                                                  |
+| `schoolPictures/<ID>`       | die Bilder eines Partners                                                      |
+| `protopracticesImages/<ID>` | die Bilder eines Projekts                                                      |
 | `API Uploads`               | eine Zwischenablage. Neue Dateien landen kurz hier und werden dann verschoben. |
 
 > **Achtung:** Benenne keinen Ordner um und verschiebe keine Ordner. Sonst kann niemand mehr die
 > Dateien darin löschen oder ersetzen.
 
-Dateien, die du selbst für eine Vorlage hochlädst, kannst du ablegen, wo du willst.
+Dateien, die du selbst für eine Projektvorlage hochlädst, kannst du ablegen, wo du willst.
 
 ### Einstellungen, die du kennen solltest
 
@@ -141,35 +141,35 @@ Dateien, die du selbst für eine Vorlage hochlädst, kannst du ablegen, wo du wi
 > Konto —, richtet der Bootstrap bei jedem Start ein. Die meisten Schritte lassen Änderungen im
 > Strapi-Admin-Panel stehen. Die Ausnahmen zeigt die Tabelle.
 
-`POST /pp-template/newLocale` kopiert eine Vorlage mit allen Tabs und Untertabs in eine neue
+`POST /pp-template/newLocale` kopiert eine Projektvorlage mit allen Tabs und Untertabs in eine neue
 Sprache. Sie verlangt eine Anmeldung im Strapi-Admin-Panel und das Recht `explorer.create` auf
 `api::pp-template.pp-template` und `api::tab.tab`. Für die Redaktion gibt es dafür keinen Knopf;
-sie nutzt die Schritte aus [Eine Protopraktik-Vorlage übersetzen](vorlage-uebersetzen.md).
+sie nutzt die Schritte aus [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md).
 
-| Schritt beim Start | Was er tut                                                                                                                                   | Überschreibt Änderungen im Strapi-Admin-Panel?          |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
-| Sprachen           | legt `de`, `en`, `pl` an und macht `de` zum Standard                                                                                         | setzt den Standard immer wieder auf `de`                |
-| Ordner             | legt `profilePictures`, `schoolPictures`, `protopracticesImages` an                                                                          | nein                                                    |
-| E-Mail-Vorlagen    | ersetzt die Vorlagen nur, solange sie noch Strapis Standardtext enthalten. Die Bestätigungs-E-Mail nur, wenn `FRONTEND_BASE_URL` gesetzt ist | nein                                                    |
-| Rechte             | schaltet die Rechte der Rollen der Web-App ein                                                                                               | schaltet nie etwas aus                                  |
-| Erstes Konto       | legt aus Umgebungsvariablen ein Konto mit **Super Admin** an, wenn alle 5 gesetzt und nicht leer sind und es die E-Mail noch nicht gibt      | nein                                                    |
-| Bilder-Ordner      | benennt Unterordner von `protopracticesImages` vom Titel auf die `documentId` der Protopraktik um                                            | ja: Ordner, die wie der Titel einer Protopraktik heißen |
+| Schritt beim Start | Was er tut                                                                                                                                   | Überschreibt Änderungen im Strapi-Admin-Panel?      |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| Sprachen           | legt `de`, `en`, `pl` an und macht `de` zum Standard                                                                                         | setzt den Standard immer wieder auf `de`            |
+| Ordner             | legt `profilePictures`, `schoolPictures`, `protopracticesImages` an                                                                          | nein                                                |
+| E-Mail-Vorlagen    | ersetzt die Vorlagen nur, solange sie noch Strapis Standardtext enthalten. Die Bestätigungs-E-Mail nur, wenn `FRONTEND_BASE_URL` gesetzt ist | nein                                                |
+| Rechte             | schaltet die Rechte der Rollen der Web-App ein                                                                                               | schaltet nie etwas aus                              |
+| Erstes Konto       | legt aus Umgebungsvariablen ein Konto mit **Super Admin** an, wenn alle 5 gesetzt und nicht leer sind und es die E-Mail noch nicht gibt      | nein                                                |
+| Bilder-Ordner      | benennt Unterordner von `protopracticesImages` vom Titel auf die `documentId` des Projekts um                                                | ja: Ordner, die wie der Titel eines Projekts heißen |
 
 Was die Rollen der Web-App dürfen und warum, steht in
 [Berechtigungen](../10-entwicklung/berechtigungen.md).
 
 ### Wo liegt der Code?
 
-| Was                                      | Datei                                                                                   | Symbol                                                     |
-| ---------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Sprachen der Oberfläche, eigene Aktionen | `code/cms/src/admin/app.js`                                                             | `config`, `bootstrap`                                      |
-| Sprachen der Inhalte                     | `code/cms/src/bootstrap/setupLocale.js`                                                 | `setupLocale`                                              |
-| Ordner der Medienbibliothek              | `code/cms/src/bootstrap/setupFolders.js`                                                | –                                                          |
-| E-Mail-Vorlagen                          | `code/cms/src/bootstrap/setupEmailTemplates.js`, `email-templates/`                     | `STRAPI_DEFAULT_MARKER`                                    |
-| Rechte der Rollen der Web-App            | `code/cms/src/bootstrap/setupPermissions.js`                                            | –                                                          |
-| Erstes Konto                             | `code/cms/src/bootstrap/setupAdminUser.js`                                              | `setupAdminUser`                                           |
-| Vorlage in eine neue Sprache kopieren    | `code/cms/src/index.js`, `code/cms/src/api/pp-template/services/createLocalizations.js` | Route `/pp-template/newLocale`, `copyPPTemplateForNewLang` |
-| Bilder-Ordner umbenennen                 | `code/cms/src/migrations/renameProtopracticeFolders.js`                                 | `renameProtopracticeFolders`                               |
+| Was                                          | Datei                                                                                   | Symbol                                                     |
+| -------------------------------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Sprachen der Oberfläche, eigene Aktionen     | `code/cms/src/admin/app.js`                                                             | `config`, `bootstrap`                                      |
+| Sprachen der Inhalte                         | `code/cms/src/bootstrap/setupLocale.js`                                                 | `setupLocale`                                              |
+| Ordner der Medienbibliothek                  | `code/cms/src/bootstrap/setupFolders.js`                                                | –                                                          |
+| E-Mail-Vorlagen                              | `code/cms/src/bootstrap/setupEmailTemplates.js`, `email-templates/`                     | `STRAPI_DEFAULT_MARKER`                                    |
+| Rechte der Rollen der Web-App                | `code/cms/src/bootstrap/setupPermissions.js`                                            | –                                                          |
+| Erstes Konto                                 | `code/cms/src/bootstrap/setupAdminUser.js`                                              | `setupAdminUser`                                           |
+| Projektvorlage in eine neue Sprache kopieren | `code/cms/src/index.js`, `code/cms/src/api/pp-template/services/createLocalizations.js` | Route `/pp-template/newLocale`, `copyPPTemplateForNewLang` |
+| Bilder-Ordner umbenennen                     | `code/cms/src/migrations/renameProtopracticeFolders.js`                                 | `renameProtopracticeFolders`                               |
 
 ### Fallen
 
@@ -180,11 +180,11 @@ Was die Rollen der Web-App dürfen und warum, steht in
 - **Standardsprache umgestellt** — Was passiert: Nach dem Neustart ist wieder Deutsch der Standard.
   Warum: `setupLocale` ruft bei jedem Start `setDefaultLocale({ code: 'de' })` auf. Was tun: Die
   Standardsprache in `setupLocale.js` ändern — und bedenken, dass `createProtopractice` die Tabs
-  aus der Vorlage in der Standardsprache liest.
+  aus der Projektvorlage in der Standardsprache liest.
 
 ## Siehe auch
 
-- [Eine Protopraktik-Vorlage erstellen](vorlage-erstellen.md) — die wichtigste Arbeit im
+- [Eine Projektvorlage erstellen](vorlage-erstellen.md) — die wichtigste Arbeit im
   Strapi-Admin-Panel.
 - [Konten im Strapi-Admin-Panel](../05-nutzer-rollen-berechtigungen/strapi-konten.md) — Konten
   anlegen und Rollen vergeben.
