@@ -560,7 +560,7 @@ Beispiele für Einfache Sprache:
     - **Strapi-Admin-Panel:** Menüs und Knöpfe übersetzt Strapi selbst — stell die Sprache des
       Strapi-Admin-Panels auf Deutsch. Namen von Inhaltstypen und Bausteinen kommen aus dem Feld
       `displayName` der Schema-Dateien in `code/cms/src/` und sind **englisch**, z. B.
-      **BB PostBoard**. Du übernimmst sie unverändert.
+      **Baustein: PostBoard**. Du übernimmst sie unverändert.
 - **Nennt die Oberfläche etwas anders als die Doku**, gilt in Klick-Anleitungen die Beschriftung
   der Oberfläche. Der Glossar-Eintrag nennt beide Wörter (siehe
   [Abschnitt 4.5](#45-glossar-deglossarmd)).
