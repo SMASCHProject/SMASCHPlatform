@@ -72,7 +72,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                     <strong>Einladung zu SMASCH</strong>
                     <br />
                     <p class="content-text">
-                    ${from_name} hat Sie eingeladen, der Schule ${school_name} auf SMASCH beizutreten.
+                    ${from_name} hat Sie eingeladen, dem Partner ${school_name} auf SMASCH beizutreten.
                     <br />
                     Nachricht von ${from_name}:
                     <br />
