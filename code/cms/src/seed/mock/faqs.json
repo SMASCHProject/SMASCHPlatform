@@ -1,50 +1,39 @@
 [
     {
         "de": {
-            "title": "Was ist eine Protopraktik?",
-            "description": "Eine Protopraktik ist ein gemeinsames Projekt von zwei Tandemschulen. In einem geschützten Raum arbeitet ihr in mehreren Phasen an einem Thema, haltet eure Erfahrungen auf Boards fest und tauscht euch über Kommentare und Reflexionsfragen aus.",
+            "title": "Platzhalter Frage 1",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
             "category": "platform"
         },
         "en": {
-            "title": "What is a protopractice?",
-            "description": "A protopractice is a joint project of two tandem schools. In a protected space you work on a topic in several phases, record your experiences on boards and exchange ideas through comments and reflection questions.",
+            "title": "Placeholder first question",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
             "category": "platform"
         }
     },
+
     {
         "de": {
-            "title": "Wie lese ich Texte von anderen in meiner Sprache?",
-            "description": "Auf Profilen, Schulseiten und in Protopraktiken findest du oben den Knopf „Übersetzen“. Er übersetzt die Texte auf der Seite automatisch in die Sprache, die du auswählst.",
-            "category": "platform"
-        },
-        "en": {
-            "title": "How do I read other people's texts in my language?",
-            "description": "On profiles, school pages and in protopractices you find the \"Translate\" button at the top. It automatically translates the texts on the page into the language you choose.",
-            "category": "platform"
-        }
-    },
-    {
-        "de": {
-            "title": "Was ist eine Tandemschule?",
-            "description": "Die Tandemschule ist die Partnerschule, mit der eure Schule in einer Protopraktik zusammenarbeitet. Nur Mitglieder der beiden Tandemschulen sehen die gemeinsame Arbeit und die Teilnehmenden.",
+            "title": "Platzhalter Frage 2",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
             "category": "school"
         },
         "en": {
-            "title": "What is a tandem school?",
-            "description": "The tandem school is the partner school your school works with in a protopractice. Only members of the two tandem schools can see the joint work and the participants.",
+            "title": "Placeholder second question",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
             "category": "school"
         }
     },
     {
         "de": {
-            "title": "Wer kann mein Profil sehen?",
-            "description": "Du legst in deinem Profil selbst fest, wer es sehen darf: niemand, deine Schule, deine Schule und eure Tandemschulen oder alle. Schüler:innen nutzen einen Gruppenaccount und bleiben dadurch anonym.",
-            "category": "privacy"
+            "title": "Platzhalter Frage 3",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "category": "platform"
         },
         "en": {
-            "title": "Who can see my profile?",
-            "description": "You decide in your profile who may see it: nobody, your school, your school and your tandem schools, or everybody. Pupils use a group account and therefore stay anonymous.",
-            "category": "privacy"
+            "title": "Placeholder third question",
+            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "category": "platform"
         }
     }
 ]

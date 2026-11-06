@@ -55,7 +55,10 @@ const rule = {
                     }
                 }
 
-                const roles = splitRoles(fields.get(labels.for) ?? '');
+                // "Alle Zielgruppen"/"All audiences" is a shorthand for every role and skips the
+                // per-role check; the role list would otherwise reject it as an unknown role.
+                const forValue = (fields.get(labels.for) ?? '').trim();
+                const roles = forValue === labels.allAudiences ? [] : splitRoles(forValue);
                 const seen = new Set();
                 for (const role of roles) {
                     if (!labels.roles.includes(role)) {

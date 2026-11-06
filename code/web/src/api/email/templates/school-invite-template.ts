@@ -72,7 +72,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                     <strong>Einladung zu SMASCH</strong>
                     <br />
                     <p class="content-text">
-                    ${from_name} hat Sie eingeladen, der Schule ${school_name} auf SMASCH beizutreten.
+                    ${from_name} hat Sie eingeladen, dem Partner ${school_name} auf SMASCH beizutreten.
                     <br />
                     Nachricht von ${from_name}:
                     <br />
@@ -83,7 +83,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                     <a href="${platform_link}" class="link">${platform_link}</a>
                     <br />
                     <br />
-                    Registrieren Sie sich bei SMASCH, um das Profil Ihrer Schule zu sehen und mit anderen Schulkolleg:innen zu kommunizieren.
+                    Registrieren Sie sich bei SMASCH, um das Profil Ihres Partners zu sehen und mit anderen Teilnehmer:innen zu kommunizieren.
                     <br />
                     <br />
                     Ihr SMASCH Team
@@ -91,7 +91,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                 </div>
                 <div class="footer-text">
                 <p class="secondary">
-                    ${from_name} has invited you to join the school ${school_name} on SMASCH.
+                    ${from_name} has invited you to join the partner ${school_name} on SMASCH.
                     <br />
                     Message from ${from_name}:
                     <br />
@@ -102,7 +102,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                     <a href="${platform_link}" class="link">${platform_link}</a>
                     <br />
                     <br />
-                    Join SMASCH to see the profile of your school and communicate with other school colleagues.
+                    Join SMASCH to see the profile of your partner and communicate with other participants.
                     <br />
                     <br />
                     Your SMASCH team
@@ -110,7 +110,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                 </div>
                 <div class="footer-text">
                 <p class="secondary">
-                    ${from_name} zaprosił(a) Cię do dołączenia do szkoły ${school_name} na platformie SMASCH.
+                    ${from_name} zaprosił(a) Cię do dołączenia do partnera ${school_name} na platformie SMASCH.
                     <br />
                     Wiadomość od ${from_name}:
                     <br />
@@ -121,7 +121,7 @@ export const getSchoolInviteTemplate = (options: SchoolInviteTemplateOptions): s
                     <a href="${platform_link}" class="link">${platform_link}</a>
                     <br />
                     <br />
-                    Zarejestruj się w SMASCH, aby zobaczyć profil swojej szkoły i komunikować się z innymi osobami ze szkoły.
+                    Zarejestruj się w SMASCH, aby zobaczyć profil swojego partnera i komunikować się z innymi osobami z partnera.
                     <br />
                     <br />
                     Twój zespół SMASCH

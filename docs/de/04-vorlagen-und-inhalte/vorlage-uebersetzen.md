@@ -1,10 +1,10 @@
-# Eine Protopraktik-Vorlage übersetzen
+# Eine Projektvorlage übersetzen
 
 > **Für:** Admins & Redaktion · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Jede [Vorlage](../glossar.md#vorlage) braucht
+Die SMASCH-Plattform gibt es auf Deutsch, Englisch und Polnisch. Jede [Projektvorlage](../glossar.md#projektvorlage) braucht
 deshalb alle 3 Sprachen. Du baust sie nicht 3-mal von Hand. Du baust die deutsche Fassung fertig.
 Dann kopiert eine Aktion im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) die Struktur in
 die anderen Sprachen. Danach übersetzt du nur noch die Texte. Diese Seite zeigt dir, wie das geht.
@@ -16,7 +16,7 @@ die anderen Sprachen. Danach übersetzt du nur noch die Texte. Diese Seite zeigt
 > Jede Sprache hat dieselben [Bausteine](../glossar.md#baustein) in derselben Reihenfolge. Sonst
 > fehlen in einer Sprache Einträge, die in einer anderen stehen.
 
-Schreibt eine Schülergruppe ein Post-it, speichert die SMASCH-Plattform es in allen 3 Sprachen der Protopraktik.
+Schreibt eine Teilnehmergruppe ein Post-it, speichert die SMASCH-Plattform es in allen 3 Sprachen des Projekts.
 Dafür sucht sie in jeder Sprache den passenden Baustein. Das klappt nur, wenn alle Sprachen
 gleich aufgebaut sind. Deshalb gilt:
 
@@ -44,14 +44,14 @@ Baustein in einer Sprache, fehlt dort der neue Eintrag.
 
 **So geht's:**
 
-1. Öffne im **Content Manager** unter **-> Tab** einen Tab deiner Vorlage mit der Sprache
+1. Öffne im **Content Manager** unter **-> Tab** einen Tab deiner Projektvorlage mit der Sprache
    **German (de)**.
 2. Klicke rechts auf **Copy structure to the other languages**. Du findest die Aktion auch in der Liste der Tabs im Menü jeder Zeile.
 3. Ein Fenster geht auf. Oben steht **Copy structure**. Bestätige.
 4. Oben erscheint eine Meldung. Unter **Created** steht jeder neu angelegte Tab mit seiner
    Sprache, z. B. `co-design-1-start:en`. Unter **Skipped** stehen die Tabs und Sprachen, die es
    schon gab. Klappt etwas nicht, steht es unter **Errors**.
-5. Wiederhole das für jeden Tab, der oben in der Vorlage steht.
+5. Wiederhole das für jeden Tab, der oben in der Projektvorlage steht.
 
 Die Untertabs eines Tabs kopiert die Aktion gleich mit. Du kannst sie aber auch einzeln kopieren.
 
@@ -62,15 +62,15 @@ Deine Übersetzungen bleiben erhalten.
 Woran du merkst, dass es geklappt hat: Stell oben rechts die Sprache auf **English (en)**. Der Tab
 zeigt dieselben Bausteine wie auf Deutsch, mit den deutschen Texten.
 
-### Schritt 2: Die Vorlage in den anderen Sprachen anlegen
+### Schritt 2: Die Projektvorlage in den anderen Sprachen anlegen
 
-> Die Vorlage braucht in jeder Sprache einen übersetzten Namen und ihre Tabs. Eine neue Sprache
-> der Vorlage hat noch keine Tabs. Du verbindest sie von Hand — deshalb kopierst du die Tabs vorher
+> Die Projektvorlage braucht in jeder Sprache einen übersetzten Namen und ihre Tabs. Eine neue Sprache
+> der Projektvorlage hat noch keine Tabs. Du verbindest sie von Hand — deshalb kopierst du die Tabs vorher
 > in Schritt 1.
 
 **So geht's:**
 
-1. Öffne im **Content Manager** unter **-> PP Template** deine Vorlage.
+1. Öffne im **Content Manager** unter **-> PP Template** deine Projektvorlage.
 2. Klicke oben rechts auf **Sprache English (en) erstellen**.
 3. Übersetze den `name`. Den `identifier` musst du nicht noch einmal eintragen.
 4. Füge unter `tabs` dieselben Tabs hinzu wie auf Deutsch, in derselben Reihenfolge. Füge keine
@@ -94,9 +94,13 @@ dann zuerst wie in Schritt 1.
 4. Klicke auf **Speichern**.
 5. Wiederhole das für alle Tabs und danach für **Polish (pl)**.
 
-Zum Schluss veröffentlichst du die Vorlage in jeder Sprache, wie in
-[Die Vorlage veröffentlichen](vorlage-erstellen.md#schritt-6-die-vorlage-veröffentlichen)
+Zum Schluss veröffentlichst du die Projektvorlage in jeder Sprache, wie in
+[Die Projektvorlage veröffentlichen](vorlage-erstellen.md#schritt-6-die-projektvorlage-veröffentlichen)
 beschrieben.
+
+Prüf danach, dass die Projektvorlage in allen 3 Sprachen vollständig und gleich aufgebaut ist: Starte in
+der Web-App ein Projekt aus deiner Projektvorlage und wechsle dort die Sprache. Tabs, Bausteine und
+Texte erscheinen dann in jeder Sprache — so, wie Einzelmitglieder und Teilnehmergruppen sie sehen.
 
 ### Später einen Baustein hinzufügen
 
@@ -120,7 +124,7 @@ Schritt 1. Verbinde ihn dann in jeder Sprache unter `subtabs` des übergeordnete
 
 > Die Aktion ist eine eigene Erweiterung des Strapi-Admin-Panels. Sie ruft eine Admin-Route im CMS
 > auf. Diese legt für einen Tab und seine direkten Untertabs die fehlenden Sprachversionen an. Die
-> Bausteine laufen dabei durch dasselbe Register wie beim Start einer Protopraktik.
+> Bausteine laufen dabei durch dasselbe Register wie beim Start eines Projekts.
 
 Der Ablauf:
 
@@ -163,10 +167,10 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 ## Siehe auch
 
-- [Eine Protopraktik-Vorlage erstellen](vorlage-erstellen.md) — die deutsche Fassung bauen und
+- [Eine Projektvorlage erstellen](vorlage-erstellen.md) — die deutsche Fassung bauen und
   veröffentlichen.
-- [In der Protopraktik arbeiten: Die Sprache wechseln](../02-erste-protopraktik/in-der-protopraktik-arbeiten.md#die-sprache-wechseln)
-  — so sehen Lehrkräfte und Schülergruppen die Sprachen.
+- [Im Projekt arbeiten: Die Sprache wechseln](../02-erstes-projekt/im-projekt-arbeiten.md#die-sprache-wechseln)
+  — so sehen Einzelmitglieder und Teilnehmergruppen die Sprachen.
 
 ## TODO
 

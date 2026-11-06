@@ -1,6 +1,6 @@
 # Glossary
 
-> **For:** Teachers · Pupil groups · Admins & editors · Operators · Developers
+> **For:** All audiences
 >
 > **Translated from:** [de/glossar.md](../de/glossar.md), as of 2026-10-29
 
@@ -10,12 +10,12 @@ language.
 ## Account type
 
 The base type of an account in the code (`accountType`): a [group account](#group-account)
-(`pupils_group`), an admin account (`admin`) or a normal teacher account.
+(`pupils_group`), an admin account (`admin`) or a normal member account.
 
 ## API token
 
 A key the [web app](#web-app)'s server uses to call the [CMS](#cms) when nobody is logged in, e.g.
-for public content such as the privacy policy, during login, during registration or for the school
+for public content such as the privacy policy, during login, during registration or for the partner
 list. In the code: `STRAPI_API_TOKEN`.
 
 ## ARIA
@@ -25,7 +25,7 @@ abbreviation stands for "Accessible Rich Internet Applications".
 
 ## Board
 
-A building block where pupils and teachers write, e.g. posts, post-its or answers to questions.
+A building block where participants and members write, e.g. posts, post-its or answers to questions.
 
 ## Board entry
 
@@ -38,15 +38,15 @@ UI, a building block is sometimes called a "section". In the code: `BuildingBloc
 
 ## CMS
 
-The content management system that holds all content of the [SMASCH platform](#smasch-platform):
-schools, accounts, protopractices and [templates](#template). The platform uses Strapi 5 for it; the
+The content management system that holds all of the SMASCH platform's content: partners, accounts,
+projects and [project templates](#project-template). The platform uses Strapi 5 for it; the
 [web app](#web-app) fetches the content over a REST interface. See also
 [Strapi admin panel](#strapi-admin-panel).
 
 ## Container
 
-An area in a [board](#board). A board has 1 container that both schools share, or 2 containers, one
-per school. In the code: `postContainer`, `postItContainer`, `meetingContainer`,
+An area in a [board](#board). A board has 1 container that both partners share, or 2 containers, one
+per partner. In the code: `postContainer`, `postItContainer`, `meetingContainer`,
 `questionsContainer`.
 
 ## DeepL
@@ -62,8 +62,8 @@ one per language. In the code: `code/web/src/dictionaries/de.ts`, `en.ts`, `pl.t
 
 ## Group account
 
-One login that a whole class or group of pupils shares in a protopractice. In the UI: **Group
-account**. In the code: an account with the type `pupils_group`.
+One login that a group of participants shares in a project. In the UI: **Group account**. In the
+code: an account with the type `pupils_group`.
 
 ## JWT
 
@@ -72,8 +72,26 @@ A "JSON Web Token": a signed pass that a logged-in person uses to identify thems
 
 ## Meeting
 
-A scheduled appointment in a [protopractice](#protopractice) that someone announces with date,
-time and place. Technically it is a kind of [board entry](#board-entry); in the code: `meeting`.
+A scheduled appointment in a [project](#project) that someone announces with date, time and place.
+Technically it is a kind of [board entry](#board-entry); in the code: `meeting`.
+
+## Member
+
+A person with their own account at a [partner](#partner): they take part in [projects](#project)
+and — depending on their [partner edit rights](#partner-edit-rights) — may edit the partner page,
+start projects and manage accounts; more than a [group account](#group-account), less than an admin
+account. Where confusion with group accounts is possible, also: **individual member**. In the code:
+account type `teacher`; within a project `members` or `owners`.
+
+## Partner
+
+A partner that takes part on the platform: it has members, and two partners together form a
+[project](#project). Its counterpart is the [tandem partner](#tandem-partner); in the code: `school`.
+
+## Partner edit rights
+
+A member's right to edit their own partner's page: `editor` or `admin`. In the code:
+`schoolEditRights`.
 
 ## Permission
 
@@ -86,26 +104,14 @@ the [policy](#policy), not by the permission.
 A rule in the [CMS](#cms) that checks whether **this** person may run an action on **this** record.
 It takes effect after the [permission](#permission) has allowed the action in principle.
 
-## Protopractice
+## Project
 
-A project that two partner schools work on together on the SMASCH platform. In the German UI also:
-Protopraxis. In the code: `protopractic`.
+The shared workspace where two partners collaborate in the SMASCH platform. German: Projekt. In the code: `protopractic` (formerly "protopractice").
 
-## Protopractice owner
+## Project owner
 
-A teacher who can change, finish and delete a protopractice. In the UI: "administrator rights". In
+An [individual member](#member) who can change, finish and delete a project. In the UI: "administrator rights". In
 the code: `owners`.
-
-## School
-
-A school that takes part on the platform: it has teachers, and two schools together form a
-[protopractice](#protopractice). Its partner school is the [tandem school](#tandem-school); in the
-code: `school`.
-
-## School edit rights
-
-A teacher's right to edit their own school's page: `editor` or `admin`. In the code:
-`schoolEditRights`.
 
 ## Screen reader
 
@@ -126,31 +132,31 @@ write "SMASCH platform".
 ## SMASCH platform
 
 The software this documentation is about: the [web app](#web-app) and the [CMS](#cms). Tandem
-schools use it to work on protopractices together. After the first mention, "the platform" is
+partners use it to work on projects together. After the first mention, "the platform" is
 enough. German: SMASCH-Plattform. See also [SMASCH](#smasch).
 
 ## Strapi admin panel
 
-The second login of the SMASCH platform, where admins and editors manage templates, schools and
-other content. The Strapi admin panel belongs to the program Strapi, which stores all content of the
-platform.
+The second login of the SMASCH platform, where admins and editors manage project templates, partners
+and other content. The Strapi admin panel belongs to the program Strapi, which stores all content of
+the platform.
 
 Also: admin area, admin panel.
 
 ## Tab
 
-A part of a protopractice that you click on, like a chapter. A tab can have subtabs: a second row
-of tabs that appears inside a tab.
+A section of a project that you click through, like a chapter. A tab can have subtabs: a
+second row of tabs that appears below it.
 
-## Tandem school
+## Tandem partner
 
-The partner school your school works with in a protopractice.
+The partner your own partner works with in a project.
 
-## Template
+## Project template
 
-The model that the SMASCH platform copies when a teacher starts a protopractice. Also:
-protopractice template. In the web app it is called **Protopractice type**. In the Strapi admin
-panel it appears as **-> PP Template**. In the code: `pp-template`.
+The model that the SMASCH platform copies when a member starts a project. In the web app it is
+called **Project type**; in the Strapi admin panel it appears as **-> PP Template**. In the code:
+`pp-template`.
 
 ## WCAG
 

@@ -12,11 +12,11 @@
         "lastname": "Beispiel",
         "pronouns": "pronouns_they",
         "job": {
-            "text": "Lehrkraft für Geografie und Informatik",
+            "text": "Fachkraft für Geografie und Informatik",
             "lang": "DE"
         },
         "additionalRole": {
-            "text": "Ich koordiniere die Schulpartnerschaften unserer Schule.",
+            "text": "Ich koordiniere die Partnerschaften unserer Organisation.",
             "lang": "DE"
         },
         "interests": {
@@ -39,12 +39,12 @@
         "lastname": "Muster",
         "pronouns": "pronouns_none",
         "job": {
-            "text": "English and art teacher",
-            "lang": "EN"
+            "text": "Fachkraft für Englisch und Kunst",
+            "lang": "DE"
         },
         "interests": {
-            "text": "I sing in a choir and like to take photos of old buildings.",
-            "lang": "EN"
+            "text": "Ich singe in einem Chor und fotografiere gern alte Gebäude.",
+            "lang": "DE"
         },
         "school": 1,
         "schoolEditRights": "member"
@@ -62,23 +62,23 @@
         "lastname": "Kowalski",
         "pronouns": "pronouns_he",
         "job": {
-            "text": "Nauczyciel biologii",
-            "lang": "PL"
+            "text": "Fachkraft für Biologie",
+            "lang": "DE"
         },
         "additionalRole": {
-            "text": "Opiekuję się szkolnym ogrodem.",
-            "lang": "PL"
+            "text": "Ich kümmere mich um unseren Garten.",
+            "lang": "DE"
         },
         "interests": {
-            "text": "Ptaki, ogrodnictwo i gry planszowe.",
-            "lang": "PL"
+            "text": "Vögel, Gärtnern und Brettspiele.",
+            "lang": "DE"
         },
         "school": 2,
         "schoolEditRights": "admin"
     },
     {
         "id": "4",
-        "username": "Klasse 7b",
+        "username": "Arbeitsgruppe Alpha",
         "email": "alex.beispiel@example.org",
         "provider": "local",
         "password": "smasch-demo",

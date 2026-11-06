@@ -1,16 +1,16 @@
 {
-  "collectionName": "components_bb_components_accordions",
-  "info": {
-    "displayName": "Accordion",
-    "description": ""
-  },
-  "options": {},
-  "attributes": {
-    "accordionTitle": {
-      "type": "string"
+    "collectionName": "components_bb_components_accordions",
+    "info": {
+        "displayName": "Akkordeon",
+        "description": ""
     },
-    "accordionText": {
-      "type": "richtext"
+    "options": {},
+    "attributes": {
+        "accordionTitle": {
+            "type": "string"
+        },
+        "accordionText": {
+            "type": "richtext"
+        }
     }
-  }
 }

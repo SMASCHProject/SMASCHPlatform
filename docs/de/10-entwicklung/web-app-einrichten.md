@@ -34,9 +34,6 @@ Du installierst die Pakete, füllst die Werte in die `.env` und startest den Dev
     npm install
     ```
 
-    Nach der Installation läuft `postinstall` automatisch (`patch-package`). Zurzeit gibt es keine
-    Patches, der Schritt tut also nichts.
-
 ## Umgebungsvariablen (.env)
 
 > Die App liest ihre Konfiguration aus einer Datei `.env` in `code/web`.

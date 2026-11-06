@@ -1,76 +1,76 @@
 # Gruppenkonten
 
-> **Für:** Lehrkräfte · Schülergruppen · Entwickler:innen
+> **Für:** Einzelmitglieder · Teilnehmer:innen · Entwickler:innen
 >
 > **Zuletzt geprüft:** noch nicht geprüft
 
-Schüler:innen haben auf der SMASCH-Plattform kein eigenes Konto. Sie teilen sich ein
-[Gruppenkonto](../glossar.md#gruppenkonto): einen Namen und ein Passwort für eine ganze Klasse oder
-Gruppe. Diese Seite erklärt, was ein Gruppenkonto kann und was nicht. Und was passiert, wenn viele
-Schüler:innen es gleichzeitig nutzen.
+Teilnehmer:innen haben auf der SMASCH-Plattform kein eigenes Konto. Sie teilen sich ein
+[Gruppenkonto](../glossar.md#gruppenkonto): einen Namen und ein Passwort für eine ganze Gruppe.
+Diese Seite erklärt, was ein Gruppenkonto kann und was nicht. Und was passiert, wenn viele
+Teilnehmer:innen es gleichzeitig nutzen.
 
 ## Für Nutzer:innen
 
 ### Was ein Gruppenkonto ist
 
-> Ein Gruppenkonto gehört zu genau einer Protopraktik und zu einer Schule. Alle Schüler:innen der
+> Ein Gruppenkonto gehört zu genau einem Projekt und zu einem Partner. Alle Teilnehmer:innen der
 > Gruppe melden sich mit demselben Namen und demselben Passwort an.
 
 - In der Oberfläche heißt es **Gruppenaccount**.
 - Es hat kein Profil.
-- Es sieht nur seine eigene Protopraktik und die Seite seiner Schule.
+- Es sieht nur sein eigenes Projekt und die Seite seines Partners.
 - Was die Gruppe auf ein Board schreibt, steht unter dem Namen des Gruppenkontos. Man sieht nicht,
   welche Person aus der Gruppe es geschrieben hat.
 
 ### Wer Gruppenkonten anlegt und ändert
 
-_Für: Lehrkräfte_
+_Für: Einzelmitglieder_
 
-> Gruppenkonten legen [Protopraktik-Inhaber:innen](../glossar.md#protopraktik-inhaberin) an — beim
-> Start der Protopraktik oder später. Nur sie können ein Gruppenkonto umbenennen, ihm ein neues
+> Gruppenkonten legen [Projekt-Inhaber:innen](../glossar.md#projekt-inhaberin) an — beim
+> Start des Projekts oder später. Nur sie können ein Gruppenkonto umbenennen, ihm ein neues
 > Passwort geben oder es löschen.
 
-- Beim Start: [Schritt 3: Gruppenkonten einrichten](../02-erste-protopraktik/protopraktik-starten.md#schritt-3-gruppenkonten-einrichten)
-- Später: [Gruppenkonten ändern](../02-erste-protopraktik/teilnehmende-verwalten.md#gruppenkonten-ändern)
-- Weitergeben: [Die Gruppenkonten weitergeben](../02-erste-protopraktik/protopraktik-starten.md#die-gruppenkonten-weitergeben)
+- Beim Start: [Schritt 3: Gruppenkonten einrichten](../02-erstes-projekt/projekt-starten.md#schritt-3-gruppenkonten-einrichten)
+- Später: [Gruppenkonten ändern](../02-erstes-projekt/teilnehmende-verwalten.md#gruppenkonten-ändern)
+- Weitergeben: [Die Gruppenkonten weitergeben](../02-erstes-projekt/projekt-starten.md#die-gruppenkonten-weitergeben)
 
-Inhaber:innen beider Schulen dürfen die Gruppenkonten beider Schulen ändern.
+Inhaber:innen beider Partner dürfen die Gruppenkonten beider Partner ändern.
 
 ### Das Passwort
 
-> Das Passwort eines Gruppenkontos ändern nur Protopraktik-Inhaber:innen. Die Schüler:innen können
+> Das Passwort eines Gruppenkontos ändern nur Projekt-Inhaber:innen. Die Teilnehmer:innen können
 > es nicht selbst ändern oder zurücksetzen.
 
 So kann niemand aus der Gruppe die anderen aussperren. Hat die Gruppe ihr Passwort vergessen, gibt
 eine Inhaber:in dem Gruppenkonto ein neues. Wie das geht, steht unter
-[Wenn Schüler:innen ihr Passwort vergessen](../02-erste-protopraktik/teilnehmende-verwalten.md#wenn-schülerinnen-ihr-passwort-vergessen).
+[Wenn Teilnehmer:innen ihr Passwort vergessen](../02-erstes-projekt/teilnehmende-verwalten.md#wenn-teilnehmerinnen-ihr-passwort-vergessen).
 
 ### Ein Gruppenkonto löschen
 
-_Für: Lehrkräfte_
+_Für: Einzelmitglieder_
 
-> Verlässt eine Gruppe die Protopraktik, löschst du ihr Gruppenkonto. Danach kann sich niemand mehr
+> Verlässt eine Gruppe das Projekt, löschst du ihr Gruppenkonto. Danach kann sich niemand mehr
 > damit anmelden.
 
 - **Löschen ist endgültig.** Du kannst ein gelöschtes Gruppenkonto nicht wiederherstellen.
 - **Die Einträge der Gruppe bleiben** auf den Boards stehen.
-- **Das erste Gruppenkonto einer Schule** kannst du nicht löschen. Gib ihm stattdessen ein neues
+- **Das erste Gruppenkonto eines Partners** kannst du nicht löschen. Gib ihm stattdessen ein neues
   Passwort.
-- **Löschst du die Protopraktik**, löscht die Plattform auch ihre Gruppenkonten. Siehe
-  [Eine Protopraktik löschen](../02-erste-protopraktik/protopraktik-abschliessen.md#eine-protopraktik-löschen).
+- **Löschst du das Projekt**, löscht die Plattform auch seine Gruppenkonten. Siehe
+  [Ein Projekt löschen](../02-erstes-projekt/projekt-abschliessen.md#ein-projekt-löschen).
 
 ### Mit vielen Geräten gleichzeitig arbeiten
 
-_Für: Schülergruppen_
+_Für: Teilnehmer:innen_
 
 > Ihr könnt euch mit einem Gruppenkonto auf vielen Geräten gleichzeitig anmelden, z. B. auf jedem
-> Tablet der Klasse.
+> Tablet der Gruppe.
 
 - **Neue Einträge der anderen** seht ihr spätestens, wenn ihr die Seite neu ladet.
 - **Ladet die Seite nach dem Speichern neu** und prüft, ob euer Eintrag noch da ist. Fehlt er,
   schreibt ihn noch einmal.
-- **Eure Beiträge muss eine Lehrkraft bestätigen.** Bis dahin seht ihr an ihrer Stelle
-  **Verborgen**. Bei Post-its ist das nur so, wenn die Lehrkraft die Bestätigung eingeschaltet
+- **Eure Beiträge muss ein Einzelmitglied bestätigen.** Bis dahin seht ihr an ihrer Stelle
+  **Verborgen**. Bei Post-its ist das nur so, wenn das Einzelmitglied die Bestätigung eingeschaltet
   hat.
 - **Löschen könnt ihr nur eure eigenen Beiträge und Post-its,** und erst, wenn sie bestätigt
   sind. Weil alle das Konto teilen, sind das alle Einträge eurer Gruppe — auch die von anderen aus
@@ -78,15 +78,15 @@ _Für: Schülergruppen_
 
 ### Was Gruppenkonten nicht dürfen
 
-> Ein Gruppenkonto schreibt auf Boards. Verwalten und bestätigen dürfen nur Lehrkräfte.
+> Ein Gruppenkonto schreibt auf Boards. Verwalten und bestätigen dürfen nur Einzelmitglieder.
 
 Ein Gruppenkonto kann nicht:
 
-- eine Protopraktik anlegen, ändern oder abschließen,
+- ein Projekt anlegen, ändern oder abschließen,
 - Einträge bestätigen oder die Einstellungen eines Boards ändern,
 - Termine anlegen und 360°-Videos hochladen,
-- Tabs nur für Lehrkräfte sehen,
-- Profile sehen oder Lehrkräfte kontaktieren,
+- Tabs nur für Einzelmitglieder sehen,
+- Profile sehen oder Einzelmitglieder kontaktieren,
 - sein Passwort ändern.
 
 Die ganze Übersicht für alle Rollen steht unter
@@ -95,12 +95,12 @@ Die ganze Übersicht für alle Rollen steht unter
 ## Für Entwickler:innen
 
 > Ein Gruppenkonto ist ein normales Konto im Nutzer- & Berechtigungen-Plugin mit dem
-> [Kontotyp](../glossar.md#kontotyp) `pupils_group`. Es hat keine eigene Relation zu seiner
-> Protopraktik: Es steht in deren `base.members`. Jede Regel, die Gruppenkonten anders behandelt,
+> [Kontotyp](../glossar.md#kontotyp) `pupils_group`. Es hat keine eigene Relation zu seinem
+> Projekt: Es steht in dessen `base.members`. Jede Regel, die Gruppenkonten anders behandelt,
 > prüft im CMS `isPupilGroup` und in der Web-App `isPupilAccount`.
 
-- **Die Zuständigkeit ist die Protopraktik, nicht die Schule.** Inhaber:innen beider Schulen
-  verwalten die Gruppenkonten beider Schulen. Die Grenze ist `base.schools` der Protopraktik (siehe
+- **Die Zuständigkeit ist das Projekt, nicht der Partner.** Inhaber:innen beider Partner
+  verwalten die Gruppenkonten beider Partner. Die Grenze ist `base.schools` des Projekts (siehe
   `can-manage-group-account`).
 - **Das Passwort** setzt `PUT /group-account/:id`. `POST /auth/change-password` lehnt
   Gruppenkonten ab (`global::can-change-password`).
@@ -121,7 +121,7 @@ Die ganze Übersicht für alle Rollen steht unter
 ## Siehe auch
 
 - [Rollen und Berechtigungen](rollen-und-berechtigungen.md) — wer was sehen und ändern darf.
-- [Teilnehmende und Gruppenkonten](../02-erste-protopraktik/teilnehmende-verwalten.md) — die
+- [Teilnehmende und Gruppenkonten](../02-erstes-projekt/teilnehmende-verwalten.md) — die
   Schritte zum Ändern von Gruppenkonten.
 
 ## TODO

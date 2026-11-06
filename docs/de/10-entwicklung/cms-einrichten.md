@@ -4,7 +4,7 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Schulen, Accounts, Protopraktiken und ihre
+Das **CMS** (**C**ontent **M**anagement **S**ystem) ist das Programm, in dem alle Inhalte liegen: Partner, Accounts, Projekte und ihre
 Bausteine. Es ist ein [Strapi](https://strapi.io)-Projekt und liegt unter `code/cms`.
 Diese Seite zeigt dir, wie du das CMS lokal in Containern startest, einen Admin-Account bekommst und
 ein API-Token erzeugst, damit die Web-App mit dem CMS reden kann. Das CMS startest du vor der
@@ -150,9 +150,9 @@ Danach kann die Web-App das lokale CMS mit diesem Token erreichen (siehe [Web-Ap
 Das CMS legt die Inhalte bei jedem Start an (`code/cms/src/bootstrap/seedDB.js`), aber nur in
 Tabellen, die noch leer sind:
 
-- Sprachen, Fächer, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
-- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ, 2 erfundene Tandemschulen (die
-  „Gesamtschule Musterstadt" und die „Szkoła Podstawowa Przykładowo") und Testkonten aus
+- Sprachen, Interessengebiete, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
+- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ, 2 erfundene Tandempartner
+  („Partner aus Musterstadt" und „Partner aus Beispielstadt") und Testkonten aus
   `code/cms/src/seed/mock/`. Die Vorlage `.env.example` steht auf `false`; stell den Wert vor dem
   ersten Start um.
 
@@ -160,18 +160,18 @@ Unabhängig davon schaltet jeder Start die Rechte der Rolle `authenticated` frei
 (`code/cms/src/bootstrap/setupPermissions.js`, siehe [Berechtigungen](berechtigungen.md)).
 
 Die Seed-Daten legen nur `de` und `en` an; auf einer frischen Datenbank fehlen die polnischen
-Inhalte. Protopraktiken legt der Start nicht an. Produktionsdaten brauchst du nicht — der normale
+Inhalte. Projekte legt der Start nicht an. Produktionsdaten brauchst du nicht — der normale
 Start (`./localUp.sh`) importiert keine.
 
 Mit `ADD_MOCK_DATA=true` meldest du dich in der Web-App mit diesen Testkonten an. Alle haben das
 Passwort `smasch-demo`.
 
-| Konto                       | Art                                      | Schule                        |
-| --------------------------- | ---------------------------------------- | ----------------------------- |
-| `alex.beispiel@example.org` | Lehrkraft, Schul-Admin                   | Gesamtschule Musterstadt      |
-| `sam.muster@example.org`    | Lehrkraft, Mitglied                      | Gesamtschule Musterstadt      |
-| `jan.kowalski@example.org`  | Lehrkraft, Schul-Admin                   | Szkoła Podstawowa Przykładowo |
-| `Klasse 7b`                 | Gruppenaccount (Kachel „Gruppenaccount") | Gesamtschule Musterstadt      |
+| Konto                       | Art                                      | Partner                   |
+| --------------------------- | ---------------------------------------- | ------------------------- |
+| `alex.beispiel@example.org` | Einzelmitglied, Partner-Admin            | Partner aus Musterstadt   |
+| `sam.muster@example.org`    | Einzelmitglied, Mitglied                 | Partner aus Musterstadt   |
+| `jan.kowalski@example.org`  | Einzelmitglied, Partner-Admin            | Partner aus Beispielstadt |
+| `Arbeitsgruppe Alpha`       | Gruppenaccount (Kachel „Gruppenaccount") | Partner aus Musterstadt   |
 
 > **Achtung:** Setze `ADD_MOCK_DATA` nie auf einem Server. Das Passwort der Testkonten steht
 > öffentlich in dieser Doku.
@@ -212,7 +212,7 @@ Passwort `smasch-demo`.
   `podman volume rm <name>`. Danach startest du das CMS mit `./localUp.sh` neu.
 
     > **Achtung:** Das Entfernen des Volumes löscht die komplette lokale Datenbank, also auch alle
-    > Protopraktiken und Konten, die du angelegt hast. Beim nächsten Start legt das CMS die Grunddaten und
+    > Projekte und Konten, die du angelegt hast. Beim nächsten Start legt das CMS die Grunddaten und
     > den Admin-Account wieder an.
 
 - **Ein zweiter Super-Admin nach einer Änderung an `ADMIN_USER_*`** — Was passiert: Nach einer

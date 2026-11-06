@@ -162,9 +162,9 @@ Weitere Einstellungen in `code/web/jest.config.js`, die du kennen solltest:
 ## Fehlerpfad eines Mappers testen
 
 > Die Mapping-Schicht folgt einer Regel: **`throw` für das Aggregat**, um das eine Seite geht
-> (Schule, [Protopraktik](../glossar.md#protopraktik), [Tab](../glossar.md#tab)), **stilles
+> (Partner, [Projekt](../glossar.md#projekt), [Tab](../glossar.md#tab)), **stilles
 > Auslassen, mit Log, für ein kaputtes Element einer Sammlung** (ein
-> [Baustein](../glossar.md#baustein), ein Mitglied). Beide Fälle haben ihr eigenes Testmuster.
+> [Baustein](../glossar.md#baustein), ein Einzelmitglied). Beide Fälle haben ihr eigenes Testmuster.
 
 - **Aggregat-`throw`**, prüf direkt und prüf, dass der Fehler den Datensatz **nennt**, damit die
   Logzeile verwertbar ist:
@@ -194,8 +194,8 @@ Weitere Einstellungen in `code/web/jest.config.js`, die du kennen solltest:
     fällt auf `[]` zurück, statt zu werfen.
 
 - **Listen-Mapper**, das Auslassen lebt im Listen-Mapper (`mapSchools`, `mapProtopractices`,
-  `mapBuildingBlocks`). Prüf es dort, und bei einer verschachtelten Sammlung am Elternteil: Eine
-  kaputte Tandemschule fällt aus `mapSchool` heraus, statt die Schule mitzureißen
+  `mapBuildingBlocks`). Prüf es dort, und bei einer verschachtelten Sammlung am Elternteil: Ein
+  kaputter Tandempartner fällt aus `mapSchool` heraus, statt den Partner mitzureißen
   (`mapSchool.test.ts`).
 - **Noch einmal an der Fetch-Schicht**, der Fetch-Test schickt einen kaputten Datensatz neben einem
   guten durch das gemockte `fetchFromCMS` und prüft, was die Seite bekommt: beim Einzelabruf `error`
@@ -285,12 +285,11 @@ fehlgeschlagener Login, Passwort-vergessen, E-Mail-Code-Bestätigung und ihr Feh
 neues Passwort). Jeder Zustand ist ein eigener Eintrag, weil axe nur sieht, was im Moment des Laufs
 gerendert ist; ein `setup` treibt die Seite dorthin und wartet auf das Ergebnis. Fast die ganze SMASCH-Plattform
 liegt hinter dem Login (`code/web/src/middlewares/withAuthorization.ts` leitet jede nicht-öffentliche
-Route auf `/login`). Damit ist es ein **Formular-Beschriftungs-, Landmark- und
-Kontrast-Check der Auth- und Rechtsseiten**. Es prüft **nicht** die Schul-, Protopraktik-, Tab- oder
-Profilseiten. Die bräuchten einen Ersatz fürs CMS: Ihre Daten holt der Server selbst.
-Playwright kann diese Anfragen nicht abfangen. Die Pfade in `e2e/routes.ts` stehen ohne
-Sprachpräfix: `/login` leitet auf `/de/login` weiter, und axe prüft die Seite nach der
-Weiterleitung.
+Route auf `/login`), also ist das ehrlich ein **Formular-Beschriftungs-, Landmark- und
+Kontrast-Check der Auth- und Rechtsseiten**, es prüft **nicht** die Partner-, Projekt-, Tab- oder
+Profilseiten. Die bräuchten einen Ersatz fürs CMS: Ihre Daten holt der Server, außer Reichweite von
+Playwrights Request-Interception. Die Pfade in `e2e/routes.ts` stehen ohne Sprachpräfix: `/login`
+leitet auf `/de/login` weiter, und axe prüft die Seite nach der Weiterleitung.
 
 **Jeder Eintrag nennt einen `ready`-Locator**, und das Audit wartet darauf statt auf ein Load-Ereignis:
 Seiten streamen, und bei `domcontentloaded` kann `main` noch leer sein. Eine Route, die

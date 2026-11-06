@@ -46,7 +46,7 @@ docs/
 ├── de/                           Quelle — hier wird zuerst geschrieben
 │   ├── 00-ueberblick/
 │   ├── 01-schnellstart/
-│   ├── 02-erste-protopraktik/
+│   ├── 02-erstes-projekt/
 │   ├── 03-bausteine/
 │   ├── 04-vorlagen-und-inhalte/
 │   ├── 05-nutzer-rollen-berechtigungen/
@@ -75,19 +75,19 @@ in Themenseiten, und `README.md` wird zur Übersicht.
 
 Jedes Kapitel beantwortet eine Leitfrage:
 
-| Ordner                             | Leitfrage                                                                       | Vor allem für                  |
-| ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------ |
-| `00-ueberblick/`                   | Was ist die SMASCH-Plattform, und wie hängt alles zusammen?                     | alle                           |
-| `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                                 | alle                           |
-| `02-erste-protopraktik/`           | Wie führe ich eine Protopraktik von Anfang bis Ende durch?                      | Lehrkräfte, Schülergruppen     |
-| `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                               | Lehrkräfte, Admins & Redaktion |
-| `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Vorlagen?                            | Admins & Redaktion             |
-| `05-nutzer-rollen-berechtigungen/` | Wer darf was sehen und ändern, und wie entstehen Konten?                        | alle                           |
-| `06-uploads-und-bilder/`           | Welche Dateien darf ich hochladen, und wer darf sie löschen?                    | alle                           |
-| `07-betreiben/`                    | Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform?             | Betreiber:innen                |
-| `08-fehlerbehebung/`               | Etwas geht nicht — was nun?                                                     | alle                           |
-| `09-datenschutz/`                  | Welche Daten speichert die SMASCH-Plattform, wer sieht sie, wie lösche ich sie? | alle                           |
-| `10-entwicklung/`                  | Was muss ich wissen, um den Code zu erweitern?                                  | Entwickler:innen               |
+| Ordner                             | Leitfrage                                                                       | Vor allem für                        |
+| ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------ |
+| `00-ueberblick/`                   | Was ist die SMASCH-Plattform, und wie hängt alles zusammen?                     | alle                                 |
+| `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                                 | alle                                 |
+| `02-erstes-projekt/`               | Wie führe ich ein Projekt von Anfang bis Ende durch?                            | Einzelmitglieder, Teilnehmer:innen   |
+| `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                               | Einzelmitglieder, Admins & Redaktion |
+| `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Projektvorlagen?                     | Admins & Redaktion                   |
+| `05-nutzer-rollen-berechtigungen/` | Wer darf was sehen und ändern, und wie entstehen Konten?                        | alle                                 |
+| `06-uploads-und-bilder/`           | Welche Dateien darf ich hochladen, und wer darf sie löschen?                    | alle                                 |
+| `07-betreiben/`                    | Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform?             | Betreiber:innen                      |
+| `08-fehlerbehebung/`               | Etwas geht nicht — was nun?                                                     | alle                                 |
+| `09-datenschutz/`                  | Welche Daten speichert die SMASCH-Plattform, wer sieht sie, wie lösche ich sie? | alle                                 |
+| `10-entwicklung/`                  | Was muss ich wissen, um den Code zu erweitern?                                  | Entwickler:innen                     |
 
 Manche Kapitel haben Seiten mit eigenem Aufbau — Bausteine, Fehlerbehebung, Datenschutz,
 Entwicklung und das Glossar. Sie stehen unter [Sonderformen](write_page.md#4-sonderformen).
@@ -101,7 +101,7 @@ doppelt:
   Entwickeln, getrennt nach CMS und Web-App. Für den ersten Start verlinken sie auf `01`.
 
 **Faustregel:** Ordne eine Seite nach der Frage ein, mit der jemand sie sucht. „Warum kann die
-Schülergruppe mein Post-it nicht löschen?" ist eine Rollenfrage (`05`), auch wenn die Antwort im
+Gruppe mein Post-it nicht löschen?" ist eine Rollenfrage (`05`), auch wenn die Antwort im
 Code des Bausteins steckt. Die Baustein-Seite verlinkt dann dorthin.
 
 **Eine Seite, eine Frage.** Jedes Thema auf einer Seite hilft, die Frage der Seite zu beantworten.
@@ -115,7 +115,7 @@ Wir ordnen die Doku nach **Themen, nicht nach Repos**. Das CMS (Strapi) bekommt 
 Kapitel. Jedes Thema beschreibt Web-App und CMS zusammen, getrennt nach Zielgruppe. Beispiel
 „Rollen und Berechtigungen":
 
-- **Lehrkräfte:** Wer kann meine Protopraktik sehen und ändern?
+- **Einzelmitglieder:** Wer kann mein Projekt sehen und ändern?
 - **Admins & Redaktion:** Wie vergebe ich Rollen im Strapi-Admin-Panel?
 - **Entwickler:innen:** `setupPermissions.js`, Policies, `upload-ownership.js`.
 
@@ -134,21 +134,21 @@ verlinken dann dorthin, statt ihn zu wiederholen.
 
 Startliste für `10-entwicklung/` (darf wachsen):
 
-| Datei                       | Inhalt                                                                                    |
-| --------------------------- | ----------------------------------------------------------------------------------------- |
-| `README.md`                 | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                       |
-| `architektur.md`            | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                |
-| `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows), Repo klonen                   |
-| `cms-einrichten.md`         | CMS lokal: Container starten, Ports, Admin-Account, Rolle `public`, API-Token, Grunddaten |
-| `web-app-einrichten.md`     | Web-App lokal: `.env`, `make`-Befehle, typische Probleme beim Einrichten                  |
-| `inhaltsmodell.md`          | Protopraktik, Vorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
-| `cms-kopplung.md`           | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                       |
-| `mehrsprachigkeit.md`       | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL              |
-| `testen.md`                 | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                          |
-| `barrierefreiheit.md`       | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                          |
-| `sicherheit.md`             | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                  |
-| `berechtigungen.md`         | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens           |
-| `konventionen.md`           | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                         |
+| Datei                       | Inhalt                                                                                      |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| `README.md`                 | Übersicht, „Wo fange ich an?", Link auf `AGENTS.md`                                         |
+| `architektur.md`            | Wie Web-App und CMS zusammenspielen (mit Mermaid-Diagramm)                                  |
+| `werkzeuge-installieren.md` | Node, Git, Podman, Editor installieren (macOS und Windows), Repo klonen                     |
+| `cms-einrichten.md`         | CMS lokal: Container starten, Ports, Admin-Account, Rolle `public`, API-Token, Grunddaten   |
+| `web-app-einrichten.md`     | Web-App lokal: `.env`, `make`-Befehle, typische Probleme beim Einrichten                    |
+| `inhaltsmodell.md`          | Projekt, Projektvorlage, Tab, Baustein, Blueprint, Abgleich der Sprachversionen — technisch |
+| `cms-kopplung.md`           | Die Listen, die in Web-App und CMS gemeinsam gepflegt werden müssen                         |
+| `mehrsprachigkeit.md`       | Wörterbücher, Sprache im Pfad, Sprachversionen im CMS, Übersetzung mit DeepL                |
+| `testen.md`                 | Teststrategie, Test-Kit, die 2 Ebenen der Barrierefreiheitstests                            |
+| `barrierefreiheit.md`       | WCAG-Regeln, Überschriftenebenen, Bausteine für Barrierefreiheit                            |
+| `sicherheit.md`             | Wie Policies, API-Rechte und Upload-Rechte funktionieren                                    |
+| `berechtigungen.md`         | Jede freigeschaltete Aktion im CMS mit ihrer Absicherung, Rechte des API-Tokens             |
+| `konventionen.md`           | Sprache im Code, Logging, Fehlerbehandlung in der Mapping-Schicht                           |
 
 Wie eine `10`-Seite aufgebaut ist, steht unter
 [Entwicklungsseite](write_page.md#44-entwicklungsseite-10-entwicklung).
@@ -181,13 +181,13 @@ Steht etwas schon in einem Kapitel, verlinken die READMEs darauf, statt es zu wi
 Wir schreiben für 3 Gruppen. Die **Nutzer:innen** teilen sich in Rollen auf, weil die SMASCH-Plattform
 ihnen unterschiedliche Dinge erlaubt.
 
-| Gruppe               | Rolle                  | Wer ist das?                                                                                 | Anmeldung                      |
-| -------------------- | ---------------------- | -------------------------------------------------------------------------------------------- | ------------------------------ |
-| **Nutzer:innen**     | **Lehrkräfte**         | Leiten eine Protopraktik an ihrer Schule                                                     | Web-App                        |
-|                      | **Schülergruppen**     | Eine Klasse oder Gruppe, die sich **ein** Konto teilt — meist zusammen mit der Lehrkraft     | Web-App                        |
-|                      | **Admins & Redaktion** | Bauen Vorlagen, verwalten Konten, moderieren Inhalte. Auch Personen außerhalb des Kernteams. | Web-App und Strapi-Admin-Panel |
-| **Betreiber:innen**  | –                      | z. B. die IT einer Schule oder Uni — installieren und pflegen die SMASCH-Plattform           | Server                         |
-| **Entwickler:innen** | –                      | Erweitern den Code, oft mit Hilfe von KI                                                     | Code                           |
+| Gruppe               | Rolle                  | Wer ist das?                                                                                        | Anmeldung                      |
+| -------------------- | ---------------------- | --------------------------------------------------------------------------------------------------- | ------------------------------ |
+| **Nutzer:innen**     | **Einzelmitglieder**   | Leiten ein Projekt bei ihrem Partner                                                                | Web-App                        |
+|                      | **Teilnehmer:innen**   | Eine Klasse oder Gruppe, die sich **ein** Konto teilt — meist zusammen mit dem Einzelmitglied       | Web-App                        |
+|                      | **Admins & Redaktion** | Bauen Projektvorlagen, verwalten Konten, moderieren Inhalte. Auch Personen außerhalb des Kernteams. | Web-App und Strapi-Admin-Panel |
+| **Betreiber:innen**  | –                      | z. B. die IT einer Schule oder Uni — installieren und pflegen die SMASCH-Plattform                  | Server                         |
+| **Entwickler:innen** | –                      | Erweitern den Code, oft mit Hilfe von KI                                                            | Code                           |
 
 Was jede Gruppe braucht:
 
@@ -199,12 +199,12 @@ Jede Seite bedient die Gruppen in einer eigenen Sektion, in fester Reihenfolge (
 [Aufbau einer Themenseite](write_page.md#2-aufbau-einer-themenseite)). Regeln für die Rollen:
 
 - **Admins & Redaktion sind eine Gruppe von Menschen mit 2 Anmeldungen:** das Strapi-Admin-Panel
-  (eigenes Konto, eigene Rollen), wo sie Vorlagen bauen und Inhalte pflegen, und die Web-App (ein
-  Konto mit Kontotyp „Admin"), wo sie alle Protopraktiken und Schulen sehen. Den Großteil ihrer
+  (eigenes Konto, eigene Rollen), wo sie Projektvorlagen bauen und Inhalte pflegen, und die Web-App (ein
+  Konto mit Kontotyp „Admin"), wo sie alle Projekte und Partner sehen. Den Großteil ihrer
   Arbeit erledigen sie im Strapi-Admin-Panel. Die Schritte eines Themas machen klar, wo sie passieren,
-  z. B. „Öffne im Strapi-Admin-Panel den **Content Manager**".
-- **Nicht diese Rolle:** Lehrkräfte mit Bearbeitungsrechten auf der Seite ihrer Schule (`editor` /
-  `admin`) und Lehrkräfte, denen eine Protopraktik gehört. Sie fallen unter die Rolle Lehrkräfte.
+  z. B. „Öffne im Strapi-Admin-Panel den **Inhalts-Manager**".
+- **Nicht diese Rolle:** Einzelmitglieder mit Bearbeitungsrechten auf der Seite ihres Partners (`editor` /
+  `admin`) und Einzelmitglieder, denen ein Projekt gehört. Sie fallen unter die Rolle Einzelmitglieder.
 - Faustregel: Wer nach der Nutzer:innen-Sektion aufhört zu lesen, hat trotzdem alles, was es für
   die Arbeit in der Oberfläche braucht — auch im Strapi-Admin-Panel.
 
@@ -289,10 +289,8 @@ das Issue verlinken. Ist der Bug behoben, verschwindet der Workaround.
 
 ## 7. Lizenz
 
-- Alles unter `docs/` steht unter
-  **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)** (Datei `docs/LICENSE`).
-  Schulen und Lehrkräfte dürfen die Texte und Bilder frei weiterverwenden und anpassen — sie müssen
-  SMASCH als Quelle nennen.
+- Alles unter `docs/` steht unter **[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de)** (Datei `docs/LICENSE`).
+  Dritte dürfen die Texte und Bilder frei weiterverwenden und anpassen — sie müssen SMASCH als Quelle nennen.
 - Der Code hat seine eigene Lizenz (`LICENSE` in der Repo-Wurzel). Code-Beispiele in der Doku
   dürfen zusätzlich unter der Code-Lizenz genutzt werden.
 - Wer zur Doku beiträgt, stimmt zu, dass der Beitrag unter CC BY 4.0 steht.
@@ -369,8 +367,8 @@ zusätzlich:
 
 Wenn du fertige Doku reviewst, halte dich an diese Vorgaben:
 
-Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Schulpartnerschaften mit einem
-Strapi-CMS. Die Doku wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
+Kontext: Die SMASCH-Plattform ist eine Web-App (Next.js) für Projektpartnerschaften über ein Strapi-CMS.
+Die Doku wird als Open Source veröffentlicht. Eine Seite mit „Zuletzt geprüft: noch nicht geprüft" und einer
 TODO-Sektion ist in diesem Stadium erwartet — melde das nicht als Befund.
 
 Schwerpunkt des Reviews: Ist das eine gute, lesbare, knappe und sauber aufgebaute Doku? **Kein**
@@ -380,7 +378,7 @@ tiefes Review der Richtigkeit. Du darfst die wichtigsten Aussagen stichprobenart
 
 Dimensionen des Reviews:
 
-1. Lesbarkeit und Einfache Sprache für die Zielgruppe jeder Sektion (Lehrkräfte sind keine
+1. Lesbarkeit und Einfache Sprache für die Zielgruppe jeder Sektion (Einzelmitglieder sind keine
    Technikleute; Satzlänge, Fachwörter, erklärte Begriffe, Ansprache).
 2. Knappheit: Füllwörter, Sektionen, die wegfallen oder zusammengelegt werden können.
 3. Aufbau und Fluss: Beantwortet das Kapitel die Fragen, die man erwarten würde? Ist die
@@ -393,7 +391,7 @@ Dimensionen des Reviews:
    fett und wortgleich.
 5. Einheitlichkeit über die Seiten: Begriffe (ein Wort pro Sache, wie im Glossar), Detailtiefe, wie
    Elemente der Oberfläche benannt werden, Linkstil.
-6. Nutzen für jede Zielgruppe: Kommt eine Lehrkraft allein mit der Nutzer:innen-Sektion zurecht?
+6. Nutzen für jede Zielgruppe: Kommt ein Einzelmitglied allein mit der Nutzer:innen-Sektion zurecht?
    Findet jemand, der neu im Code ist, schnell die richtigen Dateien? Fehlen naheliegende Fragen?
 7. Barrierefreiheit der Doku selbst: Linktexte, die ohne Zusammenhang verständlich sind, Tabellen
    oder Listen, Überschriftenebenen, Screenshot-Platzhalter, die später Alt-Text brauchen.
@@ -463,14 +461,14 @@ Die Entscheidungen zum Format einer Seite stehen in
 
 | Entscheidung                                                   | Warum                                                                                             |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Schulen, die die SMASCH-Plattform zuerst nutzen, arbeiten auf Deutsch.       |
+| Deutsch ist die Quelle, Übersetzungen folgen                   | Das Kernteam und die Personen, die die SMASCH-Plattform zuerst nutzen, arbeiten auf Deutsch.      |
 | Ordner auf oberster Ebene englisch, Kapitel und Seiten deutsch | Die Struktur ist international lesbar, der Inhalt entsteht auf Deutsch.                           |
 | Alle Sprachen nutzen die Ordner- und Dateinamen von `de/`      | Übersetzungspaare sind leicht zu finden, Dateipfade bleiben gleich.                               |
 | Nach Themen ordnen, nicht nach Repos                           | Leser:innen suchen mit einer Frage, nicht nach Web-App oder CMS.                                  |
 | Eine Datei pro Thema für alle Zielgruppen                      | Ein Datum bei `Zuletzt geprüft` statt drei. Wer liest, sieht, dass es tiefer geht.                |
 | Jedes Kapitel ist ein Ordner                                   | Wächst ein Kapitel, brechen keine Links.                                                          |
 | Admins & Redaktion sind eine Nutzer:innen-Rolle                | Das Strapi-Admin-Panel ist eine Oberfläche, kein Code. Auch Menschen ohne Technik nutzen es.      |
-| Doku unter CC BY 4.0                                           | Schulen dürfen sie frei nachnutzen. Passt zu jeder Code-Lizenz.                                   |
+| Doku unter CC BY 4.0                                           | Alle dürfen sie frei nachnutzen. Passt zu jeder Code-Lizenz.                                      |
 | Die Prüfungen testen die Struktur, nicht alles                 | Sprache und Inhalt beurteilen Menschen besser. Zu strenge Regeln bremsen das Schreiben.           |
 | Sicherheitslücken und akzeptierte Risiken bleiben intern       | Die Doku ist öffentlich.                                                                          |
 | Seiten von einer KI beginnen als „noch nicht geprüft"          | Nur ein Mensch kann die Schritte in der laufenden App ausprobieren.                               |

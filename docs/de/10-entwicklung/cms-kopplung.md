@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-11-02
 
 Web-App und CMS teilen sich keinen Code. Trotzdem müssen an vielen Stellen beide Seiten
 zusammenpassen: Die Web-App fragt nach Feldern, die das CMS kennen muss, und schickt Daten, die
@@ -32,8 +32,8 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
 | --------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | UIDs der Bausteine          | `src/types/BuildingBlock/domain/building-block.ts` (`BuildingBlockType`)                                | `src/api/tab/content-types/tab/schema.json` (Dynamische Zone `content`)                                                                                                                                                                        |
 | `populate` der Tabs         | nichts: `src/api/tabs/fetchTabs.ts` schickt kein `populate`. Das Mapping in `src/types/Tab` muss passen | `src/features/building-blocks/registry.js`                                                                                                                                                                                                     |
-| `populate` der Protopraktik | `src/api/protopractices/fetchProtopractices.ts` (`fullProtopracticePopulate`), `usePPMembers.ts`        | `src/api/protopractic/services/readScope.js` (`PROTOPRACTICE_POPULATE`)                                                                                                                                                                        |
-| `populate` der Schule       | `src/api/schools/fetchSchools.ts`, `PPStepParticipants.tsx`                                             | `src/api/school/services/readScope.js` (`SCHOOL_POPULATE`)                                                                                                                                                                                     |
+| `populate` des Projekts     | `src/api/protopractices/fetchProtopractices.ts` (`fullProtopracticePopulate`), `usePPMembers.ts`        | `src/api/protopractic/services/readScope.js` (`PROTOPRACTICE_POPULATE`)                                                                                                                                                                        |
+| `populate` des Partners     | `src/api/schools/fetchSchools.ts`, `PPStepParticipants.tsx`                                             | `src/api/school/services/readScope.js` (`SCHOOL_POPULATE`)                                                                                                                                                                                     |
 | `populate` der Konten       | `src/api/users/fetchUsers.ts` und jeder Aufruf von `fetchCurrentUser`                                   | `src/features/users/restrictUserQuery.js` (`USER_POPULATE`, `ME_POPULATE`)                                                                                                                                                                     |
 | Endpunkte                   | `constants.ts` (`enum Endpoint`, `getStrapiEndpoint`)                                                   | `src/api/building-block/routes/building-block.js`, `src/api/pupil-group/routes/pupil-group.js`, `src/api/filemover/routes/filemover.js`; Schreibrouten für Konten in `src/extensions/users-permissions/strapi-server.js` (`USER_WRITE_ROUTES`) |
 | Felder des eigenen Profils  | `src/types/User/remote/user.ts` (`ROwnProfileBody`), `mapEditUserForm.ts`, `WelcomeModal.tsx`           | `src/features/users/updateOwnProfile.js` (`WRITABLE_FIELDS`)                                                                                                                                                                                   |
@@ -47,30 +47,17 @@ Faustregel: **Was in `tab.content` landet, ist geteilter Vertrag.**
 <summary>Technische Details: Warum das CMS das <code>populate</code> der Tabs allein festlegt</summary>
 
 Das Register `registry.js` speist jeden Lesezugriff auf Tabs, alle Endpunkte der Bausteine und das
-Kopieren von Vorlagen. Der Tab-Controller ignoriert das `populate` der Anfrage. So gibt es für die
+Kopieren von Projektvorlagen. Der Tab-Controller ignoriert das `populate` der Anfrage. So gibt es für die
 Form eines Tabs nur eine Quelle. `fetchTabs.test.ts` prüft, dass die Web-App wirklich keins
 schickt.
 
 </details>
 
-## Wo Felder still wegfallen oder abgelehnt werden
-
-> Viele Fehler zwischen Web-App und CMS erzeugen keine Fehlermeldung: Dann fehlt nur ein Feld.
-> Ein unerlaubtes Feld in einer Schreibanfrage wird dagegen abgelehnt.
-
-- **`populate` ist eine Allowlist.** Lesezugriffe auf Protopraktiken, Schulen und Konten kürzen
-  jedes `populate` auf ihre Liste. Ein neuer Pfad in der Web-App ohne Eintrag im CMS kommt nicht
-  an.
-- **Profilfelder sind eine Allowlist mit Fehler.** `PUT /users/me` antwortet auf jedes Feld
-  außerhalb von `WRITABLE_FIELDS` mit 400 und nennt das Feld. Ein neues Feld ist schreibgeschützt,
-  bis es auf der Liste steht.
-- **Unbekannte Bausteine fallen weg.** Schickt das CMS einen Baustein, den `BuildingBlockType`
-  nicht kennt, lässt `mapBuildingBlocks` ihn weg. Fehlt nur der Fall in `ProtopracticeTab.tsx`,
-  ist er gemappt, erscheint aber nicht.
-
 ## Rezept: Neuer Baustein
 
-1. Leg das Schema der Komponente unter `code/cms/src/components/building-block/` an.
+1. Leg die Komponente im **Inhaltstyp-Editor** (Content-Type Builder) des Strapi-Admin-Panels an.
+   Im `develop`-Modus schreibt Strapi daraus das Schema unter
+   `code/cms/src/components/building-block/`.
 2. Trag die UID in die Dynamische Zone `content` in
    `code/cms/src/api/tab/content-types/tab/schema.json` ein.
 3. Trag den Baustein in das Register `code/cms/src/features/building-blocks/registry.js` ein. Es
@@ -82,16 +69,35 @@ schickt.
    `code/web/src/types/BuildingBlock/mapping/mapBuildingBlocks.ts`.
 6. Ergänze den Fall in `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`.
 7. Prüfen: `npm test` im CMS (`registry.test.js` prüft das Register gegen die Schemas) und in der
-   Web-App (`mapBuildingBlocks.test.ts`). Leg den Baustein in einer Vorlage an und öffne eine
-   Protopraktik daraus.
+   Web-App (`mapBuildingBlocks.test.ts`). Leg den Baustein in einer Projektvorlage an und öffne ein
+   Projekt daraus.
 
 ## Fallen
 
+> Manche dieser Fehler erzeugen keine Fehlermeldung: Das CMS lässt dann still ein Feld oder einen
+> Baustein weg. Passt eine Änderung nicht zusammen, prüf zuerst, ob beide Seiten sie kennen.
+
+- **`populate` ist eine Allowlist** — Was passiert: Ein `populate`-Pfad der Web-App, der im CMS
+  nicht auf der Liste steht, kommt ohne Fehler nicht an; das Feld fehlt still. Warum: Lesezugriffe
+  auf Projekte, Partner und Konten kürzen jedes `populate` auf ihre Allowlist. Mit `populate`
+  sagt die Web-App dem CMS, welche Relationen und Komponenten es mitliefern soll — ohne `populate`
+  liefert Strapi sie nicht mit
+  ([Strapi-Doku: Populate & Select](https://docs.strapi.io/cms/api/rest/populate-select)). Was tun:
+  Den Pfad in beiden Paketen eintragen (siehe die Tabelle oben).
 - **Skalares Feld in `populate`** — Was passiert: Das CMS antwortet mit 400
   `Invalid key … at content.…`. Die Meldung nennt den Wurzelknoten der Dynamischen Zone, nicht
   den schuldigen Pfad. Warum: Seit Strapi 5.51 prüft der Query-Validator, dass `populate` nur
   Relationen und Komponenten nennt. Was tun: Nur Relationen und Komponenten populieren. Felder
   innerhalb einer Komponente kommen mit, wenn du die Komponente populierst.
+- **Neues Profilfeld nicht in `WRITABLE_FIELDS`** — Was passiert: `PUT /users/me` lehnt die ganze
+  Anfrage mit 400 ab und nennt das Feld; das Feld bleibt schreibgeschützt. Anders als bei den
+  stillen Allowlists ist dieser Fall also laut. Warum: Das CMS nimmt über `PUT /users/me` nur
+  Felder aus der Allowlist `WRITABLE_FIELDS` an. Was tun: Das Feld im CMS zu `WRITABLE_FIELDS`
+  hinzufügen.
+- **Unbekannter Baustein** — Was passiert: Der Baustein erscheint ohne Fehler nicht im
+  Projekt. Warum: Kennt `BuildingBlockType` den Baustein nicht, lässt `mapBuildingBlocks` ihn
+  weg; fehlt nur der Fall in `ProtopracticeTab.tsx`, ist er gemappt, erscheint aber trotzdem nicht.
+  Was tun: Den Baustein überall ergänzen — siehe Rezept „Neuer Baustein".
 - **Upload-Typ nur auf einer Seite erlaubt** — Was passiert: Die Web-App lässt die Datei zu, das
   CMS lehnt sie ab, oder umgekehrt. Warum: Die erlaubten Typen und die Deny-Liste stehen gespiegelt
   in beiden Paketen. SVG, HTML, XML und JS stehen auf der Deny-Liste, weil das CMS Uploads von seiner
@@ -99,8 +105,8 @@ schickt.
   `src/components/building-block/*.json` zusammen ändern.
 - **Upload-Ordner nach einem Titel benannt** — Was passiert: Niemand darf die Datei später löschen
   oder verschieben. Warum: `upload-ownership.js` leitet die Rechte aus dem Namen des Unterordners
-  ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId der Schule>`,
-  `protopracticesImages/<documentId der Protopraktik>`. Was tun: Unterordner immer nach der ID
+  ab: `profilePictures/<numerische userId>`, `schoolPictures/<documentId des Partners>`,
+  `protopracticesImages/<documentId des Projekts>`. Was tun: Unterordner immer nach der ID
   benennen.
 
 ## KI-Prompts
@@ -122,8 +128,8 @@ zuerst Schema, Dynamische Zone und Register im CMS, dann Typ, Mapper und Anzeige
 
 **Vor dem Release:**
 
-- [ ] „Rezept: Neuer Baustein": auf das Rezept in `03-bausteine/README.md` verlinken oder es
-      dorthin umziehen, sobald das Kapitel existiert.
+- [ ] „Rezept: Neuer Baustein": auf das Rezept in `03-bausteine/README.md` umziehen, sobald das
+      Kapitel existiert.
 - [ ] „Die Listen, die beide Seiten pflegen", Upload-Zeilen: auf `06-uploads-und-bilder/`
       verlinken, sobald es existiert.
 

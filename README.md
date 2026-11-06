@@ -1,7 +1,6 @@
 # SMASCH-Plattform
 
-> Eine Plattform, auf der zwei Partnerschulen gemeinsam an Projekten der
-> Schulentwicklung arbeiten, über Orts- und Sprachgrenzen hinweg.
+> Ein Forschungsprojekt, auf dek zwei Partnerschulen gemeinsam an Projekten der arbeiten können, über Orts- und Sprachgrenzen hinweg.
 
 Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
 sich in einer Kultur der Digitalität zurechtzufinden und sie selbst mitzugestalten.
@@ -66,7 +65,7 @@ npm run dev              # http://localhost:3001
 # CMS (Podman)
 cd code/cms
 cp .env.example .env     # Werte eintragen
-./localUp.sh             # Strapi-Admin unter http://localhost:1339/admin
+./localUp.sh             # Strapi-Admin unter http://localhost:1339
 ```
 
 Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
@@ -75,13 +74,13 @@ Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
 
 ## Hier anfangen
 
-| Wer bist du?                                   | Hier anfangen                                                        |
-| ---------------------------------------------- | -------------------------------------------------------------------- |
-| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                      |
-| **Lehrkräfte und Schulen**                     | [02 Erste Protopraktik](docs/de/02-erste-protopraktik/README.md)     |
-| **Admins & Redaktion** (Vorlagen, Inhalte)     | [04 Vorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md) |
-| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                                 |
-| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)                   |
+| Wer bist du?                                   | Hier anfangen                                                               |
+| ---------------------------------------------- | --------------------------------------------------------------------------- |
+| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                             |
+| **Lehrkräfte und Schulen**                     | [02 Erstes Projekt](docs/de/02-erstes-projekt/README.md)                    |
+| **Admins & Redaktion** (Vorlagen, Inhalte)     | [04 Projektvorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md) |
+| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                                        |
+| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)                          |
 
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
@@ -107,7 +106,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 **Vor dem Release:**
 
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
-      (`images/00-ueberblick/protopraktik-raum.png`, Alt-Text ergänzen). (→ Aliena)
+      (`images/00-ueberblick/projekt-raum.png`, Alt-Text ergänzen). (→ Aliena)
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken. (→ Birte/Milan)
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren. (→ Birte/Milan)
