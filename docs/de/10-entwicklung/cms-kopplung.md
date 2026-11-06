@@ -2,7 +2,7 @@
 
 > **Für:** Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-11-02
 
 Web-App und CMS teilen sich keinen Code. Trotzdem müssen an vielen Stellen beide Seiten
 zusammenpassen: Die Web-App fragt nach Feldern, die das CMS kennen muss, und schickt Daten, die
@@ -52,24 +52,11 @@ schickt.
 
 </details>
 
-## Was das CMS still verwirft
-
-> Viele Fehler zwischen Web-App und CMS erzeugen keine Fehlermeldung. Das CMS lässt dann nur ein
-> Feld weg.
-
-- **`populate` ist eine Allowlist.** Lesezugriffe auf Protopraktiken, Schulen und Konten kürzen
-  jedes `populate` auf ihre Liste. Ein neuer Pfad in der Web-App ohne Eintrag im CMS kommt nicht
-  an.
-- **Profilfelder sind eine Allowlist mit Fehler.** `PUT /users/me` antwortet auf jedes Feld
-  außerhalb von `WRITABLE_FIELDS` mit 400 und nennt das Feld. Ein neues Feld ist schreibgeschützt,
-  bis es auf der Liste steht.
-- **Unbekannte Bausteine fallen weg.** Schickt das CMS einen Baustein, den `BuildingBlockType`
-  nicht kennt, lässt `mapBuildingBlocks` ihn weg. Fehlt nur der Fall in `ProtopracticeTab.tsx`,
-  ist er gemappt, erscheint aber nicht.
-
 ## Rezept: Neuer Baustein
 
-1. Leg das Schema der Komponente unter `code/cms/src/components/building-block/` an.
+1. Leg die Komponente im **Inhaltstyp-Editor** (Content-Type Builder) des Strapi-Admin-Panels an.
+   Im `develop`-Modus schreibt Strapi daraus das Schema unter
+   `code/cms/src/components/building-block/`.
 2. Trag die UID in die Dynamische Zone `content` in
    `code/cms/src/api/tab/content-types/tab/schema.json` ein.
 3. Trag den Baustein in das Register `code/cms/src/features/building-blocks/registry.js` ein. Es
@@ -86,11 +73,30 @@ schickt.
 
 ## Fallen
 
+> Manche dieser Fehler erzeugen keine Fehlermeldung: Das CMS lässt dann still ein Feld oder einen
+> Baustein weg. Passt eine Änderung nicht zusammen, prüf zuerst, ob beide Seiten sie kennen.
+
+- **`populate` ist eine Allowlist** — Was passiert: Ein `populate`-Pfad der Web-App, der im CMS
+  nicht auf der Liste steht, kommt ohne Fehler nicht an; das Feld fehlt still. Warum: Lesezugriffe
+  auf Protopraktiken, Schulen und Konten kürzen jedes `populate` auf ihre Allowlist. Mit `populate`
+  sagt die Web-App dem CMS, welche Relationen und Komponenten es mitliefern soll — ohne `populate`
+  liefert Strapi sie nicht mit
+  ([Strapi-Doku: Populate & Select](https://docs.strapi.io/cms/api/rest/populate-select)). Was tun:
+  Den Pfad in beiden Paketen eintragen (siehe die Tabelle oben).
 - **Skalares Feld in `populate`** — Was passiert: Das CMS antwortet mit 400
   `Invalid key … at content.…`. Die Meldung nennt den Wurzelknoten der Dynamischen Zone, nicht
   den schuldigen Pfad. Warum: Seit Strapi 5.51 prüft der Query-Validator, dass `populate` nur
   Relationen und Komponenten nennt. Was tun: Nur Relationen und Komponenten populieren. Felder
   innerhalb einer Komponente kommen mit, wenn du die Komponente populierst.
+- **Neues Profilfeld nicht in `WRITABLE_FIELDS`** — Was passiert: `PUT /users/me` lehnt die ganze
+  Anfrage mit 400 ab und nennt das Feld; das Feld bleibt schreibgeschützt. Anders als bei den
+  stillen Allowlists ist dieser Fall also laut. Warum: Das CMS nimmt über `PUT /users/me` nur
+  Felder aus der Allowlist `WRITABLE_FIELDS` an. Was tun: Das Feld im CMS zu `WRITABLE_FIELDS`
+  hinzufügen.
+- **Unbekannter Baustein** — Was passiert: Der Baustein erscheint ohne Fehler nicht in der
+  Protopraktik. Warum: Kennt `BuildingBlockType` den Baustein nicht, lässt `mapBuildingBlocks` ihn
+  weg; fehlt nur der Fall in `ProtopracticeTab.tsx`, ist er gemappt, erscheint aber trotzdem nicht.
+  Was tun: Den Baustein überall ergänzen — siehe Rezept „Neuer Baustein".
 - **Upload-Typ nur auf einer Seite erlaubt** — Was passiert: Die Web-App lässt die Datei zu, das
   CMS lehnt sie ab, oder umgekehrt. Warum: Die erlaubten Typen und die Deny-Liste stehen gespiegelt
   in beiden Paketen. Was tun: `uploadPolicy.ts` und `upload-types.js` zusammen ändern. SVG, HTML,
@@ -120,8 +126,8 @@ zuerst Schema, Dynamische Zone und Register im CMS, dann Typ, Mapper und Anzeige
 
 **Vor dem Release:**
 
-- [ ] „Rezept: Neuer Baustein": auf das Rezept in `03-bausteine/README.md` verlinken oder es
-      dorthin umziehen, sobald das Kapitel existiert.
+- [ ] „Rezept: Neuer Baustein": auf das Rezept in `03-bausteine/README.md` umziehen, sobald das
+      Kapitel existiert.
 - [ ] „Die Listen, die beide Seiten pflegen", Upload-Zeilen: auf `06-uploads-und-bilder/`
       verlinken, sobald es existiert.
 

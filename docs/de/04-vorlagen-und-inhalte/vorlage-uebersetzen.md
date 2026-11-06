@@ -98,6 +98,10 @@ Zum Schluss veröffentlichst du die Vorlage in jeder Sprache, wie in
 [Die Vorlage veröffentlichen](vorlage-erstellen.md#schritt-6-die-vorlage-veröffentlichen)
 beschrieben.
 
+Prüf danach, dass die Vorlage in allen 3 Sprachen vollständig und gleich aufgebaut ist: Starte in
+der Web-App eine Protopraktik aus deiner Vorlage und wechsle dort die Sprache. Tabs, Bausteine und
+Texte erscheinen dann in jeder Sprache — so, wie Lehrkräfte und Schülergruppen sie sehen.
+
 ### Später einen Baustein hinzufügen
 
 > Die Aktion zum Kopieren hilft dir nur beim ersten Mal. Kommt später ein Baustein dazu, fügst du

@@ -2,7 +2,7 @@
 
 > **Für:** Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
-> **Zuletzt geprüft:** noch nicht geprüft
+> **Zuletzt geprüft:** 2026-11-02
 
 Wer darf auf der SMASCH-Plattform was sehen und ändern? Das hängt vom Konto ab und von der Rolle, die es hat.
 Die Plattform hat 2 Arten von Konten: Konten für die Web-App und Konten für das

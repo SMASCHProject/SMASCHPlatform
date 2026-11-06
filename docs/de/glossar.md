@@ -41,9 +41,9 @@ Container, einen pro Schule. Im Code: `postContainer`, `postItContainer`, `meeti
 
 ## DeepL
 
-Ein Übersetzungsdienst im Internet. Die [SMASCH-Plattform](#smasch-plattform) schickt ihm Texte von
-Nutzer:innen, wenn jemand auf **Übersetzen** klickt. Wer die Plattform betreibt, braucht dafür einen
-eigenen Schlüssel von DeepL.
+Ein Dienst, der Texte automatisch übersetzt. Die [SMASCH-Plattform](#smasch-plattform) schickt ihm
+Texte von Nutzer:innen, wenn jemand auf **Übersetzen** klickt. Wer die Plattform betreibt, braucht
+dafür einen eigenen Schlüssel von [DeepL](https://www.deepl.com/).
 
 ## Gruppenkonto
 
@@ -96,7 +96,7 @@ Die Anmeldung einer Person in der [Web-App](#web-app). Die SMASCH-Plattform spei
 Das Forschungs- und Entwicklungsprojekt „Smarte Schulen" und seine Idee: Schulen gestalten ihre
 Organisation und ihren Unterricht in einer Kultur der Digitalität gemeinsam. Aus dem Projekt ist die
 [SMASCH-Plattform](#smasch-plattform) entstanden. Geht es um die Software, schreiben wir immer
-„SMASCH-Plattform".
+„SMASCH-Plattform". Mehr zum Projekt: [smasch.eu](https://smasch.eu/).
 
 ## SMASCH-Plattform
 

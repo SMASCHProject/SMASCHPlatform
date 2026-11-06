@@ -35,9 +35,6 @@ Für den ersten Start ohne Konfiguration ist später das Kapitel „01 Schnellst
     npm install
     ```
 
-    Nach der Installation läuft `postinstall` automatisch (`patch-package`). Zurzeit gibt es keine
-    Patches, der Schritt tut also nichts.
-
 ## Umgebungsvariablen (.env)
 
 > Die App liest ihre Konfiguration aus einer Datei `.env` in `code/web`.
