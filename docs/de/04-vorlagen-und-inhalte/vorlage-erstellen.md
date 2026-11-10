@@ -33,6 +33,10 @@ Jede Projektvorlage gibt es auf Deutsch, Englisch und Polnisch. Bau zuerst die d
 fertig. Wie du sie danach übersetzt, steht in
 [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md).
 
+
+<img width="1140" height="1232" alt="mermaid-diagram-4" src="https://github.com/user-attachments/assets/f6d3768d-fe1d-46f3-9361-bdac25840f4b" />
+
+
 ### Bevor du anfängst
 
 > Du brauchst ein Konto im Strapi-Admin-Panel und einen Plan, wie deine Projektvorlage aussehen soll.
