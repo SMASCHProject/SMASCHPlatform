@@ -22,8 +22,9 @@
             "target": "api::tab.tab"
         },
         "identifier": {
-            "type": "string",
-            "unique": true,
+            "type": "uid",
+            "targetField": "name",
+            "required": true,
             "pluginOptions": {
                 "i18n": {
                     "localized": false
