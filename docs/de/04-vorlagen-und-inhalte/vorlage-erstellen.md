@@ -33,6 +33,10 @@ Jede Projektvorlage gibt es auf Deutsch, Englisch und Polnisch. Bau zuerst die d
 fertig. Wie du sie danach übersetzt, steht in
 [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md).
 
+
+<img width="1140" height="1232" alt="mermaid-diagram-4" src="https://github.com/user-attachments/assets/f6d3768d-fe1d-46f3-9361-bdac25840f4b" />
+
+
 ### Bevor du anfängst
 
 > Du brauchst ein Konto im Strapi-Admin-Panel und einen Plan, wie deine Projektvorlage aussehen soll.
@@ -118,27 +122,11 @@ die SMASCH-Plattform nicht in neue Projekte.
 
 **Redaktionelle Bausteine** — du schreibst den ganzen Inhalt:
 
-| Baustein                | Was er zeigt                                   | Was du ausfüllst                                                        |
-| ----------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
-| **BB Text**             | einen Text                                     | `blockDescription`                                                      |
-| **BB Media**            | Bilder, Videos oder Audios mit Unterschrift    | `media`, `subtitle`                                                     |
-| **BB DocumentDownload** | Dateien zum Herunterladen, z. B. PDFs          | `media`                                                                 |
-| **BB Accordion**        | Einträge zum Auf- und Zuklappen                | je Eintrag unter `accordions`: `accordionTitle`, `accordionText`        |
-| **BB Timeline**         | eine Zeitleiste                                | je Punkt unter `timelinePoint`: `textLeft`, `textRight`                 |
-| **BB 360 Video**        | ein Video, in dem man sich rundum umsieht      | `video` (Pflicht), `poster`, `initialPitch`, `initialYaw`, `autoRotate` |
-| **BB H5P**              | einen eingebetteten H5P-Inhalt, z. B. ein Quiz | `content`, `subtitle`                                                   |
 
-**Boards** — du legst nur die Struktur an, die Inhalte kommen später:
 
-| Baustein                   | Was er zeigt                                       | Was du anlegst                                                                                      |
-| -------------------------- | -------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **BB PostBoard**           | Beiträge mit Text, Bildern und Links               | 1 oder 2 Einträge unter `postContainer`, je mit `settings` und Abschnitten unter `postSections`     |
-| **BB PostItBoard**         | eine Wand mit Post-its                             | 1 oder 2 Einträge unter `postItContainer`, je mit `settings` und Abschnitten unter `postItSections` |
-| **BB MeetingBoard**        | Ankündigungen von [Terminen](../glossar.md#termin) | 1 oder 2 Einträge unter `meetingContainer`, ohne `settings`                                         |
-| **BB Reflection Question** | Fragen, die Teilnehmer:innen beantworten           | 1 oder 2 Einträge unter `questionsContainer`, je mit `settings` und Fragen unter `questions`        |
+<img width="1600" height="1230" alt="SMASCH_Strapi_Building_Blocks" src="https://github.com/user-attachments/assets/dd1c5197-41df-4dc7-ad73-51bb469e97c8" />
 
-Jeder Abschnitt hat einen `sectionTitle`. Jede Frage steht im Feld `question`. Lass Beiträge,
-Post-its, Termine und Antworten in der Projektvorlage leer.
+
 
 ### Ein Board für beide Partner oder eines pro Partner
 

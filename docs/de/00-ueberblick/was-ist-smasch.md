@@ -6,29 +6,31 @@
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes als eine transnationale digitalitätsorientierte Schulentwicklungsplattform entstanden.
 Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
 Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
-dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
-In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
+dem transnationalen Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 
+
+
 ## Für Nutzer:innen
 
-### Hintergrund und pädagogischer Ansatz
+### Hintergrund des SMASCH-Projektes 2025-2026 und pädagogischer Ansatz
 
-_Was ist SMASCH? Wie hängt Schulentwicklung mit Digitalität zusammen? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
+_Was war SMASCH? Wie hängt Schulentwicklung mit Digitalität zusammen? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
 
-SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2024-2026), das Schulen dabei
+SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2025-2026), das Schulen dabei
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
 kritisch-reflexiv zu gestalten.
 
+**Was unterscheidet Digitalisierung und Digitalität?**
 Digitalität beschreibt, wie eng digitale Technologien mit unserem Alltag, unseren Beziehungen
 und unserem Lernen verwoben sind – und wie sie diese verändern.
 
-SMASCH versteht Digitalität als gesellschaftliche und kulturelle Bedingung, in der analoge und
+Das SMASCH-Team versteht Digitalität als gesellschaftliche und kulturelle Bedingung, in der analoge und
 digitale Praktiken eng miteinander verwoben sind. Damit verändern sich auch die Bedingungen
 schulischen Lernens und Zusammenlebens: Wissen wird gemeinschaftlich erzeugt, bestehende
 Wissenshierarchien werden hinterfragt und datenbasierte, algorithmische Infrastrukturen gewinnen an
@@ -39,35 +41,36 @@ sozialen, politischen und ökologischen Auswirkungen kritisch zu reflektieren. K
 im Schulalltag werden so mit der gemeinsamen Frage verbunden, welche Zukunft von Schule wir
 gestalten wollen.
 
-Schulentwicklung verstehen wir als langfristigen, partizipativen Prozess:
-Ausgehend von der Frage„Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
+Schulentwicklung meint einen langfristigen, partizipativen Prozess:
+Ausgehend von der Frage „Welche Schule wollen wir?" / „Wie verändert sich Schule durch digitale Technologien bzw. eine
 Kultur der Digitalität und wie können wir diesen Wandel passend zu unserer Schule gestalten?"
-entwickeln Beteiligte gemeinsame Vorstellungen, erproben Veränderungen im Alltag und reflektieren
+entwickelten Beteiligte im Rahmen der zweijährigen Projektlaufzeit gemeinsame Vorstellungen, erprobten Veränderungen im Alltag und reflektierten
 deren Wirkungen.
 
 Der Austausch zwischen Schulen, auch über Ländergrenzen hinweg, eröffnet neue Perspektiven und macht
 unterschiedliche Erfahrungen für die eigene Entwicklung nutzbar. Schulen stehen gerade bei
 Fragen der Digitalität oft unabhängig vom nationalen Kontext vor denselben Fragen.
 
-Eine zentrale Rolle spielten während der Projektlaufzeit sogenannte Protopraktiken: offene Vorschläge für Unterricht und
+Eine zentrale Rolle spielten während der Projektlaufzeit sog. "Protopraktiken": offene Vorschläge für Unterricht und
 Schulentwicklung, die an bestehende Praktiken anknüpften und vor Ort erprobt, angepasst und
 weiterentwickelt wurden. Sie boten Orientierung und Gestaltungsspielraum, statt fertige Lösungen oder sogenannte Blaupausen
 vorzugeben. So verband SMASCH konkrete pädagogische Praxis mit der kritischen Auseinandersetzung
 darüber, wie Technologien Bildung prägen und wie Schulgemeinschaften diese Entwicklung selbst
 mitgestalten können.
 
-### Was die Plattform ermöglicht
+### Was die SMASCH-Plattform ermöglicht - vor allem ab jetzt und für alle Interessierten!
 
-_Welche Funktionen gibt es tatsächlich? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
+_Welche Funktionen gibt es? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
 
-Die Plattform ermöglicht Partnern, aber auch anderen Gruppen, gemeinsam an Themen der (digital-reflexiven) Unterrichts- und
-Schulentwicklung zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Sie
-verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und
+Die Plattform ermöglicht **Partnern, aber auch anderen Gruppen,** gemeinsam an Themen zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Die Plattform
+verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und internationalen sprachlichen
 Übersetzung.
 
-<img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
 
-Die folgende Übersicht der Funktionen (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
+<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
+
+
+Die **folgende Übersicht der Funktionen** (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
 
 | Funktion                                       | Was Nutzende konkret tun können                                                                                                                                                                                                      | Was dabei entsteht                                                                                                                                                                                                                                                                                |
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,7 +87,7 @@ Die folgende Übersicht der Funktionen (Features) basiert auf den Beschreibungen
 | Mehrsprachige Oberfläche                       | Nutzende wählen zwischen (aktuell) Englisch, Deutsch und Polnisch für die statischen Plattforminhalte.                                                                                                                               | Zugang zur Plattform in drei Sprachen.                                                                                                                                                                                                                                                            |
 | Übersetzung eigener Inhalte                    | Nutzende wählen eine Zielsprache und lösen über den Knopf **Übersetzen** die Übersetzung nutzergenerierter Inhalte aus.                                                                                                              | Übersetzte Beiträge, die den Austausch über Sprachgrenzen hinweg erleichtern. Jede Übersetzung starten Nutzende selbst mit dem Knopf. So bleibt die Mehrsprachigkeit sichtbar.                                                                                                                    |
 
-**Pädagogisch ermöglicht die Plattform damit vor allem vier Dinge:**
+**Die Plattform ermöglicht damit vor allem vier Dinge:**
 
 - **Gemeinsam entwickeln:** Partner bearbeiten ein Thema über mehrere Arbeitsphasen hinweg und
   bringen unterschiedliche Beteiligte zusammen.
@@ -98,9 +101,13 @@ Die folgende Übersicht der Funktionen (Features) basiert auf den Beschreibungen
   führen.
 
 Die unmittelbar entstehenden Ergebnisse sind also Beiträge, Bilder, Kommentare, Reflexionsantworten
-und Terminankündigungen. Zusammen können sie einen schulischen Entwicklungsprozess dokumentieren.
-Pädagogische Erkenntnisse und Veränderungen entstehen durch die Arbeit der Beteiligten mit diesen
+und Terminankündigungen. Zusammen können sie einen Entwicklungsprozess dokumentieren.
+Erkenntnisse und Veränderungen entstehen durch die Arbeit der Beteiligten mit diesen
 Inhalten.
+
+
+<img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
+
 
 ### Menschen, Rollen und Rechte
 
@@ -129,17 +136,19 @@ Verwalten müssen ergänzend anhand der technischen Rollen und Berechtigungen do
 
 ### Typische Anwendungsszenarien
 
-_Wie sieht die Nutzung im Bildungsalltag aus – vom Anlass bis zum Ergebnis?_
+_Wie sieht die Nutzung im (Bildungs)-Alltag aus – vom Anlass bis zum Ergebnis?_
 
-Die Plattform begleitet gemeinsame Prozesse im Bildungsalltag: Partner greifen eine konkrete Frage
+Die Plattform begleitet gemeinsame Prozesse: Partner greifen eine konkrete Frage
 oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. Aufgaben und
 Reflexionsfragen in den Projekträumen strukturieren diesen Prozess. Diese sind selbst im CMS
 (Content-Management-System) zu steuern und einzufügen.
 
+
+
 Zwei Tandempartner können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
 teilen und gemeinsam weiterdenken.
 
-Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases.
+**Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases - im Bildungsbereich.**
 
 1. **Eine Unterrichtsidee erproben und weiterentwickeln** – Zwei Partner möchten beispielsweise
    erkunden, wie sich Audioformate im Unterricht einsetzen lassen. Sie erarbeiten einen gemeinsamen
@@ -172,8 +181,7 @@ _Welche Funktionen lassen sich auf andere Kontexte übertragen? Was muss dafür 
 
 Die SMASCH-Plattform wurde für die Zusammenarbeit zwischen Schulen entwickelt. Ihre Grundfunktionen
 – **strukturierte Arbeitsräume, getrennte und gemeinsame Aufgabenbearbeitung, Beiträge, Kommentare,
-Reflexionsfragen und Übersetzungen** – lassen sich grundsätzlich auch für andere Bildungs- und
-Entwicklungsprozesse nutzen.
+Reflexionsfragen und Übersetzungen** – lassen sich grundsätzlich auch für andere Prozesse nutzen.
 
 Die folgenden Einsatzmöglichkeiten sind denkbare Übertragungen:
 
