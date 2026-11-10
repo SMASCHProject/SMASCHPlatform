@@ -8,6 +8,8 @@ module.exports = [
   'strapi::session',
   'strapi::favicon',
   'strapi::public',
+  // Before every controller: the read scopes only understand the v5 response shape.
+  'global::ignore-v4-response-format',
   {
     name: "strapi::body",
     config: {

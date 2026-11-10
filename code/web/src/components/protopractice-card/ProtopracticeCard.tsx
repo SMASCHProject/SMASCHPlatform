@@ -5,7 +5,7 @@ import { ROUTES } from '../../../constants';
 import { Body2, H6, LinkOverlay } from '../../styles';
 import { Protopractice } from '../../types/Protopractice';
 import { School } from '../../types/School';
-import { getTemplatePattern } from '../svgs/templatePattern';
+import { PPTemplateDefault } from '../svgs/PPTemplateDefault';
 import { ProtopracticeCardContainer } from './styles';
 
 interface Props extends CardProps {
@@ -20,7 +20,7 @@ interface Props extends CardProps {
 }
 
 export const ProtopracticeCard = ({ protopractice, headingLevel, ...cardProps }: Props) => {
-    const { documentId, template, title, schools } = protopractice;
+    const { documentId, title, schools } = protopractice;
 
     const school1 = schools.length > 0 ? schools[0] : undefined;
     const school2 = schools.length > 1 ? schools[1] : undefined;
@@ -37,7 +37,9 @@ export const ProtopracticeCard = ({ protopractice, headingLevel, ...cardProps }:
     // it neither focusable nor operable by keyboard.
     return (
         <ProtopracticeCardContainer component='article' {...cardProps}>
-            <CardMedia>{getTemplatePattern(template?.identifier)}</CardMedia>
+            <CardMedia>
+                <PPTemplateDefault />
+            </CardMedia>
             <Stack p={2} flex={1}>
                 <H6 component={`h${headingLevel}`} overflow={'ellipsis'}>
                     <LinkOverlay href={ROUTES.Protopractices + '/' + documentId}>

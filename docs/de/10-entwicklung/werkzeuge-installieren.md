@@ -11,8 +11,8 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
 | Tool                                                                    | Wofür                                                                      |
 | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
 | **[Git](https://git-scm.com)**                                          | Den Code klonen                                                            |
-| **[Node 24](https://nodejs.org)** und **[npm](https://www.npmjs.com/)** | Die Web-App bauen und starten                                              |
-| **[Podman](https://podman.io)** + Compose                               | Das CMS in Containern starten                                              |
+| **[Node 24](https://nodejs.org)** und **[npm](https://www.npmjs.com/)** | Die Web-App und die nativen CMS-Befehle ausführen                          |
+| **[Podman](https://podman.io)** + `podman-compose`                      | Das CMS in Containern starten                                              |
 | **Einen Editor**                                                        | Den Code lesen und ändern (z. B. [VS Code](https://code.visualstudio.com)) |
 | **Das Terminal**                                                        | Die Befehle in dieser Doku ausführen                                       |
 
@@ -34,7 +34,7 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     ```
 
-3. [Git](https://git-scm.com/), [Node](https://nodejs.org/), [Podman](https://podman-desktop.io) und den Code-Editor (hier [Visual Studio Code](https://code.visualstudio.com/)) installieren.
+3. [Git](https://git-scm.com/), [Node](https://nodejs.org/), [Podman](https://podman.io) und den Code-Editor (hier [Visual Studio Code](https://code.visualstudio.com/)) installieren.
 
     ```bash
     brew install git node podman podman-compose
@@ -65,15 +65,17 @@ Bevor du das CMS oder die Web-App einrichtest, installierst du ein paar Werkzeug
     winget install Microsoft.VisualStudioCode
     ```
 
-2. [Podman Desktop](https://podman-desktop.io) installieren. Es richtet Podman samt dem
-   WSL-2-Unterbau ein.
+2. [Podman Desktop](https://podman-desktop.io) installieren.
 
     ```powershell
     winget install RedHat.Podman-Desktop
     ```
 
-> **Achtung:** Node 24 muss passen, und Podman braucht unter Windows WSL 2. Prüfe beides, bevor du
-> weitermachst (siehe [Installation prüfen](#installation-prüfen)).
+Die übrigen Befehle dieser Seiten führst du unter Windows in **Git Bash** aus. Git Bash ist Teil
+von Git für Windows. Die `make`-Tipps in den Setup-Seiten sind optional.
+
+> **Achtung:** Node 24 muss passen, und Podman braucht unter Windows WSL 2 (das Windows-Subsystem für
+> Linux, Version 2). Prüfe beides, bevor du weitermachst (siehe [Installation prüfen](#installation-prüfen)).
 
 ## Installation prüfen
 
@@ -85,7 +87,17 @@ git --version
 node --version
 npm --version
 podman --version
+podman machine list
 podman-compose --version
+```
+
+## Repository klonen
+
+> Der Code von CMS und Web-App liegt in einem gemeinsamen Repository. Du lädst es einmal herunter.
+> Die Befehle auf den nächsten Seiten startest du in dem Ordner, in dem du es geklont hast.
+
+```bash
+git clone https://github.com/SMASCHProject/SMASCHPlatform.git
 ```
 
 ## Siehe auch
@@ -106,6 +118,8 @@ podman-compose --version
       Keiner ist in einer laufenden Umgebung getestet.
 - [ ] Windows: ob der winget-Name für Node 24 passt (`OpenJS.NodeJS` installiert die aktuelle
       Version) und ob Podman Desktop `podman-compose` mitbringt oder es extra installiert werden muss.
+- [ ] Windows: ob Podman Desktop WSL 2 selbst einrichtet oder ob WSL 2 vorher installiert sein muss
+      (siehe Achtung im Windows-Abschnitt).
 - [ ] macOS: ob `brew install node` eine mit Node 24 kompatible Version liefert oder ob die Doku
       `nvm` als Pflicht nennen sollte.
 - [ ] Ob `podman machine` Standardwerte für CPU und Speicher reichen oder ob die SMASCH-Plattform mehr braucht.

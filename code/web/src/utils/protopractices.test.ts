@@ -3,6 +3,7 @@ import { Protopractice, ProtopracticePOV } from '../types/Protopractice/domain/p
 import { ProtopracticeTemplate } from '../types/ProtopracticeTemplate';
 import { admin, mockLogger, pupil, teacher } from '../tests';
 import {
+    canRemoveEntry,
     getProtopracticePOV,
     getUserContainerPermissions,
     sortProtopractices,
@@ -77,15 +78,11 @@ describe('getProtopracticePOV', () => {
     });
 
     it('returns GuestSuperAdmin for a super-admin who is not a member', () => {
-        expect(getProtopracticePOV(admin({ id: 99 }), pp())).toBe(
-            ProtopracticePOV.GuestSuperAdmin
-        );
+        expect(getProtopracticePOV(admin({ id: 99 }), pp())).toBe(ProtopracticePOV.GuestSuperAdmin);
     });
 
     it('returns GuestTeacher for a teacher who is not a member', () => {
-        expect(getProtopracticePOV(teacher({ id: 99 }), pp())).toBe(
-            ProtopracticePOV.GuestTeacher
-        );
+        expect(getProtopracticePOV(teacher({ id: 99 }), pp())).toBe(ProtopracticePOV.GuestTeacher);
     });
 
     it('returns Unknown and logs for a pupil who is not a member', () => {
@@ -100,14 +97,18 @@ describe('userCanViewPP', () => {
     });
     it('lets a member view but not a stranger', () => {
         expect(userCanViewPP(teacher({ id: 5 }), pp({ members: [{ id: 5 }] as never }))).toBe(true);
-        expect(userCanViewPP(teacher({ id: 6 }), pp({ members: [{ id: 5 }] as never }))).toBe(false);
+        expect(userCanViewPP(teacher({ id: 6 }), pp({ members: [{ id: 5 }] as never }))).toBe(
+            false
+        );
     });
 });
 
 describe('userIsPPAdmin', () => {
     it('is true only for an owner', () => {
         expect(userIsPPAdmin(teacher({ id: 5 }), pp({ owners: [{ id: 5 }] as never }))).toBe(true);
-        expect(userIsPPAdmin(teacher({ id: 5 }), pp({ members: [{ id: 5 }] as never }))).toBe(false);
+        expect(userIsPPAdmin(teacher({ id: 5 }), pp({ members: [{ id: 5 }] as never }))).toBe(
+            false
+        );
     });
 });
 
@@ -167,5 +168,35 @@ describe('getUserContainerPermissions', () => {
         it('grants nothing editable when all flags are off', () => {
             expect(forPupil(true, true, {})).toEqual({ canEdit: false, canView: false });
         });
+    });
+});
+
+describe('canRemoveEntry', () => {
+    // Mirrors the CMS rule on deleting posts and post-its: teachers moderate and remove any entry,
+    // a group account only its own (the group shares one login, so "own" is the group's).
+    const OWN = { id: 5, username: 'Klasse 7b' };
+    const FOREIGN = { id: 1, username: 'Teacher' };
+
+    it.each([ProtopracticePOV.Admin, ProtopracticePOV.Member])(
+        'lets %s remove any entry',
+        (pov) => {
+            expect(canRemoveEntry(pov, 5, FOREIGN)).toBe(true);
+            expect(canRemoveEntry(pov, 5, undefined)).toBe(true);
+        }
+    );
+
+    it('lets a group account remove its own entry only', () => {
+        expect(canRemoveEntry(ProtopracticePOV.PupilsGroup, 5, OWN)).toBe(true);
+        expect(canRemoveEntry(ProtopracticePOV.PupilsGroup, 5, FOREIGN)).toBe(false);
+        expect(canRemoveEntry(ProtopracticePOV.PupilsGroup, 5, undefined)).toBe(false);
+    });
+
+    it.each([
+        ProtopracticePOV.Preview,
+        ProtopracticePOV.GuestSuperAdmin,
+        ProtopracticePOV.GuestTeacher,
+        ProtopracticePOV.Unknown
+    ])('lets %s remove nothing', (pov) => {
+        expect(canRemoveEntry(pov, 5, OWN)).toBe(false);
     });
 });

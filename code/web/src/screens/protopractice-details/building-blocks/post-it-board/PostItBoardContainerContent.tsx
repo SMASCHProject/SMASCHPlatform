@@ -18,7 +18,7 @@ import {
     PostItSection
 } from '../../../../types/BuildingBlock';
 import { ProtopracticePOV } from '../../../../types/Protopractice';
-import { getCookieValue, isPupilAccount } from '../../../../utils';
+import { canRemoveEntry, getCookieValue, isPupilAccount } from '../../../../utils';
 import { getUserContainerPermissions } from '../../../../utils/protopractices';
 import { getLanguageOfUGC } from '../../../../utils/translate';
 import { BuildingBlockContainerContent } from '../components/container/BuildingBlockContainerContent';
@@ -199,12 +199,19 @@ export const PostItBoardContainerContent = ({
     };
 
     const renderStickyNote = (postIt: PostIt, id: number) => {
-        const canApprove = canEdit && !postIt.isApproved && containerSettings.isAdminConfirm;
+        const canApprove =
+            (pov === ProtopracticePOV.Admin || pov === ProtopracticePOV.Member) &&
+            !postIt.isApproved &&
+            containerSettings.isAdminConfirm;
         return (
             <StickyNote
                 key={postIt.id}
                 postIt={postIt}
-                onDeletePost={canEdit ? (value) => onDeletePostIt(id, value) : undefined}
+                onDeletePost={
+                    canRemoveEntry(pov, user.id, postIt.author)
+                        ? (value) => onDeletePostIt(id, value)
+                        : undefined
+                }
                 onApprovePostIt={canApprove ? (value) => onApprovePostIt(id, value) : undefined}
                 shouldTranslatePostIts={shouldTranslatePostIts}
                 translationLanguage={translateLang}

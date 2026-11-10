@@ -14,7 +14,10 @@ jest.mock('@strapi/strapi', () => ({
 
 const controller = require('../../../../src/api/tab/controllers/tab');
 const { CONTENT_POPULATE } = require('../../../../src/api/tab/helpers/getFullPopulatedTab');
-const { findReadableTabIds } = require('../../../../src/api/tab/services/readScope');
+const {
+    findReadableTabIds,
+    findTeachersOnlyTabIds
+} = require('../../../../src/api/tab/services/readScope');
 const { getModel } = require('../../../support/realModels');
 
 const TEACHER = { id: 1, accountType: 'teacher' };
@@ -151,6 +154,33 @@ describe('findReadableTabIds', () => {
         const ids = await findReadableTabIds(1);
 
         expect([...ids].sort()).toEqual(['sub-hidden', 'tab-a']);
+    });
+});
+
+describe('findTeachersOnlyTabIds', () => {
+    it('returns the flagged tabs among the given ones and the subtabs below them', async () => {
+        global.strapi.db.query = dbQueryFrom({
+            'api::tab.tab': [
+                { documentId: 'tab-t', subtabs: [{ documentId: 'sub-t' }] },
+                { documentId: 'sub-flagged', subtabs: null }
+            ]
+        });
+
+        const ids = await findTeachersOnlyTabIds(['tab-a', 'tab-t', 'sub-flagged']);
+
+        expect([...ids].sort()).toEqual(['sub-flagged', 'sub-t', 'tab-t']);
+        const query = global.strapi.db.query.mock.results[0].value.findMany.mock.calls[0][0];
+        expect(query.where).toEqual({
+            isTeachersOnly: true,
+            documentId: { $in: ['tab-a', 'tab-t', 'sub-flagged'] }
+        });
+    });
+
+    it('does not query for an empty list', async () => {
+        const ids = await findTeachersOnlyTabIds([]);
+
+        expect(ids.size).toBe(0);
+        expect(global.strapi.db.query).not.toHaveBeenCalled();
     });
 });
 

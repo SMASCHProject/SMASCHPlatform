@@ -1,5 +1,5 @@
 import { Tab } from '../types/Tab';
-import { getAllSubTabIds, sortTabsAndSubtabs } from './tabs';
+import { getAllSubTabIds, resolveTabIndex, sortTabsAndSubtabs } from './tabs';
 
 // The tab-fetching path. getAllSubTabIds collects the sub-tab documentIds for a locale, falling
 // back to a tab's localized copy when the tab itself is in another language. sortTabsAndSubtabs
@@ -26,7 +26,11 @@ describe('getAllSubTabIds', () => {
     });
 
     it('uses the tab own subtabs when it has no localizations, even on locale mismatch', () => {
-        const t = tab({ locale: 'en', localizations: undefined, subtabs: [tab({ documentId: 's1' })] });
+        const t = tab({
+            locale: 'en',
+            localizations: undefined,
+            subtabs: [tab({ documentId: 's1' })]
+        });
         expect(getAllSubTabIds([t], 'de')).toEqual(['s1']);
     });
 
@@ -83,4 +87,25 @@ describe('sortTabsAndSubtabs', () => {
         const result = sortTabsAndSubtabs([parent], [fullParent]);
         expect(result[0].subtabs).toEqual([]);
     });
+});
+
+describe('resolveTabIndex', () => {
+    // A link addresses its tab by documentId: a group account sees fewer tabs than a teacher
+    // (no teachers-only ones), so a position would point at a different tab for it.
+    const tabs = [tab({ documentId: 'a' }), tab({ documentId: 'b' }), tab({ documentId: 'c' })];
+
+    it('finds the tab by its documentId', () => {
+        expect(resolveTabIndex('c', tabs)).toBe(2);
+    });
+
+    it('reads a number as the position, as links from before 2026-11 do', () => {
+        expect(resolveTabIndex('1', tabs)).toBe(1);
+    });
+
+    it.each([null, '', 'unknown', '3', '-1', '1.5'])(
+        'falls back to the first tab for %p',
+        (value) => {
+            expect(resolveTabIndex(value, tabs)).toBe(0);
+        }
+    );
 });

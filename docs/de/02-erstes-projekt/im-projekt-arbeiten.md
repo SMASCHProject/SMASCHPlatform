@@ -7,14 +7,15 @@
 Ein Projekt ist in [Tabs](../glossar.md#tab) aufgeteilt, so wie ein Buch in Kapitel. Jeder
 Tab enthält [Bausteine](../glossar.md#baustein): Texte, Videos und interaktive Boards. In den interaktiven Teilen arbeiten
 die Teilnehmer:innen beider Partner parallel. Diese Seite erklärt, wie du dich zurechtfindest und zeigt,
-was Projektverantworliche einstellen können, wer ein Board sieht und bearbeitet.
+wie Einzelmitglieder festlegen können, wer ein Board sieht und darauf schreibt.
 
 ## Für Nutzer:innen
 
 ### Zwischen Tabs wechseln
 
 Die Tabs stehen oben im Projekt. Klicke auf einen Tab, um ihn zu öffnen. Manche Tabs haben
-Untertabs. Sie erscheinen innerhalb ihres Muttertabs. Manche Tabs sind nur für Einzelmitglieder einsehbar, Gruppenkonten sehen diese Tabs dann nicht.
+Untertabs. Sie erscheinen innerhalb des übergeordneten Tabs. Manche Tabs sind nur für Einzelmitglieder
+einsehbar, Gruppenkonten sehen diese Tabs dann nicht.
 
 Der erste Tab zeigt außerdem die Teilnehmenden beider Partner. Mehr dazu steht unter
 [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md).
@@ -39,28 +40,36 @@ _Für: Einzelmitglieder_
 2. Schalte die Einstellungen ein oder aus.
 3. Klicke auf **Speichern**.
 
-| Einstellung                                                                                 | Was sie bewirkt                                                                                             |
-| ------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| **Sichtbar für Partner 1** / **Sichtbar für Partner 2**                                     | Ist der Schalter aus, sehen die Teilnehmer:innen dieses Partners **Verborgen** statt des Inhalts.           |
-| **Beiträge von Partner 1 sind möglich** / **Beiträge von Partner 2 sind möglich**           | Ist der Schalter aus, können die Teilnehmer:innen dieses Partners nicht auf das Board schreiben.            |
-| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards: Ein Einzelmitglied muss auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. |
+| Einstellung                                                                                 | Was sie bewirkt                                                                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sichtbar für Partner 1** / **Sichtbar für Partner 2**                                     | Ist der Schalter aus, sehen die Teilnehmer:innen dieses Partners **Verborgen** statt des Inhalts.                                                                                                                                                                                                                     |
+| **Beiträge von Partner 1 sind möglich** / **Beiträge von Partner 2 sind möglich**           | Ist der Schalter aus, können die Teilnehmer:innen dieses Partners nicht auf das Board schreiben.                                                                                                                                                                                                                      |
+| **Neue Beiträge müssen von einem Administrator bestätigt werden, bevor sie sichtbar sind.** | Auf Post-it-Boards muss ein Einzelmitglied auf **Bestätigen** klicken. Erst dann sehen andere das Post-it. Bestätigen kann jedes Einzelmitglied des Projekts, auch wenn die Einstellung „Administrator“ sagt. Beiträge von Gruppenkonten muss ein Einzelmitglied immer bestätigen, auch wenn die Einstellung aus ist. |
 
-Am Anfang sehen und schreiben beide Partner überall. Niemand muss etwas bestätigen. Partner 1 und
-Partner 2 sind die 2 Partner aus der Liste der Teilnehmenden. Die Einstellungen gelten nur für
-Gruppenkonten. Einzelmitglieder sehen und schreiben immer alles.
+Am Anfang sehen und schreiben beide Partner überall. Nur Beiträge von Gruppenkonten muss ein
+Einzelmitglied bestätigen. Partner 1 ist der Partner, der das Projekt angelegt hat. Partner 2 ist der gewählte
+Tandempartner. Die Einstellungen gelten nur für Gruppenkonten. Einzelmitglieder sehen und schreiben
+immer alles.
 
 ### Einen Baustein per QR-Code teilen
 
 Manche Bausteine haben den Button **QR Code für diesen Abschnitt anzeigen**. Die Teilnehmer:innen
-scannen den Code mit einem Tablet oder Handy. Dann landen sie direkt bei diesem Baustein. Vorher
-müssen sie sich mit ihrem Gruppenkonto anmelden.
+scannen den Code mit einem Tablet oder Handy.
+
+- **Sind sie schon angemeldet,** landen sie direkt bei diesem Baustein.
+- **Sind sie nicht angemeldet,** melden sie sich zuerst mit ihrem Gruppenkonto an. Danach öffnet
+  sich der richtige Tab. Den Baustein suchen sie dort selbst.
+
+Die Seite öffnet sich in der Sprache, in der du den QR-Code geöffnet hast. Die Teilnehmer:innen
+können sie danach im Menü oben wechseln. Ein QR-Code umgeht keine Rechte: Wer den Tab nicht sehen
+darf, sieht ihn auch über den Code nicht.
 
 ### Die Sprache wechseln
 
 Die Sprache wählst du im Menü oben. Jede Person sieht das Projekt in ihrer eigenen Sprache. So
 lesen die Teilnehmer:innen beider Partner es jeweils in ihrer Sprache. Texte, die Teilnehmer:innen
 schreiben, bleiben in ihrer Originalsprache. Klicke darunter auf **Übersetzen**. Dann liest du sie
-in deiner Sprache.
+in deiner Sprache. Dafür geht der Text an den Übersetzungsdienst [DeepL](../glossar.md#deepl).
 
 ## Für Entwickler:innen
 
@@ -72,14 +81,14 @@ in deiner Sprache.
 
 ### Wo liegt der Code?
 
-| Was                                | Datei                                                                              | Symbol                                                                 |
-| ---------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Detailansicht                      | `code/web/src/screens/protopractice-details/ProtopracticeDetailScreen.tsx`         | `ProtopracticeDetailsScreen`                                           |
-| Ein Tab mit seinen Bausteinen      | `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`  | `ProtopracticeTab`                                                     |
-| Button und Modal für Einstellungen | `code/web/src/screens/protopractice-details/building-blocks/components/container/` | `BuildingBlockContainerContent`, `BuildingBlockContainerSettingsModal` |
-| POV und Rechte auf Boards          | `code/web/src/utils/protopractices.ts`                                             | `getProtopracticePOV`, `getUserContainerPermissions`                   |
-| Einstellungen schreiben (CMS)      | `code/cms/src/api/building-block/services/container-settings.js`                   | –                                                                      |
-| Baustein-Register (CMS)            | `code/cms/src/features/building-blocks/registry.js`                                | –                                                                      |
+| Was                                | Datei                                                                              | Symbol                                                    |
+| ---------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Detailansicht                      | `code/web/src/screens/protopractice-details/ProtopracticeDetailScreen.tsx`         | `ProtopracticeDetailsScreen`                              |
+| Ein Tab mit seinen Bausteinen      | `code/web/src/screens/protopractice-details/building-blocks/ProtopracticeTab.tsx`  | `ProtopracticeTab`                                        |
+| Button und Modal für Einstellungen | `code/web/src/screens/protopractice-details/building-blocks/components/container/` | `BuildingBlockContainerContent`, `ContainerSettingsModal` |
+| POV und Rechte auf Boards          | `code/web/src/utils/protopractices.ts`                                             | `getProtopracticePOV`, `getUserContainerPermissions`      |
+| Einstellungen schreiben (CMS)      | `code/cms/src/api/building-block/services/container-settings.js`                   | –                                                         |
+| Baustein-Register (CMS)            | `code/cms/src/features/building-blocks/registry.js`                                | –                                                         |
 
 ## TODO
 

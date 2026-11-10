@@ -2,6 +2,10 @@
 
 const { mapBlockError } = require('../../../features/building-blocks/errors');
 const {
+    mayApproveOwnEntry,
+    mayRemoveEntry
+} = require('../../../features/policies/block-content-access');
+const {
     updatePostBoardSettings,
     updatePostItSettings,
     updateReflectionQuestionSettings
@@ -27,6 +31,26 @@ const { upload360Video } = require('../services/video-360');
  */
 const withCallerAsAuthor = (ctx) => ({ ...ctx.request.body, authorId: ctx.state.user?.id });
 
+/** The author check of a removal, handed to mutateBlock as `authorize`. */
+const removableBy = (user) => (item) => mayRemoveEntry(user, item);
+
+/**
+ * The arguments of a new post-it or post, unapproved unless the caller may approve them
+ * (`mayApproveOwnEntry`). The flag comes from the body: post-its carry it at the top, posts
+ * inside `post`.
+ */
+const newPostItArgs = (ctx) => {
+    const args = withCallerAsAuthor(ctx);
+    return mayApproveOwnEntry(ctx.state.user) ? args : { ...args, isApproved: false };
+};
+
+const newPostArgs = (ctx) => {
+    const args = withCallerAsAuthor(ctx);
+    return mayApproveOwnEntry(ctx.state.user) || !args.post
+        ? args
+        : { ...args, post: { ...args.post, isApproved: false } };
+};
+
 /**
  * Runs an operation and maps its error onto HTTP.
  */
@@ -38,6 +62,11 @@ const respond = async (ctx, run) => {
 
         if (status >= 500) {
             strapi.log.error(`building-block ${code}: ${message}`, error?.details);
+        } else if (status === 403) {
+            strapi.log.warn(
+                `building-block ${code}: user ${ctx.state.user?.id} was refused (${message})`,
+                error?.details
+            );
         }
         ctx.throw(status, message);
     }
@@ -51,7 +80,7 @@ module.exports = {
 
     // Post-it board
     async postPostit(ctx) {
-        await respond(ctx, () => addPostItToBoard(withCallerAsAuthor(ctx)));
+        await respond(ctx, () => addPostItToBoard(newPostItArgs(ctx)));
     },
 
     async approvePostit(ctx) {
@@ -61,7 +90,9 @@ module.exports = {
     // The three DELETE routes carry their parameters in the query, where every id is a string.
     // Normalising them happens in the module, not here.
     async deletePostit(ctx) {
-        await respond(ctx, () => deletePostItFromBoard(ctx.request.query));
+        await respond(ctx, () =>
+            deletePostItFromBoard({ ...ctx.request.query, authorize: removableBy(ctx.state.user) })
+        );
     },
 
     // Meeting board
@@ -79,7 +110,7 @@ module.exports = {
 
     // Post board
     async postPost(ctx) {
-        await respond(ctx, () => addPostToBoard(withCallerAsAuthor(ctx)));
+        await respond(ctx, () => addPostToBoard(newPostArgs(ctx)));
     },
 
     async approvePost(ctx) {
@@ -87,7 +118,9 @@ module.exports = {
     },
 
     async deletePost(ctx) {
-        await respond(ctx, () => deletePostFromBoard(ctx.request.query));
+        await respond(ctx, () =>
+            deletePostFromBoard({ ...ctx.request.query, authorize: removableBy(ctx.state.user) })
+        );
     },
 
     async postComment(ctx) {

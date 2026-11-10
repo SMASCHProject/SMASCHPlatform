@@ -4,9 +4,9 @@
 >
 > **Zuletzt geprüft:** 2026-11-05
 
-Ist das Projekt vorbei, schließt du es ab. Alle können es dann noch lesen, aber
-niemand kann mehr bearbeiten. Brauchst du es noch einmal, kannst du es wieder öffnen. Wenn
-du das Projekt löschst, ist es für immer weg.
+Ist das Projekt vorbei, schließt du es ab. Die Einzelmitglieder des Projekts können es dann noch
+lesen, aber niemand kann mehr bearbeiten. Teilnehmer:innen finden es danach nicht mehr. Brauchst du
+es noch einmal, kannst du es wieder öffnen. Wenn du das Projekt löschst, ist es für immer weg.
 
 ## Für Nutzer:innen
 
@@ -37,7 +37,7 @@ _Für: Einzelmitglieder_
 
 _Für: Einzelmitglieder_
 
-> Ein abgeschlossenes Projekt können alle nur noch lesen. Auf der Seite **Meine
+> Ein abgeschlossenes Projekt können die Einzelmitglieder nur noch lesen. Auf der Seite **Meine
 > Projekte** wandert es von **Aktuelle Projekte** zu **Abgeschlossene
 > Projekte**.
 
@@ -68,7 +68,7 @@ Das Projekt steht wieder unter **Aktuelle Projekte**. Alle können wieder schrei
 
 _Für: Einzelmitglieder_
 
-> Löschst du das Projekt, entfernt die SMASCH-Plattform es und die Gruppenkonten beider Partner. Danach
+> Löschst du das Projekt, entfernt die SMASCH-Plattform das Projekt und seine Gruppenkonten. Danach
 > kann niemand es mehr öffnen.
 
 > **Achtung:** Das kannst du nicht rückgängig machen.
@@ -79,7 +79,8 @@ _Für: Einzelmitglieder_
 2. Lies den Text im Fenster.
 3. Klicke auf **Projekt löschen**.
 
-Nimmt ein Gruppenkonto auch an einem anderen Projekt teil, wird es nicht gelöscht. Die Konten der Einzelmitglieder löscht die SMASCH-Plattform nie.
+Nimmt ein Gruppenkonto auch an einem anderen Projekt teil, löscht die SMASCH-Plattform es nicht. Die
+Konten der Einzelmitglieder löscht sie nie.
 
 ## Für Entwickler:innen
 

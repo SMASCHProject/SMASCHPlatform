@@ -1,6 +1,6 @@
 # 05 Nutzer, Rollen und Berechtigungen
 
-> **Für:** Admins & Redaktion · Betreiber:innen · Entwickler:innen
+> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-11-02
 
@@ -11,20 +11,24 @@ entstehen und welche Rechte sie haben.
 
 ## Seiten in diesem Kapitel
 
-| Seite                                            | Worum geht's?                                               | Für                                                   |
-| ------------------------------------------------ | ----------------------------------------------------------- | ----------------------------------------------------- |
-| [Konten im Strapi-Admin-Panel](strapi-konten.md) | Personen einladen, Rollen vergeben, das erste Konto anlegen | Admins & Redaktion, Betreiber:innen, Entwickler:innen |
+| Seite                                                     | Worum geht's?                                               | Für                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
+| [Konten im Strapi-Admin-Panel](strapi-konten.md)          | Personen einladen, Rollen vergeben, das erste Konto anlegen | Admins & Redaktion, Betreiber:innen, Entwickler:innen |
+| [Rollen und Berechtigungen](rollen-und-berechtigungen.md) | Wer darf was sehen und ändern?                              | alle                                                  |
+| [Gruppenkonten](gruppenkonten.md)                         | Ein Konto für eine ganze Teilnehmergruppe                   | Einzelmitglieder, Teilnehmer:innen, Entwickler:innen  |
 
 ## Hier anfangen
 
+- **Einzelmitglieder:** [Rollen und Berechtigungen](rollen-und-berechtigungen.md)
+  md#mit-vielen-geräten-gleichzeitig-arbeiten)
 - **Admins & Redaktion:** [Eine Person einladen](strapi-konten.md#eine-person-einladen)
-- **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen)
+- **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen),
+  [Hochgeladene Dateien sind öffentlich erreichbar](rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar)
 - **Entwickler:innen:** [Wo liegt der Code?](strapi-konten.md#wo-liegt-der-code)
 
 ## TODO
 
 **Vor dem Release:**
 
-- [ ] Die übrigen Seiten des Kapitels anlegen: Konten der Web-App, Gruppenkonten, Rollen und
-      Berechtigungen, Tandempartner verbinden. Danach „Für" und „Hier anfangen" um Einzelmitglieder und
-      Teilnehmergruppen ergänzen.
+- [ ] „Seiten in diesem Kapitel": die Seiten zu den Konten der Web-App und zum Verbinden von
+      Tandempartnern anlegen.

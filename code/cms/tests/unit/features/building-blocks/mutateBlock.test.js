@@ -245,6 +245,41 @@ describe('mutateBlock', () => {
         expect(store.writes).toEqual([]);
     });
 
+    it('hands authorize the addressed item of the main locale', async () => {
+        const store = makeFakeTabStore(tabFixture());
+        const authorize = jest.fn(() => true);
+
+        await mutateBlock({
+            tabId: 'tab-1',
+            block: 'bb-post-board',
+            into: 'posts',
+            ids: { ...IDS, postId: 10000 },
+            op: ops.remove(),
+            authorize,
+            store
+        });
+
+        expect(authorize).toHaveBeenCalledWith(expect.objectContaining({ id: 10000 }));
+        expect(store.writes).toHaveLength(2);
+    });
+
+    it('writes nothing when authorize refuses', async () => {
+        const store = makeFakeTabStore(tabFixture());
+
+        await expect(
+            mutateBlock({
+                tabId: 'tab-1',
+                block: 'bb-post-board',
+                into: 'posts',
+                ids: { ...IDS, postId: 10000 },
+                op: ops.remove(),
+                authorize: () => false,
+                store
+            })
+        ).rejects.toMatchObject({ code: 'FORBIDDEN' });
+        expect(store.writes).toEqual([]);
+    });
+
     it('brackets the writes through runAtomically', async () => {
         const store = makeFakeTabStore(tabFixture());
         const runAtomically = jest.fn(store.runAtomically);

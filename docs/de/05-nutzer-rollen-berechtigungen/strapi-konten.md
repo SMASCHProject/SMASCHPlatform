@@ -36,9 +36,8 @@ und Konten wieder löschst.
 Du kannst die Rechte jeder Rolle sehr genau einstellen, z. B. pro Inhaltstyp. Bleib möglichst bei
 den 3 Rollen. Feine Regeln sind schwer zu überblicken.
 
-Wer Projektvorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **-> PP Template** und
-**-> Tab** und zum Veröffentlichen von **-> PP Template**. Die Rolle **Editor** hat diese Rechte.
-Prüf einmal in der Rolle **Editor**, dass die Rechte für alle 3 Sprachen gelten.
+Wer Projektvorlagen baut, braucht Rechte zum Lesen, Anlegen und Ändern von **Projektvorlagen** und
+**Tabs** und zum Veröffentlichen von **Projektvorlagen**. Die Rolle **Editor** hat diese Rechte.
 
 Die Konten der Web-App (**User**) sehen und ändern nur Personen mit der Rolle **Super Admin**.
 
@@ -178,5 +177,9 @@ nur Inhaber:innen und Teilnehmenden eines Projekts — siehe
 - [ ] „Rollen im Strapi-Admin-Panel": Gelten die Rechte der Rolle **Editor** auf einer frischen
       Datenbank für alle 3 Sprachen? Gelesen: Strapi legt **Editor** an, bevor `setupLocale` die
       Sprachen `de` und `pl` anlegt, und gleicht nur **Super Admin** mit neuen Sprachen ab. Nicht in
-      einer laufenden Instanz nachgesehen. Fehlen Sprachen, den Hinweis „Prüf einmal …" zu einer
-      Schritt-Anleitung ausbauen. (→ Milan)
+      einer laufenden Instanz nachgesehen. Fehlen Sprachen, den Hinweis „Ob sie für alle 3 Sprachen
+      gelten …" zu einer Schritt-Anleitung ausbauen. (→ Milan)
+- [ ] „Inhaltstyp User“: Sehen nur Personen mit der Rolle **Super Admin** den Inhaltstyp **User**? Im
+      Repo gibt es dafür keine Einstellung (`user/schema.json` hat kein `pluginOptions`;
+      `setupPermissions.js` ändert keine Admin-Rollen). Betrifft die Editor-Zeile der Rollen-Tabelle und
+      den Satz über die Konten der Web-App. Nicht im Panel nachgesehen. (→ Milan)

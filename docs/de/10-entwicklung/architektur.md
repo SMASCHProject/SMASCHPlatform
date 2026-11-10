@@ -11,7 +11,7 @@ Seite zeigt dir, wie die Teile zusammenhängen. Jedes Thema bleibt kurz. Tiefere
 ## Das System im Überblick
 
 > Die Web-App hat keine eigene Datenbank. Sie liest und schreibt alles über die REST-API des CMS.
-> Der Browser spricht nie selbst mit dieser API.
+> Der Browser spricht nie direkt mit der REST-API, nur Bilder und Dateien lädt er direkt vom CMS.
 
 ```mermaid
 flowchart LR
@@ -36,7 +36,7 @@ Das Diagramm zeigt die Web-App zwischen Browser und CMS, die Datenbank hinter de
 - **Bilder und Dateien** lädt der Browser direkt vom CMS. Die Web-App baut dafür beim Mapping die
   vollständige URL (`mapRFile`).
 - **Hochladen** läuft dagegen über die Web-App: Der Browser schickt die Datei an eine Server
-  Action, die sie an das CMS weitergibt. Das Größenlimit von 1 GB steht deshalb an 3 Stellen und
+  Action, die sie an das CMS weitergibt. Das Größenlimit von 1 GB steht deshalb an 4 Stellen und
   muss gleich bleiben: `bodySizeLimit` in `code/web/next.config.js`,
   `MAX_UPLOAD_PAYLOAD_IN_BYTES` in `code/web/constants.ts` und die Limits in
   `code/cms/config/plugins.js` und `code/cms/config/middlewares.js`.
@@ -119,13 +119,14 @@ Partner rufen danach `router.refresh()` auf. Die Seite lädt dann ihre Daten auf
 CMS.
 
 **Fehler:** Die meisten Funktionen in `src/api` fangen Fehler ab und geben `{ error }` zurück.
-Die Seite entscheidet, was dann passiert — die Partner-Detailseite z. B. unterscheidet „nicht
-gefunden" von „konnte nicht geladen werden".
+Die Seite entscheidet, was dann passiert. Die Partner-Detailseite z. B. zeigt „nicht gefunden", wenn
+der Partner fehlt (`notFound()`). Bei einem Ladefehler wirft sie einen Fehler, den `error.tsx` anzeigt.
 
 ## Remote-, Domänen- und Mapping-Typen
 
-> Jede Entity hat unter `src/types/<Entity>/` 3 Ordner. So bleibt die Form der CMS-Antwort an
-> einer Stelle, und der Rest der Web-App hängt nicht davon ab.
+> Die meisten Entities haben unter `src/types/<Entity>/` 3 Ordner. Nur `Upload` und `MarkDownText`
+> haben keinen `mapping/`-Ordner. So bleibt die Form der CMS-Antwort an einer Stelle, und der Rest
+> der Web-App hängt nicht davon ab.
 
 | Ordner     | Inhalt                                                        | Beispiel                         |
 | ---------- | ------------------------------------------------------------- | -------------------------------- |

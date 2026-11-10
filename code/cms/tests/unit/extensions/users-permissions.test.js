@@ -129,6 +129,12 @@ const makePlugin = ({ findOne, me }) => ({
                     path: '/users/:id',
                     handler: 'user.update',
                     config: { prefix: '' }
+                },
+                {
+                    method: 'POST',
+                    path: '/auth/change-password',
+                    handler: 'auth.changePassword',
+                    config: { middlewares: ['plugin::users-permissions.rateLimit'], prefix: '' }
                 }
             ]
         }
@@ -540,6 +546,25 @@ describe('users-permissions extension', () => {
             expect(route.config.policies).toEqual(['global::can-set-school-edit-rights']);
         });
 
+        it('guards the stock change-password route, keeping its config', () => {
+            const route = routes()[indexOf('POST', '/auth/change-password')];
+
+            expect(route.config).toEqual({
+                middlewares: ['plugin::users-permissions.rateLimit'],
+                prefix: '',
+                policies: ['global::can-change-password']
+            });
+        });
+
+        it('refuses to boot when the change-password route is missing', () => {
+            const plugin = makePlugin({});
+            plugin.routes['content-api'].routes = plugin.routes['content-api'].routes.filter(
+                ({ handler }) => handler !== 'auth.changePassword'
+            );
+
+            expect(() => extendUsersPermissions(plugin)).toThrow(/change-password/);
+        });
+
         // Stock update writes any field of any user and carries no policy.
         it('closes stock user.update regardless of the role permission', async () => {
             const plugin = extendUsersPermissions(makePlugin({}));
@@ -581,8 +606,8 @@ describe('users-permissions extension', () => {
 
         describe('user.updateMe', () => {
             const FULL_PROFILE = {
-                firstname: 'Carina',
-                lastname: 'König',
+                firstname: 'Alex',
+                lastname: 'Beispiel',
                 pronouns: 'pronouns_she',
                 job: { text: 'Teacher' },
                 additionalRole: { text: 'Head of year' },
@@ -610,7 +635,7 @@ describe('users-permissions extension', () => {
                     populate: ['job', 'additionalRole', 'interests']
                 });
                 expect(ctx.send).toHaveBeenCalledWith(
-                    expect.objectContaining({ firstname: 'Carina', sanitized: true })
+                    expect.objectContaining({ firstname: 'Alex', sanitized: true })
                 );
             });
 

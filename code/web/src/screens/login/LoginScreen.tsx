@@ -5,6 +5,7 @@ import { ROUTES } from '../../../constants';
 import { useState } from 'react';
 import { SMASCHSnackbar } from '../../components';
 import { LoginError } from '../../utils/loginUtils';
+import { toSafeRedirect } from '../../utils/redirect';
 import { Center } from '../../styles';
 import { useTranslations } from 'next-intl';
 import { LoginScreenSelectCard } from './select-card/LoginScreenSelectCard';
@@ -43,9 +44,9 @@ export const LoginScreen = () => {
                 setLoginError(LoginError.Unknown);
             }
         } else {
-            const callbackUrl = searchParams.get('from');
-            const redirectUrl = callbackUrl || ROUTES.Dashboard;
-            router.replace(redirectUrl);
+            router.replace(
+                toSafeRedirect(searchParams.get('from'), ROUTES.Dashboard, window.location.origin)
+            );
         }
     };
 
@@ -67,9 +68,13 @@ export const LoginScreen = () => {
                 setLoginError(LoginError.Unknown);
             }
         } else {
-            const callbackUrl = searchParams.get('from');
-            const redirectUrl = callbackUrl || ROUTES.Protopractices;
-            router.replace(redirectUrl);
+            router.replace(
+                toSafeRedirect(
+                    searchParams.get('from'),
+                    ROUTES.Protopractices,
+                    window.location.origin
+                )
+            );
         }
     };
 

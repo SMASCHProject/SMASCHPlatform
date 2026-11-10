@@ -4,7 +4,12 @@
 >
 > **Zuletzt geprüft:** 2026-10-30
 
-Nicht jeder User darf auf der SMASCH-Plattform alles. Eine Arbeitsgruppe darf Post-its schreiben, aber kein Projekt löschen. Einige User dürfen das Profil ihre Partnerseite bearbeiten, aber nicht die ihrer Tandempartner. Diese Regeln prüft das CMS bei jeder Anfrage. Die Web-App blendet nur aus, was ein User nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite [Anmeldung und Session](anmeldung-und-session.md).
+Nicht jede Person darf auf der SMASCH-Plattform alles: Eine Teilnehmergruppe darf Post-its schreiben,
+aber kein Projekt löschen. Ein Einzelmitglied mit Partnerrecht `editor` oder `admin` darf das eigene
+Partnerprofil ändern. Das CMS prüft diese Regeln bei jeder Anfrage; die Web-App blendet nur aus, was
+eine Person nicht darf. Diese Seite zeigt, welche Rollen es gibt, was jede darf und wie du eine neue
+Regel einbaust. Wie die Anmeldung selbst funktioniert, steht auf der Seite
+[Anmeldung und Session](anmeldung-und-session.md).
 
 ## Die Grenze ist das CMS
 
@@ -29,7 +34,7 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 | Aufrufer                                 | Wie er sich ausweist                                                    | Rechte                                                  |
 | ---------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------- |
 | Angemeldete Person in der Web-App        | Strapi-JWT aus dem Login                                                | Rolle `authenticated` plus Policies und Controller      |
-| Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Custom**)                  |
+| Server-Code der Web-App ohne Session     | `STRAPI_API_TOKEN`                                                      | der Umfang des Tokens (Typ **Benutzerdefiniert**)       |
 | Admins & Redaktion im Strapi-Admin-Panel | eigenes Konto im [Strapi-Admin-Panel](../glossar.md#strapi-admin-panel) | Rollen des Strapi-Admin-Panels, getrennt von allem oben |
 
 - **Alle Konten der Web-App haben dieselbe Strapi-Rolle:** `authenticated`. Einzelmitglied,
@@ -50,11 +55,11 @@ Ein Datensatz, den die Person nicht sehen darf, antwortet mit **404, nicht 403**
 
 **1. Kontotyp** — Feld `accountType` am Konto:
 
-| Wert           | Wer                                                                | Wie entsteht das Konto                                               |
-| -------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| `teacher`      | Standarduser                                                       | Registrierung in der Web-App                                         |
-| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) eines Projekts         | Ein Standarduser legt sie mit dem Projekt an (`POST /group-account`) |
-| `admin`        | Admins & Redaktion in der Web-App: sehen alle Projekte und Partner | wird im Strapi-Admin-Panel gesetzt/ernannt                           |
+| Wert           | Wer                                                                | Wie entsteht das Konto                                                                                    |
+| -------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| `teacher`      | Einzelmitglieder (Standardwert)                                    | Registrierung in der Web-App                                                                              |
+| `pupils_group` | [Gruppenkonten](../glossar.md#gruppenkonto) eines Projekts         | Ein Einzelmitglied legt sie mit dem Projekt an (`POST /protopractics`), spätere mit `POST /group-account` |
+| `admin`        | Admins & Redaktion in der Web-App: sehen alle Projekte und Partner | wird im Strapi-Admin-Panel gesetzt                                                                        |
 
 Die Registrierung nimmt `accountType` nicht an (`register.allowedFields` in `code/cms/config/plugins.js`), und `PUT /users/me` kann das Feld nicht schreiben.
 Den Kontotyp `admin` gibt es also nur über das Strapi-Admin-Panel.
@@ -78,21 +83,22 @@ mit Partnerrecht `admin` sieht keine fremden Projekte.
 ## Was welche Rolle darf
 
 > Die Tabelle zeigt die wichtigsten Regeln. Die vollständige Liste pro Aktion steht auf der Seite
-> [Berechtigungen](berechtigungen.md).
+> [Berechtigungen](berechtigungen.md). Dieselben Regeln in Einfacher Sprache, pro Bereich und Rolle,
+> stehen unter [Rollen und Berechtigungen](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md).
 
-| Aktion                                                                           | Wer darf                                                                                                                                             |
-| -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Projekt ganz lesen                                                               | Inhaber:innen, Einzelmitglieder und Kontotyp `admin`. Andere Einzelmitglieder sehen es nur in Listen, als Zusammenfassung ohne Personen und Tabs     |
-| Projekt anlegen                                                                  | Einzelmitglieder; wer anlegt, wird Inhaber:in. Gruppenkonten nie.                                                                                    |
-| Projekt ändern, löschen, Gruppenkonten verwalten                                 | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                                  |
-| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Einzelmitglieder, auch Gruppenkonten. Nicht in einem abgeschlossenen Projekt. Gruppenkonten nicht in Tabs nur für Einzelmitglieder |
-| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Einzelmitglieder, **keine** Gruppenkonten                                                                                          |
-| Partner lesen                                                                    | eigener Partner; Tandempartner und alle anderen je nach Sichtbarkeit des Partners; Kontotyp `admin` alle; Gruppenkonten nur den eigenen              |
-| Partnerprofil ändern                                                             | eigener Partner mit Partnerrecht `editor` oder `admin`                                                                                               |
-| Partnerrechte ändern                                                             | Partnerrecht `admin` des Partners; der letzte Admin eines Partners lässt sich nicht herabstufen                                                      |
-| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigener Partner, Tandempartner oder alle. Gruppenkonten sehen keine Profile                                  |
-| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                                     |
-| Projektvorlagen lesen                                                            | jedes Konto                                                                                                                                          |
+| Aktion                                                                           | Wer darf                                                                                                                                                                                                                                                        |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Projekt ganz lesen                                                               | Inhaber:innen, Einzelmitglieder und Kontotyp `admin`. Andere Einzelmitglieder sehen es nur in Listen, als Zusammenfassung ohne Personen und Tabs. Gruppenkonten bekommen keine Tabs nur für Einzelmitglieder                                                    |
+| Projekt anlegen                                                                  | Einzelmitglieder; wer anlegt, wird Inhaber:in. Gruppenkonten nie                                                                                                                                                                                                |
+| Projekt ändern, löschen, Gruppenkonten verwalten                                 | nur Inhaber:innen — auch der Kontotyp `admin` nicht                                                                                                                                                                                                             |
+| Board-Einträge schreiben und löschen (Antworten, Post-its, Beiträge, Kommentare) | Inhaber:innen und Einzelmitglieder, auch Gruppenkonten. Nicht in einem abgeschlossenen Projekt. Gruppenkonten nicht in Tabs nur für Einzelmitglieder, und sie löschen nur eigene Beiträge und Post-its. Ihre neuen Beiträge und Post-its sind immer unbestätigt |
+| Moderieren: freigeben, Container-Einstellungen, Termine, 360-Video               | Inhaber:innen und Einzelmitglieder, **keine** Gruppenkonten                                                                                                                                                                                                     |
+| Partner lesen                                                                    | eigener Partner; Tandempartner und alle anderen je nach Sichtbarkeit des Partners; Kontotyp `admin` alle; Gruppenkonten nur den eigenen                                                                                                                         |
+| Partnerprofil ändern                                                             | eigener Partner mit Partnerrecht `editor` oder `admin`                                                                                                                                                                                                          |
+| Partnerrechte ändern                                                             | Partnerrecht `admin` des Partners; der letzte Admin eines Partners lässt sich nicht herabstufen                                                                                                                                                                 |
+| Fremdes Profil lesen                                                             | je nach `profileVisibility` der Person: eigener Partner, Tandempartner oder alle. Gruppenkonten sehen keine Profile                                                                                                                                             |
+| Eigenes Profil ändern                                                            | jede Person, nur die Felder in `WRITABLE_FIELDS`                                                                                                                                                                                                                |
+| Projektvorlagen lesen                                                            | jedes Konto                                                                                                                                                                                                                                                     |
 
 Projektvorlagen ([Projektvorlage](../glossar.md#projektvorlage)) und alle Inhalte darin ändern nur Admins & Redaktion im Strapi-Admin-Panel.
 
@@ -133,9 +139,10 @@ Projektvorlagen ([Projektvorlage](../glossar.md#projektvorlage)) und alle Inhalt
 - **Kein Sonderrecht für den Kontotyp `admin`.** Er darf lesen, aber in fremden Projekten
   nichts schreiben — wie in der Web-App (`ProtopracticePOV.GuestSuperAdmin`). Support läuft über
   das Strapi-Admin-Panel.
-- **Bei Konten zählt auch das Feld.** Es gibt genau 2 Schreibwege für Konten, jeder mit
-  Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
-  `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld.
+- **Bei Konten zählt auch das Feld.** Das eigene Profil und die Partnerrechte ändern nur 2 Routen, jede
+  mit Allowlist: `PUT /users/me` (`WRITABLE_FIELDS`) und `PUT /users/:id/school-edit-rights` (nur
+  `{ schoolEditRights }`). Ein anderes Feld antwortet mit 400 und nennt das Feld. Gruppenkonten laufen
+  über `/group-account` (siehe [Berechtigungen](berechtigungen.md#rolle-authenticated)).
 - **Die Person kommt aus `ctx.state.user`, nie aus dem Body.** `POST /group-account` setzt z. B. die
   E-Mail des neuen Kontos auf die des aufrufenden Einzelmitglieds.
 - **Ein Tab kennt sein Projekt nicht.** Die Baustein-Policies suchen es über
@@ -169,6 +176,7 @@ Projektvorlagen ([Projektvorlage](../glossar.md#projektvorlage)) und alle Inhalt
 | --------------------------------------------------------------- | --------------------------------------------------- |
 | `userIsPPAdmin` → `ProtopracticePOV.Admin`                      | `is-pp-owner`, `can-manage-group-account`           |
 | `getUserContainerPermissions` (Admin, Member dürfen schreiben)  | `can-edit-block-content`                            |
+| `canRemoveEntry` (Gruppenkonten löschen nur eigene Einträge)    | `mayRemoveEntry` in `block-content-access.js`       |
 | Moderation nur für `Admin`- und `Member`-POV                    | `can-moderate-block-content`                        |
 | `ProtopracticePOV.Preview` bei `isFinished` und Projektvorlagen | Baustein-Policies lehnen ab (`authorizeBlockWrite`) |
 | `hasEditRights` und eigener Partner                             | `can-edit-school`                                   |
@@ -176,9 +184,9 @@ Projektvorlagen ([Projektvorlage](../glossar.md#projektvorlage)) und alle Inhalt
 
 Regeln für den Code der Web-App:
 
-- **Server Actions prüfen keine Rechte vorab.** Die Session kennt nur die User-ID. Eine Prüfung
-  kostete eine Anfrage an `GET /users/me`, um eine Anfrage zu sparen, die das CMS sowieso ablehnt —
-  und die Regel stünde doppelt da.
+- **Server Actions prüfen keine Rechte vorab.** Die Session kennt nur die User-ID. Eine
+  Vorab-Prüfung kostet eine zusätzliche Anfrage an `GET /users/me`. Das CMS lehnt die Anfrage ohnehin
+  ab, und die Regel stünde doppelt da. Deshalb prüft die Web-App vorab nichts.
 - **Server Actions, die schreiben, brauchen eine Session.** Sie holen das Token mit
   `requireCurrentUserToken()` (siehe [Tokens im Server-Code holen](anmeldung-und-session.md#tokens-im-server-code-holen)).
 - **Die Identität kommt aus der Session, nie aus dem Formular.** `sendEmail` nimmt z. B. die
@@ -207,6 +215,14 @@ und `protopracticesImages/<documentId des Projekts>` — nie nach einem Titel.
 `code/cms/src/features/policies/upload-ownership.js` leitet daraus die Rechte ab. Hochladen prüft
 `global::can-upload-file`, Löschen `global::can-delete-file`, Verschieben `can-move-files`.
 
+**Lesen prüft niemand.** Die Policies regeln nur Hochladen, Löschen und Verschieben. Den Inhalt
+einer Datei liefert das Upload-Plugin von Strapi mit dem lokalen Provider unter `GET /uploads/…`
+ohne Anmeldung aus (`auth: false`). Die Web-App bindet diese Adressen direkt ein: Bilder über
+`next/image` (`/_next/image` läuft nicht durch `proxy.ts`), Videos und Dokumente als rohe
+CMS-Adresse. Die Adresse enthält den Dateinamen und 10 zufällige Hex-Zeichen. Sie lässt sich nicht
+erraten, gilt aber für jede Person, die sie kennt. Was das für den Betrieb heißt, steht unter
+[Hochgeladene Dateien sind öffentlich erreichbar](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar).
+
 ## Wo liegt der Code?
 
 | Was                                         | Datei                                                                | Symbol                                                                |
@@ -216,6 +232,7 @@ und `protopracticesImages/<documentId des Projekts>` — nie nach einem Titel.
 | Bausteine für Policies                      | `code/cms/src/features/policies/protopractic-checks.js`              | `isProtopracticeOwner`, `isProtopracticeParticipant`                  |
 | Regel der Baustein-Policies                 | `code/cms/src/features/policies/block-content-access.js`             | `authorizeBlockWrite`                                                 |
 | Schreibwege für Konten                      | `code/cms/src/extensions/users-permissions/strapi-server.js`         | `USER_WRITE_ROUTES`                                                   |
+| v4-Antwortformat abschalten                 | `code/cms/src/middlewares/ignore-v4-response-format.js`              | –                                                                     |
 | Jede Aktion mit ihrer Absicherung           | [Berechtigungen](berechtigungen.md)                                  | –                                                                     |
 | Rollen in der Web-App                       | `code/web/src/utils/protopractices.ts`, `code/web/src/utils/user.ts` | `getProtopracticePOV`, `getUserContainerPermissions`, `hasEditRights` |
 | Kontotyp und Partnerrecht (Web-App)         | `code/web/src/types/User/domain/user.ts`                             | `AccountType`, `SchoolEditRights`                                     |
@@ -295,9 +312,6 @@ Server Action in der Web-App.
 
 **Vor dem Release:**
 
-- [ ] „Das Rollenmodell": Seite `05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md` mit
-      Sektionen für Einzelmitglieder, Gruppen und Admins & Redaktion anlegen. Die Tabelle „Was
-      welche Rolle darf" in Einfacher Sprache dorthin übernehmen und hier verlinken.
 - [ ] „Uploads": nach `06-uploads-und-bilder/` umziehen, sobald es das Kapitel gibt, und hier nur
       einen Satz mit Link lassen.
 - [ ] Die alte Datei `docs/security.md` im Repo `smasch-fe` durch einen Link auf diese Seite

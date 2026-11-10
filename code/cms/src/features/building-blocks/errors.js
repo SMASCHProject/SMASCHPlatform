@@ -11,11 +11,13 @@
 
 /** @typedef {'IDS_INCOMPLETE'|'INVALID_ID'|'TAB_NOT_FOUND'|'NODE_NOT_FOUND'|
  *            'LOCALIZED_WRITE_FAILED'|'RESULT_MISSING'|'UNKNOWN_BLOCK'|'UNKNOWN_FIELD'|
- *            'AMBIGUOUS_FIELD'} BlockErrorCode */
+ *            'AMBIGUOUS_FIELD'|'FORBIDDEN'} BlockErrorCode */
 
 const STATUS_BY_CODE = Object.freeze({
     IDS_INCOMPLETE: 400,
     INVALID_ID: 400,
+    // The caller may write into the block, but not touch this item (`authorize` in mutateBlock).
+    FORBIDDEN: 403,
     TAB_NOT_FOUND: 404,
     // Used to be a 500: the services threw `NO_CONTAINER_WITH_ID_x` and the controller fell
     // through to its else branch. A node that cannot be found is a 404.

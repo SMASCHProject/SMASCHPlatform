@@ -52,7 +52,7 @@ _Für: Einzelmitglieder_
 **So geht's:**
 
 1. Wähle unter **Projekttyp** aus, was für ein Projekt du machen willst.
-2. Gib unter **Projekttitel** einen Namen ein, z. B. „Unser Schulgarten".
+2. Gib unter **Projekttitel** einen Namen ein, z. B. „Unser Gartenprojekt".
 3. Klicke auf **Weiter**.
 
 <details>
@@ -68,8 +68,9 @@ Projektvorlage später, bleibt dein Projekt, wie es ist.
 
 _Für: Einzelmitglieder_
 
-> Hier wählst du, welche Einzelmitglieder von beiden Partnern mitmachen. Eines von ihnen wird zusammen mit
-> dir [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin).
+> Hier wählst du, welche Einzelmitglieder von beiden Partnern mitmachen. Das erste Einzelmitglied des
+> Tandempartners, das du auswählst, wird zusammen mit dir
+> [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin).
 
 Unter **Dein Partner** steht der Name deines Partners. Du kannst ihn nicht ändern.
 
@@ -78,7 +79,8 @@ Unter **Dein Partner** steht der Name deines Partners. Du kannst ihn nicht ände
 1. Wähle unter **Füge Einzelmitglieder von Partner 1 hinzu** mindestens ein Einzelmitglied deines Partners.
 2. Wähle unter **Tandempartner** den Partner.
 3. Wähle unter **Füge Einzelmitglieder von Partner 2 hinzu** mindestens ein Einzelmitglied des
-   Tandempartners. **Die erste Person in der Liste erhält Administratorenrechte.**
+   Tandempartners. **Die erste Person in der Liste erhält Administratorenrechte.** Das ist das
+   Einzelmitglied des Tandempartners, das du zuerst auswählst.
 4. Klicke auf **Weiter**.
 
 Du nimmst immer teil und bist immer Projekt-Inhaber:in. Das gilt auch, wenn du dich nicht
@@ -92,9 +94,10 @@ Die SMASCH-Plattform macht genau zwei Personen zu Projekt-Inhaber:innen: dich un
 vom Tandempartner gewählt hast. Projekt-Inhaber:innen können das Projekt ändern,
 abschließen und löschen.
 
-Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Sie gehört der Projekt-Inhaber:in
-seines Partners: bei Partner 1 dir, bei Partner 2 der anderen Person. Will jemand das Passwort einer
-Gruppe zurücksetzen, geht die E-Mail an diese Adresse.
+Jedes Gruppenkonto speichert außerdem eine E-Mail-Adresse. Konten aus dem Anlege-Assistenten bekommen
+die E-Mail-Adresse der Projekt-Inhaber:in des jeweiligen Partners: bei Partner 1 die von dir, bei
+Partner 2 die der anderen Person. Konten, die später über **Gruppenaccount hinzufügen** dazukommen,
+bekommen die E-Mail-Adresse der Person, die sie hinzufügt.
 
 </details>
 
@@ -102,8 +105,8 @@ Gruppe zurücksetzen, geht die E-Mail an diese Adresse.
 
 _Für: Einzelmitglieder_
 
-> Ein [Gruppenkonto](../glossar.md#gruppenkonto) ist ein Zugang, den sich eine ganze Klasse oder
-> Gruppe von Teilnehmer:innen teilt. Jeder Partner braucht mindestens 1.
+> Ein [Gruppenkonto](../glossar.md#gruppenkonto) ist ein Zugang, den sich eine ganze Gruppe von
+> Teilnehmer:innen teilt. Jeder Partner braucht mindestens 1.
 
 **So geht's:**
 
@@ -178,7 +181,8 @@ Das Diagramm zeigt, welchen Weg das Formular beim Absenden nimmt: vom Modal in d
 Mapper und Server Action bis zu Policy, Controller und Service im CMS.
 
 Der Service prüft alles, was an den Eingaben im Request scheitern kann — Einzelmitglieder, Projektvorlage,
-Gruppennamen —, bevor er zum ersten Mal schreibt. Scheitert danach noch etwas, bleiben Datensätze
+Gruppennamen —, bevor er zum ersten Mal schreibt. Ob die Projektvorlage Tabs hat, zeigt sich erst beim
+Kopieren. Scheitert danach noch etwas, bleiben Datensätze
 zurück, und die Antwort ist 500.
 
 Zwei Verträge zwischen Web-App und CMS sieht man dem Code einer Seite allein nicht an:
@@ -222,11 +226,11 @@ Projekt weiter, und `can-create` lehnt sie ebenfalls ab.
 
 ### Fallen
 
-- **`USERNAME_TAKEN` wird als String verglichen** — Was passiert: Vergibt jemand einen Namen
+- **`USERNAME_TAKEN` an 3 Stellen gleich halten** — Was passiert: Vergibt jemand einen Namen
   zwischen der Live-Prüfung und dem Absenden, zeigt der Assistent einen allgemeinen Fehler. Er
   springt nicht zu Schritt 3 zurück. Warum: `isUsernameTakenError` vergleicht `error.details` mit
-  dem genauen Text `USERNAME_TAKEN`. Was tun: Die Meldung im CMS-Service, in `REQUEST_ERRORS` des
-  Controllers und in der Web-App gemeinsam ändern.
+  dem genauen Text `USERNAME_TAKEN`. Was tun: Den Text im CMS-Service, in `REQUEST_ERRORS` des
+  Controllers und in `isUsernameTakenError` gemeinsam ändern.
 - **Projektvorlage ohne Tabs** — Was passiert: 500, und im CMS-Log steht
   `createProtopractice: copying tabs from template … failed`. Warum: Eine leere Tab-Liste zählt als
   gescheiterte Kopie. Zu diesem Zeitpunkt gibt es die Gruppenkonten schon, ihre Namen sind also

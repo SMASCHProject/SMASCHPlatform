@@ -35,3 +35,18 @@ export const sortTabsAndSubtabs = (parentTabs: Tab[], allTabs: Tab[]) =>
             return mainTab;
         })
     );
+
+/**
+ * The position of the tab a `tab`/`subtab` query value addresses, among the tabs on screen. Links
+ * carry the tab's documentId: it is the same in every locale, and a position would point at a
+ * different tab for a group account, which sees no teachers-only tabs. A number is read as the
+ * position, as links (and printed QR codes) from before 2026-11 carry it. Anything else, and no
+ * value at all, is the first tab.
+ */
+export const resolveTabIndex = (value: string | null, tabs: Pick<Tab, 'documentId'>[]) => {
+    const byId = tabs.findIndex((tab) => tab.documentId === value);
+    if (byId >= 0) return byId;
+
+    const position = Number(value);
+    return Number.isInteger(position) && position >= 0 && position < tabs.length ? position : 0;
+};

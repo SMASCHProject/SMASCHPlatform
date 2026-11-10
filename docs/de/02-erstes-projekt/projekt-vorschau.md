@@ -57,11 +57,11 @@ Dann geht dasselbe Fenster auf wie auf **Meine Projekte** — siehe [Ein Projekt
 
 ### Fallen
 
-- **Eine Projektvorlage fehlt in einer Locale** — Was passiert: Sie fehlt in der Übersicht, und ihre URL
+- **Eine Projektvorlage fehlt in einer Sprache** — Was passiert: Sie fehlt in der Übersicht, und ihre URL
   antwortet mit 404. Gibt es die Projektvorlage, aber einige ihrer Tabs nicht, wirft die Detailseite einen
   Fehler und zeigt die Fehlerseite. Warum: Beide Abfragen filtern nach `locale`, und die Detailseite
-  vergleicht `ppTabs.length` mit `template.tabs.length`. Was tun: Jede Locale mit der Aktion im
-  Strapi-Admin-Panel anlegen, die die Struktur in die anderen Sprachen kopiert.
+  vergleicht `ppTabs.length` mit `template.tabs.length`. Was tun: Kopiere zuerst die Tabs und lege
+  dann die Sprache der Projektvorlage an, wie in [Eine Projektvorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md) beschrieben.
 
 ## TODO
 

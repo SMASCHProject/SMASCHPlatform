@@ -53,14 +53,16 @@ oder mehrere Einzelmitglieder. Und jedes Einzelmitglied gehört zu genau 1 Partn
 
 _Für: Teilnehmer:innen_
 
-> Jedes Projekt hat genau zwei Partner: deinen Partner und einen [Tandempartner](../glossar.md#tandempartner).
+> Die Web-App legt jedes Projekt mit genau zwei Partnern an: deinen Partner und einen
+> [Tandempartner](../glossar.md#tandempartner).
 
 - **Einzelmitglieder** von beiden Partnern nehmen teil. Mindestens eines von ihnen ist
   [Projekt-Inhaber:in](../glossar.md#projekt-inhaberin). Diese Person kann das
   Projekt ändern, abschließen und löschen.
 - **Gruppenkonten** entstehen zusammen mit dem Projekt. Ein
   [Gruppenkonto](../glossar.md#gruppenkonto) gehört zu einem Partner und zu einem Projekt. Löscht jemand
-  das Projekt, werden seine Gruppenkonten mit gelöscht.
+  das Projekt, werden seine Gruppenkonten mit gelöscht. Ein Gruppenkonto, das auch in einem
+  anderen Projekt mitmacht, bleibt erhalten.
 - Ein Einzelmitglied kann an vielen Projekten gleichzeitig teilnehmen.
 
 ### Woher kommt der Inhalt eines Projekts?

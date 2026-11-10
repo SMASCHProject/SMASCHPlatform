@@ -40,7 +40,7 @@ export const BuildingBlockMeetingBoard = ({ tabId, block, pov }: Props) => {
 
     const [containers, setContainers] = useState<MeetingContainer[]>(block.meetingContainer);
     const { meetingContainer, id } = block;
-    const blockId = 'meeting_ ' + id;
+    const blockId = 'meeting_' + id;
     const sectionLink = useSectionLink(blockId);
 
     const isTogether = block.isTogether && meetingContainer.length === 1;

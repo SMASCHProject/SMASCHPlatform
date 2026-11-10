@@ -1,6 +1,6 @@
 # Inhalte anlegen und übersetzen
 
-> **Für:** Admins & Redaktion · Entwickler:innen
+> **Für:** Admins & Redaktion
 >
 > **Zuletzt geprüft:** 2026-10-30
 
@@ -22,8 +22,10 @@ Die Registrierung ist nicht in der Oberfläche verlinkt. Du erreichst sie, indem
 Adresse deiner Instanz anhängst (zum Beispiel `https://deine-smasch-adresse/signup`). Dort legst du
 ein Einzelmitglieds-Konto an und wählst einen Partner aus. Der Partner muss also schon existieren (siehe unten).
 
-Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht beim ersten Start des CMS,
-nicht über `/signup` — siehe [CMS lokal einrichten](../10-entwicklung/cms-einrichten.md).
+Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht nicht über `/signup`. Die
+Betreiber:innen können es beim Start anlegen lassen. Sonst zeigt das Panel beim ersten Aufruf von
+`/admin` ein Formular. Mehr dazu in
+[Konten im Strapi-Admin-Panel](../05-nutzer-rollen-berechtigungen/strapi-konten.md#das-erste-konto-anlegen).
 
 ## Wie lege ich einen Partner an?
 
@@ -39,11 +41,12 @@ danach steht er in der Web-App und bei der Registrierung zur Auswahl.
 
 _Für: Admins & Redaktion_
 
-> Ein Inhalt ist auf Deutsch da, aber die englische oder polnische Fassung fehlt oder weicht ab.
+> Ein Tab ist auf Deutsch da, aber die englische oder polnische Fassung fehlt oder weicht ab.
 
-Die Inhalte der Plattform werden **pro Sprache** gepflegt. Sprachversionen entstehen nicht von selbst, wenn du einen
-Inhalt auf Deutsch anlegst. Wie alle Sprachversionen im CMS erzeugt und abgeglichen werden, ist
-hier noch nicht beschrieben (siehe [TODO](#todo)).
+Viele Inhalte, zum Beispiel Tabs, Projektvorlagen oder die FAQ, werden **pro Sprache** gepflegt. Ein
+Projekt hat keine Sprachversionen, nur seine Tabs. Sprachversionen entstehen nicht von selbst,
+wenn du einen Tab auf Deutsch anlegst. Wie du die Sprachen einer Projektvorlage anlegst, steht in
+[Eine Projektvorlage übersetzen](../04-vorlagen-und-inhalte/vorlage-uebersetzen.md).
 
 ## Siehe auch
 

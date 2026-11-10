@@ -31,7 +31,7 @@ const addPostToBoard = ({ locale, tabId, bbId, containerId, sectionId, authorId,
         author: { set: [{ id: authorId }] },
         media: post.media,
         links: post.links,
-        comments: post.comments,
+        comments: [],
         isApproved: post.isApproved,
         date: new Date(),
         postTitle: post.postTitle,
@@ -59,15 +59,19 @@ const approvePostFromBoard = ({ locale, tabId, bbId, containerId, sectionId, pos
         op: ops.patch({ isApproved: true })
     });
 
-/** DELETE /building-block/delete-post — ids arrive from the query, so as strings. */
-const deletePostFromBoard = ({ locale, tabId, bbId, containerId, sectionId, postId }) =>
+/**
+ * DELETE /building-block/delete-post — ids arrive from the query, so as strings.
+ * `authorize` is the controller's rule on the author (`mayRemoveEntry`).
+ */
+const deletePostFromBoard = ({ locale, tabId, bbId, containerId, sectionId, postId, authorize }) =>
     mutateBlock({
         tabId,
         locale,
         block: UID.POST_BOARD,
         into: 'posts',
         ids: { bbId, containerId, sectionId, postId },
-        op: ops.remove()
+        op: ops.remove(),
+        authorize
     });
 
 /** POST /building-block/add-comment — returns the post. */

@@ -30,7 +30,7 @@ export const BuildingBlockPostBoard = ({
     const [showQrCodeModal, toggleQRCodeModal] = useToggle(false);
 
     const { postContainer, id } = block;
-    const blockId = 'post_ ' + id;
+    const blockId = 'post_' + id;
     const sectionLink = useSectionLink(blockId);
 
     if (postContainer.length === 0 || !user) return null;

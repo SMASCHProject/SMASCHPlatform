@@ -26,7 +26,6 @@ import { getLogger } from '../../../../../logger/logger';
 import { Body3, Column, Row } from '../../../../../styles';
 import { isCompact } from '../../../../../types';
 import { Post, PostMedia } from '../../../../../types/BuildingBlock';
-import { ProtopracticePOV } from '../../../../../types/Protopractice';
 import { UploadType } from '../../../../../types/Upload';
 import { formatDate, getUploadName, openInNewTab } from '../../../../../utils';
 import {
@@ -63,8 +62,8 @@ interface Props {
     bbId: number;
     containerId: number;
     sectionId: number;
-    pov: ProtopracticePOV;
-    handleDeletePost: (postId: number, sectionId: number) => void;
+    /** Absent when the user may not remove this post (`canRemoveEntry`). */
+    handleDeletePost?: (postId: number, sectionId: number) => void;
     isHidden: boolean;
     onApprovePost?: (postId: number, sectionId: number) => void;
     shouldTranslatePost?: boolean;
@@ -82,7 +81,6 @@ const PostBoardPost = ({
     bbId,
     containerId,
     sectionId,
-    pov,
     handleDeletePost,
     isHidden,
     onApprovePost,
@@ -95,7 +93,6 @@ const PostBoardPost = ({
     const t_a11y = useTranslations('a11y');
     const t_general = useTranslations('general');
     const { colors } = useTheme();
-    const canDelete = pov === ProtopracticePOV.Admin || pov === ProtopracticePOV.Member;
 
     const breakpoint = useBreakpoint();
     const imagesListRef = useRef<HTMLElement | null>(null);
@@ -434,13 +431,15 @@ const PostBoardPost = ({
                             </TimeDistance>
                         </Column>
                     </Row>
-                    {canDelete && (
+                    {(handleDeletePost || onApprovePost) && (
                         <Row>
-                            <IconButton
-                                aria-label={t_a11y('delete_post')}
-                                icon={<Delete />}
-                                onClick={() => handleDeletePost(post.id, sectionId)}
-                            />
+                            {handleDeletePost && (
+                                <IconButton
+                                    aria-label={t_a11y('delete_post')}
+                                    icon={<Delete />}
+                                    onClick={() => handleDeletePost(post.id, sectionId)}
+                                />
+                            )}
                             {onApprovePost && (
                                 <TextButton
                                     sx={{ maxHeight: 32 }}

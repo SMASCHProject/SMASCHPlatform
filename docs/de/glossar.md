@@ -8,7 +8,9 @@ Hier erklären wir Wörter, die in der Doku oft vorkommen. Jeder Eintrag hat ein
 
 ## API-Token
 
-Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand angemeldet ist. Zb. für öffentliche Inhalte wie Datenschutzerklärung, oder etwa bei der Registrierung. Im Code: `STRAPI_API_TOKEN`.
+Ein Schlüssel, mit dem der Server der [Web-App](#web-app) das [CMS](#cms) aufruft, wenn niemand
+angemeldet ist, z. B. für öffentliche Inhalte wie die Datenschutzerklärung, beim Login, bei der
+Registrierung oder für die Partnerliste. Im Code: `STRAPI_API_TOKEN`.
 
 ## ARIA
 
@@ -52,7 +54,8 @@ Ein Zugang, den sich eine Gruppe von Teilnehmer:innen in einem Projekt teilt. In
 
 ## JWT
 
-Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim [CMS](#cms) ausweist. Die SMASCH-Plattform hält ihn nur auf dem Server, nie im Browser.
+Ein „JSON Web Token": ein signierter Ausweis, mit dem sich eine angemeldete Person beim
+[CMS](#cms) ausweist. Er steckt verschlüsselt im Session-Cookie. Nur der Server kann ihn lesen.
 
 ## Kontotyp
 
@@ -68,7 +71,9 @@ Das Recht eines Einzelmitglieds, die Seite seines eigenen Partners zu bearbeiten
 
 ## Permission
 
-Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen. Ob die Person die Aktion auf **diesem** Datensatz darf, prüft das Strapi-Plugin „Users & Permissions" und danach die [Policy](#policy).
+Die Erlaubnis einer Rolle im [CMS](#cms), eine Aktion überhaupt aufzurufen — ein Haken pro Aktion
+im Nutzer- & Berechtigungen-Plugin von Strapi. Ob die Person die
+Aktion auf **diesem** Datensatz darf, prüft die [Policy](#policy), nicht die Permission.
 
 ## Policy
 
@@ -109,7 +114,7 @@ Organisation und ihren Unterricht in einer Kultur der Digitalität gemeinsam. Au
 ## SMASCH-Plattform
 
 Die Software, um die es in dieser Doku geht: die [Web-App](#web-app) und das [CMS](#cms). Auf ihr
-arbeiten Tandemschulen gemeinsam an Protopraktiken. Nach der ersten Nennung genügt „die Plattform".
+arbeiten Tandempartner gemeinsam an Projekten. Nach der ersten Nennung genügt „die Plattform".
 Englisch: SMASCH platform. Siehe auch [SMASCH](#smasch).
 
 ## Strapi-Admin-Panel
@@ -134,7 +139,8 @@ Ein verabredeter Termin in einem [Projekt](#projekt), den jemand mit Datum, Uhrz
 ## Projektvorlage
 
 Das Muster, das die SMASCH-Plattform kopiert, wenn ein Einzelmitglied ein Projekt startet. In der
-Oberfläche: **Projekttyp**. Im Code: `pp-template`.
+Web-App heißt sie **Projekttyp**; im Strapi-Admin-Panel findest du sie unter **Projektvorlagen**. Im
+Code: `pp-template`.
 
 ## WCAG
 

@@ -12,6 +12,7 @@ const { findWithScope } = require('../../../features/queries/findWithScope');
 const { allowlistPopulate } = require('../../../features/queries/populateAllowlist');
 const { queryReachesUserFields } = require('../../../features/queries/userFieldQueries');
 const { stripUsersInResponse } = require('../../../features/users/stripUsersInResponse');
+const { withoutTeachersOnlyTabs } = require('../../tab/services/readScope');
 const { createProtopractice } = require('../services/createProtopractice');
 const { deleteGroupAccounts } = require('../services/deleteGroupAccounts');
 const {
@@ -60,7 +61,7 @@ function prepareRead(ctx) {
  * - Participants (owners and members) and platform admins read a protopractice in full.
  * - Other teachers get the protopractices on the school and profile pages as a summary without
  *   people and tabs (`toSummary`); the detail page stays closed to them.
- * - Pupil groups get their own protopractices only.
+ * - Group accounts get their own protopractices only, without teachers-only tabs.
  *
  * User rows anywhere in the response are reduced to what the caller may see.
  *
@@ -90,6 +91,9 @@ module.exports = createCoreController(PROTOPRACTICE_UID, () => ({
             );
             rows = data.map((row) => (participating.has(row.documentId) ? row : toSummary(row)));
         }
+        if (isPupilGroup(user)) {
+            rows = await withoutTeachersOnlyTabs(rows);
+        }
 
         const viewer = await findUserForVisibility(user.id);
         return { data: await stripUsersInResponse(rows, PROTOPRACTICE_UID, viewer), meta };
@@ -113,9 +117,10 @@ module.exports = createCoreController(PROTOPRACTICE_UID, () => ({
         if (!data) {
             return ctx.notFound();
         }
+        const [row] = isPupilGroup(user) ? await withoutTeachersOnlyTabs([data]) : [data];
 
         const viewer = await findUserForVisibility(user.id);
-        return { data: await stripUsersInResponse(data, PROTOPRACTICE_UID, viewer), meta };
+        return { data: await stripUsersInResponse(row, PROTOPRACTICE_UID, viewer), meta };
     },
 
     async create(ctx) {

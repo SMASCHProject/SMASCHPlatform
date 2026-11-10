@@ -4,10 +4,11 @@ import { usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useMemo, type JSX } from 'react';
 import { ROUTES } from '../../../constants';
 import { ContentHeader, TabBar } from '../../components';
-import { useBreakpoint, useInitialize, useNavigateTo } from '../../hooks';
+import { useBreakpoint, useNavigateTo } from '../../hooks';
 import { isCompact } from '../../types';
 import { ProtopracticePOV } from '../../types/Protopractice';
 import { ProtopracticeTemplate } from '../../types/ProtopracticeTemplate';
+import { resolveTabIndex } from '../../utils';
 import { ProtopracticeTab } from './building-blocks/ProtopracticeTab';
 
 interface Props {
@@ -20,10 +21,8 @@ const PPPreviewDetailsScreen = ({ template }: Props) => {
     const pathname = usePathname();
     const navigateTo = useNavigateTo();
 
-    const selectedTab = searchParams.get('tab');
+    const selectedTab = resolveTabIndex(searchParams.get('tab'), template.tabs);
 
-    // Declared above useInitialize on purpose: the callback below reads it, and reading it before
-    // its declaration keeps the memoization from holding.
     const createQueryString = useCallback(
         (name: string, value: string) => {
             const params = new URLSearchParams(searchParams.toString());
@@ -34,11 +33,6 @@ const PPPreviewDetailsScreen = ({ template }: Props) => {
         },
         [searchParams]
     );
-
-    useInitialize(() => {
-        if (selectedTab === null || isNaN(Number(selectedTab)))
-            navigateTo(pathname + '?' + createQueryString('tab', '0'));
-    });
 
     const tabBar = useMemo(
         () =>
@@ -65,7 +59,8 @@ const PPPreviewDetailsScreen = ({ template }: Props) => {
     );
 
     const onSwitchTab = (tabIndex: number) => {
-        const pathWithTabQuery = pathname + '?' + createQueryString('tab', tabIndex.toString());
+        const pathWithTabQuery =
+            pathname + '?' + createQueryString('tab', template.tabs[tabIndex].documentId);
 
         navigateTo(pathWithTabQuery);
     };
@@ -79,7 +74,7 @@ const PPPreviewDetailsScreen = ({ template }: Props) => {
             />
             <Stack gap={3}>
                 <TabBar
-                    preopenedTab={Number(selectedTab)}
+                    preopenedTab={selectedTab}
                     onSwitchTab={onSwitchTab}
                     tabHeadlines={tabBar.headlines}
                     tabContents={tabBar.contents}

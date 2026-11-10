@@ -1,4 +1,8 @@
-const { participantFilter } = require('../../protopractic/services/readScope');
+const {
+    participantFilter,
+    stripTabs,
+    tabDocumentIdsOf
+} = require('../../protopractic/services/readScope');
 
 const TAB_UID = 'api::tab.tab';
 const PROTOPRACTICE_UID = 'api::protopractic.protopractic';
@@ -88,4 +92,48 @@ async function isTeachersOnlyTab(tabDocumentId) {
     return Boolean(flagged);
 }
 
-module.exports = { NOT_TEACHERS_ONLY, findReadableTabIds, isTeachersOnlyTab };
+/**
+ * Of the given tab documentIds, the ones closed to group accounts: those with a flagged locale
+ * row, and the subtabs below such a row. Pass every tab and subtab id a response carries; a
+ * subtab carries its own flag, too. The bulk sibling of `isTeachersOnlyTab`, for reads that
+ * populate tabs past the tab controller (`protopractic.tabs`).
+ *
+ * @param {Array<string>} documentIds
+ * @returns {Promise<Set<string>>}
+ */
+async function findTeachersOnlyTabIds(documentIds) {
+    if (documentIds.length === 0) {
+        return new Set();
+    }
+
+    const flagged = await strapi.db.query(TAB_UID).findMany({
+        select: ['documentId'],
+        where: { isTeachersOnly: true, documentId: { $in: documentIds } },
+        populate: { subtabs: { select: ['documentId'] } }
+    });
+
+    return new Set(
+        flagged.flatMap(({ documentId, subtabs }) => [documentId, ...documentIdsOf(subtabs ?? [])])
+    );
+}
+
+/**
+ * Protopractice rows without the tabs closed to group accounts. The tab read hides them already,
+ * but `tabs` populated on a protopractice read would hand a group their labels and documentIds.
+ * Lives here, not next to `stripTabs`: the protopractice read scope cannot require this file back.
+ *
+ * @param {Array<Object>} rows - protopractices
+ * @returns {Promise<Array<Object>>}
+ */
+async function withoutTeachersOnlyTabs(rows) {
+    const hidden = await findTeachersOnlyTabIds([...new Set(rows.flatMap(tabDocumentIdsOf))]);
+    return hidden.size === 0 ? rows : rows.map((row) => stripTabs(row, hidden));
+}
+
+module.exports = {
+    NOT_TEACHERS_ONLY,
+    findReadableTabIds,
+    findTeachersOnlyTabIds,
+    isTeachersOnlyTab,
+    withoutTeachersOnlyTabs
+};

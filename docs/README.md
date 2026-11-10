@@ -1,9 +1,9 @@
 # Dokumentation der SMASCH-Plattform
 
 Dies ist das Inhaltsverzeichnis der Doku zur SMASCH-Plattform. Jedes Kapitel beantwortet eine
-Frage; eine Seite gehört zu der Frage, mit der jemand sie sucht.
+Frage. Jede Seite gehört zu der Frage, die man beim Suchen stellt.
 
-**Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhängen. Fehlt eine
+**Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhinken. Fehlt eine
 Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und wie
 wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
 [So ist eine Seite aufgebaut](write_page.md).
@@ -60,6 +60,8 @@ Wer darf was sehen und ändern, und wie entstehen Konten? · **Für:** alle
 
 - [Übersicht](de/05-nutzer-rollen-berechtigungen/README.md)
 - [Konten im Strapi-Admin-Panel](de/05-nutzer-rollen-berechtigungen/strapi-konten.md)
+- [Rollen und Berechtigungen](de/05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md)
+- [Gruppenkonten](de/05-nutzer-rollen-berechtigungen/gruppenkonten.md)
 
 ### 06 Uploads und Bilder
 

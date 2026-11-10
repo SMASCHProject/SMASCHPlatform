@@ -37,8 +37,6 @@ Du hast noch kein Konto? Dann lies
 2. Wähle unter **Bedienung** bei **Sprache der Oberfläche** die Sprache **Deutsch**.
 3. Klicke auf **Speichern**.
 
-Die Namen der Inhaltstypen und Bausteine bleiben auf englisch, z. B. **-> PP Template** oder **BB Text**.
-
 ### Sich zurechtfinden
 
 > Links steht das Menü. Für deine tägliche Arbeit brauchst du vor allem den **Content Manager**.
@@ -59,15 +57,15 @@ gewählt ist.
 > Manche Inhalte schreibt die Redaktion, und alle Nutzer:innen lesen sie. Die meisten gibt es in
 > 3 Sprachen. Was du speicherst, sehen alle sofort — außer bei Projektvorlagen.
 
-| Inhaltstyp                     | Wo er in der Web-App erscheint                                                            | Sprachen      |
-| ------------------------------ | ----------------------------------------------------------------------------------------- | ------------- |
-| **-> PP Template**, **-> Tab** | Projektvorlagen für Projekte, siehe [Eine Projektvorlage erstellen](vorlage-erstellen.md) | 3             |
-| **FAQ**                        | Seite **Hilfe**, Bereich **FAQ**                                                          | 3             |
-| **Contact**                    | Seite **Hilfe**, Bereich **Kontakt**                                                      | eine für alle |
-| **Imprint**                    | Seite **Impressum**                                                                       | 3             |
-| **Privacy**                    | Seite **Datenschutz**                                                                     | 3             |
-| **Languages**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
-| **Subject**                    | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
+| Inhaltstyp                    | Wo er in der Web-App erscheint                                                            | Sprachen      |
+| ----------------------------- | ----------------------------------------------------------------------------------------- | ------------- |
+| **Projektvorlagen**, **Tabs** | Projektvorlagen für Projekte, siehe [Eine Projektvorlage erstellen](vorlage-erstellen.md) | 3             |
+| **FAQ**                       | Seite **Hilfe**, Bereich **FAQ**                                                          | 3             |
+| **Kontakt**                   | Seite **Hilfe**, Bereich **Kontakt**                                                      | eine für alle |
+| **Impressum**                 | Seite **Impressum**                                                                       | 3             |
+| **Datenschutzerklärung**      | Seite **Datenschutz**                                                                     | 3             |
+| **Sprachen**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
+| **Fachgebiete**               | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
 
 **So geht's:**
 
@@ -86,12 +84,12 @@ Sprache, die du geändert hast. Dein Text erscheint.
 > Projekte, Partner und Konten legen Nutzer:innen in der Web-App an. Ändere sie im
 > Strapi-Admin-Panel nur in Ausnahmefällen, z. B. um einen unpassenden Beitrag zu entfernen.
 
-| Inhaltstyp        | Was darin steht                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Protopractice** | Die Projekte mit Titel, Partnern und Teilnehmenden.                                                                                        |
-| **-> Tab**        | Auch die Tabs jedes Projekts — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel des Projekts. |
-| **School**        | Die Partner und ihre [Tandempartner](../glossar.md#tandempartner).                                                                         |
-| **User**          | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.      |
+| Inhaltstyp   | Was darin steht                                                                                                                            |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Projekte** | Die Projekte mit Titel, Partnern und Teilnehmenden.                                                                                        |
+| **Tabs**     | Auch die Tabs jedes Projekts — mit allen Beiträgen, Post-its, Antworten und Terminen. Ihr `identifier` beginnt mit dem Titel des Projekts. |
+| **Partner**  | Die Partner und ihre [Tandempartner](../glossar.md#tandempartner).                                                                         |
+| **User**     | Alle Konten der Web-App, auch die [Gruppenkonten](../glossar.md#gruppenkonto). Nur die Rolle **Super Admin** sieht diesen Inhaltstyp.      |
 
 > **Achtung:** Was du hier löschst, ist weg. Es gibt keinen Papierkorb.
 
@@ -121,8 +119,8 @@ Dateien, die du selbst für eine Projektvorlage hochlädst, kannst du ablegen, w
   niemand angemeldet ist, z. B. das Impressum. Lösche das Token nicht und erzeuge es nicht neu.
   Sonst funktionieren Anmelden, Registrieren und viele Seiten nicht mehr.
 - **Nutzer- & Berechtigungen-Plugin → Rollen:** Hier steht, was Konten der Web-App dürfen. Schalte
-  hier nichts aus. Die SMASCH-Plattform schaltet fehlende Rechte beim nächsten Start wieder ein, entfernt aber
-  keine.
+  hier nichts aus. Die SMASCH-Plattform schaltet ausgeschaltete Rechte beim nächsten Start wieder ein,
+  entfernt aber keine.
 - **Nutzer- & Berechtigungen-Plugin → E-Mail-Templates:** die E-Mails zum Bestätigen der
   E-Mail-Adresse und zum Zurücksetzen des Passworts. Sie sind in HTML geschrieben. Lass die
   Platzhalter wie `<%= URL %>` stehen, sonst fehlt der Link in der E-Mail. Deine Änderungen bleiben
@@ -176,7 +174,7 @@ Was die Rollen der Web-App dürfen und warum, steht in
 - **Inhaltstyp-Editor im Entwicklungsmodus** — Was passiert: Eine Änderung im Inhaltstyp-Editor
   schreibt sofort die `schema.json` und ändert die lokale Datenbank. Warum: Strapi synchronisiert
   die Schemas im `develop`-Modus. Was tun: Schema-Änderungen bewusst machen und im Pull Request
-  zeigen. Es gibt keine Migrationsdateien.
+  zeigen. Es gibt keine Schema-Migrationen. Daten-Skripte liegen unter `code/cms/src/migrations/`.
 - **Standardsprache umgestellt** — Was passiert: Nach dem Neustart ist wieder Deutsch der Standard.
   Warum: `setupLocale` ruft bei jedem Start `setDefaultLocale({ code: 'de' })` auf. Was tun: Die
   Standardsprache in `setupLocale.js` ändern — und bedenken, dass `createProtopractice` die Tabs
@@ -199,3 +197,9 @@ Was die Rollen der Web-App dürfen und warum, steht in
 - [ ] „Inhalte von Nutzer:innen": auf eine Seite zum Moderieren verlinken, sobald es sie gibt.
 - [ ] „Sich zurechtfinden": den Screenshot `strapi-admin-panel-menue.png` machen — das Menü links
       mit **Content Manager**, **Medienbibliothek** und **Einstellungen**.
+
+**Zu prüfen:**
+
+- [ ] „Inhaltstyp User“: Sieht nur die Rolle **Super Admin** den Inhaltstyp **User**? Im Repo
+      gibt es dafür keine Einstellung (`user/schema.json` hat kein `pluginOptions`). Betrifft die
+      Tabelle unter „Inhalte von Nutzer:innen“. Nicht im Panel nachgesehen. (→ Milan)
