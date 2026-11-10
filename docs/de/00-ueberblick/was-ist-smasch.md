@@ -6,23 +6,21 @@
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
-Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes entstanden als eine transnationale digitalitätsorientierte Schulentwicklungsplattform.
+Die SMASCH-Plattform ist 2024 im Rahmen eines großen Forschungsprojektes als eine transnationale digitalitätsorientierte Schulentwicklungsplattform entstanden.
 Sie sollte Akteur:innen in Schulen (Schulleitungen, Lehrer:innen, Schüler:innen, Eltern …) helfen,
 sich in einer Kultur der Digitalität zurecht zu finden und dabei eine selbstbewusste und gestaltende
 Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbeit und
-dem grenzüberschreitenden Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität.
-In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
+dem transnationalen Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 
-<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
 
 
 ## Für Nutzer:innen
 
 ### Hintergrund des SMASCH-Projektes 2025-2026 und pädagogischer Ansatz
 
-_Was ist SMASCH? Wie hängt Schulentwicklung mit Digitalität zusammen? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
+_Was war SMASCH? Wie hängt Schulentwicklung mit Digitalität zusammen? Welche Bedeutung haben Zusammenarbeit/Kollaboration, Reflexion und Protopraktiken bzw. Projektansätze innerhalb der SMASCH-Plattform?_
 
 SMASCH („Smarte Schulen") war ein Forschungs- und Entwicklungsprojekt (2025-2026), das Schulen dabei
 begleitete, ihre Organisation und Bildungspraxis in einer Kultur der Digitalität gemeinsam und
@@ -60,9 +58,9 @@ vorzugeben. So verband SMASCH konkrete pädagogische Praxis mit der kritischen A
 darüber, wie Technologien Bildung prägen und wie Schulgemeinschaften diese Entwicklung selbst
 mitgestalten können.
 
-### Was die SMASCH-Plattform ermöglicht
+### Was die SMASCH-Plattform ermöglicht - vor allem ab jetzt und für alle Interessierten!
 
-_Welche Funktionen gibt es tatsächlich? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
+_Welche Funktionen gibt es? Was können Nutzende damit konkret tun und welche Ergebnisse entstehen?_
 
 Die Plattform ermöglicht **Partnern, aber auch anderen Gruppen,** gemeinsam an Themen zu arbeiten, ihre Erfahrungen festzuhalten und sich darüber auszutauschen. Die Plattform
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und internationalen sprachlichen
@@ -132,17 +130,19 @@ Verwalten müssen ergänzend anhand der technischen Rollen und Berechtigungen do
 
 ### Typische Anwendungsszenarien
 
-_Wie sieht die Nutzung im Bildungsalltag aus – vom Anlass bis zum Ergebnis?_
+_Wie sieht die Nutzung im (Bildungs)-Alltag aus – vom Anlass bis zum Ergebnis?_
 
-Die Plattform begleitet gemeinsame Prozesse im Bildungsalltag: Partner greifen eine konkrete Frage
+Die Plattform begleitet gemeinsame Prozesse: Partner greifen eine konkrete Frage
 oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. Aufgaben und
 Reflexionsfragen in den Projekträumen strukturieren diesen Prozess. Diese sind selbst im CMS
 (Content-Management-System) zu steuern und einzufügen.
 
+<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
+
 Zwei Tandempartner können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
 teilen und gemeinsam weiterdenken.
 
-Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases.
+**Die folgenden Beispiele zeigen mögliche Abläufe / Use Cases - im Bildungsbereich.**
 
 1. **Eine Unterrichtsidee erproben und weiterentwickeln** – Zwei Partner möchten beispielsweise
    erkunden, wie sich Audioformate im Unterricht einsetzen lassen. Sie erarbeiten einen gemeinsamen
@@ -175,8 +175,7 @@ _Welche Funktionen lassen sich auf andere Kontexte übertragen? Was muss dafür 
 
 Die SMASCH-Plattform wurde für die Zusammenarbeit zwischen Schulen entwickelt. Ihre Grundfunktionen
 – **strukturierte Arbeitsräume, getrennte und gemeinsame Aufgabenbearbeitung, Beiträge, Kommentare,
-Reflexionsfragen und Übersetzungen** – lassen sich grundsätzlich auch für andere Bildungs- und
-Entwicklungsprozesse nutzen.
+Reflexionsfragen und Übersetzungen** – lassen sich grundsätzlich auch für andere Prozesse nutzen.
 
 Die folgenden Einsatzmöglichkeiten sind denkbare Übertragungen:
 
