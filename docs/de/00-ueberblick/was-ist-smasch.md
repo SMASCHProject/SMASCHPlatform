@@ -15,6 +15,9 @@ In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema 
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
 
+<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
+
+
 ## Für Nutzer:innen
 
 ### Hintergrund und pädagogischer Ansatz
