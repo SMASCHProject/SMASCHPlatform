@@ -121,6 +121,11 @@ die SMASCH-Plattform nicht in neue Projekte.
 
 **Redaktionelle Bausteine** — du schreibst den ganzen Inhalt:
 
+Bild dient als Beispiel @Birte bitte Feedback - Text ggf. löschen.
+
+<img width="1600" height="1230" alt="SMASCH_Strapi_Building_Blocks" src="https://github.com/user-attachments/assets/dd1c5197-41df-4dc7-ad73-51bb469e97c8" />
+
+
 | Baustein                | Was er zeigt                                   | Was du ausfüllst                                                        |
 | ----------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
 | **BB Text**             | einen Text                                     | `blockDescription`                                                      |
