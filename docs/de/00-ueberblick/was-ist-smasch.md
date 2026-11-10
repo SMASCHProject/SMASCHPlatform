@@ -66,7 +66,9 @@ Die Plattform ermöglicht **Partnern, aber auch anderen Gruppen,** gemeinsam an 
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und internationalen sprachlichen
 Übersetzung.
 
-<img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
+
+<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
+
 
 Die **folgende Übersicht der Funktionen** (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
 
@@ -103,6 +105,10 @@ und Terminankündigungen. Zusammen können sie einen Entwicklungsprozess dokumen
 Erkenntnisse und Veränderungen entstehen durch die Arbeit der Beteiligten mit diesen
 Inhalten.
 
+
+<img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
+
+
 ### Menschen, Rollen und Rechte
 
 _Wer beteiligt sich? Wer kann Inhalte ansehen, erstellen, bearbeiten, freigeben oder verwalten?_
@@ -137,7 +143,7 @@ oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. A
 Reflexionsfragen in den Projekträumen strukturieren diesen Prozess. Diese sind selbst im CMS
 (Content-Management-System) zu steuern und einzufügen.
 
-<img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
+
 
 Zwei Tandempartner können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
 teilen und gemeinsam weiterdenken.
