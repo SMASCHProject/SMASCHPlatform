@@ -30,8 +30,7 @@ gleich aufgebaut sind. Deshalb gilt:
 <details>
 <summary>Technische Details: Wie die SMASCH-Plattform die Sprachen zuordnet</summary>
 
-Die Plattform sucht in jeder Sprache den n-ten Baustein derselben Art: das 2. **BB PostItBoard** im Tab
-gehört zum 2. **BB PostItBoard** in den anderen Sprachen. Innerhalb eines Bausteins zählt die
+Die Plattform sucht in jeder Sprache den n-ten Baustein derselben Art: das 2. **Post-it-Board** im Tab gehört zum 2. **Post-it-Board** in den anderen Sprachen. Innerhalb eines Bausteins zählt die
 Position — der 1. Container zum 1. Container, die 2. Frage zur 2. Frage. Fehlt der passende
 Baustein in einer Sprache, fehlt dort der neue Eintrag.
 
@@ -89,7 +88,8 @@ dann zuerst wie in Schritt 1.
 
 1. Öffne einen Tab und stell die Sprache auf **English (en)**.
 2. Übersetze alle Texte, z. B. `tabLabel`, `subtabsTitle`, `blockTitle`, `blockDescription`,
-   `containerTitle`, `sectionTitle` und `question`.
+   `containerTitle`, `sectionTitle` und `question`. Was jedes Feld bedeutet, steht in der
+   [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md).
 3. Tausche Bilder oder Dateien aus, wenn es sie in dieser Sprache anders gibt.
 4. Klicke auf **Speichern**.
 5. Wiederhole das für alle Tabs und danach für **Polish (pl)**.
@@ -167,6 +167,7 @@ Die Zuordnung der Sprachen beim Schreiben auf Boards (n-ter Baustein seiner Art)
 
 - [Eine Projektvorlage erstellen](vorlage-erstellen.md) — die deutsche Fassung bauen und
   veröffentlichen.
+- [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md) — jedes Feld, das du übersetzt, kurz zum Nachschlagen.
 - [Im Projekt arbeiten: Die Sprache wechseln](../02-erstes-projekt/im-projekt-arbeiten.md#die-sprache-wechseln)
   — so sehen Einzelmitglieder und Teilnehmergruppen die Sprachen.
 

@@ -33,9 +33,7 @@ Jede Projektvorlage gibt es auf Deutsch, Englisch und Polnisch. Bau zuerst die d
 fertig. Wie du sie danach übersetzt, steht in
 [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md).
 
-
 <img width="1140" height="1232" alt="mermaid-diagram-4" src="https://github.com/user-attachments/assets/f6d3768d-fe1d-46f3-9361-bdac25840f4b" />
-
 
 ### Bevor du anfängst
 
@@ -112,8 +110,9 @@ die SMASCH-Plattform nicht in neue Projekte.
 
 1. Öffne den Tab mit der Sprache **German (de)**.
 2. Klicke unter `content` auf den Knopf zum Hinzufügen und wähle einen Baustein, z. B.
-   **BB Text**.
-3. Fülle seine Felder aus. Fast alle Bausteine haben diese 3 Felder:
+   **Text**.
+3. Fülle seine Felder aus. Fast alle Bausteine haben diese 3 Felder (jedes Feld im Detail in
+   der [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md)):
     - `blockTitle` — eine Überschrift über dem Baustein. Du kannst sie leer lassen.
     - `blockDescription` — ein Text unter der Überschrift.
     - `showQrCode` — zeigt einen QR-Code, über den man den Baustein auf dem Handy öffnet.
@@ -122,11 +121,7 @@ die SMASCH-Plattform nicht in neue Projekte.
 
 **Redaktionelle Bausteine** — du schreibst den ganzen Inhalt:
 
-
-
 <img width="1600" height="1230" alt="SMASCH_Strapi_Building_Blocks" src="https://github.com/user-attachments/assets/dd1c5197-41df-4dc7-ad73-51bb469e97c8" />
-
-
 
 ### Ein Board für beide Partner oder eines pro Partner
 
@@ -139,11 +134,11 @@ Entscheide für jedes Board: Sollen die Partner zusammen an einem Board arbeiten
 - **Getrennt:** Lege 2 Container an. Mit `settings` legst du fest, welcher Partner welchen Container
   sieht und darin schreibt.
 
-Lege nie mehr als 2 Container an. Beim **BB PostItBoard** lässt das Strapi-Admin-Panel zwar mehr
+Lege nie mehr als 2 Container an. Beim **Post-it-Board** lässt das Strapi-Admin-Panel zwar mehr
 zu, aber die Einstellungen kennen nur 2 Partner.
 
-Jeder Container hat einen `containerTitle` und — außer bei **BB Reflection Question** — eine
-`containerDescription`. **BB MeetingBoard** hat keine `settings`: Beide Partner sehen alle Termine.
+Jeder Container hat einen `containerTitle` und — außer bei **Fragebereich** — eine
+`containerDescription`. **Terminboard** hat keine `settings`: Beide Partner sehen alle Termine.
 Bei den anderen Boards sind die Einstellungen unter `settings` am Anfang alle passend gesetzt:
 Beide Partner sehen und schreiben, niemand muss etwas bestätigen.
 
@@ -274,6 +269,7 @@ Für Projektvorlagen zählt daraus:
 
 ## Siehe auch
 
+- [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md) — jedes Feld, das du hier ausfüllst, kurz zum Nachschlagen.
 - [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md) — die Projektvorlage auf Englisch und
   Polnisch anlegen.
 - [Das Strapi-Admin-Panel](strapi-admin-panel.md) — Anmelden und Aufbau der Oberfläche.

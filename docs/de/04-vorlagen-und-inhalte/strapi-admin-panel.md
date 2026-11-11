@@ -67,6 +67,8 @@ gewählt ist.
 | **Sprachen**                  | Auswahl **Sprachen** im eigenen Profil und im Partnerprofil                               | 3             |
 | **Fachgebiete**               | Auswahl **Interessengebiete** im eigenen Profil                                           | 3             |
 
+Welches Feld in diesen Inhaltstypen was bedeutet, steht in der [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md).
+
 **So geht's:**
 
 1. Öffne den **Content Manager** und klicke links auf den Inhaltstyp.
@@ -184,6 +186,8 @@ Was die Rollen der Web-App dürfen und warum, steht in
 
 - [Eine Projektvorlage erstellen](vorlage-erstellen.md) — die wichtigste Arbeit im
   Strapi-Admin-Panel.
+- [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md) — jedes Feld in Projektvorlagen, Tabs, FAQ, Impressum, Kontakt und
+  Fach kurz erklärt.
 - [Konten im Strapi-Admin-Panel](../05-nutzer-rollen-berechtigungen/strapi-konten.md) — Konten
   anlegen und Rollen vergeben.
 - [Rechte und Policies](../10-entwicklung/sicherheit.md) — wie Rollen, Policies und das API-Token

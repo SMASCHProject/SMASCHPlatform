@@ -1,7 +1,7 @@
 {
     "collectionName": "components_building_block_bb_360_videos",
     "info": {
-        "displayName": "Baustein: 360 Video",
+        "displayName": "360°-Video",
         "description": "360-Grad Video BuildingBlock mit VR-Unterstützung"
     },
     "options": {},

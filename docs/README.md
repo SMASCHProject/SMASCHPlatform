@@ -53,6 +53,7 @@ Wie baue, übersetze und veröffentliche ich Projektvorlagen? · **Für:** Admin
 - [Das Strapi-Admin-Panel](de/04-vorlagen-und-inhalte/strapi-admin-panel.md)
 - [Eine Protopraktik-Vorlage erstellen](de/04-vorlagen-und-inhalte/vorlage-erstellen.md)
 - [Eine Protopraktik-Vorlage übersetzen](de/04-vorlagen-und-inhalte/vorlage-uebersetzen.md)
+- [Felder und Eingabemasken im Strapi-Admin-Panel](de/04-vorlagen-und-inhalte/felder.md)
 
 ### 05 Nutzer, Rollen, Berechtigungen
 

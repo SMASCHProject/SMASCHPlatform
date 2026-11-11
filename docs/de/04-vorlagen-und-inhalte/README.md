@@ -11,11 +11,12 @@ Dieses Kapitel zeigt dir, wie das geht.
 
 ## Seiten in diesem Kapitel
 
-| Seite                                                    | Worum geht's?                                                          | Für                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------ |
-| [Das Strapi-Admin-Panel](strapi-admin-panel.md)          | Anmelden, sich zurechtfinden, Texte und Dateien pflegen                | Admins & Redaktion, Entwickler:innen |
-| [Eine Projektvorlage erstellen](vorlage-erstellen.md)    | Projektvorlage anlegen, Tabs und Bausteine hinzufügen, veröffentlichen | Admins & Redaktion, Entwickler:innen |
-| [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md) | Struktur in andere Sprachen kopieren, Texte übersetzen                 | Admins & Redaktion, Entwickler:innen |
+| Seite                                                       | Worum geht's?                                                          | Für                                  |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------- | ------------------------------------ |
+| [Das Strapi-Admin-Panel](strapi-admin-panel.md)             | Anmelden, sich zurechtfinden, Texte und Dateien pflegen                | Admins & Redaktion, Entwickler:innen |
+| [Eine Projektvorlage erstellen](vorlage-erstellen.md)       | Projektvorlage anlegen, Tabs und Bausteine hinzufügen, veröffentlichen | Admins & Redaktion, Entwickler:innen |
+| [Eine Projektvorlage übersetzen](vorlage-uebersetzen.md)    | Struktur in andere Sprachen kopieren, Texte übersetzen                 | Admins & Redaktion, Entwickler:innen |
+| [Felder und Eingabemasken im Strapi-Admin-Panel](felder.md) | Jedes Feld im Strapi-Admin kurz erklärt — zum Nachschlagen             | Admins & Redaktion                   |
 
 ## Hier anfangen
 
