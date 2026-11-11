@@ -150,7 +150,7 @@ Container haben diese Felder:
 | `question`  | Der Fragetext                                                                                                    |
 | `answers`   | NICHT BEARBEITEN. Hier werden später Antworten zu sehen sein, die Teilnehmer:innen über die Plattform eintragen. |
 
-### Terminboard (`bb-meeting-board`)
+### Terminboard (`bb-meeting`)
 
 > Hier heißen die Container `meetingContainer`.
 
