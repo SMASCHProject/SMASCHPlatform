@@ -12,7 +12,7 @@ import {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-// docs/write_doc.md, section 5: a source page whose "Zuletzt geprüft" date is old has probably
+// docs/write_doc.md, section 8: a source page whose "Zuletzt geprüft" date is old has probably
 // drifted from the code; a translation based on an older source date is out of date.
 const rule = {
     meta: {

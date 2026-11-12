@@ -1,6 +1,6 @@
 import { getDocsLanguage } from '../shared.mjs';
 
-// docs/write_page.md, section 2.1: a <details> block has a non-empty <summary> and a blank line
+// docs/write_doc.md, section 4: a <details> block has a non-empty <summary> and a blank line
 // after </summary>. Without the blank line, CommonMark keeps the following lines inside the HTML
 // block, and GitLab/GitHub show the Markdown in there as raw text.
 const rule = {

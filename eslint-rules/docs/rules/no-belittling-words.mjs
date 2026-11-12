@@ -1,6 +1,6 @@
 import { LABELS, getDocsLanguage } from '../shared.mjs';
 
-// docs/write_page.md, section 5: words like "einfach" tell readers that their struggle is their own
+// docs/write_doc.md, section 4: words like "einfach" tell readers that their struggle is their own
 // fault. Only prose is checked; inline code and code blocks are separate node types.
 const rule = {
     meta: {

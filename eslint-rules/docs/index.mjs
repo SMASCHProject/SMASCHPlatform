@@ -1,4 +1,4 @@
-// Local ESLint plugin for docs/de and docs/en. Enforces the format from docs/write_page.md that
+// Local ESLint plugin for docs/de and docs/en. Enforces the format from docs/write_doc.md that
 // @eslint/markdown cannot know about. Rules only act on files under docs/de/ and docs/en/.
 
 import audienceSections from './rules/audience-sections.mjs';

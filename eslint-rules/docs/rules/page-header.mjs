@@ -8,12 +8,12 @@ import {
     splitRoles
 } from '../shared.mjs';
 
-// docs/write_page.md, section 1: every page starts with an h1 and a blockquote holding
+// docs/write_doc.md, section 4: every page starts with an h1 and a blockquote holding
 // "Für:" + "Zuletzt geprüft:" (source language) or "For:" + "Translated from:" (translations).
 const rule = {
     meta: {
         type: 'problem',
-        docs: { description: 'Require the page header defined in docs/write_page.md' },
+        docs: { description: 'Require the page header defined in docs/write_doc.md' },
         messages: {
             missingTitle: 'A docs page must start with an h1 heading.',
             missingMeta: 'The h1 must be followed by a blockquote with the page header.',

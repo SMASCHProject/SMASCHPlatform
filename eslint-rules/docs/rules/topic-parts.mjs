@@ -7,13 +7,13 @@ import {
     splitRoles
 } from '../shared.mjs';
 
-// docs/write_page.md, section 2.1: an optional role line ("_For: …_") right below a topic heading
+// docs/write_doc.md, section 4: an optional role line ("_For: …_") right below a topic heading
 // may only name roles from the page header. The short intro quote is a guideline, not checked here.
 // Topics are h3 headings in the user and operator sections, or h2 headings on 10-entwicklung pages.
 const rule = {
     meta: {
         type: 'problem',
-        docs: { description: 'Check the parts of a topic defined in docs/write_page.md' },
+        docs: { description: 'Check the parts of a topic defined in docs/write_doc.md' },
         messages: {
             roleNotInHeader: 'Role "{{role}}" is not listed in the page header.'
         }

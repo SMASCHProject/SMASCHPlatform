@@ -1,5 +1,5 @@
-// Shared helpers for the docs lint rules. The format they enforce is defined in docs/write_page.md;
-// every label below must match the "Feste Bezeichnungen" table there.
+// Shared helpers for the docs lint rules. The format they enforce is defined in docs/write_doc.md;
+// every label below must match the "Feste Bezeichnungen" table there (section 12).
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -14,7 +14,6 @@ export const LABELS = {
         notChecked: 'noch nicht geprüft',
         roles: [
             'Einzelmitglieder',
-            'Teilnehmer:innen',
             'Admins & Redaktion',
             'Betreiber:innen',
             'Entwickler:innen'
@@ -35,7 +34,7 @@ export const LABELS = {
         for: 'For:',
         translatedFrom: 'Translated from:',
         translatedDatePrefix: 'as of',
-        roles: ['Members', 'Participants', 'Admins & editors', 'Operators', 'Developers'],
+        roles: ['Members', 'Admins & editors', 'Operators', 'Developers'],
         allAudiences: 'All audiences',
         sections: ['For users', 'For operators', 'For developers'],
         sectionPrefix: 'For ',
