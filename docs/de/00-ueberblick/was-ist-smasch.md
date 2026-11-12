@@ -2,7 +2,7 @@
 
 > **Für:** Alle Zielgruppen
 >
-> **Zuletzt geprüft:** 2026-10-29
+> **Zuletzt geprüft:** 2026-11-12
 
 _Was ist das? Für wen ist sie gedacht? Welches Problem hilft sie zu bearbeiten?_
 
@@ -13,8 +13,6 @@ Rolle einzunehmen. Der Fokus lag im Projekt auf der kollaborativen Zusammenarbei
 dem transnationalen Wissens-/Erfahrungsaustausch zu einem reflexiven Umgang mit Digitalität. In diesem Rahmen wurden 4 sogenannte Protopraktiken (Projektarbeiten) zum Thema Technologie & Digitalität jeweils im Tandem zweier europäischer Schulen bearbeitet.
 
 Hier sind publizierte Forschungsbeiträge zu finden: https://smasch.eu/publikationen-vortraege/
-
-
 
 ## Für Nutzer:innen
 
@@ -66,9 +64,7 @@ Die Plattform ermöglicht **Partnern, aber auch anderen Gruppen,** gemeinsam an 
 verbindet dafür Arbeitsräume, Aufgaben und Reflexionsfragen mit Funktionen zur Zusammenarbeit und internationalen sprachlichen
 Übersetzung.
 
-
 <img width="1600" height="560" alt="SMASCH_GitHub_Banner" src="https://github.com/user-attachments/assets/c76c3650-ccf4-4971-8fe3-b0c389e9cf2d" />
-
 
 Die **folgende Übersicht der Funktionen** (Features) basiert auf den Beschreibungen und Screenshots einer Präsentation vom Mai 2026. Sie zeigt den dort vorgestellten und entwickelten Umfang.
 
@@ -105,9 +101,7 @@ und Terminankündigungen. Zusammen können sie einen Entwicklungsprozess dokumen
 Erkenntnisse und Veränderungen entstehen durch die Arbeit der Beteiligten mit diesen
 Inhalten.
 
-
 <img width="1674" height="940" alt="Projektplattform für Tandempartner" src="https://github.com/user-attachments/assets/eb4bcb57-d1c9-47d8-bb9a-026de2f87944" />
-
 
 ### Menschen, Rollen und Rechte
 
@@ -142,8 +136,6 @@ Die Plattform begleitet gemeinsame Prozesse: Partner greifen eine konkrete Frage
 oder ein Thema auf, erproben neue Ansätze und dokumentieren ihre Erfahrungen. Aufgaben und
 Reflexionsfragen in den Projekträumen strukturieren diesen Prozess. Diese sind selbst im CMS
 (Content-Management-System) zu steuern und einzufügen.
-
-
 
 Zwei Tandempartner können in jeweils eigenen Bereichen arbeiten, ihre Ergebnisse auch miteinander
 teilen und gemeinsam weiterdenken.
@@ -236,6 +228,14 @@ Veränderungen. Sie bietet lediglich einen Rahmen, ein Gerüst. Aufgaben an den 
 anzupassen, Beteiligung zu ermöglichen, Konflikte zu bearbeiten und Erkenntnisse in die Praxis zu
 übertragen, bleibt die Verantwortung der Menschen. Wie tragfähig die Ergebnisse sind, hängt deshalb
 wesentlich von ihrer Zusammenarbeit und der Begleitung des Prozesses ab.
+
+Auch die veröffentlichte Software selbst hat Grenzen, die du vor dem Start kennen solltest:
+
+- **Anmeldung nötig, kein Gast-Zugang.** Inhalte sind nur nach Anmeldung sichtbar, jede Person
+  braucht ein Konto. QR-Codes führen direkt zu einem Arbeitsbereich, ersetzen die Anmeldung aber
+  nicht.
+- **Ein Gerüst, keine fertigen Inhalte.** Projektvorlagen, Aufgaben, Materialien und Logos aus dem
+  Forschungsprojekt sind nicht enthalten. Diese Inhalte legst du selbst an.
 
 ## Für Betreiber:innen
 

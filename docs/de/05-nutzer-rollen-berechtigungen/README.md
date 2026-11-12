@@ -23,7 +23,6 @@ entstehen und welche Rechte sie haben.
   md#mit-vielen-geräten-gleichzeitig-arbeiten)
 - **Admins & Redaktion:** [Eine Person einladen](strapi-konten.md#eine-person-einladen)
 - **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen),
-  [Hochgeladene Dateien sind öffentlich erreichbar](rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar)
 - **Entwickler:innen:** [Wo liegt der Code?](strapi-konten.md#wo-liegt-der-code)
 
 ## TODO

@@ -220,8 +220,7 @@ einer Datei liefert das Upload-Plugin von Strapi mit dem lokalen Provider unter 
 ohne Anmeldung aus (`auth: false`). Die Web-App bindet diese Adressen direkt ein: Bilder über
 `next/image` (`/_next/image` läuft nicht durch `proxy.ts`), Videos und Dokumente als rohe
 CMS-Adresse. Die Adresse enthält den Dateinamen und 10 zufällige Hex-Zeichen. Sie lässt sich nicht
-erraten, gilt aber für jede Person, die sie kennt. Was das für den Betrieb heißt, steht unter
-[Hochgeladene Dateien sind öffentlich erreichbar](../05-nutzer-rollen-berechtigungen/rollen-und-berechtigungen.md#hochgeladene-dateien-sind-öffentlich-erreichbar).
+erraten, gilt aber für jede Person, die sie kennt.
 
 ## Wo liegt der Code?
 

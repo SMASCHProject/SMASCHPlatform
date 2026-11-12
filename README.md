@@ -119,6 +119,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 
 - Forschungsprojekt: [smasch.eu](https://smasch.eu)
 - Mitwirken: Ein Leitfaden für Beiträge (`CONTRIBUTING.md`) folgt.
+- Fehler und offene Punkte: siehe Issue-Tracker des Projekts.
 
 ## TODO
 
@@ -135,3 +136,13 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
       den finalen Release-Stand prüfen. (→ Birte/Milan)
 - [ ] Laufzeit des Forschungsprojekts vereinheitlichen (README früher 2021–26,
       `was-ist-smasch.md` nennt 2024 bzw. 2025–2026). (→ Nina/Aliena)
+- [ ] „Projekt und Kontakt": Issue-Tracker verlinken, sobald das Repo auf GitHub öffentlich ist. (→ Birte/Milan)
+
+**Zu prüfen:**
+
+- [ ] Known Issues (SMASCH-153): Export von Projektinhalten mit HSU klären (Redaktions-Punkt 10).
+      Gelesen: kein Export-Feature im Frontend, nur der Baustein „DocumentDownload". Nicht geprüft:
+      CMS-/Strapi-seitiger Export. (→ HSU/Birte)
+- [ ] Known Issues (SMASCH-153): Verhalten bei gleichzeitiger Bearbeitung eines Beitrags in der
+      laufenden App prüfen (Redaktions-Punkt 9). Gelesen: keine Sperre/Konfliktprüfung im CMS.
+      Nicht geprüft: Live-Verhalten. (→ Birte)
