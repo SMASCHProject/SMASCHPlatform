@@ -1,43 +1,59 @@
 # SMASCH-Plattform
 
-> Ein Forschungsprojekt, auf dek zwei Partnerschulen gemeinsam an Projekten der arbeiten können, über Orts- und Sprachgrenzen hinweg.
+> Open-Source-Software für gemeinsames Arbeiten, Lernen und Reflektieren über Orts- und Sprachgrenzen hinweg.
+> Sie ist aus dem Forschungsprojekt SMASCH hervorgegangen und für die Nachnutzung außerhalb des ursprünglichen Schulkontexts aufbereitet.
 
-Die Plattform entstand im Projekt SMASCH („Smarte Schulen"), das Schulen von 2021-26 darin unterstützt hat,
-sich in einer Kultur der Digitalität zurechtzufinden und sie selbst mitzugestalten.
-Auf der Plattform arbeiten zwei Tandemschulen in gemeinsamen Räumen an einem Thema,
-halten ihre Erfahrungen in Beiträgen und auf Boards fest und tauschen sich über
-Kommentare und Reflexionsfragen aus. Eine Übersetzungsfunktion erleichtert die
-Zusammenarbeit über Sprachgrenzen hinweg.
+Auf der SMASCH-Plattform arbeiten zwei Partner in einem gemeinsamen Projektraum an einem Thema.
+Sie halten ihre Erfahrungen in Beiträgen und auf Boards fest, tauschen sich über Beiträge, Kommentare und
+Fragebereiche aus und entscheiden selbst, was sie miteinander teilen. Eine Übersetzungsfunktion
+erleichtert die Zusammenarbeit über Sprachgrenzen hinweg.
 
-Die SMASCH-Plattform ist Open Source. Wer möchte, kann die Plattform selbst betreiben, für eigene
-Vorhaben anpassen und weiterentwickeln.
+Entwickelt wurde die Plattform im Forschungsprojekt SMASCH („Smarte Schulen"), in dem Partnerschulen
+gemeinsam Projekte zu Digitalität in der Schule erprobt haben. Dieses Repository enthält die
+davon gelöste Fassung: Schulen, Bildungseinrichtungen, NGOs und andere Organisationen können sie
+selbst betreiben, für eigene Vorhaben anpassen und weiterentwickeln.
 
 Ausführlich: [Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md) ·
-Projektseite: [smasch.eu](https://smasch.eu)
+Forschungsprojekt: [smasch.eu](https://smasch.eu)
 
 ## Funktionen
 
 - **Persönliche und gemeinsame Zugänge**: Erwachsene melden sich persönlich an,
-  Schülergruppen teilen sich ein Gruppenkonto.
-- **Schulprofile und Schulseiten**: Schulen stellen sich vor und legen fest, für wen
-  ihre Seite sichtbar ist.
-- **Protopraktik-Räume**: gemeinsamer, in Arbeitsphasen gegliederter Arbeitsbereich
-  zweier Tandemschulen.
+  Arbeitsgruppen innerhalb von Projekten teilen sich ein Gruppenkonto.
+- **Partnerseiten**: Partner stellen sich vor und legen fest, für wen ihre Seite sichtbar ist.
+- **Projekträume**: gemeinsamer, in Arbeitsphasen gegliederter Arbeitsbereich zwei
+  Tandempartnern.
 - **Getrennte und gemeinsame Arbeitsbereiche**: dieselbe Aufgabe nebeneinander oder
   zusammen bearbeiten.
-- **Beiträge, Post-its und Kommentare**: Ergebnisse und Rückmeldungen festhalten.
-- **Reflexionsfragen**: das eigene Vorgehen dokumentieren und auf andere eingehen.
-- **Sichtbarkeitseinstellungen**: jede Schule entscheidet, was sie mit der
-  Tandemschule teilt.
+- **Beiträge, Post-its**: Ergebnisse und Rückmeldungen festhalten.
+- **Fragebereich**: Fragen/Aufgaben bearbeiten.
+- **Kommentare**: Auf Beiträge reagieren.
+- **Sichtbarkeitseinstellungen**: jeder Partner entscheidet, was er mit dem Tandempartner teilt.
 - **QR-Codes**: einen Arbeitsbereich direkt aufrufen.
 - **Mehrsprachige Oberfläche**: Deutsch, Englisch und Polnisch.
-- **Übersetzung eigener Inhalte**: Beiträge auf Wunsch in eine andere Sprache
+- **Übersetzung eigener Inhalte**: User generated content auf Wunsch in eine andere Sprache
   übersetzen.
 
-<!-- Screenshot: Protopraktik-Raum mit Arbeitsphasen und Boards, images/00-ueberblick/protopraktik-raum.png -->
+<!-- Screenshot: Projektraum mit Arbeitsphasen und Boards, images/00-ueberblick/projekt-raum.png -->
 
 Alle Funktionen im Detail:
 [Die Plattform auf einen Blick](docs/de/00-ueberblick/was-ist-smasch.md)
+
+## Gut zu wissen, bevor du startest
+
+- **Zwei Partner pro Projekt:** Die Plattform ist auf die Zusammenarbeit von genau zwei Partnern
+  ausgelegt. Einzelne Einrichtungen, größere Netzwerke oder mehr als zwei Partner erfordern
+  Änderungen am Code.
+- **Selbst betreiben:** Es gibt keinen gehosteten Dienst. Wer die Plattform nutzen will, braucht
+  einen eigenen Server sowie Menschen, die Einrichtung, Updates und Datensicherung übernehmen.
+- **Übersetzung über DeepL:** Die Übersetzung nutzergenerierter Inhalte braucht einen eigenen
+  DeepL-API-Key (je nach Umfang kostenpflichtig).
+- **Ein Gerüst, keine fertigen Inhalte:** Das Repository enthält die Software ohne die Inhalte,
+  Materialien und Logos aus dem Forschungsprojekt. Projektvorlagen, Aufgaben und
+  Reflexionsfragen legst du im CMS selbst an.
+
+Was organisatorisch, pädagogisch und technisch nötig ist:
+[Voraussetzungen und Grenzen](docs/de/00-ueberblick/was-ist-smasch.md#voraussetzungen-und-grenzen)
 
 ## Technischer Überblick
 
@@ -48,9 +64,11 @@ Oberfläche und **next-intl** für die drei Sprachen. Die Inhalte liefert ein
 gegen das CMS. Übersetzungen nutzergenerierter Inhalte erzeugt die **DeepL-API**
 (eigener API-Key nötig).
 
-## Schnellstart (lokal)
+## Schnellstart für Entwickler:innen (lokal)
 
 > **Voraussetzungen:** Node 24, npm und Podman (für das CMS).
+>
+> Diese Schritte starten eine lokale Entwicklungsumgebung. Für den Betrieb auf einem Server siehe 07 Betreiben (folgt).
 
 Die Web-App liegt unter `code/web/`, das CMS unter `code/cms/`. Beide starten in einem
 eigenen Terminal, jeweils von der Repo-Wurzel aus.
@@ -74,14 +92,15 @@ Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
 
 ## Hier anfangen
 
-| Wer bist du?                                   | Hier anfangen                                                               |
-| ---------------------------------------------- | --------------------------------------------------------------------------- |
-| Du willst wissen, was die SMASCH-Plattform ist | [00 Überblick](docs/de/00-ueberblick/README.md)                             |
-| **Lehrkräfte und Schulen**                     | [02 Erstes Projekt](docs/de/02-erstes-projekt/README.md)                    |
-| **Admins & Redaktion** (Vorlagen, Inhalte)     | [04 Projektvorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md) |
-| **Betreiber:innen** (Installation, Betrieb)    | 07 Betreiben (folgt)                                                        |
-| **Entwickler:innen** (Code erweitern)          | [10 Entwicklung](docs/de/10-entwicklung/README.md)                          |
+| Was hast du vor?                                                                              | Hier anfangen                                                                                                                                                                                               |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Einschätzen:** Passt die SMASCH-Plattform zu uns? Was braucht es, wo liegen die Grenzen?    | [Voraussetzungen und Grenzen](docs/de/00-ueberblick/was-ist-smasch.md#voraussetzungen-und-grenzen) · [Eine eigene Plattform starten](docs/de/00-ueberblick/was-ist-smasch.md#eine-eigene-plattform-starten) |
+| **Betreiben:** installieren, aktualisieren, sichern (IT-Verantwortliche, Dienstleister:innen) | 07 Betreiben (folgt)                                                                                                                                                                                        |
+| **Entwickeln:** den Code anpassen, erweitern oder einzelne Teile übernehmen                   | [10 Entwicklung](docs/de/10-entwicklung/README.md) · [Architektur](docs/de/10-entwicklung/architektur.md)                                                                                                   |
+| **Nutzen:** ein Projekt mit einem Partner durchführen (Lehrkräfte, Projektleitungen)          | [02 Erstes Projekt](docs/de/02-erstes-projekt/README.md)                                                                                                                                                    |
+| **Inhalte pflegen:** Projektvorlagen erstellen und übersetzen (Admins & Redaktion)            | [04 Projektvorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md)                                                                                                                                 |
 
+Wer welche Rolle auf der Plattform hat, erklärt [00 Überblick](docs/de/00-ueberblick/README.md).
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
 
 ## Lizenz
@@ -98,7 +117,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 
 ## Projekt und Kontakt
 
-- Projektseite: [smasch.eu](https://smasch.eu)
+- Forschungsprojekt: [smasch.eu](https://smasch.eu)
 - Mitwirken: Ein Leitfaden für Beiträge (`CONTRIBUTING.md`) folgt.
 
 ## TODO
@@ -111,3 +130,8 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 - [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
       setzen, sobald Makefile bzw. Kapitel existieren. (→ Birte/Milan)
 - [ ] Kurzbeschreibung der SMASCH-Plattform mit der HSU abstimmen. (→ Nina/Aliena)
+- [ ] „Hier anfangen" und Schnellstart: Link auf 07 Betreiben setzen, sobald das Kapitel existiert. (→ Birte/Milan)
+- [ ] „Gut zu wissen": Aussagen zu zwei Partnern, DeepL-Kosten und fehlenden Inhalten gegen
+      den finalen Release-Stand prüfen. (→ Birte/Milan)
+- [ ] Laufzeit des Forschungsprojekts vereinheitlichen (README früher 2021–26,
+      `was-ist-smasch.md` nennt 2024 bzw. 2025–2026). (→ Nina/Aliena)
