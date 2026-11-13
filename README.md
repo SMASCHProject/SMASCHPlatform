@@ -68,18 +68,18 @@ gegen das CMS. Übersetzungen nutzergenerierter Inhalte erzeugt die **DeepL-API*
 
 > **Voraussetzungen:** Node 24, npm, Podman mit podman-compose und Git.
 
-Auf deinem eigenen Rechner startest du die SMASCH-Plattform mit Testdaten, ohne Server,
-E-Mail-Versand oder DeepL-Zugang:
+Auf deinem eigenen Rechner startest du die SMASCH-Plattform mit Beispieldaten, ohne Server, E-Mail-Versand oder DeepL-Zugang:
 
 ```bash
-cp code/cms/.env.example code/cms/.env   # darin ADD_MOCK_DATA=true setzen
-make cms                                 # CMS mit Testdaten, http://localhost:1339/admin
+cp code/cms/.env.example code/cms/.env
+make cms                                 # CMS, http://localhost:1339/admin
 # im Strapi-Admin-Panel ein API-Token anlegen
 cp code/web/.env.example code/web/.env   # darin STRAPI_API_TOKEN und SECRET eintragen
 make install && make web                 # Web-App, http://localhost:3001
+make example                             # Beispieldaten: Partner, Konten, Vorlagen, ein Projekt
 ```
 
-Die Schritte im Detail und die Testkonten stehen in
+Die Schritte im Detail und die Konten zum Anmelden stehen in
 [01 Ausprobieren](docs/de/01-schnellstart/README.md).
 
 ## Hier anfangen

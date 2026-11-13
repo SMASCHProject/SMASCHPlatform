@@ -18,10 +18,10 @@ Terminal hilft. Rechne mit etwa 30 Minuten.
 Wie du die Werkzeuge auf macOS und Windows installierst, steht unter
 [Werkzeuge installieren](../10-entwicklung/werkzeuge-installieren.md).
 
-## Schritt 1: Das CMS mit Testdaten starten
+## Schritt 1: Das CMS starten
 
 > Das CMS speichert alle Inhalte und Konten.
-> Mit `ADD_MOCK_DATA=true` legt es beim ersten Start zwei erfundene Partner und Testkonten an.
+> Die Werte aus der Vorlage funktionieren lokal so, wie sie sind.
 
 **So geht's:**
 
@@ -31,9 +31,7 @@ Wie du die Werkzeuge auf macOS und Windows installierst, steht unter
     cp code/cms/.env.example code/cms/.env
     ```
 
-2. Öffne `code/cms/.env` und setz `ADD_MOCK_DATA=true`. Alle anderen Werte aus der Vorlage
-   funktionieren lokal so, wie sie sind.
-3. Starte das CMS von der Wurzel des Repositorys aus:
+2. Starte das CMS von der Wurzel des Repositorys aus:
 
     ```bash
     make cms
@@ -79,31 +77,48 @@ Der erste Start dauert ein paar Minuten.
 Es hat geklappt, wenn <http://localhost:3001> die Anmeldung mit den Kacheln **Einzelaccount** und
 **Gruppenaccount** zeigt.
 
-## Schritt 4: Mit Testkonten umsehen
+## Schritt 4: Beispieldaten einspielen
 
-> Alle Testkonten haben das Passwort `smasch-demo`.
+> Ein Skript legt zwei Partner, vier Einzelmitglieder, zwei Projektvorlagen und ein laufendes
+> Projekt an. Was es schon gibt, wird übersprungen.
 
-| Konto                       | Was du damit siehst                                 | Partner                   |
-| --------------------------- | --------------------------------------------------- | ------------------------- |
-| `alex.beispiel@example.org` | Einzelmitglied, darf die Partnerseite bearbeiten    | Partner aus Musterstadt   |
-| `sam.muster@example.org`    | Einzelmitglied ohne besondere Rechte                | Partner aus Musterstadt   |
-| `jan.kowalski@example.org`  | Einzelmitglied beim Tandempartner                   | Partner aus Beispielstadt |
-| `Arbeitsgruppe Alpha`       | Ein Gruppenkonto, so wie es Teilnehmer:innen nutzen | Partner aus Musterstadt   |
+**So geht's:**
 
-Ein guter Rundgang: Melde dich als Alex an, sieh dir Profil und Partnerseite an und starte ein
-Projekt mit dem Partner aus Beispielstadt. Melde dich danach in einem zweiten Browser als Jan an.
-Wie ein Projekt abläuft, zeigt [02 Erstes Projekt](../02-erstes-projekt/README.md).
+```bash
+make example
+```
+
+Es hat geklappt, wenn das Terminal mit `Fertig.` endet. Was genau eingespielt wird, steht unter
+[Beispieldaten](../../../example-protopractice/README.md).
+
+## Schritt 5: Sich umsehen
+
+> Alle Konten haben das Passwort `smasch-demo`. Personen, Einrichtungen und Orte sind erfunden.
+
+| Konto                         | Wer ist das?                                                                | Partner                          |
+| ----------------------------- | --------------------------------------------------------------------------- | -------------------------------- |
+| `mira.holler@example.org`     | Gärtnerin, Einzelmitglied mit Recht, die Partnerseite zu bearbeiten         | Gartenwerkstatt Wurzelwerk e. V. |
+| `tobias.wendt@example.org`    | Tischler, Einzelmitglied                                                    | Gartenwerkstatt Wurzelwerk e. V. |
+| `hanne.brinkmann@example.org` | Koordinatorin des Gartens, Einzelmitglied mit Recht auf die Partnerseite    | Hofgarten Sonnenblume            |
+| `jonas.petersen@example.org`  | Betreut die Kindergruppe, Einzelmitglied                                    | Hofgarten Sonnenblume            |
+| `Beetbande`                   | Gruppenkonto, so wie es Teilnehmer:innen nutzen (Kachel **Gruppenaccount**) | Gartenwerkstatt Wurzelwerk e. V. |
+
+Ein guter Rundgang:
+
+1. Melde dich als Mira an und öffne das Projekt **Unser Gartenprojekt**. Sieh dir die Tabs an.
+2. Im Tab **Planen** wartet ein Post-it der Beetbande auf deine Bestätigung.
+3. Melde dich in einem zweiten Browser als **Beetbande** an. Das Gruppenkonto sieht den Tab **Für
+   die Begleitung** nicht.
+4. Starte als Mira ein neues Projekt mit der Vorlage **Die Pflanzenpost**. Wie das geht, zeigt
+   [Ein Projekt starten](../02-erstes-projekt/projekt-starten.md).
 
 ## Was beim Ausprobieren fehlt
 
-- **Projektvorlagen:** Die Testdaten bringen keine mit. Ohne Vorlage lässt sich kein Projekt
-  starten. Wie du eine baust, steht unter
-  [Eine Projektvorlage erstellen](../04-vorlagen-und-inhalte/vorlage-erstellen.md).
 - **Übersetzen:** Ohne DeepL-Key zeigt der Knopf **Übersetzen** einen Fehler. Einen kostenlosen Key
   trägst du bei Bedarf in `code/web/.env` ein, siehe
   [DeepL-Key und Tarif](../10-entwicklung/mehrsprachigkeit.md#deepl-key-und-tarif).
 - **E-Mails:** Registrierung und Passwort zurücksetzen verschicken lokal keine E-Mails. Nimm die
-  Testkonten.
+  Konten aus den Beispieldaten.
 
 ## Aufräumen
 
@@ -124,14 +139,12 @@ Wie ein Projekt abläuft, zeigt [02 Erstes Projekt](../02-erstes-projekt/README.
 
 **Vor dem Release:**
 
-- [ ] „Was beim Ausprobieren fehlt": Sobald `example-protopractice/` eine Beispiel-Projektvorlage
-      enthält, sie hier einspielen lassen und den Punkt „Projektvorlagen" ersetzen. (→ Birte/Milan)
+- [ ] `ADD_MOCK_DATA=true` spielt im Arbeits-Repo `smasch-cms` noch die alten Testdaten ein
+      (Partner aus Musterstadt und Beispielstadt). Dort an die Beispieldaten angleichen oder
+      entfernen, damit es nicht zwei Sätze Testdaten gibt. (→ Birte/Milan)
 - [ ] Prüfen, ob `make demo` diese Schritte zusammenfassen kann (Token automatisch anlegen?), und
       die Seite dann kürzen. (→ Birte/Milan)
 
 **Zu prüfen:**
 
 - [ ] Ganze Seite einmal auf einem frischen Rechner durchspielen, Dauer prüfen. (→ Birte/Milan)
-- [ ] „Schritt 4": Der vierte Eintrag in `code/cms/src/seed/mock/users.json` ist ein Gruppenkonto
-      mit der E-Mail-Adresse von Alex. Prüfen, ob die Anmeldung als „Arbeitsgruppe Alpha" klappt.
-      (→ Birte/Milan)

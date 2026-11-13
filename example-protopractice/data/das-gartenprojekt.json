@@ -1,0 +1,351 @@
+{
+    "identifier": "das-gartenprojekt",
+    "name": { "de": "Das Gartenprojekt", "en": "The garden project" },
+    "tabs": [
+        {
+            "identifier": "das-gartenprojekt-1-start",
+            "tabLabel": { "de": "Start", "en": "Start" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Worum geht's", "en": "What it's about" },
+                    "blockDescription": {
+                        "de": "Zwei Partner, zwei Gärten, ein gemeinsames Projekt: Jede Seite legt ein Beet an, beobachtet, was wächst, und erzählt der anderen davon. Es geht weniger um die perfekte Ernte als um die Frage, was ihr voneinander lernen könnt.\n\nDas Projekt hat 5 Phasen. Jede Phase hat einen eigenen Tab.",
+                        "en": "Two partners, two gardens, one shared project: each side plants a bed, watches what grows and tells the other about it. It is less about the perfect harvest than about what you can learn from each other.\n\nThe project has 5 phases. Each phase has its own tab."
+                    }
+                },
+                {
+                    "__component": "building-block.bb-timeline",
+                    "blockTitle": { "de": "So läuft das Projekt", "en": "How the project works" },
+                    "timelinePoint": [
+                        {
+                            "textLeft": {
+                                "de": "Kennenlernen",
+                                "en": "Getting to know each other"
+                            },
+                            "textRight": {
+                                "de": "Ihr stellt euch und euren Garten vor.",
+                                "en": "You introduce yourselves and your garden."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Planen", "en": "Planning" },
+                            "textRight": {
+                                "de": "Ihr entscheidet, was ihr pflanzt.",
+                                "en": "You decide what to plant."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Pflanzen", "en": "Planting" },
+                            "textRight": {
+                                "de": "Ihr legt eure Beete an.",
+                                "en": "You set up your beds."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Beobachten", "en": "Observing" },
+                            "textRight": {
+                                "de": "Ihr führt ein gemeinsames Gartentagebuch.",
+                                "en": "You keep a shared garden diary."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Reflektieren", "en": "Reflecting" },
+                            "textRight": {
+                                "de": "Ihr schaut gemeinsam zurück.",
+                                "en": "You look back together."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-meeting",
+                    "blockTitle": { "de": "Unsere Treffen", "en": "Our meetings" },
+                    "blockDescription": {
+                        "de": "Tragt hier eure gemeinsamen Online-Treffen ein.",
+                        "en": "Add your joint online meetings here."
+                    },
+                    "meetingContainer": [
+                        {
+                            "containerTitle": { "de": "Termine", "en": "Dates" },
+                            "containerDescription": {
+                                "de": "Den Link zum Videotreffen fügt ihr beim Termin ein.",
+                                "en": "Add the link to the video call to the meeting."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "das-gartenprojekt-2-kennenlernen",
+            "tabLabel": { "de": "Kennenlernen", "en": "Getting to know each other" },
+            "content": [
+                {
+                    "__component": "building-block.bb-post-board",
+                    "blockTitle": { "de": "Unser Garten", "en": "Our garden" },
+                    "blockDescription": {
+                        "de": "Jeder Partner stellt seinen Garten in seinem eigenen Bereich vor. So könnt ihr beide Orte nebeneinander sehen.",
+                        "en": "Each partner introduces their garden in their own area, so you can see both places side by side."
+                    },
+                    "postContainer": [
+                        {
+                            "containerTitle": { "de": "Unser Garten", "en": "Our garden" },
+                            "containerDescription": {
+                                "de": "Wo liegt euer Garten? Wer gärtnert dort? Was wächst schon?",
+                                "en": "Where is your garden? Who gardens there? What is already growing?"
+                            },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Vorstellung", "en": "Introduction" } }
+                            ]
+                        },
+                        {
+                            "containerTitle": { "de": "Unser Garten", "en": "Our garden" },
+                            "containerDescription": {
+                                "de": "Wo liegt euer Garten? Wer gärtnert dort? Was wächst schon?",
+                                "en": "Where is your garden? Who gardens there? What is already growing?"
+                            },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Vorstellung", "en": "Introduction" } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-post-it-board",
+                    "blockTitle": {
+                        "de": "Was wir schon über Pflanzen wissen",
+                        "en": "What we already know about plants"
+                    },
+                    "blockDescription": {
+                        "de": "Sammelt gemeinsam: Was wisst ihr schon übers Gärtnern? Jede Kleinigkeit zählt.",
+                        "en": "Collect together: what do you already know about gardening? Every little thing counts."
+                    },
+                    "postItContainer": [
+                        {
+                            "containerTitle": { "de": "Unser Wissen", "en": "Our knowledge" },
+                            "containerDescription": {
+                                "de": "Ein Post-it, ein Gedanke.",
+                                "en": "One post-it, one thought."
+                            },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Gesammelt", "en": "Collected" } }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "das-gartenprojekt-3-planen",
+            "tabLabel": { "de": "Planen", "en": "Planning" },
+            "content": [
+                {
+                    "__component": "building-block.bb-accordion",
+                    "blockTitle": { "de": "Tipps fürs Beet", "en": "Tips for your bed" },
+                    "accordions": [
+                        {
+                            "accordionTitle": { "de": "Der richtige Ort", "en": "The right spot" },
+                            "accordionText": {
+                                "de": "Die meisten Gemüsesorten brauchen mindestens 6 Stunden Sonne am Tag. Ein Platz in der Nähe eines Wasserhahns spart viele Wege.",
+                                "en": "Most vegetables need at least 6 hours of sun a day. A spot near a tap saves a lot of walking."
+                            }
+                        },
+                        {
+                            "accordionTitle": {
+                                "de": "Was gut anfängt",
+                                "en": "What works for beginners"
+                            },
+                            "accordionText": {
+                                "de": "Fangt mit robusten Pflanzen an: Radieschen, Pflücksalat, Buschbohnen und Ringelblumen wachsen fast überall.",
+                                "en": "Start with hardy plants: radishes, loose-leaf lettuce, bush beans and marigolds grow almost anywhere."
+                            }
+                        },
+                        {
+                            "accordionTitle": { "de": "Gießen", "en": "Watering" },
+                            "accordionText": {
+                                "de": "Lieber seltener und gründlich gießen als jeden Tag ein bisschen. Am besten morgens.",
+                                "en": "Water less often but thoroughly rather than a little every day. Mornings are best."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-post-it-board",
+                    "blockTitle": { "de": "Was pflanzen wir?", "en": "What shall we plant?" },
+                    "blockDescription": {
+                        "de": "Jeder Partner sammelt Ideen für sein Beet. Ein Einzelmitglied bestätigt die Vorschläge, bevor alle sie sehen.",
+                        "en": "Each partner collects ideas for their bed. A member approves the suggestions before everyone can see them."
+                    },
+                    "postItContainer": [
+                        {
+                            "containerTitle": { "de": "Unsere Ideen", "en": "Our ideas" },
+                            "containerDescription": {
+                                "de": "Was wollt ihr pflanzen, und warum?",
+                                "en": "What do you want to plant, and why?"
+                            },
+                            "settings": { "isAdminConfirm": true },
+                            "postItSections": [{ "sectionTitle": { "de": "Ideen", "en": "Ideas" } }]
+                        },
+                        {
+                            "containerTitle": { "de": "Unsere Ideen", "en": "Our ideas" },
+                            "containerDescription": {
+                                "de": "Was wollt ihr pflanzen, und warum?",
+                                "en": "What do you want to plant, and why?"
+                            },
+                            "settings": { "isAdminConfirm": true },
+                            "postItSections": [{ "sectionTitle": { "de": "Ideen", "en": "Ideas" } }]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "das-gartenprojekt-4-beobachten",
+            "tabLabel": { "de": "Beobachten", "en": "Observing" },
+            "subtabsTitle": { "de": "Aufgaben der Woche", "en": "Tasks of the week" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Euer Gartentagebuch", "en": "Your garden diary" },
+                    "blockDescription": {
+                        "de": "Haltet fest, was sich in euren Beeten verändert: was wächst, was nicht klappt, was euch überrascht. Fotos helfen dem Partner, sich euren Garten vorzustellen.",
+                        "en": "Write down what changes in your beds: what grows, what doesn't work, what surprises you. Photos help your partner picture your garden."
+                    }
+                },
+                {
+                    "__component": "building-block.bb-post-board",
+                    "blockTitle": { "de": "Gartentagebuch", "en": "Garden diary" },
+                    "postContainer": [
+                        {
+                            "containerTitle": { "de": "Einträge", "en": "Entries" },
+                            "containerDescription": {
+                                "de": "Beide Partner schreiben hier gemeinsam.",
+                                "en": "Both partners write here together."
+                            },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Einträge", "en": "Entries" } }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "subtabs": [
+                {
+                    "identifier": "das-gartenprojekt-4-1-woche-1",
+                    "tabLabel": { "de": "Woche 1", "en": "Week 1" },
+                    "content": [
+                        {
+                            "__component": "building-block.bb-markdown",
+                            "blockTitle": {
+                                "de": "Messen und vergleichen",
+                                "en": "Measure and compare"
+                            },
+                            "blockDescription": {
+                                "de": "Messt eure Pflanzen und macht ein Foto. Was ist seit dem Pflanzen passiert? Wächst bei eurem Partner dasselbe schneller oder langsamer?",
+                                "en": "Measure your plants and take a photo. What has happened since planting? Does the same plant grow faster or slower at your partner's garden?"
+                            }
+                        },
+                        {
+                            "__component": "building-block.bb-post-it-board",
+                            "blockTitle": { "de": "Beobachtungen", "en": "Observations" },
+                            "postItContainer": [
+                                {
+                                    "containerTitle": { "de": "Woche 1", "en": "Week 1" },
+                                    "postItSections": [
+                                        {
+                                            "sectionTitle": {
+                                                "de": "Beobachtungen",
+                                                "en": "Observations"
+                                            }
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "das-gartenprojekt-5-reflektieren",
+            "tabLabel": { "de": "Reflektieren", "en": "Reflecting" },
+            "content": [
+                {
+                    "__component": "building-block.bb-reflection-question",
+                    "blockTitle": { "de": "Zurückschauen", "en": "Looking back" },
+                    "blockDescription": {
+                        "de": "Jeder Partner beantwortet die Fragen zuerst für sich. Danach lest ihr die Antworten des anderen.",
+                        "en": "Each partner answers the questions on their own first. Then you read each other's answers."
+                    },
+                    "questionsContainer": [
+                        {
+                            "containerTitle": { "de": "Unsere Antworten", "en": "Our answers" },
+                            "questions": [
+                                {
+                                    "question": {
+                                        "de": "Was hat in eurem Beet gut funktioniert?",
+                                        "en": "What worked well in your bed?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Was war beim Partner anders als bei euch?",
+                                        "en": "What was different at your partner's garden?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Was nehmt ihr für das nächste Jahr mit?",
+                                        "en": "What will you take with you into next year?"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "containerTitle": { "de": "Unsere Antworten", "en": "Our answers" },
+                            "questions": [
+                                {
+                                    "question": {
+                                        "de": "Was hat in eurem Beet gut funktioniert?",
+                                        "en": "What worked well in your bed?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Was war beim Partner anders als bei euch?",
+                                        "en": "What was different at your partner's garden?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Was nehmt ihr für das nächste Jahr mit?",
+                                        "en": "What will you take with you into next year?"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "das-gartenprojekt-6-begleitung",
+            "tabLabel": { "de": "Für die Begleitung", "en": "For facilitators" },
+            "isTeachersOnly": true,
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": {
+                        "de": "Hinweise zur Begleitung",
+                        "en": "Notes for facilitators"
+                    },
+                    "blockDescription": {
+                        "de": "Diesen Tab sehen nur Einzelmitglieder, Gruppenkonten nicht.\n\n- **Plant Zeit für den Austausch ein.** Ein kurzes Online-Treffen pro Phase reicht.\n- **Bestätigt die Ideen** im Tab „Planen\". Erst dann sehen alle die Post-its.\n- **Gebt die Gruppenkonten weiter**, am besten mit einem QR-Code zum passenden Tab.\n- **Lasst Raum für Misserfolge.** Ein vertrocknetes Beet ist ein guter Anlass zum Reflektieren.",
+                        "en": "Only members see this tab, group accounts don't.\n\n- **Plan time for exchange.** A short online meeting per phase is enough.\n- **Approve the ideas** in the \"Planning\" tab. Only then can everyone see the post-its.\n- **Hand out the group accounts**, ideally with a QR code to the right tab.\n- **Leave room for failure.** A dried-out bed is a good reason to reflect."
+                    }
+                }
+            ]
+        }
+    ]
+}

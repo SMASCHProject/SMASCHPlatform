@@ -24,8 +24,10 @@ daneben unter `code/web/` (Web-App) und `code/cms/` (Strapi-CMS).
 - **Pfade zeigen auf `code/web/…` und `code/cms/…`**, relativ zur Wurzel des Monorepos.
 - **`make`:** Die Dev-Ziele (`make all`, `make cms`, `make web`, `make logs`, `make down`,
   `make install`) stehen im `Makefile`. `make demo` und `make backup` gibt es noch nicht.
-- **Noch nicht vorhanden:** `SECURITY.md`, `CONTRIBUTING.md` und der Inhalt von
-  `example-protopractice/`. Du darfst sie erwähnen, aber nicht verlinken.
+- **Noch nicht vorhanden:** `SECURITY.md` und `CONTRIBUTING.md`. Du darfst sie erwähnen, aber nicht
+  verlinken.
+- **Beispieldaten** für Screenshots und Beispiele stehen in `example-protopractice/` (`make example`).
+  Nimm in der Doku diese Namen, z. B. „Das Gartenprojekt" oder die Gartenwerkstatt Wurzelwerk.
 - **Veröffentlicht wird auf GitHub.** Änderungen kommen als Pull Request.
 
 ---
@@ -280,8 +282,7 @@ Einfache Sprache ist nicht Leichte Sprache: Wir schreiben für Erwachsene ohne F
 
 - **Immer relative Links**, keine absoluten URLs auf das eigene Repo — sie brechen bei Forks.
 - **Screenshots:** deutsche Oberfläche, heller Modus, Zoom 100 %, ohne Browser-Rahmen, 1440 px
-  breit, als komprimiertes PNG unter `docs/images/<kapitel>/<name>.png`. **Nur Testdaten**,
-  erkennbar erfunden („Musterpartner Nord"), keine echten Namen oder Gesichter. Nur, wenn sie
+  breit, als komprimiertes PNG unter `docs/images/<kapitel>/<name>.png`. **Nur die Beispieldaten** aus `example-protopractice/`, keine echten Namen oder Gesichter. Nur, wenn sie
   beim Verstehen helfen — jeder Screenshot veraltet.
 - **Alt-Text ist Pflicht**, in der Sprache der Seite. Er beschreibt, was wichtig ist.
 - **Fremde Bilder nur unter CC0 oder CC BY**, Quelle und Lizenz direkt darunter.

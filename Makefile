@@ -14,7 +14,7 @@ WEB_DIR := code/web
 COMPOSE := podman-compose -f docker-compose.development.yml
 
 .DEFAULT_GOAL := help
-.PHONY: help install cms web all down logs
+.PHONY: help install cms web all down logs example
 
 help:
 	@echo "SMASCH – Dev-Befehle:"
@@ -24,6 +24,7 @@ help:
 	@echo "  make all       CMS starten, dann die Web-App"
 	@echo "  make logs      CMS-Logs anzeigen (Strg-C beendet nur die Anzeige)"
 	@echo "  make down      CMS-Container stoppen"
+	@echo "  make example   Beispieldaten einspielen (Partner, Konten, Vorlagen, Projekt)"
 
 install:
 	cd $(WEB_DIR) && npm install
@@ -43,3 +44,8 @@ logs:
 
 down:
 	cd $(CMS_DIR) && $(COMPOSE) down
+
+# Spielt die Beispieldaten aus example-protopractice/ in das laufende CMS ein. Mehrfach
+# ausführbar: Was schon da ist, wird übersprungen.
+example:
+	node example-protopractice/seed.mjs

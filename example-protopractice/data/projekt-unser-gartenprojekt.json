@@ -1,0 +1,95 @@
+{
+    "title": "Unser Gartenprojekt",
+    "template": "das-gartenprojekt",
+    "createdBy": "mira",
+    "partner1": "wurzelwerk",
+    "partner2": "sonnenblume",
+    "members1": ["mira", "tobias"],
+    "members2": ["hanne", "jonas"],
+    "groupAccounts": [
+        {
+            "groupname": "Beetbande",
+            "partner": "wurzelwerk"
+        },
+        {
+            "groupname": "Sonnenkinder",
+            "partner": "sonnenblume"
+        }
+    ],
+    "entries": [
+        {
+            "type": "meeting",
+            "by": "mira",
+            "tab": "das-gartenprojekt-1-start",
+            "block": 2,
+            "container": 0,
+            "inDays": 14,
+            "startTime": "16:00",
+            "endTime": "17:00",
+            "title": "Kennenlern-Treffen",
+            "description": "Wir stellen uns vor und zeigen unsere Gärten per Kamera.",
+            "link": "https://meet.example.org/gartenprojekt"
+        },
+        {
+            "type": "post",
+            "by": "mira",
+            "tab": "das-gartenprojekt-2-kennenlernen",
+            "block": 0,
+            "container": 0,
+            "title": "Willkommen in der alten Gärtnerei",
+            "text": "Unser Garten liegt hinter einer Gärtnerei, die zwanzig Jahre leer stand. Seit letztem Frühjahr bauen wir Hochbeete aus alten Paletten. Gerade wachsen Kartoffeln, Kürbisse und viel zu viel Minze."
+        },
+        {
+            "type": "post",
+            "by": "hanne",
+            "tab": "das-gartenprojekt-2-kennenlernen",
+            "block": 0,
+            "container": 1,
+            "title": "Ein Garten zwischen Wäscheleinen",
+            "text": "Unser Hof liegt zwischen vier Wohnblöcken. Auf zwölf Beeten gärtnern Familien, eine Grundschulklasse und der Seniorentreff. Wer Zeit hat, gießt. Das klappt erstaunlich gut."
+        },
+        {
+            "type": "postit",
+            "by": "Beetbande",
+            "tab": "das-gartenprojekt-2-kennenlernen",
+            "block": 1,
+            "container": 0,
+            "text": "Tomaten mögen keinen Regen von oben.",
+            "approvedBy": "mira"
+        },
+        {
+            "type": "postit",
+            "by": "Sonnenkinder",
+            "tab": "das-gartenprojekt-2-kennenlernen",
+            "block": 1,
+            "container": 0,
+            "text": "Regenwürmer machen die Erde locker!",
+            "approvedBy": "mira"
+        },
+        {
+            "type": "postit",
+            "by": "jonas",
+            "tab": "das-gartenprojekt-2-kennenlernen",
+            "block": 1,
+            "container": 0,
+            "text": "Ringelblumen halten manche Schädlinge fern."
+        },
+        {
+            "type": "postit",
+            "by": "Beetbande",
+            "tab": "das-gartenprojekt-3-planen",
+            "block": 1,
+            "container": 0,
+            "text": "Ein Riesenkürbis für das Herbstfest!"
+        },
+        {
+            "type": "post",
+            "by": "tobias",
+            "tab": "das-gartenprojekt-4-beobachten",
+            "block": 1,
+            "container": 0,
+            "title": "Die Radieschen sind da",
+            "text": "Nach fünf Tagen sind die ersten Radieschen aufgegangen. Die Beetbande hat ein Schild gebaut, damit niemand aus Versehen drauftritt."
+        }
+    ]
+}
