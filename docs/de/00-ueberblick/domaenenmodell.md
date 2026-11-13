@@ -51,8 +51,6 @@ oder mehrere Einzelmitglieder. Und jedes Einzelmitglied gehört zu genau 1 Partn
 
 ### Wer nimmt an einem Projekt teil?
 
-_Für: Teilnehmer:innen_
-
 > Die Web-App legt jedes Projekt mit genau zwei Partnern an: deinen Partner und einen
 > [Tandempartner](../glossar.md#tandempartner).
 

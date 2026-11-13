@@ -1,6 +1,6 @@
 # 02 Dein erstes Projekt
 
-> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Entwickler:innen
+> **Für:** Einzelmitglieder · Admins & Redaktion · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-11-05
 
@@ -15,7 +15,7 @@ vorher vorbereiten müssen.
 | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------ |
 | [Vorschau auf Projekte](projekt-vorschau.md)                   | Jede Projektvorlage ansehen, bevor du startest                             | Einzelmitglieder, Entwickler:innen                     |
 | [Ein Projekt starten](projekt-starten.md)                      | Projektvorlage wählen, Einzelmitglieder einladen, Gruppenkonten einrichten | Einzelmitglieder, Admins & Redaktion, Entwickler:innen |
-| [Im Projekt arbeiten](im-projekt-arbeiten.md)                  | Tabs, Einstellungen der Boards, QR-Codes, Sprachen                         | Einzelmitglieder, Teilnehmer:innen, Entwickler:innen   |
+| [Im Projekt arbeiten](im-projekt-arbeiten.md)                  | Tabs, Einstellungen der Boards, QR-Codes, Sprachen                         | Einzelmitglieder, Entwickler:innen                     |
 | [Teilnehmende und Gruppenkonten](teilnehmende-verwalten.md)    | Einzelmitglieder hinzufügen, Rechte ändern, Gruppenkonten pflegen          | Einzelmitglieder, Entwickler:innen                     |
 | [Ein Projekt abschließen und löschen](projekt-abschliessen.md) | Titel ändern, abschließen, wieder öffnen, löschen                          | Einzelmitglieder, Entwickler:innen                     |
 
@@ -23,7 +23,8 @@ vorher vorbereiten müssen.
 
 - **Einzelmitglieder:** [Eine Projektvorlage ansehen](projekt-vorschau.md#eine-projektvorlage-ansehen),
   danach [Bevor du anfängst](projekt-starten.md#bevor-du-anfängst)
-- **Teilnehmer:innen:** [Zwischen Tabs wechseln](im-projekt-arbeiten.md#zwischen-tabs-wechseln)
+- **Mit Teilnehmer:innen arbeiten:** [Einen Baustein per QR-Code teilen](im-projekt-arbeiten.md#einen-baustein-per-qr-code-teilen)
+  und [Die Gruppenkonten weitergeben](projekt-starten.md#die-gruppenkonten-weitergeben)
 - **Admins & Redaktion:** [Tandempartner verbinden](projekt-starten.md#tandempartner-verbinden)
 - **Entwickler:innen:** [Wo liegt der Code?](projekt-starten.md#wo-liegt-der-code)
 

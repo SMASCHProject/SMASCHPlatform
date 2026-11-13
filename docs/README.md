@@ -5,8 +5,7 @@ Frage. Jede Seite gehört zu der Frage, die man beim Suchen stellt.
 
 **Deutsch ist die Quelle**, **Englisch** folgt und darf hinterherhinken. Fehlt eine
 Seite auf Englisch, nutze die deutsche Fassung. Wie die Doku organisiert ist und wie
-wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md) und
-[So ist eine Seite aufgebaut](write_page.md).
+wir daran schreiben, steht in [So schreiben wir die Doku](write_doc.md).
 
 Diese Dokumentation steht unter [CC BY 4.0](LICENSE) (Copyright © 2026
 Helmut-Schmidt-Universität).
@@ -19,13 +18,14 @@ Was ist die SMASCH-Plattform, und wie hängt alles zusammen? · **Für:** alle
 
 - [Übersicht](de/00-ueberblick/README.md)
 - [Die Plattform auf einen Blick](de/00-ueberblick/was-ist-smasch.md)
+- [Vom Server zum ersten Projekt](de/00-ueberblick/vom-server-zum-ersten-projekt.md)
 - [Domänenmodell](de/00-ueberblick/domaenenmodell.md)
 
 ### 01 Schnellstart
 
-Wie fange ich an: erste Anmeldung, erste Demo? · **Für:** alle
+Wie probiere ich die SMASCH-Plattform auf meinem Rechner aus? · **Für:** alle
 
-_Folgt._
+- [Ausprobieren](de/01-schnellstart/README.md)
 
 ### 02 Erstes Projekt
 
@@ -74,7 +74,10 @@ _Folgt._
 
 Wie installiere, aktualisiere und sichere ich die SMASCH-Plattform? · **Für:** Betreiber:innen
 
-_Folgt._
+- [Übersicht](de/07-betreiben/README.md)
+- [Voraussetzungen für den Betrieb](de/07-betreiben/voraussetzungen.md)
+- [Installieren und einrichten](de/07-betreiben/installieren.md)
+- [Aktualisieren und sichern](de/07-betreiben/aktualisieren-und-sichern.md)
 
 ### 08 Fehlerbehebung
 
@@ -116,4 +119,4 @@ Was muss ich wissen, um den Code zu erweitern? · **Für:** Entwickler:innen
 **Vor dem Release:**
 
 - [ ] Je Kapitel die englische Fassung verlinken, sobald sie existiert.
-- [ ] Die Kapitel 01, 03, 06, 07 und 09 eintragen, sobald ihre `README.md` angelegt ist.
+- [ ] Die Kapitel 03, 06 und 09 eintragen, sobald ihre `README.md` angelegt ist.

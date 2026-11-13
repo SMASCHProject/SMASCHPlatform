@@ -1,6 +1,6 @@
 # Im Projekt arbeiten
 
-> **Für:** Einzelmitglieder · Teilnehmer:innen · Entwickler:innen
+> **Für:** Einzelmitglieder · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-10-26
 

@@ -97,7 +97,7 @@ Ein paar Hinweise zu den Werten:
 2. Die App im Browser öffnen: <http://localhost:3001>.
 
 Woran du merkst, dass es läuft: Das Terminal meldet `Ready`, und der Browser leitet auf den Login
-weiter. Dort erscheinen die Kacheln **Schulmitglied** und **Gruppenaccount**.
+weiter. Dort erscheinen die Kacheln **Einzelaccount** und **Gruppenaccount**.
 
 > **Tipp:** Vom Repo-Root aus startet `make all` das CMS und die Web-App zusammen;
 > `make web` nur den Dev-Server. Die Ziele stehen im [Makefile](../../../Makefile). Bei `make all`

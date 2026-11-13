@@ -217,8 +217,8 @@ Erfahrungen nächste Schritte ableiten.
 
 **Technisch** benötigen Nutzende geeignete Geräte, einen Internetzugang und eingerichtete Konten.
 Wer die Open-Source-Software selbst betreibt, muss außerdem Hosting, Einrichtung, Wartung, Updates
-und Datensicherung sicherstellen; die konkreten Anforderungen beschreibt die technische
-Dokumentation (07 Betreiben, folgt). Zugriffsrechte und der Umgang mit personenbezogenen oder
+und Datensicherung sicherstellen; die konkreten Anforderungen beschreibt
+[Voraussetzungen für den Betrieb](../07-betreiben/voraussetzungen.md). Zugriffsrechte und der Umgang mit personenbezogenen oder
 vertraulichen Informationen müssen vorab geklärt werden.
 
 Die Plattform bietet Struktur für gemeinsame Arbeit, macht Beiträge und Erfahrungen sichtbar und
@@ -260,7 +260,8 @@ Vor der Installation sollte geklärt sein:
 Ebenso müssen Hosting, laufende Kosten, Datenschutz sowie Zuständigkeiten für Wartung, Updates,
 Datensicherung und Unterstützung der Nutzenden feststehen.
 
-Die technische Anleitung setzt bei diesen Entscheidungen an (07 Betreiben, folgt). Sie beschreibt
+Die technische Anleitung in [07 Betreiben](../07-betreiben/README.md) setzt bei diesen Entscheidungen an.
+Wer welchen Schritt übernimmt, zeigt [Vom Server zum ersten Projekt](vom-server-zum-ersten-projekt.md). Sie beschreibt
 zunächst die erforderlichen Kenntnisse und Systemvoraussetzungen und führt anschließend durch
 Installation, Konfiguration und die Einrichtung erster Konten und Arbeitsräume. Hinweise zum
 laufenden Betrieb ergänzen die Anleitung. Die konkreten Schritte müssen anhand der veröffentlichten
@@ -292,8 +293,8 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
 
 **Vor dem Release:**
 
-- [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen stehen jetzt sichtbar unter den Überschriften — bewusst abweichend von `write_page.md`, das stattdessen eine Kurzeinleitung je Thema vorsieht. Text
-      anschließend an [So ist eine Seite aufgebaut](../../write_page.md) anpassen (Einführung für
+- [ ] Ganze Seite: Inhalt ist aus „2026_10 SMASCH Plattform – Vorstellung V1" (HSU, Stand Okt. 2026) übernommen. Die leitenden Fragen stehen jetzt sichtbar unter den Überschriften — Text
+      anschließend an [So schreiben wir die Doku](../../write_doc.md) anpassen (Einführung für
       Jugendliche ab 14, Gendern mit „:", feste Bezeichnungen wie „Teilnehmer:innen", „Gruppenkonto"). (→ Aliena) done.
 - [ ] Einführung: Mit „Transnationale" auch Kollaboration im Allgemeinen nennen, damit Leser:innen
       ohne transnationalen Kontext nicht abgeschreckt werden ([Kommentar Nina/Aliena](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=jjCi5t&nav=eyJjIjoxNDk4NjA2NzQ1fQ%3D%3D): bisher
@@ -316,10 +317,8 @@ können alle dazu beitragen, die Plattform für die Gemeinschaft weiterzuentwick
       Einpflegen der Inhalte gibt; auf 04 Projektvorlagen und Inhalte verlinken (Kommentar Nina/Aliena). (→ Birte/Milan)
 - [ ] „Typische Anwendungsszenarien": Szenarien 5 und 6 waren im Original leer („(…)") – ergänzen - Raum für eure Ideen: Birte, Milan, Nina.
       oder streichen.(→ Aliena)[Kommentar Nina](https://phzh.sharepoint.com/:w:/r/teams/SMASCHIITeam/Freigegebene%20Dokumente/General/Platform%20Afterlife/2026_10%20SMASCH%20Plattform%20-%20Vorstellung%20V1.docx?d=w5bf3fc9b8ba7472f8bd93144452c3566&csf=1&web=1&e=6bi4fn&nav=eyJjIjoxNTMzOTA2MDY3fQ%3D%3D)
-- [ ] „Voraussetzungen und Grenzen", „Eine eigene Plattform starten": „07 Betreiben, folgt" durch
-      Links ersetzen, sobald `07-betreiben/README.md` existiert. (→ Birte/Milan)
 - [ ] „Beitrag zur Open Source Community": Absatz prüfen (Vermerk im Original). Die Lizenz EUPL 1.2
-      mit `write_doc.md` abgleichen – dort ist die Code-Lizenz noch als offen markiert. (→ Birte/Milan)
+      mit `write_doc.md` abgleichen (Code unter EUPL-1.2). (→ Birte/Milan)
 
 **Zu prüfen:**
 

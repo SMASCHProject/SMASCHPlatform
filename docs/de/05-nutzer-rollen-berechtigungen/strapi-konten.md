@@ -96,8 +96,8 @@ Melde dich danach in der Web-App ab und wieder an.
 
 ### Das erste Konto anlegen
 
-> Ein neues CMS hat noch kein Konto. Die SMASCH-Plattform legt beim Start ein Konto mit der Rolle
-> **Super Admin** an, wenn du dafür 5 Umgebungsvariablen setzt.
+> Die SMASCH-Plattform legt beim Start ein Konto mit der Rolle **Super Admin** an,
+> wenn du zuvor die zugehörigen 5 Umgebungsvariablen gesetzt hast.
 
 Setzt du die Variablen nicht, zeigt das Strapi-Admin-Panel beim ersten Aufruf von `/admin` ein
 Formular für das erste Konto. Wer es ausfüllt, bekommt die Rolle **Super Admin**. Setz die

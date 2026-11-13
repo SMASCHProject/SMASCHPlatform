@@ -1,6 +1,6 @@
 # 05 Nutzer, Rollen und Berechtigungen
 
-> **Für:** Einzelmitglieder · Teilnehmer:innen · Admins & Redaktion · Betreiber:innen · Entwickler:innen
+> **Für:** Einzelmitglieder · Admins & Redaktion · Betreiber:innen · Entwickler:innen
 >
 > **Zuletzt geprüft:** 2026-11-02
 
@@ -15,14 +15,13 @@ entstehen und welche Rechte sie haben.
 | --------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------- |
 | [Konten im Strapi-Admin-Panel](strapi-konten.md)          | Personen einladen, Rollen vergeben, das erste Konto anlegen | Admins & Redaktion, Betreiber:innen, Entwickler:innen |
 | [Rollen und Berechtigungen](rollen-und-berechtigungen.md) | Wer darf was sehen und ändern?                              | alle                                                  |
-| [Gruppenkonten](gruppenkonten.md)                         | Ein Konto für eine ganze Teilnehmergruppe                   | Einzelmitglieder, Teilnehmer:innen, Entwickler:innen  |
+| [Gruppenkonten](gruppenkonten.md)                         | Ein Konto für eine ganze Teilnehmergruppe                   | Einzelmitglieder, Entwickler:innen                    |
 
 ## Hier anfangen
 
 - **Einzelmitglieder:** [Rollen und Berechtigungen](rollen-und-berechtigungen.md)
-  md#mit-vielen-geräten-gleichzeitig-arbeiten)
 - **Admins & Redaktion:** [Eine Person einladen](strapi-konten.md#eine-person-einladen)
-- **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen),
+- **Betreiber:innen:** [Das erste Konto anlegen](strapi-konten.md#das-erste-konto-anlegen)
 - **Entwickler:innen:** [Wo liegt der Code?](strapi-konten.md#wo-liegt-der-code)
 
 ## TODO

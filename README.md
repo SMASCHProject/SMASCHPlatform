@@ -64,41 +64,34 @@ Oberfläche und **next-intl** für die drei Sprachen. Die Inhalte liefert ein
 gegen das CMS. Übersetzungen nutzergenerierter Inhalte erzeugt die **DeepL-API**
 (eigener API-Key nötig).
 
-## Schnellstart für Entwickler:innen (lokal)
+## Ausprobieren (lokal)
 
-> **Voraussetzungen:** Node 24, npm und Podman (für das CMS).
->
-> Diese Schritte starten eine lokale Entwicklungsumgebung. Für den Betrieb auf einem Server siehe 07 Betreiben (folgt).
+> **Voraussetzungen:** Node 24, npm, Podman mit podman-compose und Git.
 
-Die Web-App liegt unter `code/web/`, das CMS unter `code/cms/`. Beide starten in einem
-eigenen Terminal, jeweils von der Repo-Wurzel aus.
+Auf deinem eigenen Rechner startest du die SMASCH-Plattform mit Testdaten, ohne Server,
+E-Mail-Versand oder DeepL-Zugang:
 
 ```bash
-# Web-App
-cd code/web
-cp .env.example .env     # Werte eintragen, u. a. DEEPL_API_KEY
-npm install
-npm run dev              # http://localhost:3001
-
-# CMS (Podman)
-cd code/cms
-cp .env.example .env     # Werte eintragen
-./localUp.sh             # Strapi-Admin unter http://localhost:1339
+cp code/cms/.env.example code/cms/.env   # darin ADD_MOCK_DATA=true setzen
+make cms                                 # CMS mit Testdaten, http://localhost:1339/admin
+# im Strapi-Admin-Panel ein API-Token anlegen
+cp code/web/.env.example code/web/.env   # darin STRAPI_API_TOKEN und SECRET eintragen
+make install && make web                 # Web-App, http://localhost:3001
 ```
 
-Eine vollständige Installations- und Betriebsanleitung folgt im Kapitel
-07 Betreiben; die Entwicklungsumgebung beschreibt
-[10 Entwicklung](docs/de/10-entwicklung/README.md).
+Die Schritte im Detail und die Testkonten stehen in
+[01 Ausprobieren](docs/de/01-schnellstart/README.md).
 
 ## Hier anfangen
 
-| Was hast du vor?                                                                              | Hier anfangen                                                                                                                                                                                               |
-| --------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Einschätzen:** Passt die SMASCH-Plattform zu uns? Was braucht es, wo liegen die Grenzen?    | [Voraussetzungen und Grenzen](docs/de/00-ueberblick/was-ist-smasch.md#voraussetzungen-und-grenzen) · [Eine eigene Plattform starten](docs/de/00-ueberblick/was-ist-smasch.md#eine-eigene-plattform-starten) |
-| **Betreiben:** installieren, aktualisieren, sichern (IT-Verantwortliche, Dienstleister:innen) | 07 Betreiben (folgt)                                                                                                                                                                                        |
-| **Entwickeln:** den Code anpassen, erweitern oder einzelne Teile übernehmen                   | [10 Entwicklung](docs/de/10-entwicklung/README.md) · [Architektur](docs/de/10-entwicklung/architektur.md)                                                                                                   |
-| **Nutzen:** ein Projekt mit einem Partner durchführen (Lehrkräfte, Projektleitungen)          | [02 Erstes Projekt](docs/de/02-erstes-projekt/README.md)                                                                                                                                                    |
-| **Inhalte pflegen:** Projektvorlagen erstellen und übersetzen (Admins & Redaktion)            | [04 Projektvorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md)                                                                                                                                 |
+| Was hast du vor?                                                                              | Hier anfangen                                                                                                                                                                                |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Ausprobieren:** die Plattform mit Testdaten auf dem eigenen Rechner ansehen                 | [01 Ausprobieren](docs/de/01-schnellstart/README.md)                                                                                                                                         |
+| **Einschätzen:** Passt die SMASCH-Plattform zu uns? Was braucht es, wo liegen die Grenzen?    | [Voraussetzungen und Grenzen](docs/de/00-ueberblick/was-ist-smasch.md#voraussetzungen-und-grenzen) · [Vom Server zum ersten Projekt](docs/de/00-ueberblick/vom-server-zum-ersten-projekt.md) |
+| **Entwickeln:** den Code anpassen, erweitern oder einzelne Teile übernehmen                   | [10 Entwicklung](docs/de/10-entwicklung/README.md) · [Architektur](docs/de/10-entwicklung/architektur.md)                                                                                    |
+| **Nutzen:** ein Projekt mit einem Partner durchführen (Lehrkräfte, Projektleitungen)          | [02 Erstes Projekt](docs/de/02-erstes-projekt/README.md)                                                                                                                                     |
+| **Inhalte pflegen:** Projektvorlagen erstellen und übersetzen (Admins & Redaktion)            | [04 Projektvorlagen und Inhalte](docs/de/04-vorlagen-und-inhalte/README.md)                                                                                                                  |
+| **Betreiben:** installieren, aktualisieren, sichern (IT-Verantwortliche, Dienstleister:innen) | [07 Betreiben](docs/de/07-betreiben/README.md)                                                                                                                                               |
 
 Wer welche Rolle auf der Plattform hat, erklärt [00 Überblick](docs/de/00-ueberblick/README.md).
 Das vollständige Inhaltsverzeichnis steht in [docs/README.md](docs/README.md).
@@ -128,10 +121,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 - [ ] Screenshot für „Funktionen" aufnehmen und einfügen
       (`images/00-ueberblick/projekt-raum.png`, Alt-Text ergänzen). (→ Aliena)
 - [ ] `CONTRIBUTING.md` anlegen und unter „Mitwirken" verlinken. (→ Birte/Milan)
-- [ ] Schnellstart auf die `make`-Befehle umstellen und den Link zu 07 Betreiben
-      setzen, sobald Makefile bzw. Kapitel existieren. (→ Birte/Milan)
 - [ ] Kurzbeschreibung der SMASCH-Plattform mit der HSU abstimmen. (→ Nina/Aliena)
-- [ ] „Hier anfangen" und Schnellstart: Link auf 07 Betreiben setzen, sobald das Kapitel existiert. (→ Birte/Milan)
 - [ ] „Gut zu wissen": Aussagen zu zwei Partnern, DeepL-Kosten und fehlenden Inhalten gegen
       den finalen Release-Stand prüfen. (→ Birte/Milan)
 - [ ] Laufzeit des Forschungsprojekts vereinheitlichen (README früher 2021–26,

@@ -79,7 +79,7 @@ Hat ein Kapitel nur ein Thema, steht der Inhalt direkt in der `README.md`.
 | Ordner                             | Leitfrage                                                                       | Vor allem für                        |
 | ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------ |
 | `00-ueberblick/`                   | Was ist die SMASCH-Plattform, passt sie zu uns, und wie hängt alles zusammen?   | alle                                 |
-| `01-schnellstart/`                 | Wie fange ich an — erste Anmeldung, erste Demo?                                 | alle                                 |
+| `01-schnellstart/`                 | Wie probiere ich die SMASCH-Plattform mit Testdaten auf meinem Rechner aus?     | alle                                 |
 | `02-erstes-projekt/`               | Wie führe ich ein Projekt von Anfang bis Ende durch?                            | Einzelmitglieder                     |
 | `03-bausteine/`                    | Was kann jeder Baustein, und wie benutze ich ihn?                               | Einzelmitglieder, Admins & Redaktion |
 | `04-vorlagen-und-inhalte/`         | Wie baue, übersetze und veröffentliche ich Projektvorlagen?                     | Admins & Redaktion                   |
@@ -98,7 +98,7 @@ Hat ein Kapitel nur ein Thema, steht der Inhalt direkt in der `README.md`.
 - **Was nach `10` gehört:** Wissen für Entwickler:innen, das auf mehr als einer Seite stehen
   müsste (Architektur, Einrichtung, Testen, Inhaltsmodell). Wissen zu **einem** Thema steht bei
   diesem Thema.
-- **Wer startet die Plattform wo?** `01` — die Demo und die erste Anmeldung. `07` — auf einem
+- **Wer startet die Plattform wo?** `01` — zum Ausprobieren mit Testdaten, der häufigste Fall. `07` — auf einem
   Server. `10` — die Umgebung zum Entwickeln.
 
 ### Datei- und Ordnernamen
