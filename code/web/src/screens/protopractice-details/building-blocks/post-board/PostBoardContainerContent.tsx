@@ -20,7 +20,7 @@ type Props = {
     bbId: number;
     container: PostContainer;
     pov: ProtopracticePOV;
-    user: User;
+    user?: User;
     isUsersOwnContainer: boolean;
     isFirstContainer: boolean;
 };
@@ -93,7 +93,7 @@ export const PostBoardContainerContent = ({
     };
 
     const handleApprovePost = async (postId: number, sectionId: number) => {
-        if (!user.id) return null;
+        if (!user?.id) return null;
         const { postSection, error } = await approvePost({
             locale,
             tabId,
@@ -158,7 +158,9 @@ export const PostBoardContainerContent = ({
                         containerId={container.id}
                         sectionId={id}
                         handleDeletePost={
-                            canRemoveEntry(pov, user.id, post.author) ? handleDeletePost : undefined
+                            !!user && canRemoveEntry(pov, user.id, post.author)
+                                ? handleDeletePost
+                                : undefined
                         }
                         isHidden={!canView}
                         onApprovePost={

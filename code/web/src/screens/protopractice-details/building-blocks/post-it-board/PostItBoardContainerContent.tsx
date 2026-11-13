@@ -29,7 +29,7 @@ const logger = getLogger('postItBoard');
 type Props = {
     ppDocumentId: string;
     container: PostItContainer;
-    user: User;
+    user?: User;
     tabId: string;
     block: BBPostItBoard;
     isUsersOwnContainer: boolean;
@@ -68,7 +68,7 @@ export const PostItBoardContainerContent = ({
         move it into a folder and set the image url to the postit.
     */
     const onSubmitPost = async (sectionId: number, text?: string, file?: File) => {
-        if (!user.id) return null;
+        if (!user?.id) return null;
 
         let imageUrl: string | undefined = undefined;
 
@@ -126,7 +126,7 @@ export const PostItBoardContainerContent = ({
     };
 
     const onApprovePostIt = async (sectionId: number, postItId: number) => {
-        if (!user.id) return null;
+        if (!user?.id) return null;
         const { postItSection, error } = await approvePostIt({
             locale,
             tabId,
@@ -208,7 +208,7 @@ export const PostItBoardContainerContent = ({
                 key={postIt.id}
                 postIt={postIt}
                 onDeletePost={
-                    canRemoveEntry(pov, user.id, postIt.author)
+                    !!user && canRemoveEntry(pov, user.id, postIt.author)
                         ? (value) => onDeletePostIt(id, value)
                         : undefined
                 }

@@ -26,8 +26,8 @@ _Für: Einzelmitglieder_
 
 <!-- Screenshot: die Übersicht der Vorschau mit mehreren Karten für die Projektvorlagen, vorschau-uebersicht.png -->
 
-In der Vorschau sind die Boards versteckt, auf denen Teilnehmer:innen Beiträge, Post-its oder Antworten
-schreiben. Außerdem siehst du die Tabs, die nur für Einzelmitglieder gedacht sind — siehe
+In der Vorschau siehst du auch die Boards, auf denen Teilnehmer:innen Beiträge, Post-its oder Antworten
+schreiben. Schreiben kannst du dort noch nicht, das geht erst im gestarteten Projekt. Außerdem siehst du die Tabs, die nur für Einzelmitglieder gedacht sind — siehe
 [Zwischen Tabs wechseln](im-projekt-arbeiten.md#zwischen-tabs-wechseln).
 
 ### Aus der Vorschau ein Projekt starten

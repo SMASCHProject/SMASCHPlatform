@@ -1,14 +1,14 @@
 import { StackProps } from '@mui/material';
 import { useSectionLink, useToggle } from '../../../../hooks';
+import { User } from '../../../../types';
 import { BBPostBoard } from '../../../../types/BuildingBlock';
-import { BuildingBlockWrapper } from '../styles';
+import { ProtopracticePOV } from '../../../../types/Protopractice';
+import { School } from '../../../../types/School';
 import { QRCodeModal } from '../../qr-code-modal/QRCodeModal';
 import { BuildingBlockIntroduction } from '../components/BuildingBlockIntroduction';
 import { BuildingBlockContainer } from '../components/container/BuildingBlockContainer';
-import { ProtopracticePOV } from '../../../../types/Protopractice';
+import { BuildingBlockWrapper } from '../styles';
 import { PostBoardContainerContent } from './PostBoardContainerContent';
-import { School } from '../../../../types/School';
-import { User } from '../../../../types';
 
 interface Props extends StackProps {
     ppDocumentId: string;
@@ -16,7 +16,7 @@ interface Props extends StackProps {
     block: BBPostBoard;
     schools?: School[];
     pov: ProtopracticePOV;
-    user: User;
+    user?: User;
 }
 
 export const BuildingBlockPostBoard = ({
@@ -33,10 +33,10 @@ export const BuildingBlockPostBoard = ({
     const blockId = 'post_' + id;
     const sectionLink = useSectionLink(blockId);
 
-    if (postContainer.length === 0 || !user) return null;
+    if (postContainer.length === 0) return null;
 
     const isTogether = block.isTogether && postContainer.length === 1;
-    const userIsFirstContainer = user.school && schools ? user.school.id === schools[0].id : false;
+    const userIsFirstContainer = user?.school && schools ? user.school.id === schools[0].id : false;
 
     const leftContainer = (
         <PostBoardContainerContent

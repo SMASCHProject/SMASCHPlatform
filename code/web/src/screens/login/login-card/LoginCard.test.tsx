@@ -13,8 +13,8 @@ describe('LoginCard', () => {
         renderWithProviders(<LoginCard type={LoginType.Teacher} onLogin={onLogin} />);
 
         await user.type(screen.getAllByRole('textbox')[0], ' mira.holler@example.org  ');
-        await user.type(screen.getByLabelText(/Passwort/), 'smasch-demo');
-        await user.click(screen.getByRole('button', { name: 'Anmelden' }));
+        await user.type(screen.getByPlaceholderText('Passwort'), 'smasch-demo');
+        await user.click(screen.getByRole('button', { name: 'Einloggen' }));
 
         expect(onLogin).toHaveBeenCalledWith('mira.holler@example.org', 'smasch-demo');
     });
@@ -25,8 +25,8 @@ describe('LoginCard', () => {
         renderWithProviders(<LoginCard type={LoginType.Group} onLogin={onLogin} />);
 
         await user.type(screen.getAllByRole('textbox')[0], 'Arbeitsgruppe Alpha ');
-        await user.type(screen.getByLabelText(/Passwort/), 'smasch-demo');
-        await user.click(screen.getByRole('button', { name: 'Anmelden' }));
+        await user.type(screen.getByPlaceholderText('Passwort'), 'smasch-demo');
+        await user.click(screen.getByRole('button', { name: 'Einloggen' }));
 
         expect(onLogin).toHaveBeenCalledWith('Arbeitsgruppe Alpha', 'smasch-demo');
     });

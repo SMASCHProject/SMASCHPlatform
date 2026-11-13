@@ -51,6 +51,8 @@ export const ProtopracticeTab = ({
     const pathname = usePathname();
     const breakpoint = useBreakpoint();
     const { content, subtabs, subtabsTitle } = tab;
+    // The template preview has no user. Its boards still show, read-only (see the board components).
+    const isPreview = pov === ProtopracticePOV.Preview;
     const hasSubtabs = subtabs.length > 0;
 
     const createQueryString = useCallback(
@@ -67,7 +69,6 @@ export const ProtopracticeTab = ({
         ? subtabs.filter((tab) => !tab.isTeachersOnly)
         : subtabs;
     const selectedSubtab = resolveTabIndex(searchParams.get('subtab'), filteredSubtabs);
-
     const subTabBar = useMemo(
         () =>
             filteredSubtabs.reduce(
@@ -127,7 +128,7 @@ export const ProtopracticeTab = ({
                 );
             case BuildingBlockType.PostBoard:
                 return (
-                    user && (
+                    (user || isPreview) && (
                         <BuildingBlockPostBoard
                             ppDocumentId={protopractice.documentId}
                             key={`${block.type}_${block.id}`}
@@ -141,7 +142,7 @@ export const ProtopracticeTab = ({
                 );
             case BuildingBlockType.PostItBoard:
                 return (
-                    user && (
+                    (user || isPreview) && (
                         <BuildingBlockPostItBoard
                             ppDocumentId={protopractice.documentId}
                             key={`${block.type}_${block.id}`}
@@ -159,7 +160,7 @@ export const ProtopracticeTab = ({
                 return <BuildingBlockTimeline key={`${block.type}_${block.id}`} block={block} />;
             case BuildingBlockType.ReflectionQuestions:
                 return (
-                    user && (
+                    (user || isPreview) && (
                         <BuildingBlockReflectionQuestions
                             key={`${block.type}_${block.id}`}
                             tabId={tab.documentId}
