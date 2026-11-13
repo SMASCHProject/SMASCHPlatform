@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Spielt die Beispieldaten aus data/ in ein laufendes SMASCH-CMS ein: zwei Partner, vier
-// Einzelmitglieder, zwei Projektvorlagen (de/en) und ein gestartetes Projekt mit ersten Einträgen.
+// Einzelmitglieder mit Fachgebieten und Sprachen, zwei Projektvorlagen (de/en) und ein
+// gestartetes Projekt mit ersten Einträgen. Kontakt und FAQ kommen mit ADD_MOCK_DATA=true aus
+// dem CMS selbst (code/cms/src/seed/mock/).
 //
 // Aufruf von der Wurzel des Repositorys:  make example   (oder: node example-protopractice/seed.mjs)
 //
@@ -30,13 +32,14 @@ const UID = {
     user: 'plugin::users-permissions.user',
     tab: 'api::tab.tab',
     template: 'api::pp-template.pp-template',
-    project: 'api::protopractic.protopractic'
+    project: 'api::protopractic.protopractic',
+    subject: 'api::subject.subject',
+    language: 'api::language.language'
 };
 
 // --- Konfiguration --------------------------------------------------------------------------
 
-function readCmsEnv() {
-    const file = join(here, '..', 'code', 'cms', '.env');
+function readEnv(file) {
     if (!existsSync(file)) return {};
     return Object.fromEntries(
         readFileSync(file, 'utf8')
@@ -47,7 +50,7 @@ function readCmsEnv() {
     );
 }
 
-const cmsEnv = readCmsEnv();
+const cmsEnv = readEnv(join(here, '..', 'code', 'cms', '.env'));
 const BASE = (process.env.STRAPI_URL ?? 'http://localhost:1339').replace(/\/$/, '');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL ?? cmsEnv.ADMIN_USER_MAIL;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? cmsEnv.ADMIN_USER_PASSWORD;
@@ -144,6 +147,13 @@ async function seedPartners({ partners, tandems }) {
             [a, b],
             [b, a]
         ]) {
+            const current = await admin(
+                'GET',
+                `/content-manager/relations/${UID.school}/${byKey[from].documentId}/tandemSchools`
+            );
+            if (current.results.some(({ documentId }) => documentId === byKey[to].documentId)) {
+                continue;
+            }
             await admin('PUT', `${CM}/${UID.school}/${byKey[from].documentId}`, {
                 tandemSchools: connect([byKey[to]])
             });
@@ -158,6 +168,15 @@ async function seedPeople({ people, password }, partnersByKey) {
     const roles = await admin('GET', '/users-permissions/roles');
     const authenticated = roles.roles.find(({ type }) => type === 'authenticated');
     const existing = await findAll(UID.user);
+    // Fachgebiete und Sprachen legt das CMS beim Start selbst an; hier werden sie nur zugeordnet.
+    const subjects = await findAll(UID.subject, `&locale=${SOURCE_LOCALE}`);
+    const languages = await findAll(UID.language, `&locale=${SOURCE_LOCALE}`);
+    const byName = (rows, names) =>
+        names.map((name) => {
+            const row = rows.find((candidate) => candidate.name === name);
+            if (!row) throw new Error(`„${name}" gibt es im CMS nicht`);
+            return row;
+        });
     const byKey = {};
 
     for (const person of people) {
@@ -167,7 +186,16 @@ async function seedPeople({ people, password }, partnersByKey) {
             byKey[person.key] = found;
             continue;
         }
-        const { key, partner, job, additionalRole, interests, ...fields } = person;
+        const {
+            key,
+            partner,
+            job,
+            additionalRole,
+            interests,
+            subjects: subjectNames = [],
+            spokenLanguages: languageNames = [],
+            ...fields
+        } = person;
         // Für Konten antwortet das Admin-Panel ohne die Hülle `data`.
         const response = await admin('POST', `${CM}/${UID.user}`, {
             ...fields,
@@ -182,6 +210,8 @@ async function seedPeople({ people, password }, partnersByKey) {
             allowedToContact: 'school_and_tandem',
             role: connect([authenticated]),
             school: connect([partnersByKey[partner]]),
+            subjects: connect(byName(subjects, subjectNames)),
+            spokenLanguages: connect(byName(languages, languageNames)),
             job: ugc(job),
             additionalRole: ugc(additionalRole),
             interests: ugc(interests)
@@ -303,12 +333,14 @@ function idsFor(entry, tabs) {
     const containers = block.postContainer ?? block.postItContainer ?? block.meetingContainer;
     const container = containers[entry.container];
     const section = (container.postSections ?? container.postItSections ?? [])[0];
+    const post = entry.post === undefined ? undefined : section.posts[entry.post];
     return {
         locale: SOURCE_LOCALE,
         tabId: tab.documentId,
         bbId: block.id,
         containerId: container.id,
-        ...(section ? { sectionId: section.id } : {})
+        ...(section ? { sectionId: section.id } : {}),
+        ...(post ? { postId: post.id } : {})
     };
 }
 
@@ -357,6 +389,11 @@ async function addEntry(entry, ids, author) {
                         creator: { set: [author.user.id] }
                     }
                 }
+            });
+        case 'comment':
+            return request('POST', '/api/building-block/add-comment', {
+                ...auth,
+                body: { ...ids, comment: ugc(entry.text) }
             });
         default:
             throw new Error(`Unbekannte Art von Eintrag: ${entry.type}`);
@@ -413,7 +450,10 @@ async function seedProject(file, { partners, people, password, templates }) {
     const keyOf = (by) => people[by]?.email ?? by;
     for (const entry of project.entries) {
         const author = await loginAs(keyOf(entry.by), password);
-        const ids = idsFor(entry, tabs);
+        // Ein Kommentar braucht die id eines Beitrags, der erst in diesem Lauf entstanden ist.
+        const currentTabs =
+            entry.type === 'comment' ? await readProjectTabs(projectDocumentId) : tabs;
+        const ids = idsFor(entry, currentTabs);
         const result = await addEntry(entry, ids, author);
         if (entry.approvedBy) {
             await approveLastPostIt(ids, result, await loginAs(keyOf(entry.approvedBy), password));
@@ -430,7 +470,7 @@ async function main() {
             'Kein Konto für das Admin-Panel gefunden. Setz ADMIN_EMAIL und ADMIN_PASSWORD oder trag ADMIN_USER_MAIL und ADMIN_USER_PASSWORD in code/cms/.env ein.'
         );
     }
-    console.log(`Beispieldaten für ${BASE}`);
+    console.log(`🌱 Beispieldaten für ${BASE}`);
     ({
         data: { token: adminToken }
     } = await request('POST', '/admin/login', {
@@ -456,16 +496,29 @@ async function main() {
         templates
     });
 
-    console.log(
-        `Fertig. Anmelden mit z. B. ${base.people[0].email} und dem Passwort ${base.password}.`
-    );
+    const webUrl =
+        readEnv(join(here, '..', 'code', 'web', '.env')).NEXTAUTH_URL ?? 'http://localhost:3001';
+    // Läuft die Web-App schon? Wenn nicht, zuerst auf „make web" verweisen.
+    const webRunning = await fetch(webUrl, { signal: AbortSignal.timeout(3000) })
+        .then(() => true)
+        .catch(() => false);
+    const start = webRunning
+        ? `   🔑 Öffne ${webUrl} und melde dich an:`
+        : `   🌱 Starte jetzt die Web-App mit „make web“.\n   🔑 Sobald dort „Ready“ steht, öffne ${webUrl} und melde dich an:`;
+    console.log(`
+🌻 Fertig! Die Beispieldaten sind da.
+${start}
+      Einzelaccount:  ${base.people[0].email}  Passwort: ${base.password}
+      Gruppenaccount: Beetbande                Passwort: ${base.password}
+   🪴 Im Projekt „Unser Gartenprojekt" wartet im Tab „Planen" ein Post-it auf deine Bestätigung.
+`);
 }
 
 main().catch((error) => {
-    console.error(`\nAbgebrochen: ${error.message}`);
+    console.error(`\n⚠️  Abgebrochen: ${error.message}`);
     if (process.env.DEBUG) console.error(error.stack);
     if (error.cause?.code === 'ECONNREFUSED') {
-        console.error(`Läuft das CMS unter ${BASE}? Starte es mit „make cms".`);
+        console.error(`👉 Läuft das CMS unter ${BASE}? Starte es mit „make cms".`);
     }
     process.exit(1);
 });

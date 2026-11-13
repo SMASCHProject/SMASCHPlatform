@@ -43,7 +43,11 @@ export const LoginCard = ({ type, error, onLogin }: Props) => {
     const [password, setPassword] = useFormValidationState('', true);
     const [showErrorSnackbar, toggleErrorSnackbar] = useToggle();
 
-    const login = () => onLogin(isTeacherLogin ? email.value : groupname.value, password.value);
+    // The email is trimmed as it is typed: an address copied with a trailing space (from a
+    // terminal, a mail, a table) would otherwise fail the email check without a visible reason.
+    // Group names may contain spaces, so they are only trimmed on login.
+    const login = () =>
+        onLogin(isTeacherLogin ? email.value : groupname.value.trim(), password.value);
 
     const onResetPassword = () => {
         onUserForgotPassword(email.value)
@@ -94,7 +98,7 @@ export const LoginCard = ({ type, error, onLogin }: Props) => {
                         placeholder={t('input_email')}
                         value={email.value}
                         isValid={email.isValid}
-                        onChange={({ target }) => setEmail(target.value)}
+                        onChange={({ target }) => setEmail(target.value.trim())}
                         onKeyUp={handleInputKeyUp}
                         autoComplete='username'
                         errorText={t_error('invalid_email')}
@@ -167,7 +171,7 @@ export const LoginCard = ({ type, error, onLogin }: Props) => {
                         placeholder={t('input_email')}
                         value={email.value}
                         isValid={email.isValid}
-                        onChange={({ target }) => setEmail(target.value)}
+                        onChange={({ target }) => setEmail(target.value.trim())}
                         onKeyUp={handleInputKeyUp}
                         autoComplete='email'
                         errorText={t_error('invalid_email')}

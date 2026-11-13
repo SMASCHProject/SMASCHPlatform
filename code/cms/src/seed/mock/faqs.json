@@ -1,39 +1,122 @@
 [
     {
         "de": {
-            "title": "Platzhalter Frage 1",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "title": "Wie melden wir uns als Gruppe an?",
+            "description": "Wählt auf der Anmeldeseite die Kachel **Gruppenaccount**. Den Namen eurer Gruppe, zum Beispiel „Beetbande\", und das Passwort bekommt ihr von der Person, die euer Gartenprojekt begleitet.",
             "category": "platform"
         },
         "en": {
-            "title": "Placeholder first question",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "title": "How do we log in as a group?",
+            "description": "Choose the **Group account** tile on the login page. You get your group's name, for example \"Beetbande\", and the password from the person who supports your garden project.",
             "category": "platform"
-        }
-    },
-
-    {
-        "de": {
-            "title": "Platzhalter Frage 2",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
-            "category": "school"
-        },
-        "en": {
-            "title": "Placeholder second question",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
-            "category": "school"
         }
     },
     {
         "de": {
-            "title": "Platzhalter Frage 3",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "title": "Ich habe mein Passwort vergessen. Was nun?",
+            "description": "Mit einem persönlichen Konto setzt du dein Passwort auf der Anmeldeseite selbst zurück. Du bekommst dann eine E-Mail.\n\nIst es das Passwort eines Gruppenaccounts, frag die Person, die euer Gartenprojekt begleitet. Sie vergibt ein neues.",
             "category": "platform"
         },
         "en": {
-            "title": "Placeholder third question",
-            "description": "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. \n\nAt vero eos et accusam et justo duo dolores et ea rebum. Stet clita kasd gubergren, no sea takimata sanctus est Lorem ipsum dolor sit amet. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. ",
+            "title": "I forgot my password. What now?",
+            "description": "With a personal account, you reset your password yourself on the login page. You will then receive an email.\n\nIf it's a group account password, ask the person who supports your garden project. They will set a new one.",
             "category": "platform"
+        }
+    },
+    {
+        "de": {
+            "title": "Welche Projekte können wir starten?",
+            "description": "Zum Start gibt es zwei Vorlagen: „Das Gartenprojekt\" begleitet euch eine Gartensaison lang vom Kennenlernen bis zur Ernte. „Die Pflanzenpost\" dauert ein paar Wochen: Ihr schickt euch gegenseitig Samen und berichtet, was daraus wächst. Weitere Vorlagen legt die Redaktion an.",
+            "category": "platform"
+        },
+        "en": {
+            "title": "Which projects can we start?",
+            "description": "There are two templates to start with: \"The garden project\" accompanies you through a whole season, from getting to know each other to the harvest. \"Plant post\" takes a few weeks: you send each other seeds and report what grows. The editorial team adds more templates.",
+            "category": "platform"
+        }
+    },
+    {
+        "de": {
+            "title": "Wofür sind die QR-Codes?",
+            "description": "Hängt den QR-Code ans Beet oder an die Werkzeugwand. Wer ihn mit Tablet oder Handy scannt, landet nach der Anmeldung direkt im richtigen Tab, zum Beispiel im Gartentagebuch.",
+            "category": "platform"
+        },
+        "en": {
+            "title": "What are the QR codes for?",
+            "description": "Hang the QR code on the bed or the tool wall. Anyone who scans it with a tablet or phone lands straight in the right tab after logging in, for example the garden diary.",
+            "category": "platform"
+        }
+    },
+    {
+        "de": {
+            "title": "Wie finden wir einen Partnergarten?",
+            "description": "Ihr wollt mit einem anderen Garten zusammenarbeiten? Tandempartner verbindet die Redaktion der Plattform. Meldet euch bei ihr. Danach könnt ihr gemeinsame Projekte starten.",
+            "category": "school"
+        },
+        "en": {
+            "title": "How do we find a partner garden?",
+            "description": "Would you like to work with another garden? Tandem partners are connected by the platform's editorial team. Get in touch with them. After that, you can start joint projects.",
+            "category": "school"
+        }
+    },
+    {
+        "de": {
+            "title": "Was gehört auf unsere Partnerseite?",
+            "description": "Zeigt, wer ihr seid: wer bei euch gärtnert, was gerade wächst und was euch antreibt. Bearbeiten dürfen die Seite alle Einzelmitglieder eures Partners, die das Recht dazu haben.",
+            "category": "school"
+        },
+        "en": {
+            "title": "What goes on our partner page?",
+            "description": "Show who you are: who gardens with you, what is growing right now and what drives you. All members of your partner who have the right to do so can edit the page.",
+            "category": "school"
+        }
+    },
+    {
+        "de": {
+            "title": "Wer sieht mein Profil?",
+            "description": "Das entscheidest du in deinem Profil: niemand, nur dein eigener Partner, dein Partner und euer Tandempartner oder alle auf der Plattform. Statt eines Fotos von dir kannst du einen Gegenstand als Profilbild nehmen, zum Beispiel deine Lieblingsgießkanne.",
+            "category": "privacy"
+        },
+        "en": {
+            "title": "Who can see my profile?",
+            "description": "You decide in your profile: nobody, only your own partner, your partner and your tandem partner, or everyone on the platform. Instead of a photo of yourself, you can use an object as your profile picture, for example your favourite watering can.",
+            "category": "privacy"
+        }
+    },
+    {
+        "de": {
+            "title": "Dürfen wir Fotos aus dem Garten hochladen?",
+            "description": "Ja. Zeigt am besten Beete, Pflanzen und Hände statt Gesichter. Für Fotos, auf denen Menschen zu erkennen sind, braucht ihr deren Einwilligung, bei Kindern die der Eltern.",
+            "category": "privacy"
+        },
+        "en": {
+            "title": "May we upload photos from the garden?",
+            "description": "Yes. Ideally show beds, plants and hands rather than faces. For photos in which people can be recognised, you need their consent, and for children their parents' consent.",
+            "category": "privacy"
+        }
+    },
+    {
+        "de": {
+            "title": "Warum gibt es Gruppenaccounts?",
+            "description": "Mit einem Gruppenaccount gärtnern Teilnehmer:innen gemeinsam mit, ohne eigenes Konto. Niemand muss eine E-Mail-Adresse angeben, und auf den Boards steht der Name der Gruppe, nicht der einer einzelnen Person.",
+            "category": "privacy"
+        },
+        "en": {
+            "title": "Why are there group accounts?",
+            "description": "With a group account, participants join in without accounts of their own. Nobody has to give an email address, and the boards show the group's name rather than an individual's.",
+            "category": "privacy"
+        }
+    },
+    {
+        "de": {
+            "title": "Was passiert mit unseren Daten, wenn wir ein Projekt löschen?",
+            "description": "Löschen ist endgültig. Mit dem Projekt verschwinden das Gartentagebuch, alle Beiträge und die Gruppenaccounts. Wollt ihr etwas behalten, sichert es vorher.",
+            "category": "privacy"
+        },
+        "en": {
+            "title": "What happens to our data when we delete a project?",
+            "description": "Deleting is permanent. The garden diary, all posts and the group accounts disappear with the project. If you want to keep something, save it first.",
+            "category": "privacy"
         }
     }
 ]

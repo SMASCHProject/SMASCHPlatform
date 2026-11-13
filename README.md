@@ -72,11 +72,9 @@ Auf deinem eigenen Rechner startest du die SMASCH-Plattform mit Beispieldaten, o
 
 ```bash
 cp code/cms/.env.example code/cms/.env
-make cms                                 # CMS, http://localhost:1339/admin
-# im Strapi-Admin-Panel ein API-Token anlegen
-cp code/web/.env.example code/web/.env   # darin STRAPI_API_TOKEN und SECRET eintragen
-make install && make web                 # Web-App, http://localhost:3001
-make example                             # Beispieldaten: Partner, Konten, Vorlagen, ein Projekt
+make cms                    # CMS starten, richtet auch das API-Token der Web-App ein
+make example                # Beispieldaten: Partner, Konten, Vorlagen, ein Projekt
+make install && make web    # Web-App, http://localhost:3001
 ```
 
 Die Schritte im Detail und die Konten zum Anmelden stehen in

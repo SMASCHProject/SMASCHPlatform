@@ -84,7 +84,7 @@ committeten `schema.json`-Dateien sind die Versionierung.
 | `DATABASE_USERNAME`                                                                                                | Datenbank-Benutzer                                                                                                                        | `strapi`                |
 | `DATABASE_PASSWORD`                                                                                                | Datenbank-Passwort (frei wählbar)                                                                                                         | `<db-passwort>`         |
 | `ADMIN_USER_MAIL` / `ADMIN_USER_PASSWORD` / `ADMIN_USER_USERNAME` / `ADMIN_USER_FIRSTNAME` / `ADMIN_USER_LASTNAME` | Der Super-Admin-Account, den das CMS anlegt. Fehlt ein Wert oder ist er leer, legt es keinen an                                           | `admin@example.org`     |
-| `ADD_MOCK_DATA`                                                                                                    | Spielt zusätzlich Test-Daten ein, nur bei genau `true` (siehe [Grunddaten](#grunddaten)). Die Vorlage steht auf `false`                   | `true`                  |
+| `ADD_MOCK_DATA`                                                                                                    | Spielt Beispiel-Kontakt und FAQ ein, nur bei genau `true` (siehe [Grunddaten](#grunddaten)). Die Vorlage steht auf `true`                 | `true`                  |
 | `FRONTEND_BASE_URL`                                                                                                | Adresse der Web-App, ohne `/` am Ende. Der Link in der Bestätigungs-E-Mail zeigt darauf. Ohne Wert bleibt die Standard-Vorlage von Strapi | `http://localhost:3001` |
 
 Die `NODEMAILER_*`-Variablen in der Vorlage brauchst du lokal nicht.
@@ -119,7 +119,8 @@ Entferne sie im Strapi-Admin-Panel unter **Einstellungen** → **Nutzer- & Berec
 ## API-Token für die Web-App
 
 > Die Web-App braucht ein API-Token vom Typ **Benutzerdefiniert** für alle Anfragen ohne Anmeldung: Login,
-> Registrierung, Impressum und ein paar mehr. Das legst du von Hand im Admin-Panel an.
+> Registrierung, Impressum und ein paar mehr. Lokal legt `make cms` es von selbst an und trägt es in
+> `code/web/.env` ein (`scripts/dev-api-token.mjs`, einzeln: `make token`). Von Hand geht es so:
 
 **So geht's:**
 
@@ -150,11 +151,12 @@ Danach kann die Web-App das lokale CMS mit diesem Token erreichen (siehe [Web-Ap
 Das CMS legt die Inhalte bei jedem Start an (`code/cms/src/bootstrap/seedDB.js`), aber nur in
 Tabellen, die noch leer sind:
 
-- Sprachen, Interessengebiete, Kontakte, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
-- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich FAQ, 2 erfundene Tandempartner
-  („Partner aus Musterstadt" und „Partner aus Beispielstadt") und Testkonten aus
-  `code/cms/src/seed/mock/`. Die Vorlage `.env.example` steht auf `false`; stell den Wert vor dem
-  ersten Start um.
+- Sprachen, Interessengebiete, Impressum und Datenschutz aus `code/cms/src/seed/static/`.
+- Mit `ADD_MOCK_DATA=true` in der `.env` zusätzlich einen Beispiel-Kontakt und die FAQ aus
+  `code/cms/src/seed/mock/`. Die Vorlage `.env.example` steht auf `true`.
+
+Partner, Konten, Projektvorlagen und ein Beispielprojekt legt das CMS nicht selbst an. Die spielst
+du mit `make example` ein, siehe [Beispieldaten](../../../example-protopractice/README.md).
 
 Unabhängig davon schaltet jeder Start die Rechte der Rolle `authenticated` frei
 (`code/cms/src/bootstrap/setupPermissions.js`, siehe [Berechtigungen](berechtigungen.md)).
@@ -163,18 +165,12 @@ Die Seed-Daten legen nur `de` und `en` an; auf einer frischen Datenbank fehlen d
 Inhalte. Projekte legt der Start nicht an. Produktionsdaten brauchst du nicht — der normale
 Start (`./localUp.sh`) importiert keine.
 
-Mit `ADD_MOCK_DATA=true` meldest du dich in der Web-App mit diesen Testkonten an. Alle haben das
-Passwort `smasch-demo`.
+Mit den Konten aus `make example` meldest du dich in der Web-App an, z. B. als
+`mira.holler@example.org` mit dem Passwort `smasch-demo`. Alle Konten stehen in
+[01 Ausprobieren](../01-schnellstart/README.md#schritt-4-sich-umsehen).
 
-| Konto                       | Art                                      | Partner                   |
-| --------------------------- | ---------------------------------------- | ------------------------- |
-| `alex.beispiel@example.org` | Einzelmitglied, Partner-Admin            | Partner aus Musterstadt   |
-| `sam.muster@example.org`    | Einzelmitglied, Mitglied                 | Partner aus Musterstadt   |
-| `jan.kowalski@example.org`  | Einzelmitglied, Partner-Admin            | Partner aus Beispielstadt |
-| `Arbeitsgruppe Alpha`       | Gruppenaccount (Kachel „Gruppenaccount") | Partner aus Musterstadt   |
-
-> **Achtung:** Setze `ADD_MOCK_DATA` nie auf einem Server. Das Passwort der Testkonten steht
-> öffentlich in dieser Doku.
+> **Achtung:** Setze `ADD_MOCK_DATA` nie auf einem Server und spiel dort keine Beispieldaten ein.
+> Die Passwörter der Beispielkonten stehen öffentlich in dieser Doku.
 
 ## Nützliche Befehle
 

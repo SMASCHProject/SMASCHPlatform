@@ -42,7 +42,9 @@
             "pronouns": "pronouns_she",
             "job": "Gärtnerin",
             "additionalRole": "Ich leite die Gartenwerkstatt und plane unsere Projekte.",
-            "interests": "Alte Gemüsesorten, Kompost und Werkzeug, das länger hält als ich."
+            "interests": "Alte Gemüsesorten, Kompost und Werkzeug, das länger hält als ich.",
+            "subjects": ["Biologie", "Alltag & Umwelt"],
+            "spokenLanguages": ["Deutsch", "Englisch"]
         },
         {
             "key": "tobias",
@@ -54,7 +56,9 @@
             "pronouns": "pronouns_he",
             "job": "Tischler",
             "additionalRole": "Ich betreue die Werkstatt und baue mit den Jugendlichen Hochbeete.",
-            "interests": "Holz, Fahrräder und Insektenhotels."
+            "interests": "Holz, Fahrräder und Insektenhotels.",
+            "subjects": ["Kunst & Gestaltung", "Natur und Technik"],
+            "spokenLanguages": ["Deutsch"]
         },
         {
             "key": "hanne",
@@ -66,7 +70,9 @@
             "pronouns": "pronouns_she",
             "job": "Biologielehrerin im Ruhestand",
             "additionalRole": "Ich koordiniere den Hofgarten und die Gießpläne.",
-            "interests": "Wildkräuter, Vögel beobachten und Einkochen."
+            "interests": "Wildkräuter, Vögel beobachten und Einkochen.",
+            "subjects": ["Biologie", "Ernährung"],
+            "spokenLanguages": ["Deutsch", "Englisch", "Französisch"]
         },
         {
             "key": "jonas",
@@ -78,7 +84,9 @@
             "pronouns": "pronouns_he",
             "job": "Student der Sozialen Arbeit",
             "additionalRole": "Ich betreue die Kindergruppe im Hofgarten.",
-            "interests": "Gitarre, Kartoffeldruck und alles mit Erde unter den Fingernägeln."
+            "interests": "Gitarre, Kartoffeldruck und alles mit Erde unter den Fingernägeln.",
+            "subjects": ["Gesellschaft & Politik", "Musik"],
+            "spokenLanguages": ["Deutsch", "Spanisch"]
         }
     ]
 }

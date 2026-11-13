@@ -2,6 +2,7 @@ import NextAuth, { CredentialsSignin } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { LoginError } from '../utils/loginUtils';
 import { jwtCallback, sessionCallback } from './authCallbacks';
+import { authLogger } from './authLogger';
 import { loginWithCredentials } from './loginWithCredentials';
 import { SESSION_COOKIE_NAME } from './sessionCookie';
 
@@ -74,5 +75,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         signOut: '/logout',
         error: '/login'
     },
-    debug: process.env.APP_ENV === 'development'
+    debug: process.env.APP_ENV === 'development',
+    logger: authLogger
 });

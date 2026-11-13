@@ -2,7 +2,7 @@
 
 import { MenuItem, Select, Stack } from '@mui/material';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { getLogger } from '../../../../logger/logger';
 import { Body1 } from '../../../../styles';
 import { getCookieValue, setCookie } from '../../../../utils';
@@ -21,9 +21,14 @@ const TranslateOptionsModal = ({ isOpen, close }: Props) => {
     const [selectedLanguage, setSelectedLanguage] = useState<TranslatedLanguage>();
     const t = useTranslations('general');
     const labelId = useId();
+    // The locale the list was loaded for. The modal is mounted on every page, also before login,
+    // but the language list needs a session: load it only once the modal is opened.
+    const loadedFor = useRef<string>(undefined);
 
     useEffect(() => {
+        if (!isOpen || loadedFor.current === locale) return;
         if (typeof window !== 'undefined') {
+            loadedFor.current = locale;
             const loadLanguages = async () => {
                 try {
                     const deeplLang = locale.toUpperCase();
@@ -48,7 +53,7 @@ const TranslateOptionsModal = ({ isOpen, close }: Props) => {
 
             loadLanguages();
         }
-    }, [locale]);
+    }, [isOpen, locale]);
 
     const handleSubmit = () => {
         const cookieValue = getCookieValue('translate_lang');

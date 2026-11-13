@@ -1,7 +1,5 @@
+const mockedContacts = require('../seed/mock/contacts.json');
 const mockedFaqs = require('../seed/mock/faqs.json');
-const mockedSchools = require('../seed/mock/schools.json');
-const mockedInternalUsers = require('../seed/mock/users.json');
-const contacts = require('../seed/static/contacts.json');
 const imprint = require('../seed/static/imprint.json');
 const languages = require('../seed/static/languages.json');
 const privacy = require('../seed/static/privacy.json');
@@ -68,22 +66,18 @@ module.exports = {
             await insert(items, entityname, `api::${entityname}.${entityname}`, withI18n);
         };
 
-        const insertUserData = async (items) => {
-            await insert(items, 'User', `plugin::users-permissions.user`);
-        };
-
         await insertBasicData(privacy, 'privacy-text', true);
         await insertBasicData(imprint, 'imprint-text', true);
 
         await insertBasicData(languages, 'language', true);
         await insertBasicData(subjects, 'subject', true);
-        await insertBasicData(contacts, 'contact');
 
         if (addMockData) {
+            // Example contact and FAQ for the service page. A real installation enters its own in
+            // the admin panel. Partners, accounts and project templates come from
+            // example-protopractice/ (`make example`), not from here.
+            await insertBasicData(mockedContacts, 'contact');
             await insertBasicData(mockedFaqs, 'faq', true);
-            // Before the users: they reference the schools by id
-            await insertBasicData(mockedSchools, 'school');
-            await insertUserData(mockedInternalUsers);
         }
     }
 };

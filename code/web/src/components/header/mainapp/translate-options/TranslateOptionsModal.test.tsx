@@ -15,12 +15,23 @@ const renderModal = async () => {
 
 describe('TranslateOptionsModal', () => {
     beforeEach(() => {
+        jest.mocked(fetchAndTranslateLanguages).mockClear();
         jest.mocked(fetchAndTranslateLanguages).mockResolvedValue({
             translatedLanguages: [
                 { code: 'DE', name: 'Deutsch' },
                 { code: 'EN', name: 'Englisch' }
             ]
         } as Awaited<ReturnType<typeof fetchAndTranslateLanguages>>);
+    });
+
+    /**
+     * The modal is mounted on every page, also before login, where the language list fails
+     * without a session. It only loads once opened.
+     */
+    it('does not load the languages while closed', () => {
+        renderWithProviders(<TranslateOptionsModal isOpen={false} close={jest.fn()} />);
+
+        expect(fetchAndTranslateLanguages).not.toHaveBeenCalled();
     });
 
     it('has no axe violations', async () => {

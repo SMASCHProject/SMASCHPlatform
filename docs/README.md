@@ -85,6 +85,7 @@ Etwas klappt nicht beim Betreiben, Befüllen oder Entwickeln: was nun? · **Für
 
 - [Übersicht](de/08-fehlerbehebung/README.md)
 - [Inhalte anlegen und übersetzen](de/08-fehlerbehebung/inhalte.md)
+- [Probleme beim Ausprobieren](de/08-fehlerbehebung/ausprobieren.md)
 - [Fehlerbehebung für Entwickler:innen](de/08-fehlerbehebung/entwicklung.md)
 
 ### 09 Datenschutz

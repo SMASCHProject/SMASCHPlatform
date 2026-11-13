@@ -33,8 +33,8 @@ muss also laufen, bevor du die Web-App einrichtest. Was du vorher bereitstellen 
 6. Setze `FRONTEND_BASE_URL` auf die öffentliche Adresse der Web-App, ohne `/` am Ende. Sie steht im
    Link der Bestätigungs-E-Mail.
 
-> **Achtung:** Mit `ADD_MOCK_DATA=true` legt das CMS u.A. Testkonten an, die sich ein bekanntes
-> Demo-Passwort teilen.
+> **Achtung:** Setz `ADD_MOCK_DATA=false`. Mit `true` legt das CMS einen erfundenen Kontakt und
+> Beispiel-FAQ an. Spiel auf einem Server auch keine Beispieldaten mit `make example` ein.
 
 ### Schritt 2: Das CMS starten
 

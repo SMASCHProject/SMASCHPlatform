@@ -11,9 +11,11 @@ und [CMS lokal einrichten](../10-entwicklung/cms-einrichten.md).
 
 Solltest du deinen Fehler nicht wiederfinden, hilf uns und anderen und liste ihn gern auf. Beschreibe den Hergang möglichst präzise und dokumentiere auch die Lösung, wenn du sie gefunden hast.
 
-## `JWTSessionError: no matching decryption secret` im Log
+## `Session cookie could not be decrypted` im Log
 
 > Du wirst beim Öffnen einer geschützten Seite zur Anmeldung geleitet; im Log steht diese Meldung.
+> Früher stand dort `JWTSessionError: no matching decryption secret` mit einem langen Stacktrace;
+> `code/web/src/auth/authLogger.ts` kürzt das auf eine Zeile.
 
 Kein Funktionsfehler: Das Cookie stammt aus der Zeit vor einem Update von `@auth/core`. Lösung: die
 Cookies im Browser für `localhost` löschen und neu anmelden. Beim Produktiv-Deploy werden alle
