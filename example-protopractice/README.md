@@ -14,26 +14,30 @@ Wie du die Plattform auf deinem Rechner startest, steht in
 
 ## Was eingespielt wird
 
-| Datei                                   | Inhalt                                                                                                                                                         |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `data/partners.json`                    | 2 Partner (Gartenwerkstatt Wurzelwerk e. V., Hofgarten Sonnenblume), als Tandempartner verbunden, und 4 Einzelmitglieder mit Profil, Fachgebieten und Sprachen |
-| `data/das-gartenprojekt.json`           | Projektvorlage „Das Gartenprojekt": 6 Tabs mit einem Untertab, jede Art von Board einmal, ein Tab nur für Einzelmitglieder                                     |
-| `data/die-pflanzenpost.json`            | Projektvorlage „Die Pflanzenpost": 4 Tabs, ein kurzes Projekt für den Einstieg                                                                                 |
-| `data/projekt-unser-gartenprojekt.json` | Ein gestartetes Projekt „Unser Gartenprojekt" mit 2 Gruppenkonten und ersten Beiträgen, einem Kommentar, Post-its und einem Termin                             |
+| Datei                                      | Inhalt                                                                                                                                                                 |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data/partners.json`                       | 2 Partner (Gartenwerkstatt Wurzelwerk e. V., Hofgarten Sonnenblume), als Tandempartner verbunden, und 4 Einzelmitglieder mit Profil, Fachgebieten und Sprachen         |
+| `data/das-gartenprojekt.json`              | Projektvorlage „Das Gartenprojekt": 6 Tabs mit einem Untertab, jede Art von Board einmal, ein Tab nur für Einzelmitglieder                                             |
+| `data/die-pflanzenpost.json`               | Projektvorlage „Die Pflanzenpost": 4 Tabs, ein kurzes Projekt für den Einstieg                                                                                         |
+| `data/alle-bausteine.json`                 | Projektvorlage „Alle Bausteine“: kein echter Inhalt, sondern jeder Baustein einmal, mit seinem Namen aus dem Admin-Panel als Titel und einer Beschreibung, was er kann |
+| `data/projekt-unser-gartenprojekt.json`    | Ein gestartetes Projekt „Unser Gartenprojekt" mit 2 Gruppenkonten und ersten Beiträgen, einem Kommentar, Post-its und einem Termin                                     |
+| `data/projekt-bausteine-ausprobieren.json` | Ein gestartetes, leeres Projekt „Bausteine ausprobieren“ mit der Vorlage „Alle Bausteine“, zum Ausprobieren aller Boards                                               |
+| `data/media/`                              | Bilder, PDF und 360°-Video für die Bausteine „Medien“, „Download“ und „360°-Video“. Selbst erstellt, CC0                                                               |
 
 Die Projektvorlagen gibt es auf Deutsch und Englisch. Fachgebiete und Sprachen legt das CMS beim
 Start selbst an, das Skript ordnet sie nur zu. Kontakt und FAQ legt das CMS mit
 `ADD_MOCK_DATA=true` an (`code/cms/src/seed/mock/`). Alle Personen, Einrichtungen und Orte sind
 erfunden. Alle Konten haben das Passwort `smasch-demo`.
 
-| Konto                         | Rolle                                            | Partner     |
-| ----------------------------- | ------------------------------------------------ | ----------- |
-| `mira.holler@example.org`     | Einzelmitglied, darf die Partnerseite bearbeiten | Wurzelwerk  |
-| `tobias.wendt@example.org`    | Einzelmitglied                                   | Wurzelwerk  |
-| `hanne.brinkmann@example.org` | Einzelmitglied, darf die Partnerseite bearbeiten | Sonnenblume |
-| `jonas.petersen@example.org`  | Einzelmitglied                                   | Sonnenblume |
-| `Beetbande`                   | Gruppenkonto im Projekt                          | Wurzelwerk  |
-| `Sonnenkinder`                | Gruppenkonto im Projekt                          | Sonnenblume |
+| Konto                                             | Rolle                                             | Partner                 |
+| ------------------------------------------------- | ------------------------------------------------- | ----------------------- |
+| `mira.holler@example.org`                         | Einzelmitglied, darf die Partnerseite bearbeiten  | Wurzelwerk              |
+| `tobias.wendt@example.org`                        | Einzelmitglied                                    | Wurzelwerk              |
+| `hanne.brinkmann@example.org`                     | Einzelmitglied, darf die Partnerseite bearbeiten  | Sonnenblume             |
+| `jonas.petersen@example.org`                      | Einzelmitglied                                    | Sonnenblume             |
+| `Beetbande`                                       | Gruppenkonto im Projekt                           | Wurzelwerk              |
+| `Testgruppe Wurzelwerk`, `Testgruppe Sonnenblume` | Gruppenkonten im Projekt „Bausteine ausprobieren“ | Wurzelwerk, Sonnenblume |
+| `Sonnenkinder`                                    | Gruppenkonto im Projekt                           | Sonnenblume             |
 
 Im Tab „Planen" wartet ein Post-it der Beetbande auf Bestätigung. Melde dich als Mira oder Tobias
 an, um das Bestätigen auszuprobieren.

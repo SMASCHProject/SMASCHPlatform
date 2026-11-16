@@ -1,0 +1,13 @@
+{
+    "title": "Bausteine ausprobieren",
+    "template": "alle-bausteine",
+    "createdBy": "mira",
+    "partner1": "wurzelwerk",
+    "partner2": "sonnenblume",
+    "members1": ["mira", "tobias"],
+    "members2": ["hanne", "jonas"],
+    "groupAccounts": [
+        { "groupname": "Testgruppe Wurzelwerk", "partner": "wurzelwerk" },
+        { "groupname": "Testgruppe Sonnenblume", "partner": "sonnenblume" }
+    ]
+}

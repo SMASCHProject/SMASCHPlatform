@@ -44,8 +44,8 @@ geklappt, wenn das Terminal `✅ Das CMS läuft.` und `🔑 API-Token` meldet.
 
 ## Schritt 2: Beispieldaten einspielen
 
-> Ein Skript legt zwei Partner, vier Einzelmitglieder, zwei Projektvorlagen und ein laufendes
-> Projekt an. Was es schon gibt, wird übersprungen.
+> Ein Skript legt zwei Partner, vier Einzelmitglieder, drei Projektvorlagen und zwei laufende
+> Projekte an. Was es schon gibt, wird übersprungen.
 
 **So geht's:**
 
@@ -88,6 +88,8 @@ Ein guter Rundgang:
    die Begleitung** nicht.
 4. Starte als Mira ein neues Projekt mit der Vorlage **Die Pflanzenpost**. Wie das geht, zeigt
    [Ein Projekt starten](../02-erstes-projekt/projekt-starten.md).
+5. Alle Bausteine auf einen Blick zeigt das Projekt **Bausteine ausprobieren**. Jeder Baustein
+   trägt dort seinen Namen aus dem Admin-Panel und eine kurze Beschreibung.
 
 Klappt ein Schritt nicht? Bekannte Fehler und ihre Lösung stehen unter
 [Probleme beim Ausprobieren](../08-fehlerbehebung/ausprobieren.md).

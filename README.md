@@ -73,7 +73,7 @@ Auf deinem eigenen Rechner startest du die SMASCH-Plattform mit Beispieldaten, o
 ```bash
 cp code/cms/.env.example code/cms/.env
 make cms                    # CMS starten, richtet auch das API-Token der Web-App ein
-make example                # Beispieldaten: Partner, Konten, Vorlagen, ein Projekt
+make example                # Beispieldaten: Partner, Konten, Vorlagen, Projekte
 make install && make web    # Web-App, http://localhost:3001
 ```
 

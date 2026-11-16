@@ -18,6 +18,7 @@
 // Nur für lokale Umgebungen. Alle Konten teilen sich ein öffentlich bekanntes Passwort.
 
 import { readFileSync, existsSync } from 'node:fs';
+import { basename } from 'node:path';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -224,6 +225,53 @@ async function seedPeople({ people, password }, partnersByKey) {
     return byKey;
 }
 
+// --- Dateien ---------------------------------------------------------------------------------
+
+const uploaded = new Map();
+
+/** Lädt eine Datei aus data/media/ in die Medienbibliothek, einmal pro Name. Gibt ihre id zurück. */
+async function uploadFile(name) {
+    if (uploaded.has(name)) return uploaded.get(name);
+    const existing = await admin(
+        'GET',
+        `/upload/files?filters[name][$eq]=${encodeURIComponent(name)}&pageSize=1`
+    );
+    const found = (existing.results ?? existing)[0];
+    if (found) {
+        uploaded.set(name, found.id);
+        return found.id;
+    }
+    const form = new FormData();
+    form.append(
+        'files',
+        new Blob([readFileSync(join(here, 'data', 'media', name))]),
+        basename(name)
+    );
+    const res = await fetch(`${BASE}/upload`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${adminToken}` },
+        body: form
+    });
+    if (!res.ok) throw new Error(`Hochladen von ${name} → ${res.status}: ${await res.text()}`);
+    const [file] = await res.json();
+    uploaded.set(name, file.id);
+    log(`${name}: hochgeladen`);
+    return file.id;
+}
+
+/** Ersetzt jedes `{ "$file": "<name>" }` durch die id der hochgeladenen Datei. */
+async function resolveFiles(value) {
+    if (Array.isArray(value)) return Promise.all(value.map(resolveFiles));
+    if (value && typeof value === 'object') {
+        if (typeof value.$file === 'string') return uploadFile(value.$file);
+        const entries = await Promise.all(
+            Object.entries(value).map(async ([key, item]) => [key, await resolveFiles(item)])
+        );
+        return Object.fromEntries(entries);
+    }
+    return value;
+}
+
 // --- Projektvorlagen -------------------------------------------------------------------------
 
 // So setzt auch das Admin-Panel einen neuen Container: beide Partner sehen und schreiben,
@@ -257,7 +305,7 @@ async function createTab(tab) {
     const rows = {};
     let documentId;
     for (const locale of LOCALES) {
-        const { subtabs: _ignored, content, ...fields } = localize(tab, locale);
+        const { subtabs: _ignored, content, ...fields } = await resolveFiles(localize(tab, locale));
         const body = {
             ...fields,
             content: content.map(withDefaultSettings),
@@ -448,7 +496,7 @@ async function seedProject(file, { partners, people, password, templates }) {
 
     const tabs = await readProjectTabs(projectDocumentId);
     const keyOf = (by) => people[by]?.email ?? by;
-    for (const entry of project.entries) {
+    for (const entry of project.entries ?? []) {
         const author = await loginAs(keyOf(entry.by), password);
         // Ein Kommentar braucht die id eines Beitrags, der erst in diesem Lauf entstanden ist.
         const currentTabs =
@@ -459,7 +507,7 @@ async function seedProject(file, { partners, people, password, templates }) {
             await approveLastPostIt(ids, result, await loginAs(keyOf(entry.approvedBy), password));
         }
     }
-    log(`${project.entries.length} Einträge geschrieben`);
+    if (project.entries?.length) log(`${project.entries.length} Einträge geschrieben`);
 }
 
 // --- Ablauf --------------------------------------------------------------------------------
@@ -483,18 +531,18 @@ async function main() {
 
     console.log('Projektvorlagen');
     const templates = {};
-    for (const file of ['das-gartenprojekt.json', 'die-pflanzenpost.json']) {
+    for (const file of ['das-gartenprojekt.json', 'die-pflanzenpost.json', 'alle-bausteine.json']) {
         const template = await seedTemplate(file);
         templates[template.identifier] = template;
     }
 
-    console.log('Beispielprojekt');
-    await seedProject('projekt-unser-gartenprojekt.json', {
-        partners,
-        people,
-        password: base.password,
-        templates
-    });
+    console.log('Beispielprojekte');
+    for (const file of [
+        'projekt-unser-gartenprojekt.json',
+        'projekt-bausteine-ausprobieren.json'
+    ]) {
+        await seedProject(file, { partners, people, password: base.password, templates });
+    }
 
     const webUrl =
         readEnv(join(here, '..', 'code', 'web', '.env')).NEXTAUTH_URL ?? 'http://localhost:3001';

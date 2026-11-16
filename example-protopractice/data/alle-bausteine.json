@@ -1,0 +1,344 @@
+{
+    "identifier": "alle-bausteine",
+    "name": { "de": "Alle Bausteine", "en": "All building blocks" },
+    "tabs": [
+        {
+            "identifier": "alle-bausteine-1-ueberblick",
+            "tabLabel": { "de": "Überblick", "en": "Overview" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": {
+                        "de": "Was diese Vorlage zeigt",
+                        "en": "What this template shows"
+                    },
+                    "blockDescription": {
+                        "de": "Diese Vorlage hat keinen Inhalt im eigentlichen Sinn. Sie zeigt jeden Baustein der SMASCH-Plattform einmal, damit du siehst, wie er aussieht und was er kann.\n\n- **Der Titel** jedes Bausteins ist sein Name im Strapi-Admin-Panel.\n- **Die Beschreibung** erklärt, wofür er gedacht ist und welche Felder er hat.\n- **Die Tabs** fassen ähnliche Bausteine zusammen: Texte, Medien, Boards, Einstellungen, Untertabs und ein Tab nur für Einzelmitglieder.\n\nWie du Bausteine in eine eigene Vorlage setzt, steht in der Doku unter „Eine Projektvorlage erstellen\".",
+                        "en": "This template has no real content. It shows every building block of the SMASCH platform once, so you can see what it looks like and what it does.\n\n- **The title** of each block is its name in the Strapi admin panel.\n- **The description** explains what it is for and which fields it has.\n- **The tabs** group similar blocks: texts, media, boards, settings, subtabs and a tab for members only.\n\nHow to put blocks into your own template is described in the docs under \"Creating a project template\"."
+                    }
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-2-texte",
+            "tabLabel": { "de": "Texte und Struktur", "en": "Text and structure" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Text", "en": "Text" },
+                    "showQrCode": true,
+                    "blockDescription": {
+                        "de": "Der Baustein **Text** zeigt formatierten Text. Er kann:\n\n- **fett** und *kursiv* hervorheben,\n- Listen wie diese bilden,\n- auf [andere Seiten](https://example.org) verlinken.\n\nFelder: `blockTitle` für die Überschrift, `blockDescription` für den Text.\n\nJeder Baustein hat außerdem das Feld `showQrCode`. Hier ist es eingeschaltet: Oben am Baustein erscheint ein Knopf für einen QR-Code, der direkt hierher führt.",
+                        "en": "The **Text** block shows formatted text. It can:\n\n- emphasise with **bold** and *italics*,\n- build lists like this one,\n- link to [other pages](https://example.org).\n\nFields: `blockTitle` for the heading, `blockDescription` for the text.\n\nEvery block also has the field `showQrCode`. It is switched on here: a button for a QR code that leads straight here appears at the top of the block."
+                    }
+                },
+                {
+                    "__component": "building-block.bb-accordion",
+                    "blockTitle": { "de": "Aufklappbereich", "en": "Accordion" },
+                    "blockDescription": {
+                        "de": "Der **Aufklappbereich** zeigt mehrere Abschnitte, die man einzeln aufklappt. Gut für Hinweise, die nicht alle sofort brauchen. Jeder Abschnitt hat `accordionTitle` und `accordionText`.",
+                        "en": "The **Accordion** shows several sections that open one at a time. Good for notes not everyone needs right away. Each section has `accordionTitle` and `accordionText`."
+                    },
+                    "accordions": [
+                        {
+                            "accordionTitle": { "de": "Erster Abschnitt", "en": "First section" },
+                            "accordionText": {
+                                "de": "Der Text eines Abschnitts kann wie der Baustein **Text** formatiert sein.",
+                                "en": "A section's text can be formatted like the **Text** block."
+                            }
+                        },
+                        {
+                            "accordionTitle": { "de": "Zweiter Abschnitt", "en": "Second section" },
+                            "accordionText": {
+                                "de": "Es gibt keine feste Anzahl an Abschnitten.",
+                                "en": "There is no fixed number of sections."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-timeline",
+                    "blockTitle": { "de": "Zeitstrahl", "en": "Timeline" },
+                    "blockDescription": {
+                        "de": "Der **Zeitstrahl** zeigt Schritte in ihrer Reihenfolge, zum Beispiel die Phasen eines Projekts. Jeder Punkt hat einen Text links (`textLeft`) und einen rechts (`textRight`).",
+                        "en": "The **Timeline** shows steps in order, for example the phases of a project. Each point has a text on the left (`textLeft`) and one on the right (`textRight`)."
+                    },
+                    "timelinePoint": [
+                        {
+                            "textLeft": { "de": "Schritt 1", "en": "Step 1" },
+                            "textRight": { "de": "Der erste Punkt", "en": "The first point" }
+                        },
+                        {
+                            "textLeft": { "de": "Schritt 2", "en": "Step 2" },
+                            "textRight": { "de": "Der zweite Punkt", "en": "The second point" }
+                        },
+                        {
+                            "textLeft": { "de": "Schritt 3", "en": "Step 3" },
+                            "textRight": { "de": "Der letzte Punkt", "en": "The last point" }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-3-medien",
+            "tabLabel": { "de": "Medien und Dateien", "en": "Media and files" },
+            "content": [
+                {
+                    "__component": "building-block.bb-media",
+                    "blockTitle": { "de": "Medien", "en": "Media" },
+                    "blockDescription": {
+                        "de": "Der Baustein **Medien** zeigt Bilder, Videos oder Audiodateien aus der Medienbibliothek. Mehrere Dateien zeigt er nacheinander, zum Durchblättern mit den Pfeilen unter dem Bild.",
+                        "en": "The **Media** block shows images, videos or audio files from the media library. Several files are shown one after another; you browse them with the arrows below the image."
+                    },
+                    "media": [{ "$file": "beispielbild-1.jpg" }, { "$file": "beispielbild-2.jpg" }]
+                },
+                {
+                    "__component": "building-block.bb-document-download",
+                    "blockTitle": { "de": "Download", "en": "Download" },
+                    "blockDescription": {
+                        "de": "Der Baustein **Download** bietet Dateien zum Herunterladen an, zum Beispiel Arbeitsblätter oder Anleitungen. Erlaubt sind Bilder und Dokumente.",
+                        "en": "The **Download** block offers files for download, for example worksheets or instructions. Images and documents are allowed."
+                    },
+                    "media": [{ "$file": "beispiel-download.pdf" }]
+                },
+                {
+                    "__component": "building-block.bb-360-video",
+                    "blockTitle": { "de": "360°-Video", "en": "360° video" },
+                    "blockDescription": {
+                        "de": "Das **360°-Video** zeigt ein Rundum-Video. Mit der Maus oder dem Finger schaust du dich darin um. Das Beispiel ist ein Raster mit den Richtungen Vorne, Rechts, Hinten und Links.\n\nFelder: `video` (Pflicht), ein Vorschaubild in `poster`, die Blickrichtung zu Beginn in `initialPitch` und `initialYaw`, und `autoRotate` für eine langsame Drehung.",
+                        "en": "The **360° video** shows an all-round video. You look around in it with the mouse or your finger. The example is a grid with the directions front, right, back and left.\n\nFields: `video` (required), a preview image in `poster`, the starting view in `initialPitch` and `initialYaw`, and `autoRotate` for a slow rotation."
+                    },
+                    "video": { "$file": "360-video.mp4" },
+                    "poster": { "$file": "360-video-poster.png" },
+                    "initialPitch": 0,
+                    "initialYaw": 0,
+                    "autoRotate": false
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-4-boards",
+            "tabLabel": { "de": "Boards", "en": "Boards" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Was Boards sind", "en": "What boards are" },
+                    "blockDescription": {
+                        "de": "Auf **Boards** schreiben Einzelmitglieder und Gruppenkonten im laufenden Projekt. In der Vorlage legst du nur die leere Struktur an. In der Vorschau siehst du die Boards, schreiben kannst du erst im gestarteten Projekt.\n\nJedes Board hat einen oder zwei **Container**. Mit einem Container arbeiten beide Partner gemeinsam, mit zwei hat jeder Partner einen eigenen Bereich. Die Boards in diesem Tab haben einen gemeinsamen Container, Beispiele mit zwei Containern zeigt der Tab „Einstellungen\".",
+                        "en": "Members and group accounts write on **boards** in a running project. In the template you only set up the empty structure. In the preview you see the boards, but you can only write in a started project.\n\nEach board has one or two **containers**. With one container both partners work together; with two, each partner has their own area. The boards in this tab have one shared container; the \"Settings\" tab shows examples with two."
+                    }
+                },
+                {
+                    "__component": "building-block.bb-post-board",
+                    "blockTitle": { "de": "Beitragsboard", "en": "Post board" },
+                    "blockDescription": {
+                        "de": "Auf dem **Beitragsboard** schreiben Beteiligte Beiträge mit Titel, Text, Links und Bildern. Andere können sie kommentieren.",
+                        "en": "On the **Post board**, participants write posts with a title, text, links and images. Others can comment on them."
+                    },
+                    "postContainer": [
+                        {
+                            "containerTitle": { "de": "Gemeinsamer Bereich", "en": "Shared area" },
+                            "containerDescription": {
+                                "de": "Ein Container: Beide Partner schreiben hier zusammen.",
+                                "en": "One container: both partners write here together."
+                            },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Beiträge", "en": "Posts" } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-post-it-board",
+                    "blockTitle": { "de": "Post-it-Board", "en": "Post-it board" },
+                    "blockDescription": {
+                        "de": "Auf dem **Post-it-Board** sammeln Beteiligte kurze Gedanken als Post-its, mit Text oder als Bild.",
+                        "en": "On the **Post-it board**, participants collect short thoughts as post-its, as text or as an image."
+                    },
+                    "postItContainer": [
+                        {
+                            "containerTitle": { "de": "Gemeinsamer Bereich", "en": "Shared area" },
+                            "containerDescription": {
+                                "de": "Ein Post-it, ein Gedanke.",
+                                "en": "One post-it, one thought."
+                            },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Post-its", "en": "Post-its" } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-reflection-question",
+                    "blockTitle": { "de": "Fragebereich", "en": "Question area" },
+                    "blockDescription": {
+                        "de": "Im **Fragebereich** beantworten Beteiligte Reflexionsfragen und sehen die Antworten der anderen.",
+                        "en": "In the **Question area**, participants answer reflection questions and see the others' answers."
+                    },
+                    "questionsContainer": [
+                        {
+                            "containerTitle": {
+                                "de": "Gemeinsame Fragen",
+                                "en": "Shared questions"
+                            },
+                            "questions": [
+                                {
+                                    "question": {
+                                        "de": "Erste Beispielfrage: Was hat gut funktioniert?",
+                                        "en": "First example question: what worked well?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Zweite Beispielfrage: Was würdet ihr anders machen?",
+                                        "en": "Second example question: what would you do differently?"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-meeting",
+                    "blockTitle": { "de": "Terminboard", "en": "Meeting board" },
+                    "blockDescription": {
+                        "de": "Auf dem **Terminboard** kündigen Einzelmitglieder Treffen an, mit Datum, Uhrzeit, Ort oder Link zu einem Videotreffen. Das Terminboard hat keine Einstellungen: Beide Partner sehen alle Termine.",
+                        "en": "On the **Meeting board**, members announce meetings with date, time, place or a link to a video call. The meeting board has no settings: both partners see all meetings."
+                    },
+                    "meetingContainer": [
+                        {
+                            "containerTitle": { "de": "Termine", "en": "Dates" },
+                            "containerDescription": {
+                                "de": "Hier stehen die Termine des Projekts.",
+                                "en": "The project's meetings are listed here."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-5-einstellungen",
+            "tabLabel": { "de": "Einstellungen", "en": "Settings" },
+            "content": [
+                {
+                    "__component": "building-block.bb-post-it-board",
+                    "blockTitle": {
+                        "de": "Zwei Bereiche, mit Bestätigung",
+                        "en": "Two areas, with approval"
+                    },
+                    "blockDescription": {
+                        "de": "Dieses **Post-it-Board** hat zwei Container: Jeder Partner schreibt in seinem eigenen Bereich, beide sehen sich nebeneinander.\n\nIn beiden ist `isAdminConfirm` eingeschaltet. Neue Post-its sehen andere erst, wenn ein Einzelmitglied sie bestätigt hat.",
+                        "en": "This **Post-it board** has two containers: each partner writes in their own area, and both are shown side by side.\n\nBoth have `isAdminConfirm` switched on. Others only see new post-its once a member has approved them."
+                    },
+                    "postItContainer": [
+                        {
+                            "containerTitle": { "de": "Bereich Partner 1", "en": "Area partner 1" },
+                            "settings": { "isAdminConfirm": true },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Post-its", "en": "Post-its" } }
+                            ]
+                        },
+                        {
+                            "containerTitle": { "de": "Bereich Partner 2", "en": "Area partner 2" },
+                            "settings": { "isAdminConfirm": true },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Post-its", "en": "Post-its" } }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "__component": "building-block.bb-post-board",
+                    "blockTitle": {
+                        "de": "Zwei Bereiche, einer verborgen",
+                        "en": "Two areas, one hidden"
+                    },
+                    "blockDescription": {
+                        "de": "Dieses **Beitragsboard** hat zwei Container. Im zweiten sind `isVisibleSchool1` und `isEditableSchool1` ausgeschaltet: Die Gruppenkonten von Partner 1 sehen dort nur **Verborgen** und können nicht schreiben. Einzelmitglieder sehen immer alles.\n\nIm laufenden Projekt können Projekt-Inhaber:innen diese Einstellungen am Board ändern.",
+                        "en": "This **Post board** has two containers. In the second, `isVisibleSchool1` and `isEditableSchool1` are switched off: partner 1's group accounts only see **Hidden** there and cannot write. Members always see everything.\n\nIn a running project, project owners can change these settings on the board."
+                    },
+                    "postContainer": [
+                        {
+                            "containerTitle": { "de": "Bereich Partner 1", "en": "Area partner 1" },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Beiträge", "en": "Posts" } }
+                            ]
+                        },
+                        {
+                            "containerTitle": { "de": "Bereich Partner 2", "en": "Area partner 2" },
+                            "settings": { "isVisibleSchool1": false, "isEditableSchool1": false },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Beiträge", "en": "Posts" } }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-6-untertabs",
+            "tabLabel": { "de": "Untertabs", "en": "Subtabs" },
+            "subtabsTitle": { "de": "Untertabs", "en": "Subtabs" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Tabs mit Untertabs", "en": "Tabs with subtabs" },
+                    "blockDescription": {
+                        "de": "Ein Tab kann **Untertabs** haben. Sie erscheinen innerhalb des Tabs unter der Überschrift aus `subtabsTitle`. Ein Untertab ist ein normaler Tab, der unter einen anderen gehängt wird.",
+                        "en": "A tab can have **subtabs**. They appear inside the tab under the heading from `subtabsTitle`. A subtab is a normal tab hung below another one."
+                    }
+                }
+            ],
+            "subtabs": [
+                {
+                    "identifier": "alle-bausteine-6-1-erster-untertab",
+                    "tabLabel": { "de": "Erster Untertab", "en": "First subtab" },
+                    "content": [
+                        {
+                            "__component": "building-block.bb-markdown",
+                            "blockTitle": { "de": "Erster Untertab", "en": "First subtab" },
+                            "blockDescription": {
+                                "de": "Ein Untertab kann alle Bausteine enthalten, die auch ein Tab enthalten kann.",
+                                "en": "A subtab can contain every block a tab can contain."
+                            }
+                        }
+                    ]
+                },
+                {
+                    "identifier": "alle-bausteine-6-2-zweiter-untertab",
+                    "tabLabel": { "de": "Zweiter Untertab", "en": "Second subtab" },
+                    "content": [
+                        {
+                            "__component": "building-block.bb-markdown",
+                            "blockTitle": { "de": "Zweiter Untertab", "en": "Second subtab" },
+                            "blockDescription": {
+                                "de": "Die Reihenfolge der Untertabs ist die Reihenfolge im Feld `subtabs`.",
+                                "en": "The order of the subtabs is the order in the `subtabs` field."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "alle-bausteine-7-nur-einzelmitglieder",
+            "tabLabel": { "de": "Nur für Einzelmitglieder", "en": "Members only" },
+            "isTeachersOnly": true,
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": {
+                        "de": "Ein Tab nur für Einzelmitglieder",
+                        "en": "A tab for members only"
+                    },
+                    "blockDescription": {
+                        "de": "Bei diesem Tab ist `isTeachersOnly` eingeschaltet. Gruppenkonten sehen ihn nicht. Er eignet sich für Hinweise zur Begleitung eines Projekts.",
+                        "en": "This tab has `isTeachersOnly` switched on. Group accounts don't see it. It is suited for notes on how to support a project."
+                    }
+                }
+            ]
+        }
+    ]
+}
