@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_bb_components_meetings",
+  "info": {
+    "displayName": "Meeting",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "creator": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "meetingType": {
+      "type": "enumeration",
+      "enum": [
+        "online",
+        "analog",
+        "hybrid"
+      ]
+    },
+    "meetingLink": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "startTime": {
+      "type": "time"
+    },
+    "endTime": {
+      "type": "time"
+    },
+    "date": {
+      "type": "date"
+    },
+    "meetingTitle": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "meetingDescription": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "additionalInformation": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_bb_components_post_medias",
+  "info": {
+    "displayName": "PostMedia",
+    "description": "Media item for posts with optional 360 video flag"
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "string",
+      "required": true
+    },
+    "is360": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

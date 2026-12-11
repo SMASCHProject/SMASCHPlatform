@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_bb_components_post_sections",
+  "info": {
+    "displayName": "Post Section",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "sectionTitle": {
+      "type": "string"
+    },
+    "posts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.post"
+    }
+  }
+}

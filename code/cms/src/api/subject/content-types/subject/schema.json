@@ -1,0 +1,46 @@
+{
+    "kind": "collectionType",
+    "collectionName": "subjects",
+    "info": {
+        "singularName": "subject",
+        "pluralName": "subjects",
+        "displayName": "Fachgebiete",
+        "description": ""
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "name": {
+            "type": "string",
+            "unique": true,
+            "required": true,
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "category": {
+            "type": "enumeration",
+            "enum": [
+                "languages",
+                "natural_sciences",
+                "society_politics",
+                "art",
+                "sports_health",
+                "combined"
+            ],
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,312 @@
+[
+    {
+        "de": {
+            "name": "Landessprache",
+            "category": "languages"
+        },
+        "en": {
+            "name": "National Language",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Deutsch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "German",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Englisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "English",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Dänisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Danish",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Französisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "French",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Italienisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Italian",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Latein",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Latin",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Griechisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Greek",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Spanisch",
+            "category": "languages"
+        },
+        "en": {
+            "name": "Spanish",
+            "category": "languages"
+        }
+    },
+    {
+        "de": {
+            "name": "Mathematik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Mathematics",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Biologie",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Biology",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Physik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Physics",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Chemie",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Chemistry",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Natur und Technik",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Nature and Technology",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Geographie",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Geography",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Informatik & digitale Medien",
+            "category": "natural_sciences"
+        },
+        "en": {
+            "name": "Computer Science & Digital Media",
+            "category": "natural_sciences"
+        }
+    },
+    {
+        "de": {
+            "name": "Geschichte",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "History",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Gesellschaft & Politik",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Society & Politics",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Wirtschaft",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Economics",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Ethik",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Ethics",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Philosophie",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Philosophy",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Religion",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Religion",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Lebensgestaltung & Beruf",
+            "category": "society_politics"
+        },
+        "en": {
+            "name": "Life & Career",
+            "category": "society_politics"
+        }
+    },
+    {
+        "de": {
+            "name": "Kunst & Gestaltung",
+            "category": "art"
+        },
+        "en": {
+            "name": "Art & Design",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Musik",
+            "category": "art"
+        },
+        "en": {
+            "name": "Music",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Schauspiel",
+            "category": "art"
+        },
+        "en": {
+            "name": "Drama",
+            "category": "art"
+        }
+    },
+    {
+        "de": {
+            "name": "Sport",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Sports",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "Ernährung",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Nutrition",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "Gesundheit und Soziales",
+            "category": "sports_health"
+        },
+        "en": {
+            "name": "Health and Social Care",
+            "category": "sports_health"
+        }
+    },
+    {
+        "de": {
+            "name": "Natur, Mensch & Gesellschaft",
+            "category": "combined"
+        },
+        "en": {
+            "name": "Nature, Humans & Society",
+            "category": "combined"
+        }
+    },
+    {
+        "de": {
+            "name": "Alltag & Umwelt",
+            "category": "combined"
+        },
+        "en": {
+            "name": "Everyday Life & Environment",
+            "category": "combined"
+        }
+    }
+]

@@ -1,0 +1,20 @@
+{
+    "collectionName": "components_building_block_bb_markdowns",
+    "info": {
+        "displayName": "Text",
+        "description": ""
+    },
+    "options": {},
+    "attributes": {
+        "blockTitle": {
+            "type": "string"
+        },
+        "blockDescription": {
+            "type": "richtext"
+        },
+        "showQrCode": {
+            "type": "boolean",
+            "default": false
+        }
+    }
+}

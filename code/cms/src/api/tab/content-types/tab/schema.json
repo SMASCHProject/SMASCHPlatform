@@ -1,0 +1,81 @@
+{
+    "kind": "collectionType",
+    "collectionName": "tabs",
+    "info": {
+        "singularName": "tab",
+        "pluralName": "tabs",
+        "displayName": "Tabs",
+        "description": ""
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "identifier": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            },
+            "unique": true,
+            "required": true
+        },
+        "tabLabel": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "content": {
+            "type": "dynamiczone",
+            "components": [
+                "building-block.bb-reflection-question",
+                "building-block.bb-post-it-board",
+                "building-block.bb-post-board",
+                "building-block.bb-meeting",
+                "building-block.bb-media",
+                "building-block.bb-markdown",
+                "building-block.bb-h5-p",
+                "building-block.bb-document-download",
+                "building-block.bb-accordion",
+                "building-block.bb-timeline",
+                "building-block.bb-360-video"
+            ],
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "subtabsTitle": {
+            "type": "string",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        },
+        "subtabs": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::tab.tab"
+        },
+        "isTeachersOnly": {
+            "type": "boolean",
+            "default": false,
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        }
+    }
+}

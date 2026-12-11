@@ -1,0 +1,14 @@
+{
+    "name": "smasch",
+    "private": true,
+    "license": "EUPL-1.2",
+    "scripts": {
+        "lint:docs": "eslint docs",
+        "format:docs": "prettier --write docs"
+    },
+    "devDependencies": {
+        "@eslint/markdown": "^8.0.3",
+        "eslint": "^9.13.0",
+        "prettier": "3.9.10"
+    }
+}

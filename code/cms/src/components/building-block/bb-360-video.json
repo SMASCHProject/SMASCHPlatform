@@ -1,0 +1,44 @@
+{
+    "collectionName": "components_building_block_bb_360_videos",
+    "info": {
+        "displayName": "360°-Video",
+        "description": "360-Grad Video BuildingBlock mit VR-Unterstützung"
+    },
+    "options": {},
+    "attributes": {
+        "blockTitle": {
+            "type": "string"
+        },
+        "blockDescription": {
+            "type": "richtext"
+        },
+        "showQrCode": {
+            "type": "boolean",
+            "default": false
+        },
+        "video": {
+            "type": "media",
+            "multiple": false,
+            "required": true,
+            "allowedTypes": ["videos"]
+        },
+        "poster": {
+            "type": "media",
+            "multiple": false,
+            "required": false,
+            "allowedTypes": ["images"]
+        },
+        "initialPitch": {
+            "type": "integer",
+            "default": 0
+        },
+        "initialYaw": {
+            "type": "integer",
+            "default": 0
+        },
+        "autoRotate": {
+            "type": "boolean",
+            "default": false
+        }
+    }
+}

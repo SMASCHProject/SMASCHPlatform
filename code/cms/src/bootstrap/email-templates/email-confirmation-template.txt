@@ -1,0 +1,48 @@
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>
+    E-Mail-Adresse bestätigen
+  </h1>
+  <p>
+    <strong>Hallo!</strong></br></br>
+    Schön, dass du dich bei SMASCH registrieren möchtest!</br>
+    Um deine Registrierung abzuschließen, klicke bitte auf den folgenden Link: <a href="<%= FRONTEND_BASE_URL %>/confirm/?code=<%= CODE %>&email=<%= USER.email %>">E-Mail bestätigen</a>
+  </p>
+  <p>
+    Sofern der Link nicht funktioniert, kopiere dir bitte den folgenden Link/Url in die Adresszeile deines Browsers. <%= FRONTEND_BASE_URL %>/confirm/?code=<%= CODE %>&email=<%= USER.email %>
+  </p>
+  <p>
+    Solltest du diese E-Mail grundlos erhalten haben, brauchst du nicht zu reagieren.
+  </p>
+  <p>
+    Mit freundlichen Grüßen,<br/>
+    Dein SMASCH-Team
+  </p>
+  <hr>
+  <h1>
+    Confirm e-mail adress
+  </h1>
+  <p>
+    <strong>Hello!</strong></br></br>
+    Great that you want to register with SMASCH!</br>
+    To complete your registration, please click on the following link: <a href="<%= FRONTEND_BASE_URL %>/confirm/?code=<%= CODE %>&email=<%= USER.email %>">Confirm e-mail</a>
+  </p>
+  <p>
+    If the link does not work, please copy the following link/url into the address bar of your browser. <%= FRONTEND_BASE_URL %>/confirm/?code=<%= CODE %>&email=<%= USER.email %>
+  </p>
+  <p>
+    If you have received this e-mail for no reason, you do not need to do anything.
+  </p>
+  <p>
+    Best regards,<br/>
+    Your SMASCH Team
+  </p>
+</body>

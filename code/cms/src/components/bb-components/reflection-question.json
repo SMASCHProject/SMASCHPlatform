@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_bb_components_reflection_questions",
+  "info": {
+    "displayName": "Reflection Question Container",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "containerTitle": {
+      "type": "string"
+    },
+    "questions": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.question"
+    },
+    "settings": {
+      "type": "component",
+      "repeatable": false,
+      "component": "bb-components.settings"
+    }
+  }
+}

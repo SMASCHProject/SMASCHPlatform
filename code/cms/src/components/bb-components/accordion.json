@@ -1,0 +1,16 @@
+{
+    "collectionName": "components_bb_components_accordions",
+    "info": {
+        "displayName": "Akkordeon",
+        "description": ""
+    },
+    "options": {},
+    "attributes": {
+        "accordionTitle": {
+            "type": "string"
+        },
+        "accordionText": {
+            "type": "richtext"
+        }
+    }
+}

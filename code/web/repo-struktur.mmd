@@ -1,0 +1,62 @@
+flowchart LR
+  ROOT["smasch/"]
+
+  ROOT --> R1("README.md · einziger Einstieg")
+  ROOT --> R2("Makefile · make demo / up / backup")
+  ROOT --> R3(".env.example")
+  ROOT --> R4("LICENSE")
+  ROOT --> R5("CONTRIBUTING.md")
+  ROOT --> R6("SECURITY.md")
+  ROOT --> R7("AGENTS.md · zeigt nur auf docs/")
+
+  ROOT --> CODE["code/"]
+  ROOT --> DEP["deploy/"]
+  ROOT --> BSP["example-protopractice/"]
+  ROOT --> DOCS["docs/"]
+  ROOT --> GH[".github/workflows/"]
+
+  CODE --> CODE1["web/ · Next.js"]
+  CODE --> CODE2["cms/ · Strapi v5"]
+
+  DEP --> DEP0("docker-compose.yml · lokal")
+  DEP --> DEP1("docker-compose.prod.yml · Server")
+  DEP --> DEP2("Caddyfile · TLS automatisch")
+  DEP --> DEP3("backup.sh · DB + Uploads")
+  DEP --> DEP4("restore.sh")
+  DEP --> DEP5("update.sh")
+
+  BSP --> BSP1("protopractice.json")
+  BSP --> BSP2("seed.mjs")
+  BSP --> BSP3["media/"]
+
+  DOCS --> DOCSI("README.md · Inhaltsverzeichnis")
+  DOCS --> DOCSL("LICENSE · CC BY 4.0")
+  DOCS --> DE["de/ · Quelle"]
+  DOCS --> EN["en/ · Übersetzung, gleiche Dateinamen"]
+  DOCS --> IMG["images/ · für alle Sprachen"]
+
+  DE --> DE0["00-ueberblick/"]
+  DE --> DE1["01-schnellstart/"]
+  DE --> DE2["02-erste-protopraktik/"]
+  DE --> DE3["03-bausteine/"]
+  DE --> DE4["04-vorlagen-und-inhalte/"]
+  DE --> DE5["05-nutzer-rollen-berechtigungen/"]
+  DE --> DE6["06-uploads-und-bilder/"]
+  DE --> DE7["07-betreiben/"]
+  DE --> DE8["08-fehlerbehebung/"]
+  DE --> DE9["09-datenschutz/"]
+  DE --> DE10["10-entwicklung/"]
+  DE --> DEG("glossar.md")
+
+  DE5 --> DE5I("README.md · Kapitel-Startseite")
+  DE5 --> DE5A("konten.md")
+  DE5 --> DE5B("gruppenkonten.md")
+  DE5 --> DE5C("rollen-und-berechtigungen.md")
+
+  DE7 --> DE7I("README.md · Kapitel-Startseite")
+  DE7 --> DE7A("installation.md")
+  DE7 --> DE7B("aktualisieren.md")
+  DE7 --> DE7C("wartung.md")
+  DE7 --> DE7D("sichern.md")
+
+  GH --> GH1("ci.yml · Build-Check")

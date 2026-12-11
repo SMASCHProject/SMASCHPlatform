@@ -1,0 +1,139 @@
+{
+    "identifier": "die-pflanzenpost",
+    "name": { "de": "Die Pflanzenpost", "en": "Plant post" },
+    "tabs": [
+        {
+            "identifier": "die-pflanzenpost-1-idee",
+            "tabLabel": { "de": "Die Idee", "en": "The idea" },
+            "content": [
+                {
+                    "__component": "building-block.bb-markdown",
+                    "blockTitle": { "de": "Worum geht's", "en": "What it's about" },
+                    "blockDescription": {
+                        "de": "Ihr schickt eurem Partner ein Päckchen mit Samen, Ablegern oder Knollen aus eurem Garten. Der Partner pflanzt sie ein und berichtet, was daraus wird. Gleichzeitig kommt ein Päckchen bei euch an.\n\nEin kleines Projekt für ein paar Wochen, gut als Einstieg in eine Partnerschaft.",
+                        "en": "You send your partner a parcel with seeds, cuttings or bulbs from your garden. Your partner plants them and reports what becomes of them. At the same time, a parcel arrives for you.\n\nA small project for a few weeks, a good start to a partnership."
+                    }
+                },
+                {
+                    "__component": "building-block.bb-timeline",
+                    "blockTitle": { "de": "Ablauf", "en": "Steps" },
+                    "timelinePoint": [
+                        {
+                            "textLeft": { "de": "Packen", "en": "Packing" },
+                            "textRight": {
+                                "de": "Ihr sucht aus, was ihr verschickt.",
+                                "en": "You choose what to send."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Verschicken", "en": "Sending" },
+                            "textRight": {
+                                "de": "Die Päckchen gehen auf die Reise.",
+                                "en": "The parcels go on their way."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Wachsen lassen", "en": "Growing" },
+                            "textRight": {
+                                "de": "Ihr pflanzt ein und berichtet.",
+                                "en": "You plant and report."
+                            }
+                        },
+                        {
+                            "textLeft": { "de": "Rückblick", "en": "Looking back" },
+                            "textRight": {
+                                "de": "Ihr erzählt euch, was ihr gelernt habt.",
+                                "en": "You tell each other what you learned."
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "die-pflanzenpost-2-paeckchen",
+            "tabLabel": { "de": "Päckchen packen", "en": "Packing the parcel" },
+            "content": [
+                {
+                    "__component": "building-block.bb-post-it-board",
+                    "blockTitle": {
+                        "de": "Das schicken wir euch",
+                        "en": "This is what we're sending you"
+                    },
+                    "blockDescription": {
+                        "de": "Schreibt für jede Pflanze im Päckchen ein Post-it: Was ist es, und was braucht es?",
+                        "en": "Write a post-it for every plant in the parcel: what is it, and what does it need?"
+                    },
+                    "postItContainer": [
+                        {
+                            "containerTitle": { "de": "Im Päckchen", "en": "In the parcel" },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Pflanzen", "en": "Plants" } }
+                            ]
+                        },
+                        {
+                            "containerTitle": { "de": "Im Päckchen", "en": "In the parcel" },
+                            "postItSections": [
+                                { "sectionTitle": { "de": "Pflanzen", "en": "Plants" } }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "die-pflanzenpost-3-wachsen",
+            "tabLabel": { "de": "Wachsen lassen", "en": "Growing" },
+            "content": [
+                {
+                    "__component": "building-block.bb-post-board",
+                    "blockTitle": {
+                        "de": "Was aus dem Päckchen wurde",
+                        "en": "What became of the parcel"
+                    },
+                    "blockDescription": {
+                        "de": "Berichtet mit Text und Fotos, wie es den Pflanzen eures Partners geht.",
+                        "en": "Report with text and photos how your partner's plants are doing."
+                    },
+                    "postContainer": [
+                        {
+                            "containerTitle": { "de": "Berichte", "en": "Reports" },
+                            "postSections": [
+                                { "sectionTitle": { "de": "Berichte", "en": "Reports" } }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "identifier": "die-pflanzenpost-4-rueckblick",
+            "tabLabel": { "de": "Rückblick", "en": "Looking back" },
+            "content": [
+                {
+                    "__component": "building-block.bb-reflection-question",
+                    "blockTitle": { "de": "Was wir gelernt haben", "en": "What we learned" },
+                    "questionsContainer": [
+                        {
+                            "containerTitle": { "de": "Gemeinsam", "en": "Together" },
+                            "questions": [
+                                {
+                                    "question": {
+                                        "de": "Welche Pflanze hat euch am meisten überrascht?",
+                                        "en": "Which plant surprised you most?"
+                                    }
+                                },
+                                {
+                                    "question": {
+                                        "de": "Was würdet ihr beim nächsten Päckchen anders machen?",
+                                        "en": "What would you do differently with the next parcel?"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

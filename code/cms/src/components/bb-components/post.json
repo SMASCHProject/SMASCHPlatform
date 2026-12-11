@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_bb_components_posts",
+  "info": {
+    "displayName": "Post",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "author": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "comments": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.answer"
+    },
+    "isApproved": {
+      "type": "boolean",
+      "default": false
+    },
+    "date": {
+      "type": "date"
+    },
+    "postTitle": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "postText": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.user-generated-content"
+    },
+    "links": {
+      "type": "text"
+    },
+    "media": {
+      "type": "component",
+      "repeatable": true,
+      "component": "bb-components.post-media"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+    "kind": "singleType",
+    "collectionName": "imprint_texts",
+    "info": {
+        "singularName": "imprint-text",
+        "pluralName": "imprint-texts",
+        "displayName": "Impressum",
+        "description": ""
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {
+        "i18n": {
+            "localized": true
+        }
+    },
+    "attributes": {
+        "text": {
+            "type": "richtext",
+            "pluginOptions": {
+                "i18n": {
+                    "localized": true
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,298 @@
+[
+    {
+        "de": {
+            "name": "Albanisch"
+        },
+        "en": {
+            "name": "Albanian"
+        }
+    },
+    {
+        "de": {
+            "name": "Arabisch"
+        },
+        "en": {
+            "name": "Arabic"
+        }
+    },
+    {
+        "de": {
+            "name": "Bulgarisch"
+        },
+        "en": {
+            "name": "Bulgarian"
+        }
+    },
+    {
+        "de": {
+            "name": "Chinesisch"
+        },
+        "en": {
+            "name": "Chinese"
+        }
+    },
+    {
+        "de": {
+            "name": "Dänisch"
+        },
+        "en": {
+            "name": "Danish"
+        }
+    },
+    {
+        "de": {
+            "name": "Deutsch"
+        },
+        "en": {
+            "name": "German"
+        }
+    },
+    {
+        "de": {
+            "name": "Englisch"
+        },
+        "en": {
+            "name": "English"
+        }
+    },
+    {
+        "de": {
+            "name": "Estnisch"
+        },
+        "en": {
+            "name": "Estonian"
+        }
+    },
+    {
+        "de": {
+            "name": "Finnisch"
+        },
+        "en": {
+            "name": "Finnish"
+        }
+    },
+    {
+        "de": {
+            "name": "Französisch"
+        },
+        "en": {
+            "name": "French"
+        }
+    },
+    {
+        "de": {
+            "name": "Griechisch"
+        },
+        "en": {
+            "name": "Greek"
+        }
+    },
+    {
+        "de": {
+            "name": "Hindi"
+        },
+        "en": {
+            "name": "Hindi"
+        }
+    },
+    {
+        "de": {
+            "name": "Indonesisch"
+        },
+        "en": {
+            "name": "Indonesian"
+        }
+    },
+    {
+        "de": {
+            "name": "Irisch"
+        },
+        "en": {
+            "name": "Irish"
+        }
+    },
+    {
+        "de": {
+            "name": "Isländisch"
+        },
+        "en": {
+            "name": "Icelandic"
+        }
+    },
+    {
+        "de": {
+            "name": "Italienisch"
+        },
+        "en": {
+            "name": "Italian"
+        }
+    },
+    {
+        "de": {
+            "name": "Japanisch"
+        },
+        "en": {
+            "name": "Japanese"
+        }
+    },
+    {
+        "de": {
+            "name": "Koreanisch"
+        },
+        "en": {
+            "name": "Korean"
+        }
+    },
+    {
+        "de": {
+            "name": "Kroatisch"
+        },
+        "en": {
+            "name": "Croatian"
+        }
+    },
+    {
+        "de": {
+            "name": "Lettisch"
+        },
+        "en": {
+            "name": "Latvian"
+        }
+    },
+    {
+        "de": {
+            "name": "Litauisch"
+        },
+        "en": {
+            "name": "Lithuanian"
+        }
+    },
+    {
+        "de": {
+            "name": "Luxemburgisch"
+        },
+        "en": {
+            "name": "Luxembourgish"
+        }
+    },
+    {
+        "de": {
+            "name": "Maltesisch"
+        },
+        "en": {
+            "name": "Maltese"
+        }
+    },
+    {
+        "de": {
+            "name": "Niederländisch"
+        },
+        "en": {
+            "name": "Dutch"
+        }
+    },
+    {
+        "de": {
+            "name": "Norwegisch"
+        },
+        "en": {
+            "name": "Norwegian"
+        }
+    },
+    {
+        "de": {
+            "name": "Polnisch"
+        },
+        "en": {
+            "name": "Polish"
+        }
+    },
+    {
+        "de": {
+            "name": "Portugiesisch"
+        },
+        "en": {
+            "name": "Portuguese"
+        }
+    },
+    {
+        "de": {
+            "name": "Rumänisch"
+        },
+        "en": {
+            "name": "Romanian"
+        }
+    },
+    {
+        "de": {
+            "name": "Russisch"
+        },
+        "en": {
+            "name": "Russian"
+        }
+    },
+    {
+        "de": {
+            "name": "Schwedisch"
+        },
+        "en": {
+            "name": "Swedish"
+        }
+    },
+    {
+        "de": {
+            "name": "Slowakisch"
+        },
+        "en": {
+            "name": "Slovak"
+        }
+    },
+    {
+        "de": {
+            "name": "Slowenisch"
+        },
+        "en": {
+            "name": "Slovenian"
+        }
+    },
+    {
+        "de": {
+            "name": "Spanisch"
+        },
+        "en": {
+            "name": "Spanish"
+        }
+    },
+    {
+        "de": {
+            "name": "Tschechisch"
+        },
+        "en": {
+            "name": "Czech"
+        }
+    },
+    {
+        "de": {
+            "name": "Türkisch"
+        },
+        "en": {
+            "name": "Turkish"
+        }
+    },
+    {
+        "de": {
+            "name": "Ukrainisch"
+        },
+        "en": {
+            "name": "Ukrainian"
+        }
+    },
+    {
+        "de": {
+            "name": "Vietnamesisch"
+        },
+        "en": {
+            "name": "Vietnamese"
+        }
+    }
+]

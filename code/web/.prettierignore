@@ -1,0 +1,13 @@
+# Build output and caches
+.next/
+out/
+build/
+
+# Machine-managed
+package-lock.json
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# No Prettier parser exists for these, and the `prettier *` glob in the prettier:fix script
+# picks them up -- without this the script exits 2 even though it formatted everything else.
+Dockerfile

@@ -1,0 +1,26 @@
+{
+    "collectionName": "components_building_block_bb_h5_ps",
+    "info": {
+        "displayName": "H5P",
+        "description": ""
+    },
+    "options": {},
+    "attributes": {
+        "blockTitle": {
+            "type": "string"
+        },
+        "content": {
+            "type": "text"
+        },
+        "showQrCode": {
+            "type": "boolean",
+            "default": false
+        },
+        "blockDescription": {
+            "type": "richtext"
+        },
+        "subtitle": {
+            "type": "richtext"
+        }
+    }
+}

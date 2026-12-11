@@ -1,0 +1,37 @@
+{
+    "kind": "collectionType",
+    "collectionName": "protopractics",
+    "info": {
+        "singularName": "protopractic",
+        "pluralName": "protopractics",
+        "displayName": "Projekte",
+        "description": ""
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "attributes": {
+        "base": {
+            "type": "component",
+            "repeatable": false,
+            "component": "protopractic.protopractic-base"
+        },
+        "tabs": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::tab.tab"
+        },
+        "isFinished": {
+            "type": "boolean",
+            "default": false,
+            "required": true
+        },
+        "template": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::pp-template.pp-template",
+            "inversedBy": "protopractics",
+            "required": true
+        }
+    }
+}

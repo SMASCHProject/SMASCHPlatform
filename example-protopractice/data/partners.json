@@ -1,0 +1,92 @@
+{
+    "password": "smasch-demo",
+    "partners": [
+        {
+            "key": "wurzelwerk",
+            "name": "Gartenwerkstatt Wurzelwerk e. V.",
+            "city": "Lindenau am See",
+            "country": "Deutschland",
+            "website": "https://wurzelwerk.example.org",
+            "pupilCount": "p_50-100",
+            "pupilMinAge": 12,
+            "pupilMaxAge": 21,
+            "profileVisibility": "school_and_tandem",
+            "interests": "Upcycling, Hochbeete aus Paletten, Gemüse für die Stadtteilküche, Werkzeug reparieren statt wegwerfen",
+            "motivation": "Wir wollen wissen, wie andere einen Garten gemeinsam organisieren, und zeigen, was wir aus Paletten und alten Fenstern gebaut haben.",
+            "vision": "Ein Garten, in dem jede Hand gebraucht wird und niemand Experte sein muss."
+        },
+        {
+            "key": "sonnenblume",
+            "name": "Hofgarten Sonnenblume",
+            "city": "Kleinbrunnen",
+            "country": "Deutschland",
+            "website": "https://hofgarten-sonnenblume.example.org",
+            "pupilCount": "p_100-200",
+            "pupilMinAge": 6,
+            "pupilMaxAge": 16,
+            "profileVisibility": "school_and_tandem",
+            "interests": "Gärtnern über Generationen, Gießgemeinschaften, essbare Blumen, Kompost im Innenhof",
+            "motivation": "Unsere Beete sind klein, unsere Ideen groß. Wir suchen Partner, die uns neue Pflanzen und neue Fragen zeigen.",
+            "vision": "Jeder Hof kann ein Garten sein."
+        }
+    ],
+    "tandems": [["wurzelwerk", "sonnenblume"]],
+    "people": [
+        {
+            "key": "mira",
+            "firstname": "Mira",
+            "lastname": "Holler",
+            "email": "mira.holler@example.org",
+            "partner": "wurzelwerk",
+            "schoolEditRights": "admin",
+            "pronouns": "pronouns_she",
+            "job": "Gärtnerin",
+            "additionalRole": "Ich leite die Gartenwerkstatt und plane unsere Projekte.",
+            "interests": "Alte Gemüsesorten, Kompost und Werkzeug, das länger hält als ich.",
+            "subjects": ["Biologie", "Alltag & Umwelt"],
+            "spokenLanguages": ["Deutsch", "Englisch"]
+        },
+        {
+            "key": "tobias",
+            "firstname": "Tobias",
+            "lastname": "Wendt",
+            "email": "tobias.wendt@example.org",
+            "partner": "wurzelwerk",
+            "schoolEditRights": "member",
+            "pronouns": "pronouns_he",
+            "job": "Tischler",
+            "additionalRole": "Ich betreue die Werkstatt und baue mit den Jugendlichen Hochbeete.",
+            "interests": "Holz, Fahrräder und Insektenhotels.",
+            "subjects": ["Kunst & Gestaltung", "Natur und Technik"],
+            "spokenLanguages": ["Deutsch"]
+        },
+        {
+            "key": "hanne",
+            "firstname": "Hanne",
+            "lastname": "Brinkmann",
+            "email": "hanne.brinkmann@example.org",
+            "partner": "sonnenblume",
+            "schoolEditRights": "admin",
+            "pronouns": "pronouns_she",
+            "job": "Biologielehrerin im Ruhestand",
+            "additionalRole": "Ich koordiniere den Hofgarten und die Gießpläne.",
+            "interests": "Wildkräuter, Vögel beobachten und Einkochen.",
+            "subjects": ["Biologie", "Ernährung"],
+            "spokenLanguages": ["Deutsch", "Englisch", "Französisch"]
+        },
+        {
+            "key": "jonas",
+            "firstname": "Jonas",
+            "lastname": "Petersen",
+            "email": "jonas.petersen@example.org",
+            "partner": "sonnenblume",
+            "schoolEditRights": "member",
+            "pronouns": "pronouns_he",
+            "job": "Student der Sozialen Arbeit",
+            "additionalRole": "Ich betreue die Kindergruppe im Hofgarten.",
+            "interests": "Gitarre, Kartoffeldruck und alles mit Erde unter den Fingernägeln.",
+            "subjects": ["Gesellschaft & Politik", "Musik"],
+            "spokenLanguages": ["Deutsch", "Spanisch"]
+        }
+    ]
+}

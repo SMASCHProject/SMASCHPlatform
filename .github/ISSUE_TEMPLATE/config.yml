@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Sicherheitslücke melden
+    url: https://github.com/SMASCHProject/SMASCHPlatform/blob/main/SECURITY.md
+    about: Bitte Sicherheitslücken vertraulich melden, nicht als öffentliches Issue.
+  - name: Fragen zum Projekt
+    url: https://smasch.eu
+    about: Allgemeine Fragen zur SMASCH-Plattform und zur Nachnutzung.

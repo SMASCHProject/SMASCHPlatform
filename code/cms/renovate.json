@@ -1,0 +1,60 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "packageRules": [
+    {
+      "description": "Automerge is off while Renovate ships package.json changes without regenerating package-lock.json: every such MR fails `npm ci` in all four consumers (.gitlab-ci.yml verify-app and build-app, Dockerfile, Dockerfile.prod). Merging that unattended puts a branch that cannot build onto develop. Turn back on once Renovate updates the lock file.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": false
+    },
+    {
+      "description": "Automatically merge devDependencies updates",
+      "matchDepTypes": ["devDependencies"],
+      "matchPackageNames": ["/prettier/"],
+      "automerge": false
+    },
+    {
+      "description": "Ignore node.js updates",
+      "matchPackageNames": ["node"],
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "enabled": false
+    },
+    {
+      "matchPackageNames": ["/mysql/"],
+      "matchManagers": ["docker-compose"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Framework bumps carry schema and admin-build risk that the mocked test suite cannot see. Keep the four packages in one MR and let a human run it against a database first.",
+      "matchPackageNames": ["/^@strapi/"],
+      "groupName": "strapi monorepo",
+      "automerge": false
+    },
+    {
+      "description": "react and react-dom exist only to satisfy Strapi's peer range (^17 || ^18); no project code imports them. A major cannot install while Strapi 5 pins 18.",
+      "matchPackageNames": ["react", "react-dom"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "Declared solely to force npm to hoist it to top level, where Strapi's admin-vite-aliases resolves it. The version must track @strapi/design-system, not radix releases: any bump here breaks `strapi build`.",
+      "matchPackageNames": ["@radix-ui/react-tooltip"],
+      "enabled": false
+    },
+    {
+      "description": "The driver talks to the MySQL 8.4 server pinned in docker-compose; a major should be looked at alongside it.",
+      "matchPackageNames": ["mysql2"],
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "node: appears in .gitlab-ci.yml and both Dockerfiles. Split MRs let CI and the image build on different minors.",
+      "matchPackageNames": ["node"],
+      "matchManagers": ["dockerfile", "gitlabci"],
+      "groupName": "node docker images"
+    }
+  ]
+}

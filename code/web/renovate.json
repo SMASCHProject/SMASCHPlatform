@@ -1,0 +1,31 @@
+{
+    "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+    "extends": ["config:base", ":semanticCommitTypeAll(chore)"],
+    "timezone": "Europe/Berlin",
+    "packageRules": [
+        {
+            "description": "Automatically merge non-major updates",
+            "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+            "automerge": true
+        },
+        {
+            "description": "Automatically merge devDependencies updates",
+            "matchDepTypes": ["devDependencies"],
+            "matchPackagePatterns": ["lint", "prettier", "husky"],
+            "automerge": true
+        },
+        {
+            "description": "Automatically merge types updates",
+            "matchPackagePrefixes": ["@types/"],
+            "automerge": true
+        },
+        {
+            "description": "Require approval for next and eslint-config-next updates",
+            "matchPackageNames": ["next", "eslint-config-next"],
+            "dependencyDashboardApproval": true
+        }
+    ],
+    "major": {
+        "dependencyDashboardApproval": true
+    }
+}

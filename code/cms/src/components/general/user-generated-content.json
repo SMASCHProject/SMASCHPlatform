@@ -1,0 +1,54 @@
+{
+  "collectionName": "components_general_user_generated_contents",
+  "info": {
+    "displayName": "User Generated Content",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "text"
+    },
+    "lang": {
+      "type": "enumeration",
+      "enum": [
+        "DE",
+        "EN",
+        "DA",
+        "PL",
+        "NL",
+        "FR",
+        "AF",
+        "AR",
+        "BN",
+        "BG",
+        "CA",
+        "CS",
+        "EL",
+        "ET",
+        "FI",
+        "HE",
+        "HI",
+        "HU",
+        "ID",
+        "IT",
+        "JA",
+        "KO",
+        "LT",
+        "LV",
+        "NO",
+        "PT",
+        "RO",
+        "RU",
+        "SK",
+        "SL",
+        "ES",
+        "SR",
+        "SV",
+        "TR",
+        "UK",
+        "ZH"
+      ]
+    }
+  }
+}

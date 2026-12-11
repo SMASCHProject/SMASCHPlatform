@@ -1,0 +1,10 @@
+{
+    "compilerOptions": {
+        "checkJs": true,
+        "resolveJsonModule": true,
+        "target": "es2022",
+        "module": "commonjs"
+    },
+    "include": ["src", "tests", "config", "types"],
+    "exclude": ["node_modules", ".tmp", ".cache", "build", "dist"]
+}

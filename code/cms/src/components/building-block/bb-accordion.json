@@ -1,0 +1,25 @@
+{
+    "collectionName": "components_building_block_bb_accordions",
+    "info": {
+        "displayName": "Aufklappbereich",
+        "description": ""
+    },
+    "options": {},
+    "attributes": {
+        "blockTitle": {
+            "type": "string"
+        },
+        "showQrCode": {
+            "type": "boolean",
+            "default": false
+        },
+        "accordions": {
+            "type": "component",
+            "repeatable": true,
+            "component": "bb-components.accordion"
+        },
+        "blockDescription": {
+            "type": "richtext"
+        }
+    }
+}
