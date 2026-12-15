@@ -21,6 +21,7 @@ _Für: Admins & Redaktion_
 Die Registrierung ist nicht in der Oberfläche verlinkt. Du erreichst sie, indem du `/signup` an die
 Adresse deiner Instanz anhängst (zum Beispiel `https://deine-smasch-adresse/signup`). Dort legst du
 ein Einzelmitglieds-Konto an und wählst einen Partner aus. Der Partner muss also schon existieren (siehe unten).
+Schritt für Schritt steht das unter [Ein Konto anlegen](../02-erstes-projekt/projekt-starten.md#ein-konto-anlegen).
 
 Das Konto für das **Strapi-Admin-Panel** ist davon getrennt und entsteht nicht über `/signup`. Die
 Betreiber:innen können es beim Start anlegen lassen. Sonst zeigt das Panel beim ersten Aufruf von

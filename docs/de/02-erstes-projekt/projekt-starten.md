@@ -2,14 +2,38 @@
 
 > **Für:** Einzelmitglieder · Admins & Redaktion · Entwickler:innen
 >
-> **Zuletzt geprüft:** 2026-12-03
+> **Zuletzt geprüft:** 2026-12-15
 >
-> **Aufwand (geschätzt):** etwa 10 Minuten · **Vorkenntnisse:** keine
+> **Aufwand (geschätzt):** etwa 15 Minuten · **Vorkenntnisse:** keine
 
 In einem [Projekt](../glossar.md#projekt) arbeiten zwei Partner in der SMASCH-Plattform gemeinsam. Ein Einzelmitglied startet es in wenigen Schritten. Es wählt aus den vorher definierten [Projektvorlagen](../glossar.md#projektvorlage), was für ein Projekt es wird. Es sucht die Einzelmitglieder beider Partner aus. Und es legt Zugänge für die Teilnehmer:innen an. Danach können alle loslegen.
 Diese Seite zeigt dir, wie du ein Projekt startest und was vorher bereit sein muss.
 
 ## Für Nutzer:innen
+
+### Ein Konto anlegen
+
+_Für: Einzelmitglieder_
+
+> Wer ein Projekt startet oder dazu eingeladen wird, braucht ein Konto als Einzelmitglied. Das
+> Konto legst du selbst an und ordnest dich dabei deinem Partner zu. Die Registrierung ist in der
+> Oberfläche nicht verlinkt: Du erreichst sie, indem du `/signup` an die Adresse eurer Plattform
+> anhängst.
+
+**So geht's:**
+
+1. Öffne die Registrierung, zum Beispiel `https://deine-smasch-adresse/signup`. Beim
+   [Ausprobieren](../01-schnellstart/README.md) auf deinem Rechner ist das <http://localhost:3001/signup>.
+2. Fülle unter **Persönliche Informationen** die Felder **Pronomen**, **Vorname**, **Nachname**,
+   **E-Mail Adresse** und **Passwort** aus. Das Passwort braucht mindestens 9 Zeichen, Groß- und
+   Kleinbuchstaben, eine Zahl und ein Sonderzeichen.
+3. Wähle unter **Partnerinformationen** bei **Name des Partners** deinen Partner. Fehlt er in der
+   Liste, muss ihn zuerst die Redaktion im Strapi-Admin-Panel anlegen.
+4. Klicke auf **Jetzt registrieren**.
+5. Klicke auf **Zur Anmeldung**, wähle die Kachel **Einzelaccount** und melde dich mit deiner
+   E-Mail-Adresse und deinem Passwort an.
+
+Es hat geklappt, wenn die Anmeldung gelingt.
 
 ### Bevor du anfängst
 
@@ -19,7 +43,8 @@ _Für: Einzelmitglieder_
 
 Prüf zuerst diese Punkte:
 
-1. **Du hast ein Konto als Einzelmitglied bei deinem Partner.**
+1. **Du hast ein Konto als Einzelmitglied bei deinem Partner.** Wie du es anlegst, steht unter
+   [Ein Konto anlegen](#ein-konto-anlegen).
 2. **Dein Partner hat einen [Tandempartner](../glossar.md#tandempartner).** Das ist der Partner,
    mit dem du arbeitest. Fehlt dein Partner später in der Liste? Dann wende dich an die
    Admins, die die SMASCH-Plattform für euch betreuen. Sie können [die Partner verbinden](#tandempartner-verbinden).
