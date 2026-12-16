@@ -163,8 +163,7 @@ Schriften: Montserrat steht unter der [SIL Open Font License 1.1](code/web/src/s
 ## Projekt und Kontakt
 
 - Förderhinweis: Das SMASCH-Projekt wurde durch dtec.bw – Zentrum für Digitalisierungs- und
-  Technologieforschung der Bundeswehr gefördert. dtec.bw wird von der Europäi-
-  schen Union – NextGenerationEU finanziert.
+  Technologieforschung der Bundeswehr gefördert. dtec.bw wird von der Europäischen Union – NextGenerationEU finanziert.
 - Forschungsprojekt: [smasch.eu](https://smasch.eu)
 - Technische Fragen und Weiterentwicklung: UXMA als technischer Ansprechpartner, <info@uxma.com>.
 - Mitwirken: [`CONTRIBUTING.md`](CONTRIBUTING.md) und der [Verhaltenskodex](CODE_OF_CONDUCT.md).
