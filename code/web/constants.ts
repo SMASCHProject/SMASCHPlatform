@@ -167,7 +167,7 @@ enum ROUTES {
 const smallDrawerWidth = 80;
 const bigDrawerWidth = 304;
 
-const missingSubjectLink = 'mailto:info@smasch.eu';
+const missingSubjectLink = 'mailto:<your_support_mail>';
 
 const ONE_GB_IN_BYTES = 1073741824;
 
@@ -186,13 +186,13 @@ const MAX_IMAGE_FILE_IN_BYTES = 20 * 1024 * 1024;
 const DELETED_COMMENT = 'DELETED_COMMENT';
 
 export {
-    ROUTES,
+    bigDrawerWidth,
+    DELETED_COMMENT,
     Endpoint,
     getStrapiEndpoint,
-    smallDrawerWidth,
-    bigDrawerWidth,
-    missingSubjectLink,
-    MAX_UPLOAD_PAYLOAD_IN_BYTES,
     MAX_IMAGE_FILE_IN_BYTES,
-    DELETED_COMMENT
+    MAX_UPLOAD_PAYLOAD_IN_BYTES,
+    missingSubjectLink,
+    ROUTES,
+    smallDrawerWidth
 };

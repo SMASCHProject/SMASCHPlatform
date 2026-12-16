@@ -5,7 +5,7 @@ bitte **vertraulich**, nicht als öffentliches Issue und nicht im Pull Request.
 
 ## So meldest du
 
-- **Per E-Mail an <info@smasch.eu>** mit „Security" im Betreff.
+- **Per E-Mail an <smasch_mst@hsu.hamburg>** mit „Security" im Betreff.
 - **Oder über GitHub:** Reiter **Security** → **Report a vulnerability** (privates Advisory),
   sofern aktiviert.
 

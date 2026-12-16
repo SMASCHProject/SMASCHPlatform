@@ -10,7 +10,7 @@ Neu hier? [`README.md`](README.md) erklärt, was die Plattform ist, und
 ## Verhaltenskodex
 
 Für alle, die mitmachen, gilt unser [Verhaltenskodex](CODE_OF_CONDUCT.md). Mit deinem Beitrag
-stimmst du ihm zu. Verstöße meldest du vertraulich an <info@smasch.eu>.
+stimmst du ihm zu. Verstöße meldest du vertraulich an <smasch_mst@hsu.hamburg>.
 
 ## Wie du beitragen kannst
 
@@ -75,6 +75,6 @@ Du bestätigst damit, dass du die Rechte an deinem Beitrag hast. Eine gesonderte
 
 ## Fragen
 
-- **Zum Projekt und zur Nachnutzung:** [smasch.eu](https://smasch.eu) oder <info@smasch.eu>.
+- **Zum Projekt und zur Nachnutzung:** [smasch.eu](https://smasch.eu) oder <smasch_mst@hsu.hamburg>.
 - **Technisch:** UXMA unter <info@uxma.com> — siehe
   [Größere Vorhaben und Weiterentwicklung](#größere-vorhaben-und-weiterentwicklung).
